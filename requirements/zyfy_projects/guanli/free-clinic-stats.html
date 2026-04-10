@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊统计 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 100%);
+            font-family: 'SimSun', serif;
+            margin: 0;
+        }
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 加载侧边栏 -->
+    <div id="sidebarContainer"></div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content">
+        <!-- 页面标题 -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                    <i class="fas fa-chart-bar text-blue-700 mr-2"></i>
+                    义诊统计后台
+                </h1>
+                <p class="text-gray-600">中原火神门义诊活动数据统计</p>
+            </div>
+            <button onclick="exportData()" class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                <i class="fas fa-file-export mr-2"></i>导出数据
+            </button>
+        </div>
+
+        <!-- 义诊活动信息 -->
+        <div class="bg-gradient-to-r from-blue-700 to-blue-900 text-white rounded-xl p-6 mb-8 shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <i class="fas fa-heart mr-2"></i>
+                        甘孜阿坝地区大型义诊活动
+                    </h2>
+                    <div class="flex space-x-6 text-sm">
+                        <div>
+                            <i class="fas fa-calendar mr-1"></i>
+                            <span>2026年1月15日 - 1月20日</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-map-marker-alt mr-1"></i>
+                            <span>甘孜州人民医院广场</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-clock mr-1"></i>
+                            <span>每日 08:00-18:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm opacity-90">实时更新时间</p>
+                    <p class="text-xl font-bold" id="currentTime"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 核心指标卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-gray-600">总登记人数</span>
+                    <i class="fas fa-users text-3xl text-blue-500"></i>
+                </div>
+                <p class="text-4xl font-bold text-blue-600" id="totalRegistered">0</p>
+                <p class="text-xs text-gray-500 mt-2">累计预约登记患者</p>
+            </div>
+
+            <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-gray-600">已完成问诊</span>
+                    <i class="fas fa-check-circle text-3xl text-green-500"></i>
+                </div>
+                <p class="text-4xl font-bold text-green-600" id="totalCompleted">0</p>
+                <p class="text-xs text-gray-500 mt-2">成功完成问诊</p>
+            </div>
+
+            <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-gray-600">配药完成率</span>
+                    <i class="fas fa-pills text-3xl text-purple-500"></i>
+                </div>
+                <p class="text-4xl font-bold text-purple-600"><span id="dispenseRate">0</span>%</p>
+                <p class="text-xs text-gray-500 mt-2">已配药/需要药品</p>
+            </div>
+
+            <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-gray-600">平均等候时长</span>
+                    <i class="fas fa-clock text-3xl text-amber-500"></i>
+                </div>
+                <p class="text-4xl font-bold text-amber-600"><span id="avgWaitTime">0</span>分</p>
+                <p class="text-xs text-gray-500 mt-2">签到到问诊平均时长</p>
+            </div>
+        </div>
+
+        <!-- 流程统计 -->
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-blue-700 pb-2">
+                <i class="fas fa-project-diagram text-blue-700 mr-2"></i>
+                流程统计
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <!-- 已登记 -->
+                <div class="text-center p-4 bg-blue-50 rounded-lg border-2 border-blue-200">
+                    <i class="fas fa-user-plus text-4xl text-blue-600 mb-3"></i>
+                    <p class="text-sm text-gray-600 mb-1">已登记</p>
+                    <p class="text-3xl font-bold text-blue-700" id="stageRegistered">0</p>
+                </div>
+
+                <!-- 已签到 -->
+                <div class="text-center p-4 bg-green-50 rounded-lg border-2 border-green-200">
+                    <i class="fas fa-clipboard-check text-4xl text-green-600 mb-3"></i>
+                    <p class="text-sm text-gray-600 mb-1">已签到</p>
+                    <p class="text-3xl font-bold text-green-700" id="stageCheckedIn">0</p>
+                </div>
+
+                <!-- 问诊中 -->
+                <div class="text-center p-4 bg-amber-50 rounded-lg border-2 border-amber-200">
+                    <i class="fas fa-user-md text-4xl text-amber-600 mb-3"></i>
+                    <p class="text-sm text-gray-600 mb-1">问诊中</p>
+                    <p class="text-3xl font-bold text-amber-700" id="stageConsulting">0</p>
+                </div>
+
+                <!-- 待配药 -->
+                <div class="text-center p-4 bg-purple-50 rounded-lg border-2 border-purple-200">
+                    <i class="fas fa-pills text-4xl text-purple-600 mb-3"></i>
+                    <p class="text-sm text-gray-600 mb-1">待配药</p>
+                    <p class="text-3xl font-bold text-purple-700" id="stagePendingDispense">0</p>
+                </div>
+
+                <!-- 已完成 -->
+                <div class="text-center p-4 bg-green-50 rounded-lg border-2 border-green-200">
+                    <i class="fas fa-flag-checkered text-4xl text-green-600 mb-3"></i>
+                    <p class="text-sm text-gray-600 mb-1">全部完成</p>
+                    <p class="text-3xl font-bold text-green-700" id="stageFullyCompleted">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 详细数据 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+            <!-- 性别年龄统计 -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-blue-700 pb-2">
+                    <i class="fas fa-venus-mars text-blue-700 mr-2"></i>
+                    性别年龄分布
+                </h2>
+
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">男性患者</span>
+                            <span class="font-bold text-blue-700"><span id="maleCount">0</span>人 (<span id="malePercent">0</span>%)</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div id="maleBar" class="bg-blue-500 h-4 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">女性患者</span>
+                            <span class="font-bold text-purple-700"><span id="femaleCount">0</span>人 (<span id="femalePercent">0</span>%)</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div id="femaleBar" class="bg-purple-500 h-4 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t-2 border-gray-200">
+                        <p class="font-bold text-gray-800 mb-3">年龄段分布</p>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div class="bg-blue-50 p-3 rounded-lg">
+                                <p class="text-gray-600">0-18岁</p>
+                                <p class="text-xl font-bold text-blue-700" id="age0_18">0</p>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg">
+                                <p class="text-gray-600">19-40岁</p>
+                                <p class="text-xl font-bold text-green-700" id="age19_40">0</p>
+                            </div>
+                            <div class="bg-amber-50 p-3 rounded-lg">
+                                <p class="text-gray-600">41-60岁</p>
+                                <p class="text-xl font-bold text-amber-700" id="age41_60">0</p>
+                            </div>
+                            <div class="bg-purple-50 p-3 rounded-lg">
+                                <p class="text-gray-600">60岁以上</p>
+                                <p class="text-xl font-bold text-purple-700" id="age60plus">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 药品需求统计 -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-blue-700 pb-2">
+                    <i class="fas fa-capsules text-blue-700 mr-2"></i>
+                    药品需求统计
+                </h2>
+
+                <div class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-green-50 p-4 rounded-lg border-2 border-green-200 text-center">
+                            <p class="text-gray-600 mb-2">需要药品</p>
+                            <p class="text-3xl font-bold text-green-700" id="needMedicineCount">0</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border-2 border-gray-200 text-center">
+                            <p class="text-gray-600 mb-2">不需要药品</p>
+                            <p class="text-3xl font-bold text-gray-700" id="noMedicineCount">0</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-bold text-gray-800 mb-3">配药进度</p>
+                        <div class="space-y-3">
+                            <div class="bg-amber-50 p-3 rounded-lg flex justify-between items-center">
+                                <span class="text-gray-700">待配药</span>
+                                <span class="text-xl font-bold text-amber-700" id="dispensePending">0</span>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded-lg flex justify-between items-center">
+                                <span class="text-gray-700">配药中</span>
+                                <span class="text-xl font-bold text-blue-700" id="dispenseProcessing">0</span>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg flex justify-between items-center">
+                                <span class="text-gray-700">已完成</span>
+                                <span class="text-xl font-bold text-green-700" id="dispenseCompleted">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t-2 border-gray-200">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-gray-800">总体完成进度</span>
+                            <span class="font-bold text-green-700"><span id="overallProgress">0</span>%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-6">
+                            <div id="progressBar" class="bg-gradient-to-r from-green-400 to-green-600 h-6 rounded-full flex items-center justify-center text-white text-sm font-bold" style="width: 0%">
+                                <span id="progressText">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 最近活动记录 -->
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-blue-700 pb-2">
+                <i class="fas fa-history text-blue-700 mr-2"></i>
+                最近活动记录
+            </h2>
+
+            <div id="activityList" class="space-y-3">
+                <!-- 活动记录将动态生成 -->
+            </div>
+
+            <div id="activityEmpty" class="text-center py-12">
+                <i class="fas fa-inbox text-8xl text-gray-300 mb-4"></i>
+                <p class="text-gray-500">暂无活动记录</p>
+            </div>
+        </div>
+
+        <!-- 快速导航 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mt-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">
+                <i class="fas fa-sitemap text-purple-700 mr-2"></i>义诊工作台快速切换
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">管理员/工作人员专用导航</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <a href="../huanzhe/free-clinic-register.html" class="block p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg hover:shadow-lg transition-all border-2 border-blue-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-user-plus text-blue-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">帮患者登记</p>
+                            <p class="text-xs text-gray-600">现场代理登记</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="../yisheng/triage-station.html" class="block p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg hover:shadow-lg transition-all border-2 border-blue-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-blue-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">分诊台签到</p>
+                            <p class="text-xs text-gray-600">扫码签到管理</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="../yisheng/pharmacy-dispense.html" class="block p-4 bg-gradient-to-br from-green-50 to-green-100 rounded-lg hover:shadow-lg transition-all border-2 border-green-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-pills text-green-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">药房配药</p>
+                            <p class="text-xs text-gray-600">扫码配药管理</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 页面加载时初始化
+        window.onload = function() {
+            updateCurrentTime();
+            calculateStatistics();
+            renderActivityLog();
+        };
+
+        // 更新当前时间
+        function updateCurrentTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleString('zh-CN');
+            setTimeout(updateCurrentTime, 1000);
+        }
+
+        // 计算统计数据
+        function calculateStatistics() {
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+
+            // 核心指标
+            const totalRegistered = patients.length;
+            const totalCompleted = patients.filter(p => p.status === 'completed').length;
+
+            document.getElementById('totalRegistered').textContent = totalRegistered;
+            document.getElementById('totalCompleted').textContent = totalCompleted;
+
+            // 配药完成率
+            const needMedicine = patients.filter(p => p.needMedicine && p.status === 'completed');
+            const dispensed = needMedicine.filter(p => p.dispenseStatus === 'completed');
+            const dispenseRate = needMedicine.length > 0 ? Math.round((dispensed.length / needMedicine.length) * 100) : 0;
+            document.getElementById('dispenseRate').textContent = dispenseRate;
+
+            // 平均等候时长
+            const checkedInPatients = patients.filter(p => p.checkInTime && p.consultationTime);
+            let avgWaitTime = 0;
+            if (checkedInPatients.length > 0) {
+                const totalWait = checkedInPatients.reduce((sum, p) => {
+                    const wait = new Date(p.consultationTime) - new Date(p.checkInTime);
+                    return sum + wait;
+                }, 0);
+                avgWaitTime = Math.round(totalWait / checkedInPatients.length / 60000); // 转换为分钟
+            }
+            document.getElementById('avgWaitTime').textContent = avgWaitTime;
+
+            // 流程统计
+            const registered = patients.filter(p => p.status === 'registered').length;
+            const checkedIn = patients.filter(p => p.status === 'checked-in').length;
+            const consulting = patients.filter(p => p.status === 'consulting').length;
+            const completed = patients.filter(p => p.status === 'completed').length;
+            const pendingDispense = patients.filter(p => p.needMedicine && p.status === 'completed' && (!p.dispenseStatus || p.dispenseStatus === 'pending')).length;
+            const fullyCompleted = patients.filter(p => p.status === 'completed' && (!p.needMedicine || p.dispenseStatus === 'completed')).length;
+
+            document.getElementById('stageRegistered').textContent = registered;
+            document.getElementById('stageCheckedIn').textContent = checkedIn;
+            document.getElementById('stageConsulting').textContent = consulting;
+            document.getElementById('stagePendingDispense').textContent = pendingDispense;
+            document.getElementById('stageFullyCompleted').textContent = fullyCompleted;
+
+            // 性别统计
+            const males = patients.filter(p => p.gender === '男').length;
+            const females = patients.filter(p => p.gender === '女').length;
+            const malePercent = totalRegistered > 0 ? Math.round((males / totalRegistered) * 100) : 0;
+            const femalePercent = totalRegistered > 0 ? Math.round((females / totalRegistered) * 100) : 0;
+
+            document.getElementById('maleCount').textContent = males;
+            document.getElementById('malePercent').textContent = malePercent;
+            document.getElementById('maleBar').style.width = malePercent + '%';
+
+            document.getElementById('femaleCount').textContent = females;
+            document.getElementById('femalePercent').textContent = femalePercent;
+            document.getElementById('femaleBar').style.width = femalePercent + '%';
+
+            // 年龄段统计
+            const age0_18 = patients.filter(p => p.age <= 18).length;
+            const age19_40 = patients.filter(p => p.age >= 19 && p.age <= 40).length;
+            const age41_60 = patients.filter(p => p.age >= 41 && p.age <= 60).length;
+            const age60plus = patients.filter(p => p.age > 60).length;
+
+            document.getElementById('age0_18').textContent = age0_18;
+            document.getElementById('age19_40').textContent = age19_40;
+            document.getElementById('age41_60').textContent = age41_60;
+            document.getElementById('age60plus').textContent = age60plus;
+
+            // 药品需求统计
+            const needMedicineCount = patients.filter(p => p.needMedicine).length;
+            const noMedicineCount = patients.filter(p => !p.needMedicine).length;
+
+            document.getElementById('needMedicineCount').textContent = needMedicineCount;
+            document.getElementById('noMedicineCount').textContent = noMedicineCount;
+
+            const dispensePending = patients.filter(p => p.needMedicine && p.status === 'completed' && (!p.dispenseStatus || p.dispenseStatus === 'pending')).length;
+            const dispenseProcessing = patients.filter(p => p.dispenseStatus === 'processing').length;
+            const dispenseCompleted = patients.filter(p => p.dispenseStatus === 'completed').length;
+
+            document.getElementById('dispensePending').textContent = dispensePending;
+            document.getElementById('dispenseProcessing').textContent = dispenseProcessing;
+            document.getElementById('dispenseCompleted').textContent = dispenseCompleted;
+
+            // 总体进度
+            const overallProgress = totalRegistered > 0 ? Math.round((fullyCompleted / totalRegistered) * 100) : 0;
+            document.getElementById('overallProgress').textContent = overallProgress;
+            document.getElementById('progressBar').style.width = overallProgress + '%';
+            document.getElementById('progressText').textContent = overallProgress + '%';
+        }
+
+        // 渲染活动日志
+        function renderActivityLog() {
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const activityList = document.getElementById('activityList');
+            const activityEmpty = document.getElementById('activityEmpty');
+
+            if (patients.length === 0) {
+                activityList.innerHTML = '';
+                activityEmpty.classList.remove('hidden');
+                return;
+            }
+
+            activityEmpty.classList.add('hidden');
+
+            // 创建活动事件列表
+            const activities = [];
+            patients.forEach(patient => {
+                if (patient.registrationTime) {
+                    activities.push({
+                        time: new Date(patient.registrationTime),
+                        type: 'registration',
+                        patient: patient,
+                        message: `${patient.name} 完成预约登记`
+                    });
+                }
+                if (patient.checkInTime) {
+                    activities.push({
+                        time: new Date(patient.checkInTime),
+                        type: 'checkin',
+                        patient: patient,
+                        message: `${patient.name} 分诊台签到`
+                    });
+                }
+                if (patient.dispenseCompleteTime) {
+                    activities.push({
+                        time: new Date(patient.dispenseCompleteTime),
+                        type: 'dispense',
+                        patient: patient,
+                        message: `${patient.name} 完成配药`
+                    });
+                }
+            });
+
+            // 按时间倒序排列
+            activities.sort((a, b) => b.time - a.time);
+
+            // 只显示最近20条
+            const recentActivities = activities.slice(0, 20);
+
+            activityList.innerHTML = '';
+            recentActivities.forEach(activity => {
+                const div = document.createElement('div');
+                let iconClass = 'fa-user-plus text-blue-600';
+                let bgClass = 'from-blue-50 to-blue-100';
+                let borderClass = 'border-blue-200';
+
+                if (activity.type === 'checkin') {
+                    iconClass = 'fa-clipboard-check text-green-600';
+                    bgClass = 'from-green-50 to-green-100';
+                    borderClass = 'border-green-200';
+                } else if (activity.type === 'dispense') {
+                    iconClass = 'fa-pills text-purple-600';
+                    bgClass = 'from-purple-50 to-purple-100';
+                    borderClass = 'border-purple-200';
+                }
+
+                div.className = `bg-gradient-to-r ${bgClass} rounded-lg p-4 border-2 ${borderClass}`;
+                div.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas ${iconClass} text-2xl"></i>
+                            <div>
+                                <p class="font-bold text-gray-800">${activity.message}</p>
+                                <p class="text-sm text-gray-600">预约号：${activity.patient.queueNo}</p>
+                            </div>
+                        </div>
+                        <div class="text-right text-sm text-gray-500">
+                            ${activity.time.toLocaleString('zh-CN')}
+                        </div>
+                    </div>
+                `;
+                activityList.appendChild(div);
+            });
+        }
+
+        // 导出数据
+        function exportData() {
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+
+            if (patients.length === 0) {
+                alert('暂无数据可导出');
+                return;
+            }
+
+            // 生成CSV内容
+            let csv = '预约号,姓名,性别,年龄,电话,症状,是否需要药品,登记时间,签到时间,状态,配药状态\n';
+
+            patients.forEach(p => {
+                const row = [
+                    p.queueNo,
+                    p.name,
+                    p.gender,
+                    p.age,
+                    p.phone,
+                    `"${p.symptoms.replace(/"/g, '""')}"`,
+                    p.needMedicine ? '是' : '否',
+                    new Date(p.registrationTime).toLocaleString('zh-CN'),
+                    p.checkInTime ? new Date(p.checkInTime).toLocaleString('zh-CN') : '未签到',
+                    p.status === 'registered' ? '已登记' :
+                    p.status === 'checked-in' ? '已签到' :
+                    p.status === 'consulting' ? '问诊中' :
+                    p.status === 'completed' ? '已完成' : '未知',
+                    p.dispenseStatus === 'pending' ? '待配药' :
+                    p.dispenseStatus === 'processing' ? '配药中' :
+                    p.dispenseStatus === 'completed' ? '已完成' : '不需要'
+                ].join(',');
+                csv += row + '\n';
+            });
+
+            // 添加BOM以支持Excel正确显示中文
+            const BOM = '\uFEFF';
+            const blob = new Blob([BOM + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `义诊数据_${new Date().toLocaleDateString('zh-CN')}.csv`;
+            link.click();
+
+            alert('数据导出成功！');
+        }
+
+        // 每10秒刷新一次数据
+        setInterval(() => {
+            calculateStatistics();
+            renderActivityLog();
+        }, 10000);
+
+        // 加载侧边栏
+        fetch('components/sidebar.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('sidebarContainer').innerHTML = html;
+            });
+    </script>
+    </div> <!-- 关闭 main-content -->
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药店管理 - 中原扶阳诊疗系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .order-card {
+            transition: all 0.3s ease;
+        }
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 26, 26, 0.1);
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <button onclick="goHome()" class="text-gray-600 hover:text-fuyang-gold">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+                        <i class="fa fa-shopping-bag text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-fuyang-red">药店订单</h1>
+                        <p class="text-xs text-gray-500">Drugstore Management System</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="flex space-x-2">
+                        <button onclick="filterOrders('all')" class="filter-btn px-4 py-2 rounded-lg bg-fuyang-red text-white text-sm">
+                            全部
+                        </button>
+                        <button onclick="filterOrders('pending')" class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 text-sm hover:bg-gray-300">
+                            待处理
+                        </button>
+                        <button onclick="filterOrders('processing')" class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 text-sm hover:bg-gray-300">
+                            配药中
+                        </button>
+                        <button onclick="filterOrders('completed')" class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 text-sm hover:bg-gray-300">
+                            已完成
+                        </button>
+                        <button onclick="filterOrders('shipped')" class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 text-sm hover:bg-gray-300">
+                            已发货
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- 统计栏 -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">总订单数</p>
+                        <p class="text-3xl font-black text-blue-600" id="totalCount">0</p>
+                    </div>
+                    <i class="fa fa-list-alt text-4xl text-blue-500/20"></i>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">待处理</p>
+                        <p class="text-3xl font-black text-orange-600" id="pendingCount">0</p>
+                    </div>
+                    <i class="fa fa-clock-o text-4xl text-orange-500/20"></i>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">配药中</p>
+                        <p class="text-3xl font-black text-purple-600" id="processingCount">0</p>
+                    </div>
+                    <i class="fa fa-cog fa-spin text-4xl text-purple-500/20"></i>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">已完成</p>
+                        <p class="text-3xl font-black text-green-600" id="completedCount">0</p>
+                    </div>
+                    <i class="fa fa-check-circle text-4xl text-green-500/20"></i>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">已发货</p>
+                        <p class="text-3xl font-black text-fuyang-gold" id="shippedCount">0</p>
+                    </div>
+                    <i class="fa fa-truck text-4xl text-fuyang-gold/20"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 订单列表 -->
+        <div id="ordersList" class="space-y-4">
+            <!-- 动态加载 -->
+        </div>
+    </div>
+
+    <!-- 订单详情弹窗 -->
+    <div id="orderModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-6 max-w-3xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">订单详情</h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div id="orderModalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 药店订单数据 ====================
+        const DRUGSTORE_ORDERS = [
+            {
+                id: 'DS2025001',
+                prescriptionId: 'RX2025011',
+                patientName: '王某某',
+                patientAge: 52,
+                patientGender: 'female',
+                patientPhone: '135****3001',
+                diagnosis: '肾阳虚证',
+                method: '温补肾阳',
+                medicines: [
+                    {name: '金匮肾气丸', spec: '9g*10袋', quantity: 3, unit: '盒'},
+                    {name: '桂附地黄丸', spec: '200丸/瓶', quantity: 2, unit: '瓶'}
+                ],
+                usage: '丸剂',
+                instructions: '金匮肾气丸每次1袋，每日2次，饭后温水送服。桂附地黄丸每次8丸，每日3次，饭后温水送服。',
+                precautions: '忌生冷、寒凉食物；注意保暖；孕妇禁用。',
+                orderDate: '2025-01-15',
+                status: 'pending',
+                shippingAddress: '河南省郑州市管城区商城路456号',
+                shippingPhone: '135****3001',
+                trackingNumber: '',
+                drugstoreNotes: ''
+            },
+            {
+                id: 'DS2025002',
+                prescriptionId: 'RX2025012',
+                patientName: '刘某某',
+                patientAge: 45,
+                patientGender: 'male',
+                patientPhone: '136****3002',
+                diagnosis: '脾胃虚寒证',
+                method: '温中健脾',
+                medicines: [
+                    {name: '附子理中丸', spec: '9g*10袋', quantity: 2, unit: '盒'},
+                    {name: '香砂养胃丸', spec: '9g*10袋', quantity: 2, unit: '盒'}
+                ],
+                usage: '丸剂',
+                instructions: '附子理中丸每次1袋，每日2次，饭前温水送服。香砂养胃丸每次1袋，每日2次，饭后温水送服。',
+                precautions: '忌生冷、油腻、辛辣食物；注意保暖；规律饮食。',
+                orderDate: '2025-01-16',
+                status: 'processing',
+                shippingAddress: '河南省洛阳市涧西区南昌路789号',
+                shippingPhone: '136****3002',
+                trackingNumber: '',
+                drugstoreNotes: '正在配货中，附子理中丸已备好'
+            },
+            {
+                id: 'DS2025003',
+                prescriptionId: 'RX2025013',
+                patientName: '赵某某',
+                patientAge: 38,
+                patientGender: 'female',
+                patientPhone: '137****3003',
+                diagnosis: '气虚血瘀证',
+                method: '补气活血',
+                medicines: [
+                    {name: '补中益气丸', spec: '9g*10袋', quantity: 3, unit: '盒'},
+                    {name: '丹参片', spec: '0.32g*60片', quantity: 2, unit: '瓶'},
+                    {name: '三七粉', spec: '3g*20袋', quantity: 1, unit: '盒'}
+                ],
+                usage: '丸剂',
+                instructions: '补中益气丸每次1袋，每日2次，饭前温水送服。丹参片每次3片，每日3次，饭后服用。三七粉每次1袋，每日2次，温水冲服。',
+                precautions: '忌生冷、油腻食物；注意休息；月经期停服活血药。',
+                orderDate: '2025-01-14',
+                status: 'completed',
+                shippingAddress: '河南省开封市龙亭区中山路321号',
+                shippingPhone: '137****3003',
+                trackingNumber: '',
+                drugstoreNotes: '已完成配药，药品已包装'
+            },
+            {
+                id: 'DS2025004',
+                prescriptionId: 'RX2025014',
+                patientName: '孙某某',
+                patientAge: 55,
+                patientGender: 'male',
+                patientPhone: '138****3004',
+                diagnosis: '肝肾阴虚证',
+                method: '滋补肝肾',
+                medicines: [
+                    {name: '六味地黄丸', spec: '9g*10袋', quantity: 4, unit: '盒'},
+                    {name: '杞菊地黄丸', spec: '9g*10袋', quantity: 2, unit: '盒'}
+                ],
+                usage: '丸剂',
+                instructions: '六味地黄丸每次1袋，每日2次，饭前温水送服。杞菊地黄丸每次1袋，每日2次，饭前温水送服。',
+                precautions: '忌辛辣、油腻食物；注意休息，避免熬夜；保持心情舒畅。',
+                orderDate: '2025-01-13',
+                status: 'shipped',
+                shippingAddress: '河南省安阳市文峰区解放路654号',
+                shippingPhone: '138****3004',
+                trackingNumber: 'YTO9876543210',
+                drugstoreNotes: '已通过圆通快递发出'
+            },
+            {
+                id: 'DS2025005',
+                prescriptionId: 'RX2025015',
+                patientName: '周某某',
+                patientAge: 42,
+                patientGender: 'female',
+                patientPhone: '139****3005',
+                diagnosis: '心脾两虚证',
+                method: '补益心脾',
+                medicines: [
+                    {name: '归脾丸', spec: '9g*10袋', quantity: 3, unit: '盒'},
+                    {name: '人参归脾丸', spec: '9g*10袋', quantity: 2, unit: '盒'},
+                    {name: '酸枣仁颗粒', spec: '10g*10袋', quantity: 2, unit: '盒'}
+                ],
+                usage: '丸剂/颗粒剂',
+                instructions: '归脾丸每次1袋，每日2次，饭前温水送服。人参归脾丸每次1袋，每日2次，饭前温水送服。酸枣仁颗粒每次1袋，睡前温水冲服。',
+                precautions: '忌生冷、油腻、辛辣食物；保持规律作息；避免情绪波动。',
+                orderDate: '2025-01-16',
+                status: 'pending',
+                shippingAddress: '河南省新乡市红旗区人民路888号',
+                shippingPhone: '139****3005',
+                trackingNumber: '',
+                drugstoreNotes: ''
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        // 初始化页面
+        window.onload = function() {
+            updateStatistics();
+            renderOrders();
+        };
+
+        // 更新统计数据
+        function updateStatistics() {
+            const total = DRUGSTORE_ORDERS.length;
+            const pending = DRUGSTORE_ORDERS.filter(o => o.status === 'pending').length;
+            const processing = DRUGSTORE_ORDERS.filter(o => o.status === 'processing').length;
+            const completed = DRUGSTORE_ORDERS.filter(o => o.status === 'completed').length;
+            const shipped = DRUGSTORE_ORDERS.filter(o => o.status === 'shipped').length;
+
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('processingCount').textContent = processing;
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('shippedCount').textContent = shipped;
+        }
+
+        // 筛选订单
+        function filterOrders(status) {
+            currentFilter = status;
+
+            // 更新按钮状态
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-fuyang-red', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-fuyang-red', 'text-white');
+
+            renderOrders();
+        }
+
+        // 渲染订单列表
+        function renderOrders() {
+            let filteredOrders = DRUGSTORE_ORDERS;
+            if (currentFilter !== 'all') {
+                filteredOrders = DRUGSTORE_ORDERS.filter(o => o.status === currentFilter);
+            }
+
+            const ordersList = document.getElementById('ordersList');
+
+            if (filteredOrders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="glass-effect rounded-xl p-12 text-center">
+                        <i class="fa fa-inbox text-6xl text-gray-300 mb-4"></i>
+                        <p class="text-gray-500 text-lg">暂无订单</p>
+                    </div>
+                `;
+                return;
+            }
+
+            ordersList.innerHTML = filteredOrders.map(order => `
+                <div class="glass-effect rounded-xl p-6 shadow-lg order-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <h4 class="text-lg font-bold text-gray-800">订单号：${order.id}</h4>
+                                ${getStatusBadge(order.status)}
+                            </div>
+                            <p class="text-sm text-gray-600">处方号：${order.prescriptionId} | 下单时间：${order.orderDate}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600 mb-1">患者信息</p>
+                            <p class="font-bold text-gray-800">${order.patientName}</p>
+                            <p class="text-xs text-gray-500">${order.patientGender === 'male' ? '男' : '女'} / ${order.patientAge}岁</p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-4 mb-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1"><i class="fa fa-stethoscope text-fuyang-red mr-2"></i>诊断</p>
+                                <p class="text-sm text-gray-800">${order.diagnosis}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1"><i class="fa fa-medkit text-fuyang-gold mr-2"></i>治法</p>
+                                <p class="text-sm text-gray-800">${order.method}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 rounded-lg p-4 mb-4">
+                        <p class="text-sm font-bold text-gray-700 mb-2"><i class="fa fa-shopping-bag text-blue-600 mr-2"></i>中成药清单（共${order.medicines.length}种）</p>
+                        <div class="space-y-2">
+                            ${order.medicines.map((m, i) => `
+                                <div class="flex items-center justify-between bg-white p-2 rounded">
+                                    <div class="flex items-center flex-1">
+                                        <span class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs mr-3">${i+1}</span>
+                                        <div>
+                                            <p class="text-sm font-bold text-gray-800">${m.name}</p>
+                                            <p class="text-xs text-gray-600">规格：${m.spec}</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-sm font-bold text-blue-600">${m.quantity} ${m.unit}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <p class="text-sm text-gray-600 mt-3">用法：<span class="font-bold">${order.usage}</span></p>
+                    </div>
+
+                    <div class="bg-green-50 rounded-lg p-4 mb-4">
+                        <p class="text-sm font-bold text-gray-700 mb-2"><i class="fa fa-map-marker text-green-600 mr-2"></i>邮寄地址</p>
+                        <p class="text-sm text-gray-600">${order.shippingAddress}</p>
+                        <p class="text-sm text-gray-600 mt-1">联系电话：${order.shippingPhone}</p>
+                        ${order.trackingNumber ? `<p class="text-sm text-gray-600 mt-1">物流单号：<span class="font-bold text-blue-600">${order.trackingNumber}</span></p>` : ''}
+                    </div>
+
+                    ${order.drugstoreNotes ? `
+                    <div class="bg-purple-50 rounded-lg p-3 mb-4">
+                        <p class="text-xs text-purple-700"><i class="fa fa-comment text-purple-600 mr-2"></i>${order.drugstoreNotes}</p>
+                    </div>
+                    ` : ''}
+
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-200">
+                        <button onclick="viewOrderDetail('${order.id}')" class="px-4 py-2 text-sm bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors">
+                            <i class="fa fa-eye mr-2"></i>查看详情
+                        </button>
+                        <div class="space-x-2">
+                            ${getActionButtons(order)}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 获取状态徽章
+        function getStatusBadge(status) {
+            const badges = {
+                'pending': '<span class="status-badge bg-orange-500 text-white">待处理</span>',
+                'processing': '<span class="status-badge bg-purple-500 text-white">配药中</span>',
+                'completed': '<span class="status-badge bg-green-500 text-white">已完成</span>',
+                'shipped': '<span class="status-badge bg-fuyang-gold text-white">已发货</span>'
+            };
+            return badges[status] || '';
+        }
+
+        // 获取操作按钮
+        function getActionButtons(order) {
+            switch(order.status) {
+                case 'pending':
+                    return `
+                        <button onclick="updateOrderStatus('${order.id}', 'processing')" class="px-4 py-2 text-sm bg-purple-500 hover:bg-purple-600 text-white rounded-lg transition-colors">
+                            <i class="fa fa-cog mr-2"></i>开始配药
+                        </button>
+                    `;
+                case 'processing':
+                    return `
+                        <button onclick="updateOrderStatus('${order.id}', 'completed')" class="px-4 py-2 text-sm bg-green-500 hover:bg-green-600 text-white rounded-lg transition-colors">
+                            <i class="fa fa-check mr-2"></i>完成配药
+                        </button>
+                    `;
+                case 'completed':
+                    return `
+                        <button onclick="showShippingDialog('${order.id}')" class="px-4 py-2 text-sm bg-fuyang-gold hover:bg-amber-600 text-white rounded-lg transition-colors">
+                            <i class="fa fa-truck mr-2"></i>安排发货
+                        </button>
+                    `;
+                case 'shipped':
+                    return `
+                        <button onclick="viewTracking('${order.trackingNumber}')" class="px-4 py-2 text-sm bg-gray-500 hover:bg-gray-600 text-white rounded-lg transition-colors">
+                            <i class="fa fa-search mr-2"></i>查看物流
+                        </button>
+                    `;
+                default:
+                    return '';
+            }
+        }
+
+        // 更新订单状态
+        function updateOrderStatus(orderId, newStatus) {
+            const order = DRUGSTORE_ORDERS.find(o => o.id === orderId);
+            if (!order) return;
+
+            const statusNames = {
+                'processing': '配药中',
+                'completed': '已完成',
+                'shipped': '已发货'
+            };
+
+            if (confirm(`确认将订单 ${orderId} 状态更新为"${statusNames[newStatus]}"吗？`)) {
+                order.status = newStatus;
+
+                // 添加备注
+                const notes = {
+                    'processing': '开始配药，正在准备药品',
+                    'completed': '配药完成，药品已包装'
+                };
+                if (notes[newStatus]) {
+                    order.drugstoreNotes = notes[newStatus];
+                }
+
+                updateStatistics();
+                renderOrders();
+                alert('订单状态已更新！');
+            }
+        }
+
+        // 显示发货对话框
+        function showShippingDialog(orderId) {
+            const trackingNumber = prompt('请输入物流单号：');
+            if (trackingNumber && trackingNumber.trim() !== '') {
+                const order = DRUGSTORE_ORDERS.find(o => o.id === orderId);
+                if (order) {
+                    order.status = 'shipped';
+                    order.trackingNumber = trackingNumber.trim();
+                    order.drugstoreNotes = '已通过快递发出';
+                    updateStatistics();
+                    renderOrders();
+                    alert('发货信息已保存！');
+                }
+            }
+        }
+
+        // 查看物流信息
+        function viewTracking(trackingNumber) {
+            if (trackingNumber) {
+                alert(`物流单号：${trackingNumber}\n\n您可以访问快递公司官网查询物流详情。`);
+            }
+        }
+
+        // 查看订单详情
+        function viewOrderDetail(orderId) {
+            const order = DRUGSTORE_ORDERS.find(o => o.id === orderId);
+            if (!order) return;
+
+            const content = `
+                <div class="space-y-4">
+                    <div class="border-2 border-fuyang-gold rounded-lg p-4 bg-amber-50">
+                        <h4 class="font-bold text-fuyang-red mb-3">订单信息</h4>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div><strong>订单号：</strong>${order.id}</div>
+                            <div><strong>处方号：</strong>${order.prescriptionId}</div>
+                            <div><strong>下单时间：</strong>${order.orderDate}</div>
+                            <div><strong>订单状态：</strong>${getStatusBadge(order.status)}</div>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-lg p-4">
+                        <h4 class="font-bold text-gray-800 mb-3">患者信息</h4>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div><strong>姓名：</strong>${order.patientName}</div>
+                            <div><strong>性别/年龄：</strong>${order.patientGender === 'male' ? '男' : '女'} / ${order.patientAge}岁</div>
+                            <div><strong>联系电话：</strong>${order.patientPhone}</div>
+                            <div><strong>收货地址：</strong>${order.shippingAddress}</div>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-lg p-4">
+                        <h4 class="font-bold text-gray-800 mb-3"><i class="fa fa-stethoscope text-fuyang-red mr-2"></i>诊断信息</h4>
+                        <p class="text-sm mb-2"><strong>诊断：</strong>${order.diagnosis}</p>
+                        <p class="text-sm"><strong>治法：</strong>${order.method}</p>
+                    </div>
+
+                    <div class="border rounded-lg p-4 bg-blue-50">
+                        <h4 class="font-bold text-gray-800 mb-3"><i class="fa fa-shopping-bag text-blue-600 mr-2"></i>中成药清单</h4>
+                        <div class="space-y-3">
+                            ${order.medicines.map((m, i) => `
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex items-start flex-1">
+                                            <span class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs mr-3 mt-1">${i+1}</span>
+                                            <div class="flex-1">
+                                                <p class="font-bold text-gray-800 mb-1">${m.name}</p>
+                                                <p class="text-xs text-gray-600">规格：${m.spec}</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right ml-4">
+                                            <p class="text-lg font-bold text-blue-600">${m.quantity}</p>
+                                            <p class="text-xs text-gray-600">${m.unit}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="mt-3 text-sm">
+                            <p><strong>用法：</strong>${order.usage}</p>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-lg p-4">
+                        <h4 class="font-bold text-gray-800 mb-3">服用说明</h4>
+                        <p class="text-sm text-gray-700 mb-3 leading-relaxed">${order.instructions}</p>
+                        <h5 class="font-bold text-gray-700 mb-2 text-sm">注意事项：</h5>
+                        <p class="text-sm text-gray-700 leading-relaxed">${order.precautions}</p>
+                    </div>
+
+                    ${order.trackingNumber ? `
+                    <div class="border rounded-lg p-4 bg-green-50">
+                        <h4 class="font-bold text-gray-800 mb-3"><i class="fa fa-truck text-green-600 mr-2"></i>物流信息</h4>
+                        <p class="text-sm"><strong>物流单号：</strong><span class="text-blue-600 font-bold">${order.trackingNumber}</span></p>
+                        <p class="text-sm mt-2"><strong>收货地址：</strong>${order.shippingAddress}</p>
+                        <p class="text-sm"><strong>联系电话：</strong>${order.shippingPhone}</p>
+                    </div>
+                    ` : ''}
+
+                    ${order.drugstoreNotes ? `
+                    <div class="border rounded-lg p-4 bg-purple-50">
+                        <h4 class="font-bold text-gray-800 mb-2"><i class="fa fa-comment text-purple-600 mr-2"></i>药店备注</h4>
+                        <p class="text-sm text-gray-700">${order.drugstoreNotes}</p>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+
+            document.getElementById('orderModalContent').innerHTML = content;
+            document.getElementById('orderModal').classList.remove('hidden');
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+        }
+
+        // 返回主页
+        function goHome() {
+            if (confirm('确认返回主页吗？')) {
+                window.location.href = 'home.html';
+            }
+        }
+    </script>
+</body>
+</html>

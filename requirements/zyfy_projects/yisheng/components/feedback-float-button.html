@@ -1,0 +1,36 @@
+<!-- 全局建议收集浮动按钮 -->
+<div id="feedbackFloatBtn" class="fixed bottom-20 right-6 z-40">
+    <button onclick="openFeedbackPage()"
+            class="w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-full shadow-2xl hover:scale-110 hover:shadow-orange-500/50 transition-all duration-300 flex items-center justify-center group">
+        <i class="fa fa-lightbulb-o text-2xl group-hover:animate-pulse"></i>
+    </button>
+    <!-- 提示文字 -->
+    <div class="absolute right-16 top-1/2 -translate-y-1/2 bg-gray-900 text-white px-3 py-2 rounded-lg text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+        建议反馈
+        <div class="absolute right-[-6px] top-1/2 -translate-y-1/2 w-0 h-0 border-l-[6px] border-l-gray-900 border-y-[6px] border-y-transparent"></div>
+    </div>
+</div>
+
+<script>
+// 打开建议反馈页面
+function openFeedbackPage() {
+    window.location.href = 'feedback.html';
+}
+</script>
+
+<style>
+/* 浮动按钮样式优化 */
+#feedbackFloatBtn button:hover {
+    animation: bounce 0.5s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0) scale(1.1); }
+    50% { transform: translateY(-10px) scale(1.1); }
+}
+
+/* 提示文字动画 */
+#feedbackFloatBtn:hover .absolute {
+    opacity: 1;
+}
+</style>

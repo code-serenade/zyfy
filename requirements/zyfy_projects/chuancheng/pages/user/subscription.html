@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学员订阅 - 中原火神扶阳传承平台</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <style>
+        .subscription-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .subscription-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .subscription-header h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        .subscription-header p {
+            font-size: 16px;
+            color: #666;
+        }
+        .subscription-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .subscription-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .subscription-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        .subscription-card.premium {
+            border: 3px solid #FF6633;
+        }
+        .subscription-card.premium::before {
+            content: "推荐";
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #FF6633;
+            color: #fff;
+            padding: 5px 40px;
+            font-size: 12px;
+            transform: rotate(45deg);
+        }
+        .card-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .card-subtitle {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+        .card-price {
+            margin-bottom: 24px;
+        }
+        .price-amount {
+            font-size: 48px;
+            font-weight: bold;
+            color: #FF6633;
+        }
+        .price-period {
+            font-size: 16px;
+            color: #999;
+        }
+        .card-features {
+            margin-bottom: 24px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+        .feature-icon.check {
+            color: #52C41A;
+        }
+        .feature-icon.cross {
+            color: #ccc;
+        }
+        .feature-text {
+            font-size: 14px;
+            color: #333;
+        }
+        .feature-text.disabled {
+            color: #999;
+        }
+        .subscribe-btn {
+            width: 100%;
+            padding: 14px 0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+        .subscribe-btn.primary {
+            background: linear-gradient(135deg, #FF6633 0%, #FF8855 100%);
+            color: #fff;
+        }
+        .subscribe-btn.primary:hover {
+            background: linear-gradient(135deg, #e55a2d 0%, #e57744 100%);
+        }
+        .subscribe-btn.secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+        .subscribe-btn.secondary:hover {
+            background: #e8e8e8;
+        }
+
+        /* 进阶课程说明 */
+        .advanced-section {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            border-radius: 16px;
+            padding: 40px;
+            color: #fff;
+            margin-bottom: 40px;
+        }
+        .advanced-section h2 {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+        .advanced-section p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+        .advanced-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .advanced-feature {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .advanced-feature-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+        .advanced-feature-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .advanced-feature-desc {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* 讲师分成说明 */
+        .instructor-section {
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .instructor-section h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .instructor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .instructor-item {
+            text-align: center;
+            padding: 24px;
+            background: #f9f9f9;
+            border-radius: 12px;
+        }
+        .instructor-percent {
+            font-size: 36px;
+            font-weight: bold;
+            color: #FF6633;
+            margin-bottom: 8px;
+        }
+        .instructor-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* 当前订阅状态 */
+        .current-subscription {
+            background: linear-gradient(135deg, #52C41A 0%, #73d13d 100%);
+            border-radius: 12px;
+            padding: 20px 30px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .current-subscription-info h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        .current-subscription-info p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .current-subscription-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <div class="subscription-container">
+        <div class="subscription-header">
+            <h1>选择您的学习计划</h1>
+            <p>解锁更多进阶课程，获得讲师一对一指导</p>
+        </div>
+
+        <!-- 医生端打包方案提示 -->
+        <div style="background: linear-gradient(135deg, #8B1A1A 0%, #B22222 100%); border-radius: 16px; padding: 24px 32px; color: #fff; margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 8px;">
+                    🎁 医生用户专属福利
+                </h3>
+                <p style="font-size: 14px; opacity: 0.9; margin: 0;">
+                    如果您是执业医生，购买医生端诊疗系统（¥199/年）即可<strong>免费</strong>获得传承端全部会员权益！
+                </p>
+            </div>
+            <a href="../../../yisheng/subscription.html" style="background: rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 8px; color: #fff; text-decoration: none; font-weight: 500; white-space: nowrap;">
+                了解医生端打包 →
+            </a>
+        </div>
+
+        <!-- 当前订阅状态（如已订阅则显示） -->
+        <div class="current-subscription" id="currentSubscription" style="display: none;">
+            <div class="current-subscription-info">
+                <h3>🎉 您已开通年度会员</h3>
+                <p>有效期至：<span id="expiryDate">2025-12-31</span></p>
+            </div>
+            <span class="current-subscription-badge">年度会员</span>
+        </div>
+
+        <!-- 订阅方案 -->
+        <div class="subscription-cards">
+            <!-- 免费方案 -->
+            <div class="subscription-card">
+                <h3 class="card-title">免费学员</h3>
+                <p class="card-subtitle">适合初次了解扶阳医学</p>
+                <div class="card-price">
+                    <span class="price-amount">免费</span>
+                </div>
+                <div class="card-features">
+                    <div class="feature-item">
+                        <span class="feature-icon check">✓</span>
+                        <span class="feature-text">基础理论课程</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon check">✓</span>
+                        <span class="feature-text">慕课培训全部免费</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon check">✓</span>
+                        <span class="feature-text">AI知识问答</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon check">✓</span>
+                        <span class="feature-text">资源库浏览</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon cross">✗</span>
+                        <span class="feature-text disabled">进阶临床课程</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon cross">✗</span>
+                        <span class="feature-text disabled">讲师一对一答疑</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon cross">✗</span>
+                        <span class="feature-text disabled">独家医案解析</span>
+                    </div>
+                </div>
+                <button class="subscribe-btn secondary">当前方案</button>
+            </div>
+
+            <!-- 年度会员 -->
+            <div class="subscription-card premium">
+                <h3 class="card-title">年度会员</h3>
+                <p class="card-subtitle">适合深入学习扶阳医学的学员</p>
+                <div class="card-price">
+                    <span class="price-amount">¥99</span>
+                    <span class="price-period">/年</span>
+                </div>
+                <div class="card-features">
+                    <div class="feature-item">
+                        <span class="feature-icon check">✓</span>
+                        <span class="feature-text">基础理论课程</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon check">✓</span>
+                        <span class="feature-text">慕课培训全部免费</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon check">✓</span>
+                        <span class="feature-text">AI知识问答</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon check">✓</span>
+                        <span class="feature-text">资源库完整下载</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon check">✓</span>
+                        <span class="feature-text"><strong>进阶临床课程</strong></span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon check">✓</span>
+                        <span class="feature-text"><strong>讲师一对一答疑</strong></span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon check">✓</span>
+                        <span class="feature-text"><strong>独家医案解析</strong></span>
+                    </div>
+                </div>
+                <button class="subscribe-btn primary" onclick="subscribe()">立即开通</button>
+            </div>
+        </div>
+
+        <!-- 进阶课程说明 -->
+        <div class="advanced-section">
+            <h2>📚 进阶课程内容</h2>
+            <p>年度会员可解锁以下进阶课程，由资深讲师亲授，课程收益与讲师分成</p>
+            <div class="advanced-features">
+                <div class="advanced-feature">
+                    <div class="advanced-feature-icon">🔥</div>
+                    <div class="advanced-feature-title">扶阳临床实战</div>
+                    <div class="advanced-feature-desc">真实医案详解，临床辨证思路</div>
+                </div>
+                <div class="advanced-feature">
+                    <div class="advanced-feature-icon">💊</div>
+                    <div class="advanced-feature-title">附子应用精讲</div>
+                    <div class="advanced-feature-desc">附子配伍禁忌，剂量把握技巧</div>
+                </div>
+                <div class="advanced-feature">
+                    <div class="advanced-feature-icon">👁️</div>
+                    <div class="advanced-feature-title">全息舌诊进阶</div>
+                    <div class="advanced-feature-desc">疑难舌象分析，舌诊细节把握</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 讲师分成说明 -->
+        <div class="instructor-section">
+            <h2>💰 进阶课程收益分成机制</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">
+                进阶课程采用讲师分成模式，激励优质内容创作
+            </p>
+            <div class="instructor-grid">
+                <div class="instructor-item">
+                    <div class="instructor-percent">70%</div>
+                    <div class="instructor-label">讲师收益</div>
+                </div>
+                <div class="instructor-item">
+                    <div class="instructor-percent">20%</div>
+                    <div class="instructor-label">平台运营</div>
+                </div>
+                <div class="instructor-item">
+                    <div class="instructor-percent">10%</div>
+                    <div class="instructor-label">技术服务</div>
+                </div>
+            </div>
+            <p style="text-align: center; color: #999; margin-top: 20px; font-size: 14px;">
+                * 讲师可在个人中心查看课程收益和结算记录
+            </p>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a><a href="#">慕课培训</a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a><a href="#">学员订阅</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+
+    <script>
+        // 检查订阅状态
+        function checkSubscription() {
+            const subscription = localStorage.getItem('studentSubscription');
+            if (subscription) {
+                const data = JSON.parse(subscription);
+                if (data.status === 'active' && new Date(data.expiryDate) > new Date()) {
+                    document.getElementById('currentSubscription').style.display = 'flex';
+                    document.getElementById('expiryDate').textContent = data.expiryDate;
+                }
+            }
+        }
+
+        // 订阅
+        function subscribe() {
+            if (confirm('确认开通年度会员（¥99/年）？\n\n开通后可享受：\n- 全部进阶课程\n- 讲师一对一答疑\n- 独家医案解析')) {
+                // 模拟订阅成功
+                const expiryDate = new Date();
+                expiryDate.setFullYear(expiryDate.getFullYear() + 1);
+
+                const subscription = {
+                    status: 'active',
+                    plan: 'yearly',
+                    amount: 99,
+                    startDate: new Date().toISOString().split('T')[0],
+                    expiryDate: expiryDate.toISOString().split('T')[0]
+                };
+
+                localStorage.setItem('studentSubscription', JSON.stringify(subscription));
+
+                alert('🎉 恭喜！年度会员开通成功！\n\n您现在可以访问全部进阶课程了。');
+                location.reload();
+            }
+        }
+
+        // 页面加载
+        window.onload = function() {
+            checkSubscription();
+        };
+    </script>
+</body>
+</html>

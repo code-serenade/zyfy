@@ -1,0 +1,4037 @@
+{
+  "time": "2026-04-08T05:28:09.734Z",
+  "base": "http://127.0.0.1:43127",
+  "checkedRoutes": 192,
+  "routePass": 197,
+  "routeFail": 0,
+  "redirectFail": 0,
+  "expectedRedirects": 6,
+  "clickPass": 355,
+  "clickFail": 0,
+  "routeDetails": [
+    {
+      "route": "/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/login"
+    },
+    {
+      "route": "/huanzhe/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/login"
+    },
+    {
+      "route": "/yisheng/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/login"
+    },
+    {
+      "route": "/guanli/admin-login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-login"
+    },
+    {
+      "route": "/chuancheng/pages/auth/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/auth/login"
+    },
+    {
+      "route": "/login",
+      "pass": true,
+      "redirected": true,
+      "note": "status=200, current=/guide, expectedAuthedRedirect=true"
+    },
+    {
+      "route": "/guide",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guide, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/about",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/about, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/dashboard",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/dashboard, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/doctors",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/doctors, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/patients",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/patients, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/records",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/records, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/clinics",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/clinics, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/subscriptions",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/subscriptions, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/import-jobs",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/import-jobs, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/pharmacy-orders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/pharmacy-orders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/drugstore-orders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/drugstore-orders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-home",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-home, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-doctors",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-doctors, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-doctor-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-doctor-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-patients",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-patients, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-patient-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-patient-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-records",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-records, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-record-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-record-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-clinics",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-clinics, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-subscriptions",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-subscriptions, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-batch-import",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-batch-import, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-pharmacy-orders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-drugstore-orders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-drugstore-orders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/hub",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/learning/hub, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/courses",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/learning/courses, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/activities",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/learning/activities, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/favorites",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/learning/favorites, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/engagement/hub",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/engagement/hub, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/engagement/mall",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/engagement/mall, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/engagement/messages-feedback",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/engagement/messages-feedback, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/open",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/open, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/premium, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/resource, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-study",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-study, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-yixue",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-yixue, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-zhibing",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-zhibing, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-linzheng",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/article-linzheng, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skills",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/skills, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fuyang",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/skill-fuyang, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-jingluo",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/skill-jingluo, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-maizhen",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/skill-maizhen, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fangji",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/skill-fangji, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/aigc",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/aigc, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/favorites",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/favorites, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/message/list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/message/list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/mall/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/mall/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/order/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/order/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/my-courses",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/my-courses, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/center, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/settings",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/settings, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/subscription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/subscription, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/ai/botrix",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/ai/botrix, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-guizhi",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/article-guizhi, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-shezhen",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/article-shezhen, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-yangzhuyin",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/article-yangzhuyin, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-guizhi",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/detail-guizhi, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-linzheng",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/detail-linzheng, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-shezhen",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/detail-shezhen, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-yangzhuyin",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/detail-yangzhuyin, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-fangji-cdutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangjixue",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-fangjixue, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichulilun-bucm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichulilun-gzzy, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichulilun-hactcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichulilun-jnu, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichulilun-sdutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichuliun-bucm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neijing-hactcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-neijing-hactcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-neike-ccucm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-njutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-neike-njutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-rumen-bucm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-rumen-bucm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhenduan-bucm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhenduan-jnu, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhenduan-njutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhongyao-cdutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhongyao-hactcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhongyao-njutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyaoxue",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhongyaoxue, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-guizhi",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-guizhi, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-linzheng",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-linzheng, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-maifa",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-maifa, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-shezhen",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-shezhen, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-yangzhuyin",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-yangzhuyin, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/certificates",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/certificates, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/class",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/class, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/earnings",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/earnings, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/errors",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/errors, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/practice",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/practice, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/role-select",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/role-select, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/todo",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/todo, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/hub",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/hub, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/assets-reports",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/assets-reports, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/appointments",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/appointments, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/courses-consultations",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/courses-consultations, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/prescription-delivery",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/prescription-delivery, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/chat",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/chat, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/hub",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/hub, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/hub",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/hub, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/appointments",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/appointments, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/prescriptions",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/prescriptions, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/chat",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/chat, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/courses-reports",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/courses-reports, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-profile",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/my-profile, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-appointments",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/my-appointments, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-consultation-status",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/my-consultation-status, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-checkin-status",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/my-checkin-status, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-courses",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/my-courses, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/medication-reminders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/medication-reminders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/tongue-upload",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/tongue-upload, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/well-points-self-test",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/well-points-self-test, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/doctors-list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/doctors-list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/appointment-offline",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/appointment-offline, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/consultation-apply",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/consultation-apply, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/waiting-queue",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/waiting-queue, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-prescriptions",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-prescriptions, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-prescriptions-by-course",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-prescriptions-by-course, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-prescription-status",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-prescription-status, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/medication-reminders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/medication-reminders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/medication-delivery, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/patient-chat",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/patient-chat, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-courses",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-courses, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-profile",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-profile, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/tongue-upload",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/tongue-upload, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/well-points-self-test",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/well-points-self-test, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/feedback",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/feedback, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/appointments",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/appointments, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/courses",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/courses, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/consultations",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/consultations, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/patients-list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/patients-list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/patient-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/patient-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/diagnosis, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/follow-up",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/follow-up, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/prescription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/prescription, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/pharmacy-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/pharmacy-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/drugstore-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/drugstore-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patients-list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patients-list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/diagnosis, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/follow-up",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/follow-up, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/prescription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/prescription, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pharmacy-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/pharmacy-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/drugstore-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/drugstore-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-chat",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-chat, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/customer-service",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/customer-service, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-appointments",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-appointments, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-checkin-status",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-checkin-status, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-consultation-status",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-consultation-status, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/patient-chat-old",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/patient-chat-old, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/personal-timeline",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/personal-timeline, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/registration-payment",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/registration-payment, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/registration",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/registration, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/video-consultation-patient",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/video-consultation-patient, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/view-prescription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/view-prescription, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/complete-diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/complete-diagnosis, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/course-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/course-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/feedback",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/feedback, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/home-offline",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/home-offline, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/home",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/home, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/import-data",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/import-data, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/medical-record",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/medical-record, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/mode-select",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/mode-select, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-info, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-requests",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-requests, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-timeline",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-timeline, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pharmacy-dispense",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/pharmacy-dispense, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis-template",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/pulse-diagnosis-template, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/pulse-diagnosis, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/registration-payment",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/registration-payment, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/subscription-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/subscription-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/tongue-diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/tongue-diagnosis, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/triage-station",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/triage-station, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/video-consultation, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/well-points",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/well-points, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/clinic-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/clinic-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/clinic-registration",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/clinic-registration, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/data-import",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/data-import, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/doctor-subscription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/doctor-subscription, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/login",
+      "pass": true,
+      "redirected": true,
+      "note": "status=200, current=/yisheng/index, expectedAuthedRedirect=true"
+    },
+    {
+      "route": "/huanzhe/login",
+      "pass": true,
+      "redirected": true,
+      "note": "status=200, current=/huanzhe/index, expectedAuthedRedirect=true"
+    },
+    {
+      "route": "/guanli/admin-login",
+      "pass": true,
+      "redirected": true,
+      "note": "status=200, current=/guanli/index, expectedAuthedRedirect=true"
+    },
+    {
+      "route": "/chuancheng/pages/auth/login",
+      "pass": true,
+      "redirected": true,
+      "note": "status=200, current=/guide, expectedAuthedRedirect=true"
+    },
+    {
+      "route": "/chuancheng/pages/auth/register",
+      "pass": true,
+      "redirected": true,
+      "note": "status=200, current=/guide, expectedAuthedRedirect=true"
+    }
+  ],
+  "clickDetails": [
+    {
+      "route": "/login",
+      "text": "进入患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/login",
+      "text": "进入医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/login",
+      "text": "进入管理端",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/login",
+      "text": "进入传承端",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/login",
+      "text": "患者-医生列表",
+      "href": "/huanzhe/doctors-list",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/huanzhe/doctors-list",
+      "pass": true
+    },
+    {
+      "route": "/guide",
+      "text": "进入患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/guide",
+      "text": "进入医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/guide",
+      "text": "进入管理端",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guide",
+      "text": "进入传承端",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/guide",
+      "text": "患者-医生列表",
+      "href": "/huanzhe/doctors-list",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/huanzhe/doctors-list",
+      "pass": true
+    },
+    {
+      "route": "/admin/dashboard",
+      "text": "医生管理 医生列表与状态调整 /admin/doctors 进入",
+      "href": "/admin/doctors",
+      "before": "http://127.0.0.1:43127/admin/dashboard",
+      "after": "http://127.0.0.1:43127/admin/doctors",
+      "pass": true
+    },
+    {
+      "route": "/admin/dashboard",
+      "text": "患者管理 患者列表与详情 /admin/patients 进入",
+      "href": "/admin/patients",
+      "before": "http://127.0.0.1:43127/admin/dashboard",
+      "after": "http://127.0.0.1:43127/admin/patients",
+      "pass": true
+    },
+    {
+      "route": "/admin/dashboard",
+      "text": "病案管理 病案列表与病案详情 /admin/records 进入",
+      "href": "/admin/records",
+      "before": "http://127.0.0.1:43127/admin/dashboard",
+      "after": "http://127.0.0.1:43127/admin/records",
+      "pass": true
+    },
+    {
+      "route": "/admin/dashboard",
+      "text": "诊所管理 诊所新增与状态维护 /admin/clinics 进入",
+      "href": "/admin/clinics",
+      "before": "http://127.0.0.1:43127/admin/dashboard",
+      "after": "http://127.0.0.1:43127/admin/clinics",
+      "pass": true
+    },
+    {
+      "route": "/admin/dashboard",
+      "text": "订阅管理 订阅状态维护 /admin/subscriptions 进入",
+      "href": "/admin/subscriptions",
+      "before": "http://127.0.0.1:43127/admin/dashboard",
+      "after": "http://127.0.0.1:43127/admin/subscriptions",
+      "pass": true
+    },
+    {
+      "route": "/admin/subscriptions",
+      "text": "刷新",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/subscriptions",
+      "after": "http://127.0.0.1:43127/admin/subscriptions",
+      "pass": true
+    },
+    {
+      "route": "/admin/import-jobs",
+      "text": "患者数据 姓名/手机号/性别/年龄",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/import-jobs",
+      "after": "http://127.0.0.1:43127/admin/import-jobs",
+      "pass": true
+    },
+    {
+      "route": "/admin/import-jobs",
+      "text": "处方数据 患者/诊断/药物/剂数",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/import-jobs",
+      "after": "http://127.0.0.1:43127/admin/import-jobs",
+      "pass": true
+    },
+    {
+      "route": "/admin/import-jobs",
+      "text": "创建任务",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/import-jobs",
+      "after": "http://127.0.0.1:43127/admin/import-jobs",
+      "pass": true
+    },
+    {
+      "route": "/admin/import-jobs",
+      "text": "切换CSV文件名",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/import-jobs",
+      "after": "http://127.0.0.1:43127/admin/import-jobs",
+      "pass": true
+    },
+    {
+      "route": "/admin/pharmacy-orders",
+      "text": "全部订单",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/pharmacy-orders",
+      "after": "http://127.0.0.1:43127/admin/pharmacy-orders",
+      "pass": true
+    },
+    {
+      "route": "/admin/pharmacy-orders",
+      "text": "待处理",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/pharmacy-orders",
+      "after": "http://127.0.0.1:43127/admin/pharmacy-orders",
+      "pass": true
+    },
+    {
+      "route": "/admin/pharmacy-orders",
+      "text": "煎制中",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/pharmacy-orders",
+      "after": "http://127.0.0.1:43127/admin/pharmacy-orders",
+      "pass": true
+    },
+    {
+      "route": "/admin/pharmacy-orders",
+      "text": "已完成",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/pharmacy-orders",
+      "after": "http://127.0.0.1:43127/admin/pharmacy-orders",
+      "pass": true
+    },
+    {
+      "route": "/admin/pharmacy-orders",
+      "text": "配送中",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/pharmacy-orders",
+      "after": "http://127.0.0.1:43127/admin/pharmacy-orders",
+      "pass": true
+    },
+    {
+      "route": "/admin/drugstore-orders",
+      "text": "全部订单",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/drugstore-orders",
+      "after": "http://127.0.0.1:43127/admin/drugstore-orders",
+      "pass": true
+    },
+    {
+      "route": "/admin/drugstore-orders",
+      "text": "待处理",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/drugstore-orders",
+      "after": "http://127.0.0.1:43127/admin/drugstore-orders",
+      "pass": true
+    },
+    {
+      "route": "/admin/drugstore-orders",
+      "text": "配药中",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/drugstore-orders",
+      "after": "http://127.0.0.1:43127/admin/drugstore-orders",
+      "pass": true
+    },
+    {
+      "route": "/admin/drugstore-orders",
+      "text": "已完成",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/drugstore-orders",
+      "after": "http://127.0.0.1:43127/admin/drugstore-orders",
+      "pass": true
+    },
+    {
+      "route": "/admin/drugstore-orders",
+      "text": "配送中",
+      "href": "",
+      "before": "http://127.0.0.1:43127/admin/drugstore-orders",
+      "after": "http://127.0.0.1:43127/admin/drugstore-orders",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-home",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/admin-home",
+      "after": "http://127.0.0.1:43127/guanli/admin-home",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-home",
+      "text": "医生管理",
+      "href": "/guanli/admin-doctors",
+      "before": "http://127.0.0.1:43127/guanli/admin-home",
+      "after": "http://127.0.0.1:43127/guanli/admin-doctors",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-home",
+      "text": "患者管理",
+      "href": "/guanli/admin-patients",
+      "before": "http://127.0.0.1:43127/guanli/admin-home",
+      "after": "http://127.0.0.1:43127/guanli/admin-patients",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-home",
+      "text": "病案管理",
+      "href": "/guanli/admin-records",
+      "before": "http://127.0.0.1:43127/guanli/admin-home",
+      "after": "http://127.0.0.1:43127/guanli/admin-records",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-home",
+      "text": "批量导入",
+      "href": "/guanli/admin-batch-import",
+      "before": "http://127.0.0.1:43127/guanli/admin-home",
+      "after": "http://127.0.0.1:43127/guanli/admin-batch-import",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-doctor-detail",
+      "text": "返回医生列表",
+      "href": "/guanli/admin-doctors",
+      "before": "http://127.0.0.1:43127/guanli/admin-doctor-detail",
+      "after": "http://127.0.0.1:43127/guanli/admin-doctors",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-patient-detail",
+      "text": "返回患者列表",
+      "href": "/guanli/admin-patients",
+      "before": "http://127.0.0.1:43127/guanli/admin-patient-detail",
+      "after": "http://127.0.0.1:43127/guanli/admin-patients",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-record-detail",
+      "text": "返回病案列表",
+      "href": "/guanli/admin-records",
+      "before": "http://127.0.0.1:43127/guanli/admin-record-detail",
+      "after": "http://127.0.0.1:43127/guanli/admin-records",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "text": "全部订单",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/admin-pharmacy-orders",
+      "after": "http://127.0.0.1:43127/guanli/admin-pharmacy-orders",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "text": "待处理",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/admin-pharmacy-orders",
+      "after": "http://127.0.0.1:43127/guanli/admin-pharmacy-orders",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "text": "煎制中",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/admin-pharmacy-orders",
+      "after": "http://127.0.0.1:43127/guanli/admin-pharmacy-orders",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "text": "已完成",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/admin-pharmacy-orders",
+      "after": "http://127.0.0.1:43127/guanli/admin-pharmacy-orders",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "text": "配送中",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/admin-pharmacy-orders",
+      "after": "http://127.0.0.1:43127/guanli/admin-pharmacy-orders",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-drugstore-orders",
+      "text": "全部订单",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/admin-drugstore-orders",
+      "after": "http://127.0.0.1:43127/guanli/admin-drugstore-orders",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-drugstore-orders",
+      "text": "待处理",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/admin-drugstore-orders",
+      "after": "http://127.0.0.1:43127/guanli/admin-drugstore-orders",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-drugstore-orders",
+      "text": "配药中",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/admin-drugstore-orders",
+      "after": "http://127.0.0.1:43127/guanli/admin-drugstore-orders",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-drugstore-orders",
+      "text": "已完成",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/admin-drugstore-orders",
+      "after": "http://127.0.0.1:43127/guanli/admin-drugstore-orders",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-drugstore-orders",
+      "text": "配送中",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/admin-drugstore-orders",
+      "after": "http://127.0.0.1:43127/guanli/admin-drugstore-orders",
+      "pass": true
+    },
+    {
+      "route": "/learning/hub",
+      "text": "开始学习",
+      "href": "/chuancheng/pages/course/premium",
+      "before": "http://127.0.0.1:43127/learning/hub",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/premium",
+      "pass": true
+    },
+    {
+      "route": "/learning/hub",
+      "text": "更多 >",
+      "href": "/chuancheng/pages/course/premium",
+      "before": "http://127.0.0.1:43127/learning/hub",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/premium",
+      "pass": true
+    },
+    {
+      "route": "/learning/hub",
+      "text": "📹 视频 中原火神扶阳传承导论 免费 1280人学习",
+      "href": "/chuancheng/pages/course/detail-yangzhuyin",
+      "before": "http://127.0.0.1:43127/learning/hub",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-yangzhuyin",
+      "pass": true
+    },
+    {
+      "route": "/learning/hub",
+      "text": "📹 视频 阳主阴从论 免费 956人学习",
+      "href": "/chuancheng/pages/course/detail-yangzhuyin",
+      "before": "http://127.0.0.1:43127/learning/hub",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-yangzhuyin",
+      "pass": true
+    },
+    {
+      "route": "/learning/hub",
+      "text": "📹 视频 中原火神扶阳全息舌诊 免费 823人学习",
+      "href": "/chuancheng/pages/course/detail-shezhen",
+      "before": "http://127.0.0.1:43127/learning/hub",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-shezhen",
+      "pass": true
+    },
+    {
+      "route": "/engagement/hub",
+      "text": "积分商城 积分余额、商品列表、积分下单 /engagement/mall 进入",
+      "href": "/engagement/mall",
+      "before": "http://127.0.0.1:43127/engagement/hub",
+      "after": "http://127.0.0.1:43127/engagement/mall",
+      "pass": true
+    },
+    {
+      "route": "/engagement/hub",
+      "text": "消息与反馈 站内消息和反馈提交 /engagement/messages-feedback 进入",
+      "href": "/engagement/messages-feedback",
+      "before": "http://127.0.0.1:43127/engagement/hub",
+      "after": "http://127.0.0.1:43127/engagement/messages-feedback",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/index",
+      "text": "开始学习",
+      "href": "/chuancheng/pages/course/premium",
+      "before": "http://127.0.0.1:43127/chuancheng/index",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/premium",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/index",
+      "text": "更多 >",
+      "href": "/chuancheng/pages/course/premium",
+      "before": "http://127.0.0.1:43127/chuancheng/index",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/premium",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/index",
+      "text": "📹 视频 中原火神扶阳传承导论 免费 1280人学习",
+      "href": "/chuancheng/pages/course/detail-yangzhuyin",
+      "before": "http://127.0.0.1:43127/chuancheng/index",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-yangzhuyin",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/index",
+      "text": "📹 视频 阳主阴从论 免费 956人学习",
+      "href": "/chuancheng/pages/course/detail-yangzhuyin",
+      "before": "http://127.0.0.1:43127/chuancheng/index",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-yangzhuyin",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/index",
+      "text": "📹 视频 中原火神扶阳全息舌诊 免费 823人学习",
+      "href": "/chuancheng/pages/course/detail-shezhen",
+      "before": "http://127.0.0.1:43127/chuancheng/index",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-shezhen",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/detail",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/detail",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/open",
+      "text": "查看课程",
+      "href": "/chuancheng/pages/course/detail-yangzhuyin",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/open",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-yangzhuyin",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/open",
+      "text": "查看课程",
+      "href": "/chuancheng/pages/course/detail-guizhi",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/open",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-guizhi",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/open",
+      "text": "查看课程",
+      "href": "/chuancheng/pages/course/detail-shezhen",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/open",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-shezhen",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/open",
+      "text": "查看课程",
+      "href": "/chuancheng/pages/course/detail-linzheng",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/open",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-linzheng",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "text": "查看课程",
+      "href": "/chuancheng/pages/course/detail-yangzhuyin",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/premium",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-yangzhuyin",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "text": "查看课程",
+      "href": "/chuancheng/pages/course/detail-guizhi",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/premium",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-guizhi",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "text": "查看课程",
+      "href": "/chuancheng/pages/course/detail-shezhen",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/premium",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-shezhen",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "text": "查看课程",
+      "href": "/chuancheng/pages/course/detail-linzheng",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/premium",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/detail-linzheng",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "text": "阅读详情",
+      "href": "/chuancheng/pages/course/article-yangzhuyin",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/resource",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/article-yangzhuyin",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "text": "阅读详情",
+      "href": "/chuancheng/pages/course/article-guizhi",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/resource",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/article-guizhi",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "text": "阅读详情",
+      "href": "/chuancheng/pages/course/article-shezhen",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/resource",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/article-shezhen",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "text": "阅读详情",
+      "href": "/chuancheng/pages/course/article-linzheng",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/resource",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/article-linzheng",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-detail",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-detail",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-detail",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-detail",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-detail",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-detail",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-detail",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-detail",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-detail",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-detail",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-study",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-study",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-yixue",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-yixue",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-zhibing",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-zhibing",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/article-linzheng",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/article-linzheng",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skills",
+      "text": "核心 扶阳技能认证 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-fuyang",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skills",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fuyang",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skills",
+      "text": "专项 经络辨识训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-jingluo",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skills",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-jingluo",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skills",
+      "text": "专项 脉诊实操训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-maizhen",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skills",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-maizhen",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skills",
+      "text": "进阶 方剂应用训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-fangji",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skills",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fangji",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fuyang",
+      "text": "核心 扶阳技能认证 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-fuyang",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fuyang",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fuyang",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fuyang",
+      "text": "专项 经络辨识训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-jingluo",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fuyang",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-jingluo",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fuyang",
+      "text": "专项 脉诊实操训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-maizhen",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fuyang",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-maizhen",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fuyang",
+      "text": "进阶 方剂应用训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-fangji",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fuyang",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fangji",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-jingluo",
+      "text": "核心 扶阳技能认证 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-fuyang",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-jingluo",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fuyang",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-jingluo",
+      "text": "专项 经络辨识训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-jingluo",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-jingluo",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-jingluo",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-jingluo",
+      "text": "专项 脉诊实操训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-maizhen",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-jingluo",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-maizhen",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-jingluo",
+      "text": "进阶 方剂应用训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-fangji",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-jingluo",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fangji",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-maizhen",
+      "text": "核心 扶阳技能认证 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-fuyang",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-maizhen",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fuyang",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-maizhen",
+      "text": "专项 经络辨识训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-jingluo",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-maizhen",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-jingluo",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-maizhen",
+      "text": "专项 脉诊实操训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-maizhen",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-maizhen",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-maizhen",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-maizhen",
+      "text": "进阶 方剂应用训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-fangji",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-maizhen",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fangji",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fangji",
+      "text": "核心 扶阳技能认证 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-fuyang",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fangji",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fuyang",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fangji",
+      "text": "专项 经络辨识训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-jingluo",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fangji",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-jingluo",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fangji",
+      "text": "专项 脉诊实操训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-maizhen",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fangji",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-maizhen",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fangji",
+      "text": "进阶 方剂应用训练 进入对应训练页面查看内容与报名入口。",
+      "href": "/chuancheng/pages/activity/skill-fangji",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fangji",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fangji",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/aigc",
+      "text": "前往 AI 助手",
+      "href": "/chuancheng/pages/ai/botrix",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/aigc",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/ai/botrix",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "text": "我的课程 课程学习与进度管理",
+      "href": "/chuancheng/pages/user/my-courses",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/my-courses",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "text": "我的收藏 收藏课程与内容",
+      "href": "/chuancheng/pages/user/favorites",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/favorites",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "text": "订阅管理 查看当前会员与续费",
+      "href": "/chuancheng/pages/user/subscription",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/subscription",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "text": "证书中心 课程证书与审核状态",
+      "href": "/chuancheng/pages/user/certificates",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/certificates",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "text": "班级管理 班级信息与学习通知",
+      "href": "/chuancheng/pages/user/class",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/class",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/settings",
+      "text": "保存设置",
+      "href": "",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/settings",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/settings",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/subscription",
+      "text": "升级",
+      "href": "",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/subscription",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/subscription",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/subscription",
+      "text": "咨询",
+      "href": "",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/subscription",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/subscription",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/ai/botrix",
+      "text": "积分商城 积分余额、商品列表、积分下单 /engagement/mall 进入",
+      "href": "/engagement/mall",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/ai/botrix",
+      "after": "http://127.0.0.1:43127/engagement/mall",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/ai/botrix",
+      "text": "消息与反馈 站内消息和反馈提交 /engagement/messages-feedback 进入",
+      "href": "/engagement/messages-feedback",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/ai/botrix",
+      "after": "http://127.0.0.1:43127/engagement/messages-feedback",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/article-guizhi",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/article-guizhi",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/article-shezhen",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/article-shezhen",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/article-yangzhuyin",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/article-yangzhuyin",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-guizhi",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/detail-guizhi",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-linzheng",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/detail-linzheng",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-shezhen",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/detail-shezhen",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-yangzhuyin",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/detail-yangzhuyin",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "text": "返回慕课列表",
+      "href": "/chuancheng/pages/course/mooc",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "text": "立即学习",
+      "href": "",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangjixue",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangjixue",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangjixue",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangjixue",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangjixue",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangjixue",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangjixue",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangjixue",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangjixue",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangjixue",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "text": "返回慕课列表",
+      "href": "/chuancheng/pages/course/mooc",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "text": "立即学习",
+      "href": "",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neijing-hactcm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neijing-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neijing-hactcm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neijing-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neijing-hactcm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neijing-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neijing-hactcm",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neijing-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neijing-hactcm",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neijing-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "text": "返回慕课列表",
+      "href": "/chuancheng/pages/course/mooc",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "text": "立即学习",
+      "href": "",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-njutcm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-njutcm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-njutcm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-njutcm",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-njutcm",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-rumen-bucm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-rumen-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-rumen-bucm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-rumen-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-rumen-bucm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-rumen-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-rumen-bucm",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-rumen-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-rumen-bucm",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-rumen-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "text": "返回慕课列表",
+      "href": "/chuancheng/pages/course/mooc",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "text": "立即学习",
+      "href": "",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "text": "返回慕课列表",
+      "href": "/chuancheng/pages/course/mooc",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "text": "立即学习",
+      "href": "",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyaoxue",
+      "text": "方剂学 成都中医药大学 32课时",
+      "href": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyaoxue",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyaoxue",
+      "text": "中医基础理论 北京中医药大学 40课时",
+      "href": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyaoxue",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyaoxue",
+      "text": "中医诊断学 南京中医药大学 36课时",
+      "href": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyaoxue",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyaoxue",
+      "text": "中药学 湖南中医药大学 30课时",
+      "href": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyaoxue",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyaoxue",
+      "text": "中医内科 长春中医药大学 28课时",
+      "href": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyaoxue",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-guizhi",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-guizhi",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-linzheng",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-linzheng",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-maifa",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-maifa",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-shezhen",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-shezhen",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-yangzhuyin",
+      "text": "返回课程列表",
+      "href": "/chuancheng/pages/course/list",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-yangzhuyin",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/certificates",
+      "text": "返回个人中心",
+      "href": "/chuancheng/pages/user/center",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/certificates",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/class",
+      "text": "返回个人中心",
+      "href": "/chuancheng/pages/user/center",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/class",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/earnings",
+      "text": "返回个人中心",
+      "href": "/chuancheng/pages/user/center",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/earnings",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/errors",
+      "text": "返回个人中心",
+      "href": "/chuancheng/pages/user/center",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/errors",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/practice",
+      "text": "返回个人中心",
+      "href": "/chuancheng/pages/user/center",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/practice",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/role-select",
+      "text": "返回个人中心",
+      "href": "/chuancheng/pages/user/center",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/role-select",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/todo",
+      "text": "返回个人中心",
+      "href": "/chuancheng/pages/user/center",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/todo",
+      "after": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "pass": true
+    },
+    {
+      "route": "/medical/hub",
+      "text": "预约联调 医生排班、患者预约、医生预约处理 /medical/appointments 进入",
+      "href": "/medical/appointments",
+      "before": "http://127.0.0.1:43127/medical/hub",
+      "after": "http://127.0.0.1:43127/medical/appointments",
+      "pass": true
+    },
+    {
+      "route": "/medical/hub",
+      "text": "病程与诊疗 病程创建、病程列表、诊疗记录 /medical/courses-consultations 进入",
+      "href": "/medical/courses-consultations",
+      "before": "http://127.0.0.1:43127/medical/hub",
+      "after": "http://127.0.0.1:43127/medical/courses-consultations",
+      "pass": true
+    },
+    {
+      "route": "/medical/hub",
+      "text": "处方用药配送 处方创建、处方确认、用药打卡、配送状态 /medical/prescription-delivery 进入",
+      "href": "/medical/prescription-delivery",
+      "before": "http://127.0.0.1:43127/medical/hub",
+      "after": "http://127.0.0.1:43127/medical/prescription-delivery",
+      "pass": true
+    },
+    {
+      "route": "/medical/hub",
+      "text": "医患聊天 会话创建、消息发送、消息已读 /medical/chat 进入",
+      "href": "/medical/chat",
+      "before": "http://127.0.0.1:43127/medical/hub",
+      "after": "http://127.0.0.1:43127/medical/chat",
+      "pass": true
+    },
+    {
+      "route": "/medical/hub",
+      "text": "诊疗资料与报告 舌象上传、井穴自测、病程报告 /medical/assets-reports 进入",
+      "href": "/medical/assets-reports",
+      "before": "http://127.0.0.1:43127/medical/hub",
+      "after": "http://127.0.0.1:43127/medical/assets-reports",
+      "pass": true
+    },
+    {
+      "route": "/patient/hub",
+      "text": "预约挂号 医生选择、预约创建与预约列表 /patient/appointments 进入",
+      "href": "/patient/appointments",
+      "before": "http://127.0.0.1:43127/patient/hub",
+      "after": "http://127.0.0.1:43127/patient/appointments",
+      "pass": true
+    },
+    {
+      "route": "/patient/hub",
+      "text": "我的预约 原型 my-appointments 对应入口 /patient/my-appointments 进入",
+      "href": "/patient/my-appointments",
+      "before": "http://127.0.0.1:43127/patient/hub",
+      "after": "http://127.0.0.1:43127/patient/my-appointments",
+      "pass": true
+    },
+    {
+      "route": "/patient/hub",
+      "text": "我的候诊 原型 my-checkin-status 对应入口 /patient/my-checkin-status 进入",
+      "href": "/patient/my-checkin-status",
+      "before": "http://127.0.0.1:43127/patient/hub",
+      "after": "http://127.0.0.1:43127/patient/my-checkin-status",
+      "pass": true
+    },
+    {
+      "route": "/patient/hub",
+      "text": "处方与用药 处方确认、配送方式、用药打卡 /patient/prescriptions 进入",
+      "href": "/patient/prescriptions",
+      "before": "http://127.0.0.1:43127/patient/hub",
+      "after": "http://127.0.0.1:43127/patient/prescriptions",
+      "pass": true
+    },
+    {
+      "route": "/patient/hub",
+      "text": "用药提醒 原型 medication-reminders 对应入口 /patient/medication-remind",
+      "href": "/patient/medication-reminders",
+      "before": "http://127.0.0.1:43127/patient/hub",
+      "after": "http://127.0.0.1:43127/patient/medication-reminders",
+      "pass": true
+    },
+    {
+      "route": "/doctor/hub",
+      "text": "预约处理 医生端预约列表与状态更新 /doctor/appointments 进入",
+      "href": "/doctor/appointments",
+      "before": "http://127.0.0.1:43127/doctor/hub",
+      "after": "http://127.0.0.1:43127/doctor/appointments",
+      "pass": true
+    },
+    {
+      "route": "/doctor/hub",
+      "text": "患者列表 原型 patients-list 对应入口 /doctor/patients-list 进入",
+      "href": "/doctor/patients-list",
+      "before": "http://127.0.0.1:43127/doctor/hub",
+      "after": "http://127.0.0.1:43127/doctor/patients-list",
+      "pass": true
+    },
+    {
+      "route": "/doctor/hub",
+      "text": "患者详情 原型 patient-detail 对应入口 /doctor/patient-detail 进入",
+      "href": "/doctor/patient-detail",
+      "before": "http://127.0.0.1:43127/doctor/hub",
+      "after": "http://127.0.0.1:43127/doctor/patient-detail",
+      "pass": true
+    },
+    {
+      "route": "/doctor/hub",
+      "text": "病程管理 病程创建与病程列表 /doctor/courses 进入",
+      "href": "/doctor/courses",
+      "before": "http://127.0.0.1:43127/doctor/hub",
+      "after": "http://127.0.0.1:43127/doctor/courses",
+      "pass": true
+    },
+    {
+      "route": "/doctor/hub",
+      "text": "初诊记录 原型 diagnosis 对应入口 /doctor/diagnosis 进入",
+      "href": "/doctor/diagnosis",
+      "before": "http://127.0.0.1:43127/doctor/hub",
+      "after": "http://127.0.0.1:43127/doctor/diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/appointment-offline",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/appointment-offline",
+      "after": "http://127.0.0.1:43127/huanzhe/appointment-offline",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/consultation-apply",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/consultation-apply",
+      "after": "http://127.0.0.1:43127/huanzhe/consultation-apply",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/waiting-queue",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/waiting-queue",
+      "after": "http://127.0.0.1:43127/huanzhe/waiting-queue",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "text": "全部",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/medication-delivery",
+      "after": "http://127.0.0.1:43127/huanzhe/medication-delivery",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "text": "pending",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/medication-delivery",
+      "after": "http://127.0.0.1:43127/huanzhe/medication-delivery",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "text": "processing",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/medication-delivery",
+      "after": "http://127.0.0.1:43127/huanzhe/medication-delivery",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "text": "shipped",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/medication-delivery",
+      "after": "http://127.0.0.1:43127/huanzhe/medication-delivery",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "text": "received",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/medication-delivery",
+      "after": "http://127.0.0.1:43127/huanzhe/medication-delivery",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/feedback",
+      "text": "功能建议",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/feedback",
+      "after": "http://127.0.0.1:43127/huanzhe/feedback",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/feedback",
+      "text": "界面优化",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/feedback",
+      "after": "http://127.0.0.1:43127/huanzhe/feedback",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/feedback",
+      "text": "流程改进",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/feedback",
+      "after": "http://127.0.0.1:43127/huanzhe/feedback",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/feedback",
+      "text": "内容修改",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/feedback",
+      "after": "http://127.0.0.1:43127/huanzhe/feedback",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/feedback",
+      "text": "Bug反馈",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/feedback",
+      "after": "http://127.0.0.1:43127/huanzhe/feedback",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/customer-service",
+      "text": "病理知识 点击后可使用快捷咨询",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/customer-service",
+      "after": "http://127.0.0.1:43127/huanzhe/customer-service",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/customer-service",
+      "text": "平台使用 点击后可使用快捷咨询",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/customer-service",
+      "after": "http://127.0.0.1:43127/huanzhe/customer-service",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/customer-service",
+      "text": "情绪疏导 点击后可使用快捷咨询",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/customer-service",
+      "after": "http://127.0.0.1:43127/huanzhe/customer-service",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/customer-service",
+      "text": "我有些焦虑",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/customer-service",
+      "after": "http://127.0.0.1:43127/huanzhe/customer-service",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/customer-service",
+      "text": "最近压力大",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/customer-service",
+      "after": "http://127.0.0.1:43127/huanzhe/customer-service",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/index",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/index",
+      "text": "医生列表 查看医生信息并选择咨询对象",
+      "href": "/huanzhe/doctors-list",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/doctors-list",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/index",
+      "text": "在线问诊申请 填写主诉并提交问诊申请",
+      "href": "/huanzhe/consultation-apply",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/consultation-apply",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/index",
+      "text": "我的处方 查看处方、配送和用药计划",
+      "href": "/huanzhe/my-prescriptions",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/my-prescriptions",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/index",
+      "text": "用药提醒 每日提醒与打卡",
+      "href": "/huanzhe/medication-reminders",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/medication-reminders",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/video-consultation-patient",
+      "text": "🎤",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/video-consultation-patient",
+      "after": "http://127.0.0.1:43127/huanzhe/video-consultation-patient",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/video-consultation-patient",
+      "text": "📷",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/video-consultation-patient",
+      "after": "http://127.0.0.1:43127/huanzhe/video-consultation-patient",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/video-consultation-patient",
+      "text": "📞",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/video-consultation-patient",
+      "after": "http://127.0.0.1:43127/huanzhe/video-consultation-patient",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/view-prescription",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/view-prescription",
+      "after": "http://127.0.0.1:43127/huanzhe/view-prescription",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/complete-diagnosis",
+      "text": "返回处方页",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/complete-diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/prescription",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/feedback",
+      "text": "功能建议",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/feedback",
+      "after": "http://127.0.0.1:43127/yisheng/feedback",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/feedback",
+      "text": "界面优化",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/feedback",
+      "after": "http://127.0.0.1:43127/yisheng/feedback",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/feedback",
+      "text": "流程改进",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/feedback",
+      "after": "http://127.0.0.1:43127/yisheng/feedback",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/feedback",
+      "text": "内容修改",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/feedback",
+      "after": "http://127.0.0.1:43127/yisheng/feedback",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/feedback",
+      "text": "Bug反馈",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/feedback",
+      "after": "http://127.0.0.1:43127/yisheng/feedback",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home-offline",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/home-offline",
+      "after": "http://127.0.0.1:43127/yisheng/home-offline",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home-offline",
+      "text": "暂无待确认预约 可前往诊断中心查看当前病程",
+      "href": "/yisheng/diagnosis",
+      "before": "http://127.0.0.1:43127/yisheng/home-offline",
+      "after": "http://127.0.0.1:43127/yisheng/diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home-offline",
+      "text": "完整诊疗流程 从问诊到处方的一体化流程",
+      "href": "/yisheng/patient-info",
+      "before": "http://127.0.0.1:43127/yisheng/home-offline",
+      "after": "http://127.0.0.1:43127/yisheng/patient-info",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home-offline",
+      "text": "患者申请列表 查看并处理患者预约请求",
+      "href": "/yisheng/patient-requests",
+      "before": "http://127.0.0.1:43127/yisheng/home-offline",
+      "after": "http://127.0.0.1:43127/yisheng/patient-requests",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home-offline",
+      "text": "患者管理 按患者维度查看病程状态",
+      "href": "/yisheng/patients-list",
+      "before": "http://127.0.0.1:43127/yisheng/home-offline",
+      "after": "http://127.0.0.1:43127/yisheng/patients-list",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/home",
+      "after": "http://127.0.0.1:43127/yisheng/home",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home",
+      "text": "暂无待确认预约 可前往诊断中心查看当前病程",
+      "href": "/yisheng/diagnosis",
+      "before": "http://127.0.0.1:43127/yisheng/home",
+      "after": "http://127.0.0.1:43127/yisheng/diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home",
+      "text": "完整诊疗流程 从问诊到处方的一体化流程",
+      "href": "/yisheng/patient-info",
+      "before": "http://127.0.0.1:43127/yisheng/home",
+      "after": "http://127.0.0.1:43127/yisheng/patient-info",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home",
+      "text": "患者申请列表 查看并处理患者预约请求",
+      "href": "/yisheng/patient-requests",
+      "before": "http://127.0.0.1:43127/yisheng/home",
+      "after": "http://127.0.0.1:43127/yisheng/patient-requests",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home",
+      "text": "患者管理 按患者维度查看病程状态",
+      "href": "/yisheng/patients-list",
+      "before": "http://127.0.0.1:43127/yisheng/home",
+      "after": "http://127.0.0.1:43127/yisheng/patients-list",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/import-data",
+      "text": "患者数据 姓名/手机号/性别/年龄",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/import-data",
+      "after": "http://127.0.0.1:43127/yisheng/import-data",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/import-data",
+      "text": "处方数据 患者/诊断/药物/剂数",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/import-data",
+      "after": "http://127.0.0.1:43127/yisheng/import-data",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/import-data",
+      "text": "创建任务",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/import-data",
+      "after": "http://127.0.0.1:43127/yisheng/import-data",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/import-data",
+      "text": "切换CSV文件名",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/import-data",
+      "after": "http://127.0.0.1:43127/yisheng/import-data",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/index",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/index",
+      "text": "暂无待确认预约 可前往诊断中心查看当前病程",
+      "href": "/yisheng/diagnosis",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/index",
+      "text": "完整诊疗流程 从问诊到处方的一体化流程",
+      "href": "/yisheng/patient-info",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/patient-info",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/index",
+      "text": "患者申请列表 查看并处理患者预约请求",
+      "href": "/yisheng/patient-requests",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/patient-requests",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/index",
+      "text": "患者管理 按患者维度查看病程状态",
+      "href": "/yisheng/patients-list",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/patients-list",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/mode-select",
+      "text": "预约处理 医生端预约列表与状态更新 /doctor/appointments 进入",
+      "href": "/doctor/appointments",
+      "before": "http://127.0.0.1:43127/yisheng/mode-select",
+      "after": "http://127.0.0.1:43127/doctor/appointments",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/mode-select",
+      "text": "患者列表 原型 patients-list 对应入口 /doctor/patients-list 进入",
+      "href": "/doctor/patients-list",
+      "before": "http://127.0.0.1:43127/yisheng/mode-select",
+      "after": "http://127.0.0.1:43127/doctor/patients-list",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/mode-select",
+      "text": "患者详情 原型 patient-detail 对应入口 /doctor/patient-detail 进入",
+      "href": "/doctor/patient-detail",
+      "before": "http://127.0.0.1:43127/yisheng/mode-select",
+      "after": "http://127.0.0.1:43127/doctor/patient-detail",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/mode-select",
+      "text": "病程管理 病程创建与病程列表 /doctor/courses 进入",
+      "href": "/doctor/courses",
+      "before": "http://127.0.0.1:43127/yisheng/mode-select",
+      "after": "http://127.0.0.1:43127/doctor/courses",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/mode-select",
+      "text": "初诊记录 原型 diagnosis 对应入口 /doctor/diagnosis 进入",
+      "href": "/doctor/diagnosis",
+      "before": "http://127.0.0.1:43127/yisheng/mode-select",
+      "after": "http://127.0.0.1:43127/doctor/diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "text": "保存草稿",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/patient-info",
+      "after": "http://127.0.0.1:43127/yisheng/patient-info",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "text": "加载草稿",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/patient-info",
+      "after": "http://127.0.0.1:43127/yisheng/patient-info",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "text": "清空表单",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/patient-info",
+      "after": "http://127.0.0.1:43127/yisheng/patient-info",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "text": "确认并进入问诊",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/patient-info",
+      "after": "http://127.0.0.1:43127/yisheng/patient-info",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis-template",
+      "text": "浮",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis-template",
+      "after": "http://127.0.0.1:43127/yisheng/pulse-diagnosis-template",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis-template",
+      "text": "沉",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis-template",
+      "after": "http://127.0.0.1:43127/yisheng/pulse-diagnosis-template",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis-template",
+      "text": "迟",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis-template",
+      "after": "http://127.0.0.1:43127/yisheng/pulse-diagnosis-template",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis-template",
+      "text": "数",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis-template",
+      "after": "http://127.0.0.1:43127/yisheng/pulse-diagnosis-template",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis-template",
+      "text": "紧",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis-template",
+      "after": "http://127.0.0.1:43127/yisheng/pulse-diagnosis-template",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "text": "浮",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "text": "沉",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "text": "迟",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "text": "数",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "text": "紧",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/tongue-diagnosis",
+      "text": "下一步：脉诊",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/tongue-diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/tongue-diagnosis",
+      "text": "查看综合诊断",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/tongue-diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "text": "麦克风开",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/video-consultation",
+      "after": "http://127.0.0.1:43127/yisheng/video-consultation",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "text": "摄像头开",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/video-consultation",
+      "after": "http://127.0.0.1:43127/yisheng/video-consultation",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "text": "结束问诊",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/video-consultation",
+      "after": "http://127.0.0.1:43127/yisheng/video-consultation",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "text": "畏寒怕冷",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/video-consultation",
+      "after": "http://127.0.0.1:43127/yisheng/video-consultation",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "text": "乏力",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/video-consultation",
+      "after": "http://127.0.0.1:43127/yisheng/video-consultation",
+      "pass": true
+    },
+    {
+      "route": "/guanli/index",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/index",
+      "text": "医生管理",
+      "href": "/guanli/admin-doctors",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/admin-doctors",
+      "pass": true
+    },
+    {
+      "route": "/guanli/index",
+      "text": "患者管理",
+      "href": "/guanli/admin-patients",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/admin-patients",
+      "pass": true
+    },
+    {
+      "route": "/guanli/index",
+      "text": "病案管理",
+      "href": "/guanli/admin-records",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/admin-records",
+      "pass": true
+    },
+    {
+      "route": "/guanli/index",
+      "text": "批量导入",
+      "href": "/guanli/admin-batch-import",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/admin-batch-import",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/login",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/login",
+      "text": "暂无待确认预约 可前往诊断中心查看当前病程",
+      "href": "/yisheng/diagnosis",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/diagnosis",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/login",
+      "text": "完整诊疗流程 从问诊到处方的一体化流程",
+      "href": "/yisheng/patient-info",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/patient-info",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/login",
+      "text": "患者申请列表 查看并处理患者预约请求",
+      "href": "/yisheng/patient-requests",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/patient-requests",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/login",
+      "text": "患者管理 按患者维度查看病程状态",
+      "href": "/yisheng/patients-list",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/patients-list",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/login",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/login",
+      "text": "医生列表 查看医生信息并选择咨询对象",
+      "href": "/huanzhe/doctors-list",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/doctors-list",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/login",
+      "text": "在线问诊申请 填写主诉并提交问诊申请",
+      "href": "/huanzhe/consultation-apply",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/consultation-apply",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/login",
+      "text": "我的处方 查看处方、配送和用药计划",
+      "href": "/huanzhe/my-prescriptions",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/my-prescriptions",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/login",
+      "text": "用药提醒 每日提醒与打卡",
+      "href": "/huanzhe/medication-reminders",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/medication-reminders",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-login",
+      "text": "应用",
+      "href": "",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-login",
+      "text": "医生管理",
+      "href": "/guanli/admin-doctors",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/admin-doctors",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-login",
+      "text": "患者管理",
+      "href": "/guanli/admin-patients",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/admin-patients",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-login",
+      "text": "病案管理",
+      "href": "/guanli/admin-records",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/admin-records",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-login",
+      "text": "批量导入",
+      "href": "/guanli/admin-batch-import",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/admin-batch-import",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/auth/login",
+      "text": "进入患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/auth/login",
+      "text": "进入医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/auth/login",
+      "text": "进入管理端",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/auth/login",
+      "text": "进入传承端",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/auth/login",
+      "text": "患者-医生列表",
+      "href": "/huanzhe/doctors-list",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/huanzhe/doctors-list",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/auth/register",
+      "text": "进入患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/auth/register",
+      "text": "进入医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/auth/register",
+      "text": "进入管理端",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/auth/register",
+      "text": "进入传承端",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/auth/register",
+      "text": "患者-医生列表",
+      "href": "/huanzhe/doctors-list",
+      "before": "http://127.0.0.1:43127/guide",
+      "after": "http://127.0.0.1:43127/huanzhe/doctors-list",
+      "pass": true
+    }
+  ]
+}

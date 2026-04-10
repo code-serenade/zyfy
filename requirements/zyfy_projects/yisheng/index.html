@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医生工作台（线上模式）- 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(139, 26, 26, 0.15);
+        }
+        .process-step {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+        .method-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center">
+                        <i class="fa fa-fire text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-fuyang-red">中原火神诊疗工具</h1>
+                        <p class="text-xs text-gray-500">Fu Yang TCM System</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <!-- 当前模式显示 -->
+                    <div class="px-4 py-2 bg-blue-500 text-white rounded-lg">
+                        <i class="fa fa-video-camera mr-2"></i>
+                        <span>线上模式</span>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white font-bold">
+                        张
+                    </div>
+                    <span class="font-semibold">张医生</span>
+                    <button onclick="logout()" class="ml-4 text-gray-600 hover:text-fuyang-red">
+                        <i class="fa fa-sign-out text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- 欢迎区 -->
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">欢迎回来</h2>
+            <p class="text-gray-600">
+                <i class="fa fa-calendar text-fuyang-gold mr-2"></i>
+                <span id="currentDate"></span>
+            </p>
+        </div>
+
+
+        <!-- 今日待办 -->
+        <div class="mb-8 glass-effect rounded-2xl p-6 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-gray-800">
+                    <i class="fa fa-tasks text-fuyang-red mr-2"></i>今日待办
+                </h3>
+                <span id="todoCount" class="px-3 py-1 bg-red-500 text-white text-sm rounded-full">0</span>
+            </div>
+            <div id="todoList" class="space-y-3">
+                <!-- 动态加载 -->
+            </div>
+        </div>
+
+        <!-- 核心功能 -->
+        <div class="mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">
+                <i class="fa fa-th-large text-fuyang-gold mr-2"></i>核心功能
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <!-- 完整诊疗流程 - 强化显示 -->
+                <div onclick="location.href='patient-info.html'" class="glass-effect rounded-2xl p-6 shadow-lg card-hover cursor-pointer border-2 border-fuyang-gold bg-gradient-to-br from-amber-50 to-orange-50">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center mb-4 shadow-lg">
+                        <i class="fa fa-heartbeat text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">完整诊疗流程</h4>
+                    <p class="text-gray-700 text-sm mb-3 font-medium">扶阳派标准诊疗全流程</p>
+                    <div class="text-xs text-gray-600 space-y-1">
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-fuyang-gold mr-2"></i>
+                            <span>视频问诊 → 四诊合参</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-fuyang-gold mr-2"></i>
+                            <span>舌诊(七要素) → 井穴测量</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-fuyang-gold mr-2"></i>
+                            <span>辨证立法 → 遣药处方</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center text-xs font-bold text-fuyang-gold">
+                        <i class="fa fa-star mr-1"></i>
+                        <span>点击开始诊疗</span>
+                    </div>
+                </div>
+
+                <!-- 患者申请列表 -->
+                <div onclick="location.href='patient-requests.html'" class="glass-effect rounded-2xl p-6 shadow-lg card-hover cursor-pointer">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-fuyang-red to-red-700 flex items-center justify-center mb-4">
+                        <i class="fa fa-list-alt text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">患者申请列表</h4>
+                    <p class="text-gray-600 text-sm">查看和处理患者申请</p>
+                </div>
+
+                <!-- 患者管理 -->
+                <div onclick="location.href='patients-list.html'" class="glass-effect rounded-2xl p-6 shadow-lg card-hover cursor-pointer">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-4">
+                        <i class="fa fa-users text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">患者管理</h4>
+                    <p class="text-gray-600 text-sm">查看所有患者档案和病程</p>
+                </div>
+
+                <!-- 医患沟通 -->
+                <div onclick="location.href='patient-chat.html'" class="glass-effect rounded-2xl p-6 shadow-lg card-hover cursor-pointer">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-4">
+                        <i class="fa fa-comments text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">医患沟通</h4>
+                    <p class="text-gray-600 text-sm">与患者在线交流反馈</p>
+                </div>
+
+                <!-- 问诊系统（线上固定） -->
+                <div onclick="location.href='video-consultation.html'" class="glass-effect rounded-2xl p-6 shadow-lg card-hover cursor-pointer">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center mb-4">
+                        <i class="fa fa-video-camera text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">视频问诊</h4>
+                    <p class="text-gray-600 text-sm">三句话问诊法远程诊疗</p>
+                </div>
+
+                <!-- 舌诊 -->
+                <div onclick="location.href='tongue-diagnosis.html'" class="glass-effect rounded-2xl p-6 shadow-lg card-hover cursor-pointer">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center mb-4">
+                        <i class="fa fa-eye text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">舌诊系统</h4>
+                    <p class="text-gray-600 text-sm">七要素拍舌法与舌象分析</p>
+                </div>
+
+                <!-- 12井穴诊断（线上固定） -->
+                <div onclick="location.href='well-points.html'" class="glass-effect rounded-2xl p-6 shadow-lg card-hover cursor-pointer">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center mb-4">
+                        <i class="fa fa-hand-paper-o text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">十二井穴诊断</h4>
+                    <p class="text-gray-600 text-sm">阴阳数字热感辨证法</p>
+                </div>
+
+                <!-- 药房管理 -->
+                <div onclick="location.href='pharmacy-management.html'" class="glass-effect rounded-2xl p-6 shadow-lg card-hover cursor-pointer border-2 border-green-200">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center mb-4">
+                        <i class="fa fa-flask text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">药房煎药订单</h4>
+                    <p class="text-gray-600 text-sm">方剂煎制与订单管理</p>
+                    <div class="mt-3 flex items-center text-xs text-green-600">
+                        <i class="fa fa-fire mr-1"></i>
+                        <span>负责煎制中药方剂</span>
+                    </div>
+                </div>
+
+                <!-- 药店管理 -->
+                <div onclick="location.href='drugstore-management.html'" class="glass-effect rounded-2xl p-6 shadow-lg card-hover cursor-pointer border-2 border-blue-200">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mb-4">
+                        <i class="fa fa-shopping-bag text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">药店订单</h4>
+                    <p class="text-gray-600 text-sm">中成药配送与订单管理</p>
+                    <div class="mt-3 flex items-center text-xs text-blue-600">
+                        <i class="fa fa-gift mr-1"></i>
+                        <span>负责配送中成药品</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计概览 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">在诊患者</p>
+                        <p class="text-3xl font-black text-blue-600" id="activePatients">0</p>
+                    </div>
+                    <i class="fa fa-user-md text-4xl text-blue-500/20"></i>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">待复诊</p>
+                        <p class="text-3xl font-black text-fuyang-gold" id="followUps">0</p>
+                    </div>
+                    <i class="fa fa-refresh text-4xl text-fuyang-gold/20"></i>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">今日接诊</p>
+                        <p class="text-3xl font-black text-fuyang-red" id="todayConsultations">0</p>
+                    </div>
+                    <i class="fa fa-calendar-check-o text-4xl text-fuyang-red/20"></i>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">总患者数</p>
+                        <p class="text-3xl font-black text-green-600" id="totalPatients">0</p>
+                    </div>
+                    <i class="fa fa-users text-4xl text-green-500/20"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script>
+        // 显示当前日期
+        const today = new Date();
+        document.getElementById('currentDate').textContent = today.toLocaleDateString('zh-CN', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            weekday: 'long'
+        });
+
+        // 加载统计数据
+        function loadStatistics() {
+            const stats = dataManager.getStatistics();
+            document.getElementById('activePatients').textContent = stats.activeCourses;
+            document.getElementById('followUps').textContent = stats.pendingFollowUps;
+            document.getElementById('todayConsultations').textContent = stats.todayConsultations;
+            document.getElementById('totalPatients').textContent = stats.totalPatients;
+        }
+
+        // 加载待办事项
+        function loadTodos() {
+            const todos = dataManager.getTodoList();
+            const todoList = document.getElementById('todoList');
+            document.getElementById('todoCount').textContent = todos.length;
+
+            if (todos.length === 0) {
+                todoList.innerHTML = '<p class="text-gray-500 text-center py-4">暂无待办事项</p>';
+                return;
+            }
+
+            const html = todos.map(todo => {
+                const icon = todo.type === 'follow_up' ? 'fa-refresh' : 'fa-comment';
+                const color = todo.type === 'follow_up' ? 'fuyang-gold' : 'blue-500';
+
+                return `
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+                         onclick="goToPatient(${todo.patientId}, ${todo.courseId})">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-${color}/10 flex items-center justify-center">
+                                <i class="fa ${icon} text-${color}"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800">${todo.message}</p>
+                                <p class="text-sm text-gray-500">${todo.disease}</p>
+                            </div>
+                        </div>
+                        <i class="fa fa-chevron-right text-gray-400"></i>
+                    </div>
+                `;
+            }).join('');
+
+            todoList.innerHTML = html;
+        }
+
+        function goToPatient(patientId, courseId) {
+            localStorage.setItem('currentPatientId', patientId);
+            localStorage.setItem('currentCourseId', courseId);
+            location.href = 'course-detail.html';
+        }
+
+        function logout() {
+            if (confirm('确定要退出系统吗？')) {
+                location.href = 'login.html';
+            }
+        }
+
+        // 页面加载时执行
+        window.onload = function() {
+            // 确保保存为线上模式
+            if (typeof dataManager !== 'undefined') {
+                dataManager.setConsultationMode('online');
+            } else {
+                localStorage.setItem('consultationMode', 'online');
+            }
+
+            loadStatistics();
+            loadTodos();
+        };
+    </script>
+</body>
+</html>

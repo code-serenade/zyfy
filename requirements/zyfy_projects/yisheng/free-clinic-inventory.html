@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药房进销存系统 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #E0F2F1 0%, #B2DFDB 100%);
+        }
+        .low-stock {
+            background: #FEF2F2 !important;
+            border-color: #EF4444 !important;
+        }
+        .out-of-stock {
+            background: #FEE2E2 !important;
+            border-color: #DC2626 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-6">
+    <div class="container mx-auto px-4 max-w-7xl">
+
+        <!-- 顶部标题栏 -->
+        <div class="bg-gradient-to-r from-teal-700 to-teal-900 text-white rounded-xl p-6 mb-6 shadow-lg">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold">
+                        <i class="fas fa-boxes mr-2"></i>
+                        义诊药房进销存系统
+                    </h1>
+                    <p class="text-sm opacity-90 mt-2">
+                        药房：<span id="pharmacyName">中药房</span> |
+                        管理员：<span id="staffName">王药师</span>
+                    </p>
+                </div>
+                <div class="text-right">
+                    <div class="text-2xl font-bold" id="currentTime"></div>
+                    <div class="text-sm">义诊地点：<span id="clinicLocation">甘孜州人民医院广场</span></div>
+                    <div class="text-sm">日期：<span id="currentDate"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 功能标签页 -->
+        <div class="bg-white rounded-xl shadow-lg mb-6">
+            <div class="flex border-b-2 border-gray-200">
+                <button onclick="switchTab('inventory')" id="tabInventory" class="tab-btn flex-1 px-6 py-4 font-bold text-teal-700 border-b-4 border-teal-700 bg-teal-50">
+                    <i class="fas fa-warehouse mr-2"></i>库存管理
+                </button>
+                <button onclick="switchTab('inbound')" id="tabInbound" class="tab-btn flex-1 px-6 py-4 font-bold text-gray-600 hover:bg-gray-50">
+                    <i class="fas fa-truck-loading mr-2"></i>入库管理
+                </button>
+                <button onclick="switchTab('dispense')" id="tabDispense" class="tab-btn flex-1 px-6 py-4 font-bold text-gray-600 hover:bg-gray-50">
+                    <i class="fas fa-hand-holding-medical mr-2"></i>配药发药
+                </button>
+                <button onclick="switchTab('transfer')" id="tabTransfer" class="tab-btn flex-1 px-6 py-4 font-bold text-gray-600 hover:bg-gray-50">
+                    <i class="fas fa-exchange-alt mr-2"></i>配送管理
+                </button>
+                <button onclick="switchTab('report')" id="tabReport" class="tab-btn flex-1 px-6 py-4 font-bold text-gray-600 hover:bg-gray-50">
+                    <i class="fas fa-chart-bar mr-2"></i>报表统计
+                </button>
+            </div>
+        </div>
+
+        <!-- 库存管理页面 -->
+        <div id="panelInventory" class="tab-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+                <!-- 统计卡片 -->
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-90">总仓库存</p>
+                            <p class="text-3xl font-bold mt-2" id="totalWarehouseStock">0</p>
+                        </div>
+                        <i class="fas fa-warehouse text-4xl opacity-50"></i>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-90">义诊地库存</p>
+                            <p class="text-3xl font-bold mt-2" id="totalClinicStock">0</p>
+                        </div>
+                        <i class="fas fa-clinic-medical text-4xl opacity-50"></i>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500 to-orange-600 text-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-90">今日已发</p>
+                            <p class="text-3xl font-bold mt-2" id="todayDispensed">0</p>
+                        </div>
+                        <i class="fas fa-pills text-4xl opacity-50"></i>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-red-500 to-red-600 text-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-90">低库存预警</p>
+                            <p class="text-3xl font-bold mt-2" id="lowStockCount">0</p>
+                        </div>
+                        <i class="fas fa-exclamation-triangle text-4xl opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 库存列表 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">
+                        <i class="fas fa-list text-teal-600 mr-2"></i>
+                        库存明细
+                    </h2>
+                    <div class="flex gap-3">
+                        <input type="text" id="searchInventory" placeholder="搜索药品..." class="px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-teal-500 outline-none">
+                        <button onclick="refreshInventory()" class="bg-teal-600 text-white px-6 py-2 rounded-lg hover:bg-teal-700">
+                            <i class="fas fa-sync-alt mr-2"></i>刷新
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-teal-100">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">组方编号</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">组方名称</th>
+                                <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">总仓库存</th>
+                                <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">义诊地库存</th>
+                                <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">今日已发</th>
+                                <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">预警阈值</th>
+                                <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">状态</th>
+                                <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <!-- 动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 入库管理页面 -->
+        <div id="panelInbound" class="tab-panel hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-6 border-b-2 border-teal-600 pb-2">
+                    <i class="fas fa-truck-loading text-teal-600 mr-2"></i>
+                    总仓入库
+                </h2>
+
+                <form id="inboundForm" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">组方编号</label>
+                            <select id="inboundFormulaId" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-teal-500 outline-none" required>
+                                <option value="">请选择</option>
+                                <!-- 动态生成 -->
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">入库数量</label>
+                            <input type="number" id="inboundQuantity" min="1" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-teal-500 outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">入库日期</label>
+                            <input type="date" id="inboundDate" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-teal-500 outline-none" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">备注</label>
+                        <textarea id="inboundNotes" rows="2" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-teal-500 outline-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-teal-600 text-white px-6 py-4 rounded-lg hover:bg-teal-700 transition text-lg font-bold">
+                        <i class="fas fa-plus mr-2"></i>确认入库
+                    </button>
+                </form>
+            </div>
+
+            <!-- 入库历史 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 border-b-2 border-blue-600 pb-2">
+                    <i class="fas fa-history text-blue-600 mr-2"></i>
+                    入库历史
+                </h3>
+                <div id="inboundHistory" class="space-y-2 max-h-96 overflow-y-auto">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 配药发药页面 -->
+        <div id="panelDispense" class="tab-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6 border-b-2 border-purple-600 pb-2">
+                        <i class="fas fa-qrcode text-purple-600 mr-2"></i>
+                        扫描患者二维码
+                    </h2>
+
+                    <div class="mb-4">
+                        <button onclick="startDispenseCamera()" id="startDispenseCameraBtn" class="w-full bg-purple-600 text-white px-6 py-4 rounded-lg hover:bg-purple-700 transition text-lg font-bold">
+                            <i class="fas fa-camera mr-2"></i>启动摄像头扫码
+                        </button>
+                        <button onclick="stopDispenseCamera()" id="stopDispenseCameraBtn" class="hidden w-full bg-gray-600 text-white px-6 py-4 rounded-lg hover:bg-gray-700 transition">
+                            <i class="fas fa-stop mr-2"></i>停止扫码
+                        </button>
+                    </div>
+
+                    <div id="dispenseCameraPreview" class="hidden mb-4">
+                        <video id="dispenseQrVideo" class="w-full rounded-lg border-4 border-purple-500"></video>
+                        <canvas id="dispenseQrCanvas" class="hidden"></canvas>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t-2 border-gray-200">
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">或手动输入处方章号</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="manualStampNo" class="flex-1 px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-purple-500 outline-none" placeholder="如：FG001-中药房">
+                            <button onclick="searchByStamp()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dispenseInfoCard" class="hidden bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 border-b-2 border-green-600 pb-2">
+                        <i class="fas fa-file-prescription text-green-600 mr-2"></i>
+                        处方信息
+                    </h3>
+
+                    <div class="bg-gradient-to-br from-green-50 to-teal-50 rounded-lg p-4 mb-4">
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div>
+                                <span class="text-gray-600">患者：</span>
+                                <strong id="dispenseName"></strong>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">排队号：</span>
+                                <strong id="dispenseQueueNo"></strong>
+                            </div>
+                            <div class="col-span-2">
+                                <span class="text-gray-600">组方编号：</span>
+                                <strong id="dispenseFormulaId" class="text-red-700 text-lg"></strong>
+                            </div>
+                            <div class="col-span-2">
+                                <span class="text-gray-600">组方名称：</span>
+                                <strong id="dispenseFormulaName"></strong>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">药房：</span>
+                                <strong id="dispensePharmacy"></strong>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">开方医生：</span>
+                                <strong id="dispenseDoctor"></strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="stockCheckResult" class="mb-4">
+                        <!-- 库存检查结果 -->
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="cancelDispense()" class="flex-1 bg-gray-400 text-white px-6 py-3 rounded-lg hover:bg-gray-500 transition font-bold">
+                            取消
+                        </button>
+                        <button onclick="confirmDispense()" id="confirmDispenseBtn" class="flex-1 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-bold">
+                            <i class="fas fa-check mr-2"></i>确认发药
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 今日发药记录 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mt-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 border-b-2 border-orange-600 pb-2">
+                    <i class="fas fa-clipboard-list text-orange-600 mr-2"></i>
+                    今日发药记录
+                </h3>
+                <div id="dispenseHistory" class="space-y-2 max-h-96 overflow-y-auto">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 配送管理页面 -->
+        <div id="panelTransfer" class="tab-panel hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-6 border-b-2 border-indigo-600 pb-2">
+                    <i class="fas fa-exchange-alt text-indigo-600 mr-2"></i>
+                    从总仓配送到义诊地
+                </h2>
+
+                <form id="transferForm" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">选择组方（可多选）</label>
+                        <div id="transferFormulaList" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 text-white px-6 py-4 rounded-lg hover:bg-indigo-700 transition text-lg font-bold">
+                        <i class="fas fa-truck mr-2"></i>确认配送
+                    </button>
+                </form>
+            </div>
+
+            <!-- 配送历史 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 border-b-2 border-blue-600 pb-2">
+                    <i class="fas fa-history text-blue-600 mr-2"></i>
+                    配送历史
+                </h3>
+                <div id="transferHistory" class="space-y-2 max-h-96 overflow-y-auto">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 报表统计页面 -->
+        <div id="panelReport" class="tab-panel hidden">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fas fa-chart-line text-blue-600 mr-2"></i>
+                        今日统计
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">入库数量：</span>
+                            <strong id="reportTodayInbound">0</strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">配送数量：</span>
+                            <strong id="reportTodayTransfer">0</strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">发药数量：</span>
+                            <strong id="reportTodayDispense">0</strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">剩余库存：</span>
+                            <strong id="reportTodayRemain">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 col-span-2">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fas fa-exclamation-triangle text-red-600 mr-2"></i>
+                        库存预警
+                    </h3>
+                    <div id="reportLowStock" class="space-y-2">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6 mt-6">
+                <button onclick="exportReport()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+                    <i class="fas fa-file-export mr-2"></i>导出报表
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/free-clinic-inventory.js"></script>
+</body>
+</html>

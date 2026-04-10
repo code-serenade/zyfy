@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统功能测试 - 中原火神平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <!-- 引入所有数据库 -->
+    <script src="js/formula-database.js"></script>
+    <script src="js/external-treatment-database.js"></script>
+    <script src="js/herb-pair-database.js"></script>
+    <script src="js/pulse-diagnosis-database.js"></script>
+    <script src="js/free-clinic-database.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-800 mb-8">
+            <i class="fa fa-flask text-blue-600 mr-2"></i>
+            中原火神平台 - 系统功能测试
+        </h1>
+
+        <!-- 测试结果总览 -->
+        <div class="grid grid-cols-4 gap-4 mb-8">
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <p class="text-3xl font-bold text-green-600" id="passedCount">0</p>
+                <p class="text-sm text-gray-600 mt-2">通过</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <p class="text-3xl font-bold text-red-600" id="failedCount">0</p>
+                <p class="text-sm text-gray-600 mt-2">失败</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <p class="text-3xl font-bold text-yellow-600" id="warningCount">0</p>
+                <p class="text-sm text-gray-600 mt-2">警告</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6 text-center">
+                <p class="text-3xl font-bold text-blue-600" id="totalCount">0</p>
+                <p class="text-sm text-gray-600 mt-2">总计</p>
+            </div>
+        </div>
+
+        <!-- 测试按钮 -->
+        <div class="bg-white rounded-lg shadow p-6 mb-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">测试操作</h2>
+            <div class="flex gap-4">
+                <button onclick="runAllTests()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold">
+                    <i class="fa fa-play mr-2"></i>运行所有测试
+                </button>
+                <button onclick="clearResults()" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg font-bold">
+                    <i class="fa fa-refresh mr-2"></i>清除结果
+                </button>
+                <button onclick="exportResults()" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-bold">
+                    <i class="fa fa-download mr-2"></i>导出报告
+                </button>
+            </div>
+        </div>
+
+        <!-- 测试结果 -->
+        <div id="testResults" class="space-y-4">
+            <!-- 测试结果将动态添加 -->
+        </div>
+    </div>
+
+    <script>
+        let testResults = [];
+        let passedCount = 0;
+        let failedCount = 0;
+        let warningCount = 0;
+
+        // 测试助手函数
+        function addTestResult(category, name, status, message = '') {
+            const result = { category, name, status, message, timestamp: new Date().toISOString() };
+            testResults.push(result);
+
+            if (status === 'passed') passedCount++;
+            else if (status === 'failed') failedCount++;
+            else if (status === 'warning') warningCount++;
+
+            updateCounts();
+            displayTestResult(result);
+        }
+
+        function updateCounts() {
+            document.getElementById('passedCount').textContent = passedCount;
+            document.getElementById('failedCount').textContent = failedCount;
+            document.getElementById('warningCount').textContent = warningCount;
+            document.getElementById('totalCount').textContent = testResults.length;
+        }
+
+        function displayTestResult(result) {
+            const resultsContainer = document.getElementById('testResults');
+
+            const statusColors = {
+                passed: 'bg-green-50 border-green-500 text-green-800',
+                failed: 'bg-red-50 border-red-500 text-red-800',
+                warning: 'bg-yellow-50 border-yellow-500 text-yellow-800'
+            };
+
+            const statusIcons = {
+                passed: 'fa-check-circle text-green-600',
+                failed: 'fa-times-circle text-red-600',
+                warning: 'fa-exclamation-triangle text-yellow-600'
+            };
+
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `${statusColors[result.status]} border-l-4 p-4 rounded`;
+            resultDiv.innerHTML = `
+                <div class="flex items-start">
+                    <i class="fa ${statusIcons[result.status]} text-2xl mr-3"></i>
+                    <div class="flex-1">
+                        <p class="font-bold">[${result.category}] ${result.name}</p>
+                        ${result.message ? `<p class="text-sm mt-1">${result.message}</p>` : ''}
+                        <p class="text-xs mt-1 opacity-75">${new Date(result.timestamp).toLocaleString('zh-CN')}</p>
+                    </div>
+                </div>
+            `;
+
+            resultsContainer.appendChild(resultDiv);
+        }
+
+        function clearResults() {
+            testResults = [];
+            passedCount = 0;
+            failedCount = 0;
+            warningCount = 0;
+            updateCounts();
+            document.getElementById('testResults').innerHTML = '';
+        }
+
+        function exportResults() {
+            const report = {
+                testDate: new Date().toISOString(),
+                summary: {
+                    total: testResults.length,
+                    passed: passedCount,
+                    failed: failedCount,
+                    warning: warningCount
+                },
+                results: testResults
+            };
+
+            const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `测试报告_${Date.now()}.json`;
+            link.click();
+        }
+
+        // ========== 测试套件 ==========
+
+        function runAllTests() {
+            clearResults();
+
+            console.log('开始运行测试...');
+
+            // 第一阶段：方剂库测试
+            testFormulaDatabase();
+
+            // 第二阶段：外治法测试
+            testExternalTreatmentDatabase();
+
+            // 第三阶段：药对库测试
+            testHerbPairDatabase();
+
+            // 第四阶段：脉法库测试
+            testPulseDiagnosisDatabase();
+
+            // 第五阶段：义诊系统测试
+            testFreeClinicDatabase();
+
+            console.log('测试完成！');
+        }
+
+        // 方剂库测试
+        function testFormulaDatabase() {
+            try {
+                // 测试函数是否存在
+                if (typeof getAllFormulaSeries === 'function') {
+                    addTestResult('方剂库', '函数定义检查', 'passed', 'getAllFormulaSeries函数已定义');
+                } else {
+                    addTestResult('方剂库', '函数定义检查', 'failed', 'getAllFormulaSeries函数未定义');
+                    return;
+                }
+
+                // 测试数据完整性
+                const series = getAllFormulaSeries();
+                if (series && series.length === 5) {
+                    addTestResult('方剂库', '系列方数量检查', 'passed', `成功加载5个系列方`);
+                } else {
+                    addTestResult('方剂库', '系列方数量检查', 'failed', `预期5个系列，实际${series ? series.length : 0}个`);
+                }
+
+                // 测试方剂数量
+                let totalFormulas = 0;
+                series.forEach(s => totalFormulas += s.formulas.length);
+                if (totalFormulas === 22) {
+                    addTestResult('方剂库', '方剂数量检查', 'passed', `成功加载22个方剂`);
+                } else {
+                    addTestResult('方剂库', '方剂数量检查', 'warning', `预期22个方剂，实际${totalFormulas}个`);
+                }
+
+                // 测试搜索功能
+                if (typeof searchFormulas === 'function') {
+                    const results = searchFormulas('月经');
+                    if (results && results.length > 0) {
+                        addTestResult('方剂库', '搜索功能检查', 'passed', `搜索"月经"找到${results.length}个结果`);
+                    } else {
+                        addTestResult('方剂库', '搜索功能检查', 'warning', '搜索功能未返回预期结果');
+                    }
+                }
+
+            } catch (error) {
+                addTestResult('方剂库', '整体测试', 'failed', `错误: ${error.message}`);
+            }
+        }
+
+        // 外治法测试
+        function testExternalTreatmentDatabase() {
+            try {
+                if (typeof getAllExternalTreatments === 'function') {
+                    addTestResult('外治法', '函数定义检查', 'passed', 'getAllExternalTreatments函数已定义');
+                } else {
+                    addTestResult('外治法', '函数定义检查', 'failed', 'getAllExternalTreatments函数未定义');
+                    return;
+                }
+
+                const treatments = getAllExternalTreatments();
+                if (treatments && treatments.length === 11) {
+                    addTestResult('外治法', '外治法数量检查', 'passed', `成功加载11种外治法`);
+                } else {
+                    addTestResult('外治法', '外治法数量检查', 'failed', `预期11种，实际${treatments ? treatments.length : 0}种`);
+                }
+
+                // 测试搜索功能
+                if (typeof searchExternalTreatments === 'function') {
+                    const results = searchExternalTreatments('艾灸');
+                    if (results && results.length > 0) {
+                        addTestResult('外治法', '搜索功能检查', 'passed', `搜索"艾灸"找到${results.length}个结果`);
+                    } else {
+                        addTestResult('外治法', '搜索功能检查', 'warning', '搜索功能未返回预期结果');
+                    }
+                }
+
+            } catch (error) {
+                addTestResult('外治法', '整体测试', 'failed', `错误: ${error.message}`);
+            }
+        }
+
+        // 药对库测试
+        function testHerbPairDatabase() {
+            try {
+                if (typeof getHerbPairsByCategory === 'function') {
+                    addTestResult('药对库', '函数定义检查', 'passed', 'getHerbPairsByCategory函数已定义');
+                } else {
+                    addTestResult('药对库', '函数定义检查', 'failed', 'getHerbPairsByCategory函数未定义');
+                    return;
+                }
+
+                // 测试各类别药对
+                const categories = ['基础类', '头目类', '肺系类', '脾胃类', '肝胆类', '心肾类', '其他类', '川乌专属类'];
+                let totalPairs = 0;
+
+                categories.forEach(category => {
+                    const pairs = getHerbPairsByCategory(category);
+                    totalPairs += pairs.length;
+                });
+
+                if (totalPairs >= 80) {
+                    addTestResult('药对库', '药对数量检查', 'passed', `成功加载${totalPairs}个药对`);
+                } else {
+                    addTestResult('药对库', '药对数量检查', 'warning', `预期至少80个药对，实际${totalPairs}个`);
+                }
+
+                // 测试搜索功能
+                if (typeof searchHerbPairs === 'function') {
+                    const results = searchHerbPairs('温阳');
+                    if (results && results.length > 0) {
+                        addTestResult('药对库', '搜索功能检查', 'passed', `搜索"温阳"找到${results.length}个结果`);
+                    } else {
+                        addTestResult('药对库', '搜索功能检查', 'warning', '搜索功能未返回预期结果');
+                    }
+                }
+
+            } catch (error) {
+                addTestResult('药对库', '整体测试', 'failed', `错误: ${error.message}`);
+            }
+        }
+
+        // 脉法库测试
+        function testPulseDiagnosisDatabase() {
+            try {
+                if (typeof getAllPulses === 'function') {
+                    addTestResult('脉法库', '函数定义检查', 'passed', 'getAllPulses函数已定义');
+                } else {
+                    addTestResult('脉法库', '函数定义检查', 'failed', 'getAllPulses函数未定义');
+                    return;
+                }
+
+                const pulses = getAllPulses();
+                if (pulses && pulses.length === 28) {
+                    addTestResult('脉法库', '脉象数量检查', 'passed', `成功加载28种脉象`);
+                } else {
+                    addTestResult('脉法库', '脉象数量检查', 'failed', `预期28种，实际${pulses ? pulses.length : 0}种`);
+                }
+
+                // 测试脉象组合
+                if (typeof getAllPulseCombos === 'function') {
+                    const combos = getAllPulseCombos();
+                    if (combos && combos.length === 10) {
+                        addTestResult('脉法库', '脉象组合检查', 'passed', `成功加载10种常见脉象组合`);
+                    } else {
+                        addTestResult('脉法库', '脉象组合检查', 'warning', `预期10种组合，实际${combos ? combos.length : 0}种`);
+                    }
+                }
+
+                // 测试危重脉象
+                if (typeof getCriticalPulses === 'function') {
+                    const critical = getCriticalPulses();
+                    if (critical && critical.length === 6) {
+                        addTestResult('脉法库', '危重脉象检查', 'passed', `成功加载6种危重脉象`);
+                    } else {
+                        addTestResult('脉法库', '危重脉象检查', 'warning', `预期6种，实际${critical ? critical.length : 0}种`);
+                    }
+                }
+
+                // 测试证型推荐
+                if (typeof getSyndromesByPulses === 'function') {
+                    const syndromes = getSyndromesByPulses(['沉脉', '迟脉']);
+                    if (syndromes && syndromes.length > 0) {
+                        addTestResult('脉法库', '证型推荐检查', 'passed', `沉迟脉推荐${syndromes.length}个证型`);
+                    } else {
+                        addTestResult('脉法库', '证型推荐检查', 'warning', '证型推荐功能未返回预期结果');
+                    }
+                }
+
+            } catch (error) {
+                addTestResult('脉法库', '整体测试', 'failed', `错误: ${error.message}`);
+            }
+        }
+
+        // 义诊系统测试
+        function testFreeClinicDatabase() {
+            try {
+                if (typeof createFreeClinic === 'function') {
+                    addTestResult('义诊系统', '函数定义检查', 'passed', 'createFreeClinic函数已定义');
+                } else {
+                    addTestResult('义诊系统', '函数定义检查', 'failed', 'createFreeClinic函数未定义');
+                    return;
+                }
+
+                // 测试创建义诊
+                const testClinic = createFreeClinic({
+                    name: '测试义诊活动',
+                    location: '测试地点',
+                    date: '2026-02-10',
+                    maxPatients: 50
+                });
+
+                if (testClinic && testClinic.id) {
+                    addTestResult('义诊系统', '创建义诊检查', 'passed', `成功创建义诊活动：${testClinic.id}`);
+
+                    // 测试添加患者
+                    if (typeof addPatientToQueue === 'function') {
+                        const patientResult = addPatientToQueue(testClinic.id, {
+                            name: '测试患者',
+                            gender: 'male',
+                            age: 45,
+                            phone: '13800138000',
+                            symptoms: '测试症状'
+                        });
+
+                        if (patientResult.success) {
+                            addTestResult('义诊系统', '患者排队检查', 'passed', `成功添加患者，排队号：${patientResult.patient.queueNumber}`);
+                        } else {
+                            addTestResult('义诊系统', '患者排队检查', 'failed', `添加患者失败：${patientResult.error}`);
+                        }
+                    }
+
+                    // 测试统计功能
+                    if (typeof getFreeClinicStatistics === 'function') {
+                        const stats = getFreeClinicStatistics(testClinic.id);
+                        if (stats) {
+                            addTestResult('义诊系统', '统计功能检查', 'passed', `成功获取统计数据`);
+                        } else {
+                            addTestResult('义诊系统', '统计功能检查', 'failed', '统计功能返回空值');
+                        }
+                    }
+
+                    // 清理测试数据
+                    deleteFreeClinic(testClinic.id);
+                    addTestResult('义诊系统', '数据清理', 'passed', '测试数据已清理');
+
+                } else {
+                    addTestResult('义诊系统', '创建义诊检查', 'failed', '创建义诊失败');
+                }
+
+            } catch (error) {
+                addTestResult('义诊系统', '整体测试', 'failed', `错误: ${error.message}`);
+            }
+        }
+
+        // 页面加载完成后显示提示
+        window.onload = function() {
+            console.log('系统功能测试页面已加载');
+            console.log('点击"运行所有测试"按钮开始测试');
+        };
+    </script>
+</body>
+</html>

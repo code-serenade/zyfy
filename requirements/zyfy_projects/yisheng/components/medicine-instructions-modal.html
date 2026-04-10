@@ -1,0 +1,284 @@
+<!-- 服药方法和禁忌强制阅读弹窗组件 -->
+<div id="medicineInstructionsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full mx-4 max-h-[90vh] flex flex-col">
+        <!-- 头部 -->
+        <div class="bg-gradient-to-r from-red-600 to-red-700 text-white px-6 py-4 rounded-t-2xl">
+            <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-bold flex items-center">
+                    <i class="fa fa-exclamation-triangle mr-3 text-yellow-300 animate-pulse"></i>
+                    重要提示：服药方法和禁忌
+                </h2>
+                <div class="w-12"></div> <!-- 占位，不让关闭 -->
+            </div>
+            <p class="text-sm text-red-100 mt-2">
+                本处方包含附子类药物，请务必完整阅读以下说明
+            </p>
+        </div>
+
+        <!-- 内容区域 - 可滚动 -->
+        <div id="instructionsContent" class="flex-1 overflow-y-auto px-6 py-4">
+            <div class="space-y-6">
+                <!-- 警告框 -->
+                <div class="bg-red-50 border-2 border-red-300 rounded-lg p-4">
+                    <p class="text-red-800 font-bold text-lg mb-2">
+                        <i class="fa fa-warning mr-2"></i>特别警告
+                    </p>
+                    <p class="text-red-700 text-sm">
+                        本处方含有<strong>附子、川乌</strong>等温热峻药，服用不当可能产生不良反应。
+                        请严格按照以下要求服用，并遵守所有禁忌事项。
+                    </p>
+                </div>
+
+                <!-- 扶阳中医馆服药方法和禁忌 -->
+                <div class="bg-white rounded-lg border-2 border-gray-200">
+                    <div class="bg-amber-50 px-4 py-3 border-b-2 border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-800">扶阳中医馆服药方法和禁忌</h3>
+                    </div>
+
+                    <div class="p-4 space-y-4 text-gray-700">
+                        <!-- 第一条 -->
+                        <div class="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
+                            <p class="font-bold text-blue-900 mb-2">一、服药方法</p>
+                            <p class="text-sm leading-relaxed">
+                                每天口服两次中药，最好是早晚饭后一个小时（重病患者根据医嘱服用）。每次一袋，<strong class="text-red-600">服药时一定把药热开，放置到50度左右再服</strong>。服药前后不允许是生冷水果。服完药如果感到口苦可喝少量热水，或者含化糖块。
+                            </p>
+                        </div>
+
+                        <!-- 第二条 -->
+                        <div class="border-l-4 border-red-500 pl-4 py-2 bg-red-50 rounded-r">
+                            <p class="font-bold text-red-900 mb-2">二、禁用药物和饮品</p>
+                            <p class="text-sm leading-relaxed">
+                                <strong class="text-red-700">所有清热解毒类药物不能服用</strong>，比如：双黄连口服液，蒲地蓝口服液，板蓝根颗粒，金银花颗粒等等；菊花，罗汉果，胖大海，双花，便秘果等凉性中药；清茶，绿茶，白茶都不能喝。因为它们都属于寒凉性的，容易伤阳气，造成中焦虚寒。
+                            </p>
+                        </div>
+
+                        <!-- 第三条 -->
+                        <div class="border-l-4 border-purple-500 pl-4 py-2 bg-purple-50 rounded-r">
+                            <p class="font-bold text-purple-900 mb-2">三、药物间隔</p>
+                            <p class="text-sm leading-relaxed">
+                                正在服用其他药物的患者，<strong class="text-red-600">一定把中药与其他药物间隔一个小时以上再服用</strong>。服药期间不要自行添加其他药物，如有特殊情况需要加服其他药物时，一定要告知医生。
+                            </p>
+                        </div>
+
+                        <!-- 第四条 -->
+                        <div class="border-l-4 border-orange-500 pl-4 py-2 bg-orange-50 rounded-r">
+                            <p class="font-bold text-orange-900 mb-2">四、饮食禁忌</p>
+                            <p class="text-sm leading-relaxed">
+                                忌食<strong>油炸，辛辣，刺激性食物</strong>，海鲜也最好不要吃。<strong>碳酸饮料，矿泉水</strong>（属于凉性）不能喝。<strong class="text-red-600">低于40度的水最好不要喝</strong>，一旦喝了凉水易腹胀，腹痛。
+                            </p>
+                        </div>
+
+                        <!-- 第五条 -->
+                        <div class="border-l-4 border-pink-500 pl-4 py-2 bg-pink-50 rounded-r">
+                            <p class="font-bold text-pink-900 mb-2">五、重病患者禁忌八荤四素</p>
+                            <p class="text-sm leading-relaxed mb-2">
+                                <strong class="text-pink-700">八荤</strong>：乌鱼，鲤鱼，雄鸡，兔肉，鸭肉，鸭蛋，鹅蛋<br>
+                                <strong class="text-pink-700">四素</strong>：南瓜，魔芋，地瓜，扁豆
+                            </p>
+                        </div>
+
+                        <!-- 第六条 - 最重要 -->
+                        <div class="border-l-4 border-red-700 pl-4 py-2 bg-red-100 rounded-r">
+                            <p class="font-bold text-red-900 mb-2 text-lg">
+                                <i class="fa fa-ban mr-2"></i>六、忌酒（重要！）
+                            </p>
+                            <p class="text-sm leading-relaxed font-bold text-red-800">
+                                忌酒，<strong>因为药里面含有附子，川乌，与酒会发生不良反应</strong>，红酒，白酒，啤酒都不能喝。
+                            </p>
+                        </div>
+
+                        <!-- 第七条 -->
+                        <div class="border-l-4 border-green-500 pl-4 py-2 bg-green-50 rounded-r">
+                            <p class="font-bold text-green-900 mb-2">七、排邪反应</p>
+                            <p class="text-sm leading-relaxed">
+                                如果服药期间出现发热，腹泻症状<strong class="text-green-700">属于排邪反应，是病情向愈的趋势</strong>，不要随意服用退热，止泻药物。要充分利用这个时机把寒邪彻底扫除干净。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 确认区域 -->
+                <div class="bg-yellow-50 border-2 border-yellow-400 rounded-lg p-4">
+                    <div class="flex items-start">
+                        <input type="checkbox" id="confirmRead" class="mt-1 mr-3 w-5 h-5 text-red-600 focus:ring-red-500">
+                        <label for="confirmRead" class="text-sm text-gray-800 cursor-pointer">
+                            我已<strong class="text-red-700">完整阅读并理解</strong>以上所有服药方法和禁忌事项，
+                            并承诺严格遵守。我了解不遵守可能导致的严重后果。
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 滚动提示 -->
+                <div id="scrollReminder" class="text-center py-4 bg-blue-50 rounded-lg border-2 border-blue-300">
+                    <p class="text-blue-800 font-bold animate-pulse">
+                        <i class="fa fa-arrow-down mr-2"></i>
+                        请滚动到底部阅读所有内容
+                        <i class="fa fa-arrow-down ml-2"></i>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部按钮 -->
+        <div class="border-t-2 border-gray-200 px-6 py-4 bg-gray-50 rounded-b-2xl">
+            <div class="flex justify-end space-x-4">
+                <button
+                    id="confirmReadBtn"
+                    disabled
+                    class="px-8 py-3 bg-gray-300 text-gray-500 rounded-lg font-bold cursor-not-allowed transition-all"
+                    onclick="closeMedicineInstructionsModal()">
+                    <i class="fa fa-check-circle mr-2"></i>
+                    我已阅读并理解
+                </button>
+            </div>
+            <p class="text-xs text-gray-500 mt-2 text-center">
+                <i class="fa fa-info-circle mr-1"></i>
+                必须勾选确认框并阅读全部内容后才能关闭
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+// ========== 服药方法弹窗逻辑 ==========
+
+// 检查处方中是否包含特殊药物（附子类）
+function checkHasSpecialMedicine() {
+    const specialMedicines = ['附子', '附片', '制附片', '川乌', '草乌', '生附子'];
+    const medicineList = document.querySelectorAll('.medicine-name-input');
+
+    for (let input of medicineList) {
+        const medicineName = input.value.trim();
+        for (let special of specialMedicines) {
+            if (medicineName.includes(special)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+// 显示服药方法弹窗
+function showMedicineInstructionsModal() {
+    const modal = document.getElementById('medicineInstructionsModal');
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden'; // 禁止背景滚动
+
+    // 重置状态
+    document.getElementById('confirmRead').checked = false;
+    document.getElementById('confirmReadBtn').disabled = true;
+    document.getElementById('confirmReadBtn').classList.add('bg-gray-300', 'text-gray-500', 'cursor-not-allowed');
+    document.getElementById('confirmReadBtn').classList.remove('bg-red-600', 'text-white', 'hover:bg-red-700', 'cursor-pointer');
+
+    // 设置滚动检测
+    setupScrollDetection();
+}
+
+// 关闭弹窗
+function closeMedicineInstructionsModal() {
+    const modal = document.getElementById('medicineInstructionsModal');
+    modal.classList.add('hidden');
+    document.body.style.overflow = 'auto'; // 恢复背景滚动
+
+    // 标记已确认，允许提交处方
+    window.medicineInstructionsConfirmed = true;
+}
+
+// 设置滚动检测
+function setupScrollDetection() {
+    const content = document.getElementById('instructionsContent');
+    const reminder = document.getElementById('scrollReminder');
+    const checkbox = document.getElementById('confirmRead');
+    const confirmBtn = document.getElementById('confirmReadBtn');
+
+    let hasScrolledToBottom = false;
+
+    // 检测是否滚动到底部
+    content.addEventListener('scroll', function() {
+        const scrollTop = content.scrollTop;
+        const scrollHeight = content.scrollHeight;
+        const clientHeight = content.clientHeight;
+
+        // 允许10px的误差
+        if (scrollTop + clientHeight >= scrollHeight - 10) {
+            hasScrolledToBottom = true;
+            reminder.classList.add('hidden');
+        }
+    });
+
+    // 勾选框变化时
+    checkbox.addEventListener('change', function() {
+        if (this.checked && hasScrolledToBottom) {
+            // 激活确认按钮
+            confirmBtn.disabled = false;
+            confirmBtn.classList.remove('bg-gray-300', 'text-gray-500', 'cursor-not-allowed');
+            confirmBtn.classList.add('bg-red-600', 'text-white', 'hover:bg-red-700', 'cursor-pointer');
+        } else {
+            // 禁用确认按钮
+            confirmBtn.disabled = true;
+            confirmBtn.classList.add('bg-gray-300', 'text-gray-500', 'cursor-not-allowed');
+            confirmBtn.classList.remove('bg-red-600', 'text-white', 'hover:bg-red-700', 'cursor-pointer');
+
+            if (!hasScrolledToBottom) {
+                alert('请先滚动阅读全部内容后再勾选确认');
+                this.checked = false;
+            }
+        }
+    });
+}
+
+// 在处方提交前检查
+function beforeSubmitPrescription() {
+    // 检查是否包含特殊药物
+    if (checkHasSpecialMedicine()) {
+        // 检查是否已确认
+        if (!window.medicineInstructionsConfirmed) {
+            showMedicineInstructionsModal();
+            return false; // 阻止提交
+        }
+    }
+    return true; // 允许提交
+}
+
+// 防止点击背景关闭
+document.getElementById('medicineInstructionsModal')?.addEventListener('click', function(e) {
+    if (e.target === this) {
+        alert('请完整阅读服药方法和禁忌后再关闭');
+    }
+});
+</script>
+
+<style>
+/* 弹窗动画 */
+#medicineInstructionsModal {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 滚动条样式 */
+#instructionsContent::-webkit-scrollbar {
+    width: 8px;
+}
+
+#instructionsContent::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#instructionsContent::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+#instructionsContent::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+</style>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>签到状态 - 博导中原火神门义诊</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'SimSun', serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+    <div class="container mx-auto max-w-lg">
+
+        <!-- 页面标题 -->
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-white mb-2">
+                <i class="fas fa-clipboard-check mr-2"></i>
+                签到状态
+            </h1>
+            <p class="text-white text-opacity-80">请在等候区等待叫号</p>
+        </div>
+
+        <!-- 演示案例切换器（仅演示模式显示） -->
+        <div id="demoCaseSelector" class="bg-white bg-opacity-90 rounded-xl shadow-lg p-4 mb-6 hidden">
+            <div class="flex items-center justify-center mb-3">
+                <i class="fas fa-flask text-blue-600 mr-2"></i>
+                <p class="font-bold text-blue-800">原型演示 - 案例切换</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="switchDemoCase('1')" id="caseBtn1" class="px-4 py-2 bg-blue-500 text-white font-bold rounded-lg hover:bg-blue-600">
+                    第1位
+                </button>
+                <button onclick="switchDemoCase('2')" id="caseBtn2" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
+                    前面5人
+                </button>
+                <button onclick="switchDemoCase('3')" id="caseBtn3" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
+                    前面10人
+                </button>
+            </div>
+        </div>
+
+        <!-- 患者信息卡片 -->
+        <div id="patientCard" class="bg-white rounded-2xl shadow-2xl p-6 mb-6">
+            <!-- 状态指示器 -->
+            <div id="statusIndicator" class="text-center mb-6">
+                <div class="inline-block p-6 bg-green-100 rounded-full mb-4">
+                    <i class="fas fa-check-circle text-6xl text-green-500"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">签到成功！</h2>
+                <p class="text-gray-600" id="patientName"></p>
+            </div>
+
+            <!-- 患者基本信息 -->
+            <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl p-4 mb-4 border-2 border-blue-200">
+                <h3 class="font-bold text-blue-800 mb-3">您的信息</h3>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">预约号：</span>
+                        <span class="font-bold text-blue-700" id="queueNo"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">签到时间：</span>
+                        <span id="checkInTime"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 排队信息 -->
+            <div class="bg-gradient-to-r from-amber-50 to-amber-100 rounded-xl p-5 mb-4 border-2 border-amber-300">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-amber-800">
+                        <i class="fas fa-users mr-2"></i>排队情况
+                    </h3>
+                    <span class="text-3xl font-bold text-amber-600" id="queuePosition">-</span>
+                </div>
+                <p class="text-amber-700 text-sm text-center" id="queueMessage">正在计算您的排队位置...</p>
+            </div>
+
+            <!-- 温馨提示 -->
+            <div class="bg-purple-50 rounded-xl p-4 border-2 border-purple-200">
+                <p class="text-purple-800 font-bold mb-2">
+                    <i class="fas fa-bell mr-2"></i>温馨提示
+                </p>
+                <ul class="text-purple-700 text-sm space-y-1">
+                    <li>• 请在等候区耐心等待</li>
+                    <li>• 注意听取工作人员叫号</li>
+                    <li>• 问诊时请配合医生检查</li>
+                    <li>• 如需用药，问诊后凭二维码到药房领取</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 未找到信息提示 -->
+        <div id="notFoundCard" class="bg-white rounded-2xl shadow-2xl p-8 text-center hidden">
+            <i class="fas fa-exclamation-triangle text-6xl text-amber-500 mb-4"></i>
+            <h2 class="text-2xl font-bold text-gray-800 mb-3">未找到签到信息</h2>
+            <p class="text-gray-600 mb-6">请确认您的预约号是否正确，或联系现场工作人员</p>
+            <button onclick="window.location.href='free-clinic-register.html'" class="px-6 py-3 bg-blue-700 text-white font-bold rounded-lg hover:bg-blue-800">
+                返回登记页面
+            </button>
+        </div>
+
+        <!-- 返回按钮 -->
+        <div class="text-center mt-6">
+            <button onclick="window.location.href='free-clinic-register.html'" class="text-white hover:text-white text-opacity-80 hover:text-opacity-100">
+                <i class="fas fa-arrow-left mr-2"></i>返回登记页面
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // 获取URL参数中的预约号
+        const urlParams = new URLSearchParams(window.location.search);
+        const queueNo = urlParams.get('queueNo');
+        const demoMode = urlParams.get('demo');
+
+        // 如果是演示模式，显示案例切换器
+        if (demoMode === 'true') {
+            document.getElementById('demoCaseSelector').classList.remove('hidden');
+            updateCaseButtons();
+        }
+
+        if (!queueNo) {
+            showNotFound();
+        } else {
+            loadPatientStatus();
+        }
+
+        // 切换演示案例
+        function switchDemoCase(caseNumber) {
+            const newUrl = new URL(window.location.href);
+            newUrl.searchParams.set('case', caseNumber);
+            window.location.href = newUrl.toString();
+        }
+
+        // 更新案例按钮的高亮状态
+        function updateCaseButtons() {
+            const currentCase = urlParams.get('case') || '1';
+            ['1', '2', '3'].forEach(num => {
+                const btn = document.getElementById(`caseBtn${num}`);
+                if (num === currentCase) {
+                    btn.className = 'px-4 py-2 bg-blue-500 text-white font-bold rounded-lg hover:bg-blue-600';
+                } else {
+                    btn.className = 'px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400';
+                }
+            });
+        }
+
+        function getDemoPatientData() {
+            const demoCase = urlParams.get('case') || '1';
+            const baseTime = new Date(Date.now() - 5 * 60 * 1000); // 5分钟前签到
+
+            const demoCases = {
+                '1': {
+                    // 案例1：排队第1位
+                    queueNo: queueNo || 'DEMO001',
+                    name: '张三',
+                    gender: '男',
+                    age: '45',
+                    phone: '138****8000',
+                    status: 'checked-in',
+                    checkInTime: baseTime.toISOString(),
+                    position: 1,
+                    waitingBefore: 0
+                },
+                '2': {
+                    // 案例2：前面还有5人
+                    queueNo: queueNo || 'DEMO002',
+                    name: '李四',
+                    gender: '女',
+                    age: '38',
+                    phone: '139****9000',
+                    status: 'checked-in',
+                    checkInTime: new Date(baseTime.getTime() + 10 * 60 * 1000).toISOString(),
+                    position: 6,
+                    waitingBefore: 5
+                },
+                '3': {
+                    // 案例3：前面还有10人
+                    queueNo: queueNo || 'DEMO003',
+                    name: '王五',
+                    gender: '男',
+                    age: '52',
+                    phone: '136****6000',
+                    status: 'checked-in',
+                    checkInTime: new Date(baseTime.getTime() + 20 * 60 * 1000).toISOString(),
+                    position: 11,
+                    waitingBefore: 10
+                }
+            };
+
+            return demoCases[demoCase] || demoCases['1'];
+        }
+
+        function loadPatientStatus() {
+            // 从localStorage读取患者数据
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            let patient = patients.find(p => p.queueNo === queueNo);
+
+            // 如果找不到患者，使用示例数据（原型演示）
+            if (!patient && demoMode === 'true') {
+                patient = getDemoPatientData();
+            }
+
+            if (!patient) {
+                showNotFound();
+                return;
+            }
+
+            // 显示患者信息
+            document.getElementById('patientName').textContent = `${patient.name}，欢迎您！`;
+            document.getElementById('queueNo').textContent = patient.queueNo;
+
+            if (patient.checkInTime) {
+                const checkInDate = new Date(patient.checkInTime);
+                document.getElementById('checkInTime').textContent = checkInDate.toLocaleString('zh-CN');
+            } else {
+                document.getElementById('checkInTime').textContent = '未签到';
+                document.getElementById('statusIndicator').innerHTML = `
+                    <div class="inline-block p-6 bg-amber-100 rounded-full mb-4">
+                        <i class="fas fa-clock text-6xl text-amber-500"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">请先到分诊台签到</h2>
+                    <p class="text-gray-600">${patient.name}，您好！</p>
+                `;
+            }
+
+            // 计算或使用演示模式的排队位置
+            let position, waitingBefore;
+            if (demoMode === 'true' && patient.position) {
+                position = patient.position;
+                waitingBefore = patient.waitingBefore;
+            } else {
+                const checkedInPatients = patients.filter(p =>
+                    p.status === 'checked-in' &&
+                    new Date(p.checkInTime) <= new Date(patient.checkInTime)
+                );
+                position = checkedInPatients.length;
+
+                waitingBefore = patients.filter(p =>
+                    p.status === 'checked-in' &&
+                    new Date(p.checkInTime) < new Date(patient.checkInTime)
+                ).length;
+            }
+
+            document.getElementById('queuePosition').textContent = `第 ${position} 位`;
+
+            if (waitingBefore > 0) {
+                document.getElementById('queueMessage').textContent = `前面还有 ${waitingBefore} 位患者等待，请耐心等候`;
+            } else {
+                document.getElementById('queueMessage').textContent = '您是下一位，请做好准备！';
+            }
+
+            // 每10秒刷新一次排队信息（但演示模式不自动刷新）
+            if (!demoMode) {
+                setInterval(loadPatientStatus, 10000);
+            }
+        }
+
+        function showNotFound() {
+            document.getElementById('patientCard').classList.add('hidden');
+            document.getElementById('notFoundCard').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

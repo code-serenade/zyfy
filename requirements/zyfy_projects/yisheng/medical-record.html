@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完整诊疗记录 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                        'tcm-green': '#2D5016',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: linear-gradient(180deg, #D4AF37, transparent);
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl border-b border-fuyang-gold/20 sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <button onclick="history.back()" class="text-gray-600 hover:text-fuyang-gold">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red">
+                        <i class="fa fa-file-text-o mr-2"></i>完整诊疗记录
+                    </h1>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button onclick="window.print()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
+                        <i class="fa fa-print mr-2"></i>打印
+                    </button>
+                    <button onclick="exportRecord()" class="px-4 py-2 bg-fuyang-gold text-white rounded-lg hover:bg-amber-600">
+                        <i class="fa fa-download mr-2"></i>导出
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- 患者基本信息卡片 -->
+        <div class="glass-effect rounded-2xl p-8 shadow-xl border-2 border-fuyang-gold/30 mb-8">
+            <div class="flex items-start justify-between mb-6">
+                <div class="flex items-center">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white text-4xl font-bold mr-6">
+                        杨
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-black text-gray-800 mb-2">杨某某</h2>
+                        <div class="flex items-center space-x-4 text-gray-600">
+                            <span><i class="fa fa-venus text-fuyang-gold mr-2"></i>女</span>
+                            <span><i class="fa fa-birthday-cake text-fuyang-gold mr-2"></i>39岁</span>
+                            <span><i class="fa fa-phone text-fuyang-gold mr-2"></i>139****6666</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="inline-flex px-4 py-2 bg-green-100 text-green-800 rounded-full border border-green-300 mb-2">
+                        <i class="fa fa-check-circle mr-2"></i>
+                        <span class="font-bold">病程已完结</span>
+                    </div>
+                    <p class="text-sm text-gray-500">病程ID: #2010090001</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-gray-200 pt-6">
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">首诊日期</p>
+                    <p class="font-bold text-gray-800">2010年9月1日</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">完结日期</p>
+                    <p class="font-bold text-gray-800">2010年9月15日</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">总疗程</p>
+                    <p class="font-bold text-gray-800">2周 · 2次复诊</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">诊断结果</p>
+                    <p class="font-bold text-fuyang-red">胆汁反流性胃炎 · 失眠症</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">治疗方法</p>
+                    <p class="font-bold text-fuyang-gold">附子桂枝法 → 附子法</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">治疗结果</p>
+                    <p class="font-bold text-tcm-green">症状明显改善，基本痊愈</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 时间线记录 -->
+        <div class="space-y-6">
+            <!-- 首诊记录 -->
+            <div class="timeline-item relative pl-16">
+                <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-fuyang-red to-red-700 flex items-center justify-center text-white font-bold shadow-lg">
+                    1
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 shadow-lg border-l-4 border-fuyang-red">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-fuyang-red">
+                            <i class="fa fa-stethoscope mr-2"></i>首诊记录
+                        </h3>
+                        <span class="text-sm text-gray-500">2010年9月1日</span>
+                    </div>
+
+                    <!-- 主诉症状 -->
+                    <div class="mb-4 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                        <p class="text-sm font-bold text-blue-800 mb-2">主诉症状：</p>
+                        <p class="text-gray-700">胆汁反流性胃炎，已服药2年。睡眠很差，有时整个夜晚睡不着。胃脘胀满，饭后加重，伴有反酸、烧心。精神疲乏，情绪焦虑。</p>
+                    </div>
+
+                    <!-- 四诊信息 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div class="p-3 bg-amber-50 rounded-lg">
+                            <p class="text-sm font-bold text-amber-800 mb-2">
+                                <i class="fa fa-eye mr-1"></i>舌诊：
+                            </p>
+                            <p class="text-sm text-gray-700">舌苔腻厚，舌质淡红</p>
+                        </div>
+                        <div class="p-3 bg-green-50 rounded-lg">
+                            <p class="text-sm font-bold text-green-800 mb-2">
+                                <i class="fa fa-hand-paper-o mr-1"></i>脉象：
+                            </p>
+                            <p class="text-sm text-gray-700">脉象表里证皆阳虚，滑滞湿滞明显</p>
+                        </div>
+                    </div>
+
+                    <!-- 辨证分析 -->
+                    <div class="mb-4 p-4 bg-purple-50 rounded-lg border-l-4 border-purple-400">
+                        <p class="text-sm font-bold text-purple-800 mb-2">辨证分析：</p>
+                        <p class="text-gray-700">切脉表里证皆阳虚，应用附子桂枝法。无汗用苍术，未用炙甘草防止甘味壅滞中宫。舌苔腻厚湿滞明显，需化湿浊、理气消胀。</p>
+                    </div>
+
+                    <!-- 处方 -->
+                    <div class="p-4 bg-gradient-to-r from-fuyang-red/10 to-fuyang-gold/10 rounded-lg border border-fuyang-gold/30">
+                        <p class="font-bold text-fuyang-red mb-3 flex items-center">
+                            <i class="fa fa-flask mr-2"></i>处方一（附子桂枝法）· 14剂
+                        </p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
+                            <div class="p-2 bg-white rounded">制附片 60g（先煎2小时）</div>
+                            <div class="p-2 bg-white rounded">桂枝尖 25g</div>
+                            <div class="p-2 bg-white rounded">苍术 15g</div>
+                            <div class="p-2 bg-white rounded">生姜 60g</div>
+                            <div class="p-2 bg-white rounded">陈皮 15g</div>
+                            <div class="p-2 bg-white rounded">法半夏 20g</div>
+                            <div class="p-2 bg-white rounded">茯苓 20g</div>
+                            <div class="p-2 bg-white rounded">五灵脂 10g</div>
+                            <div class="p-2 bg-white rounded">海螵蛸 15g</div>
+                            <div class="p-2 bg-white rounded">白蔻仁 15g</div>
+                            <div class="p-2 bg-white rounded">砂仁 15g</div>
+                            <div class="p-2 bg-white rounded">广木香 15g</div>
+                            <div class="p-2 bg-white rounded">枳壳 15g</div>
+                            <div class="p-2 bg-white rounded">厚朴 15g</div>
+                        </div>
+                        <div class="mt-3 p-2 bg-amber-50 rounded text-sm">
+                            <strong>方解：</strong>附子桂枝法扶阳，二陈汤化湿浊，五灵脂+海螵蛸止胃痛，白蔻仁+砂仁健脾运，广木香+枳壳+厚朴理气消胀。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 医患沟通记录 -->
+            <div class="timeline-item relative pl-16">
+                <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white shadow-lg">
+                    <i class="fa fa-comments text-sm"></i>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 shadow-lg border-l-4 border-blue-500">
+                    <h3 class="text-lg font-bold text-blue-600 mb-4">
+                        <i class="fa fa-comment-o mr-2"></i>医患沟通记录（14天内）
+                    </h3>
+
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <div class="text-xs text-gray-500 w-24 flex-shrink-0 pt-1">9月3日 10:20</div>
+                            <div class="flex-1 p-3 bg-white rounded-lg">
+                                <p class="text-sm font-semibold text-gray-800 mb-1">患者：</p>
+                                <p class="text-sm text-gray-700">医生，服药两天后胃胀有所缓解，但还是睡不好觉。</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="text-xs text-gray-500 w-24 flex-shrink-0 pt-1">9月3日 14:30</div>
+                            <div class="flex-1 p-3 bg-fuyang-red/10 rounded-lg border border-fuyang-red/30">
+                                <p class="text-sm font-semibold text-fuyang-red mb-1">医生：</p>
+                                <p class="text-sm text-gray-700">继续服用，胃病改善需要时间。睡眠问题我们在复诊时会重点调理。</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="text-xs text-gray-500 w-24 flex-shrink-0 pt-1">9月6日 09:15</div>
+                            <div class="flex-1 p-3 bg-white rounded-lg">
+                                <p class="text-sm font-semibold text-gray-800 mb-1">患者：</p>
+                                <p class="text-sm text-gray-700">胃胀明显好转了，不反酸了。但失眠依然严重，夜里会醒来3-4次。</p>
+                                <div class="mt-2 p-2 bg-blue-100 rounded text-xs">
+                                    <strong>健康数据：</strong>胃胀改善70%，失眠持续，夜醒3-4次
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="text-xs text-gray-500 w-24 flex-shrink-0 pt-1">9月6日 11:00</div>
+                            <div class="flex-1 p-3 bg-fuyang-red/10 rounded-lg border border-fuyang-red/30">
+                                <p class="text-sm font-semibold text-fuyang-red mb-1">医生：</p>
+                                <p class="text-sm text-gray-700">很好！第一步目标达成。请继续服完剩余药物，明天来复诊，我们调整方案专门治疗失眠。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 复诊记录一 -->
+            <div class="timeline-item relative pl-16">
+                <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white font-bold shadow-lg">
+                    2
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 shadow-lg border-l-4 border-fuyang-gold">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-fuyang-gold">
+                            <i class="fa fa-refresh mr-2"></i>第一次复诊
+                        </h3>
+                        <span class="text-sm text-gray-500">2010年9月7日（首诊后7天）</span>
+                    </div>
+
+                    <!-- 症状变化 -->
+                    <div class="mb-4 p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+                        <p class="text-sm font-bold text-green-800 mb-2">症状变化：</p>
+                        <p class="text-gray-700">胃脘胀痛基本消失，不再反酸烧心，纳运明显改善。但失眠依然严重，入睡困难，多梦易醒，睡眠质量很差。</p>
+                    </div>
+
+                    <!-- 治疗策略调整 -->
+                    <div class="mb-4 p-4 bg-purple-50 rounded-lg border-l-4 border-purple-400">
+                        <p class="text-sm font-bold text-purple-800 mb-2">治疗策略调整：</p>
+                        <p class="text-gray-700">首方主要解决脾胃问题，效果显著。现在转向治疗失眠，采用附子法立水极，配合硃茯神立火极，形成水火立极处方，实现心肾相交以治失眠。同时处理双关脉浮的问题。</p>
+                    </div>
+
+                    <!-- 处方二 -->
+                    <div class="p-4 bg-gradient-to-r from-fuyang-gold/10 to-fuyang-red/10 rounded-lg border border-fuyang-gold/30">
+                        <p class="font-bold text-fuyang-gold mb-3 flex items-center">
+                            <i class="fa fa-flask mr-2"></i>处方二（附子法 · 水火立极）· 7剂
+                        </p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm mb-3">
+                            <div class="p-2 bg-white rounded">制附片 60g（先煎2小时）</div>
+                            <div class="p-2 bg-white rounded">白术 15g</div>
+                            <div class="p-2 bg-white rounded">生姜 60g</div>
+                            <div class="p-2 bg-white rounded">硃茯神 15g</div>
+                            <div class="p-2 bg-white rounded">砂仁 15g</div>
+                            <div class="p-2 bg-white rounded">明天麻 15g</div>
+                            <div class="p-2 bg-white rounded">陈皮 15g</div>
+                            <div class="p-2 bg-white rounded">酸枣仁 15g</div>
+                            <div class="p-2 bg-white rounded">柏子仁 20g</div>
+                            <div class="p-2 bg-white rounded">生龙骨 30g</div>
+                            <div class="p-2 bg-white rounded">生牡蛎 30g</div>
+                        </div>
+                        <div class="p-2 bg-amber-50 rounded text-sm">
+                            <strong>方解：</strong>附子法立水极，硃茯神+砂仁潜降离火立火极（水火立极处方）。天麻+陈皮息风理气（治双关脉浮），酸枣仁+柏子仁安神宁魂，龙骨+牡蛎协调阴阳主治失眠。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 继续医患沟通 -->
+            <div class="timeline-item relative pl-16">
+                <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white shadow-lg">
+                    <i class="fa fa-comments text-sm"></i>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 shadow-lg border-l-4 border-blue-500">
+                    <h3 class="text-lg font-bold text-blue-600 mb-4">医患沟通记录（续）</h3>
+
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <div class="text-xs text-gray-500 w-24 flex-shrink-0 pt-1">9月9日 21:30</div>
+                            <div class="flex-1 p-3 bg-white rounded-lg">
+                                <p class="text-sm font-semibold text-gray-800 mb-1">患者：</p>
+                                <p class="text-sm text-gray-700">医生，这两天睡眠有改善！昨晚只醒了一次，感觉睡得沉了一些。</p>
+                                <div class="mt-2 p-2 bg-blue-100 rounded text-xs">
+                                    <strong>健康数据：</strong>夜醒次数1次，睡眠质量改善
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="text-xs text-gray-500 w-24 flex-shrink-0 pt-1">9月10日 08:15</div>
+                            <div class="flex-1 p-3 bg-fuyang-red/10 rounded-lg border border-fuyang-red/30">
+                                <p class="text-sm font-semibold text-fuyang-red mb-1">医生：</p>
+                                <p class="text-sm text-gray-700">非常好！继续服药，保持规律作息，睡前避免情绪波动。</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="text-xs text-gray-500 w-24 flex-shrink-0 pt-1">9月12日 22:00</div>
+                            <div class="flex-1 p-3 bg-white rounded-lg">
+                                <p class="text-sm font-semibold text-gray-800 mb-1">患者：</p>
+                                <p class="text-sm text-gray-700">太好了医生！这几天睡眠质量明显提升，昨晚一觉睡到天亮，精神状态也好多了。胃也没有任何不适。</p>
+                                <div class="mt-2 p-2 bg-green-100 rounded text-xs">
+                                    <strong>健康数据：</strong>睡眠质量明显改善，整夜未醒，精神状态良好，胃部无不适
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 病程完结 -->
+            <div class="timeline-item relative pl-16">
+                <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-tcm-green to-green-700 flex items-center justify-center text-white shadow-lg">
+                    <i class="fa fa-check text-lg"></i>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 shadow-lg border-l-4 border-tcm-green">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-tcm-green">
+                            <i class="fa fa-check-circle mr-2"></i>病程完结
+                        </h3>
+                        <span class="text-sm text-gray-500">2010年9月15日</span>
+                    </div>
+
+                    <div class="p-4 bg-green-50 rounded-lg mb-4">
+                        <p class="text-sm font-bold text-green-800 mb-2">治疗总结：</p>
+                        <p class="text-gray-700">
+                            患者经过两周系统治疗，首方以附子桂枝法为主，配合化湿理气药物，成功解决胃脘胀痛、反酸等脾胃问题。
+                            复诊后转用附子法配合安神药物，采用水火立极之法，实现心肾相交，失眠问题显著改善。
+                            整个治疗过程次第分明，先治脾胃，后治失眠，一气呵成，事半功倍。
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-3 bg-white rounded-lg border border-green-200">
+                            <p class="text-xs text-gray-500 mb-1">胃部症状</p>
+                            <p class="font-bold text-green-600 text-lg">完全缓解 ✓</p>
+                        </div>
+                        <div class="p-3 bg-white rounded-lg border border-green-200">
+                            <p class="text-xs text-gray-500 mb-1">睡眠质量</p>
+                            <p class="font-bold text-green-600 text-lg">明显改善 ✓</p>
+                        </div>
+                        <div class="p-3 bg-white rounded-lg border border-green-200">
+                            <p class="text-xs text-gray-500 mb-1">整体评估</p>
+                            <p class="font-bold text-green-600 text-lg">基本痊愈 ✓</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3 bg-amber-50 rounded-lg border border-amber-200">
+                        <p class="text-sm font-bold text-amber-800 mb-1">后续建议：</p>
+                        <p class="text-sm text-gray-700">继续保持规律作息，饮食以温热为主，避免生冷油腻。如有不适随时复诊。建议3个月后回访。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function exportRecord() {
+            alert('诊疗记录导出功能\n\n将导出为PDF格式，包含完整的诊疗过程、处方信息、医患沟通记录等。');
+        }
+
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const timeline = document.querySelectorAll('.timeline-item');
+            timeline.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    item.style.transition = 'all 0.6s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>

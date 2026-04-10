@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的证书 - 中原火神扶阳传承平台</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <style>
+        .user-center-layout { display: flex; gap: 20px; padding: 20px 0; }
+        .user-sidebar { width: 240px; flex-shrink: 0; }
+        .user-profile-card { background: #FFF; border-radius: 8px; padding: 20px; text-align: center; }
+        .user-avatar-lg { width: 80px; height: 80px; border-radius: 50%; background: #40A9FF; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; }
+        .user-name { font-size: 18px; font-weight: 600; color: #333; margin-bottom: 4px; }
+        .user-school { font-size: 13px; color: #999; margin-bottom: 4px; }
+        .sign-in-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+        .sign-in-btn { flex: 1; height: 36px; background: #FF6633; color: #FFF; border: none; border-radius: 4px; font-size: 14px; cursor: pointer; }
+        .points-badge { height: 36px; padding: 0 12px; background: #FFF5F0; border: 1px solid #FFE0D0; border-radius: 4px; font-size: 13px; color: #FF6633; display: flex; align-items: center; }
+        .sidebar-menu { background: #FFF; border-radius: 8px; margin-top: 16px; overflow: hidden; }
+        .sidebar-menu-item { display: flex; align-items: center; gap: 10px; padding: 14px 20px; font-size: 14px; color: #333; cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent; text-decoration: none; }
+        .sidebar-menu-item:hover { background: #FFF5F0; }
+        .sidebar-menu-item.active { background: #FFF5F0; color: #FF6633; border-left-color: #FF6633; }
+        .user-main-content { flex: 1; min-width: 0; }
+        .content-tabs { display: flex; border-bottom: 1px solid #E8E8E8; margin-bottom: 20px; }
+        .content-tab { padding: 12px 24px; font-size: 14px; color: #666; cursor: pointer; position: relative; }
+        .content-tab:hover { color: #FF6633; }
+        .content-tab.active { color: #333; font-weight: 500; }
+        .content-tab.active::after { content: ''; position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); width: 40px; height: 3px; background: #FF6633; border-radius: 2px; }
+        .empty-state { text-align: center; padding: 80px 20px; background: #FFF; border-radius: 8px; }
+        .empty-icon { width: 120px; height: 100px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; }
+        .empty-icon svg { width: 80px; height: 80px; opacity: 0.3; }
+        .empty-title { font-size: 16px; color: #999; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .cert-card { background: #FFF; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .cert-header { padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #FFF; text-align: center; }
+        .cert-header.orange { background: linear-gradient(135deg, #FF6633 0%, #FF8855 100%); }
+        .cert-header.green { background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%); }
+        .cert-icon { font-size: 48px; margin-bottom: 12px; }
+        .cert-title { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+        .cert-level { font-size: 13px; opacity: 0.9; }
+        .cert-body { padding: 16px 20px; }
+        .cert-info { display: flex; justify-content: space-between; font-size: 13px; color: #666; margin-bottom: 12px; }
+        .cert-actions { display: flex; gap: 10px; }
+        .cert-btn { flex: 1; padding: 8px; border-radius: 4px; font-size: 13px; text-align: center; cursor: pointer; border: none; }
+        .cert-btn-primary { background: #FF6633; color: #FFF; }
+        .cert-btn-outline { background: #FFF; color: #666; border: 1px solid #ddd; }
+        .pending-card { background: #FFF; border-radius: 8px; padding: 20px; display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+        .pending-icon { width: 60px; height: 60px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+        .pending-info { flex: 1; }
+        .pending-title { font-size: 15px; font-weight: 600; color: #333; margin-bottom: 6px; }
+        .pending-desc { font-size: 13px; color: #666; }
+        .pending-btn { padding: 8px 20px; background: #FF6633; color: #FFF; border: none; border-radius: 4px; font-size: 14px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" style="background: #F5F5F5;">
+        <div class="container">
+            <div class="user-center-layout">
+                <aside class="user-sidebar">
+                    <div class="user-profile-card">
+                        <div class="user-avatar-lg"><span style="color:#FFF;font-size:32px">用</span></div>
+                        <div class="user-name">学员</div>
+                        <div class="user-school">中原火神扶阳传承平台 · 中医学员</div>
+                        <div class="sign-in-row">
+                            <button class="sign-in-btn">签到</button>
+                            <div class="points-badge">学分: 10</div>
+                        </div>
+                    </div>
+                    <div class="sidebar-menu">
+                        <a href="my-courses.html" class="sidebar-menu-item"><i>📹</i> 我的课程</a>
+                        <a href="class.html" class="sidebar-menu-item"><i>🎓</i> 我的班级</a>
+                        <a href="certificates.html" class="sidebar-menu-item active"><i>📜</i> 我的证书</a>
+                        <a href="favorites.html" class="sidebar-menu-item"><i>⭐</i> 我的收藏</a>
+                        <a href="settings.html" class="sidebar-menu-item"><i>⚙️</i> 个人设置</a>
+                    </div>
+                </aside>
+
+                <div class="user-main-content">
+                    <div class="content-tabs">
+                        <div class="content-tab active" data-tab="my-cert">我的证书</div>
+                        <div class="content-tab" data-tab="pending">待申领</div>
+                    </div>
+
+                    <div class="tab-content active" id="my-cert-content">
+                        <div class="cert-grid">
+                            <!-- 证书1 -->
+                            <div class="cert-card">
+                                <div class="cert-header orange">
+                                    <div class="cert-icon">📜</div>
+                                    <div class="cert-title">扶阳医学入门结业证书</div>
+                                    <div class="cert-level">初级认证</div>
+                                </div>
+                                <div class="cert-body">
+                                    <div class="cert-info">
+                                        <span>获得时间：2024-12-15</span>
+                                        <span>有效期：永久</span>
+                                    </div>
+                                    <div class="cert-actions">
+                                        <button class="cert-btn cert-btn-primary">查看证书</button>
+                                        <button class="cert-btn cert-btn-outline">下载</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 证书2 -->
+                            <div class="cert-card">
+                                <div class="cert-header green">
+                                    <div class="cert-icon">🏆</div>
+                                    <div class="cert-title">《医理真传》研读证书</div>
+                                    <div class="cert-level">课程结业</div>
+                                </div>
+                                <div class="cert-body">
+                                    <div class="cert-info">
+                                        <span>获得时间：2024-11-20</span>
+                                        <span>有效期：永久</span>
+                                    </div>
+                                    <div class="cert-actions">
+                                        <button class="cert-btn cert-btn-primary">查看证书</button>
+                                        <button class="cert-btn cert-btn-outline">下载</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 证书3 -->
+                            <div class="cert-card">
+                                <div class="cert-header">
+                                    <div class="cert-icon">🎓</div>
+                                    <div class="cert-title">阳主阴从论研修证书</div>
+                                    <div class="cert-level">理论研修</div>
+                                </div>
+                                <div class="cert-body">
+                                    <div class="cert-info">
+                                        <span>获得时间：2024-10-08</span>
+                                        <span>有效期：永久</span>
+                                    </div>
+                                    <div class="cert-actions">
+                                        <button class="cert-btn cert-btn-primary">查看证书</button>
+                                        <button class="cert-btn cert-btn-outline">下载</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="pending-content">
+                        <!-- 待申领证书1 -->
+                        <div class="pending-card">
+                            <div class="pending-icon" style="background: linear-gradient(135deg, #FF6633 0%, #FF8855 100%); color: #FFF;">🩺</div>
+                            <div class="pending-info">
+                                <div class="pending-title">脉诊技能认证证书（初级）</div>
+                                <div class="pending-desc">您已完成脉诊技能认证考核，可申领证书</div>
+                            </div>
+                            <button class="pending-btn">立即申领</button>
+                        </div>
+
+                        <!-- 待申领证书2 -->
+                        <div class="pending-card">
+                            <div class="pending-icon" style="background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%); color: #FFF;">💊</div>
+                            <div class="pending-info">
+                                <div class="pending-title">方剂学基础结业证书</div>
+                                <div class="pending-desc">您已完成方剂学基础课程学习，可申领证书</div>
+                            </div>
+                            <button class="pending-btn">立即申领</button>
+                        </div>
+
+                        <!-- 待申领证书3 -->
+                        <div class="pending-card">
+                            <div class="pending-icon" style="background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%); color: #FFF;">📚</div>
+                            <div class="pending-info">
+                                <div class="pending-title">《卢氏临证实验录》研读证书</div>
+                                <div class="pending-desc">您已完成卢氏临证案例学习，可申领证书</div>
+                            </div>
+                            <button class="pending-btn">立即申领</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="ai-assistant"><button class="ai-assistant-btn" title="AI助手">🤖</button></div>
+    <script src="../../js/app.js"></script>
+    <script>
+        const tabs = document.querySelectorAll('.content-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(this.dataset.tab + '-content').classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

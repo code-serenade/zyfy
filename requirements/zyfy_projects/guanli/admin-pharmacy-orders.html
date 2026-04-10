@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药房煎药订单监控 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .sidebar {
+    width: 250px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+.sidebar-footer {
+    flex-shrink: 0;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    background: rgba(255, 255, 255, 0.98);
+}
+        .main-content {
+            margin-left: 250px;
+        }
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+        .nav-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid #D4AF37;
+        }
+        .nav-item.active {
+            background: rgba(139, 26, 26, 0.1);
+            border-left: 4px solid #8B1A1A;
+        }
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+/* 自定义滚动条 */
+.sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar-nav::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.5);
+}
+        .order-card {
+            transition: all 0.3s ease;
+        }
+        .order-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        .filter-btn:hover {
+            transform: translateY(-2px);
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #8B1A1A 0%, #D4AF37 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 左侧导航栏 -->
+    <div class="sidebar glass-effect shadow-2xl">
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center">
+                    <i class="fa fa-shield text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-fuyang-red">管理后台</h1>
+                    <p class="text-xs text-gray-500">Admin System</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 导航菜单 -->
+        <div class="sidebar-nav">
+            <nav class="p-4">
+            <a href="admin-home.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-home text-fuyang-gold"></i>
+                <span class="font-semibold">数据统计</span>
+            </a>
+            <a href="admin-doctors.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-user-md text-fuyang-gold"></i>
+                <span class="font-semibold">医生管理</span>
+            </a>
+            <a href="admin-patients.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-users text-fuyang-gold"></i>
+                <span class="font-semibold">患者管理</span>
+            </a>
+            <a href="admin-records.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-file-text text-fuyang-gold"></i>
+                <span class="font-semibold">病案管理</span>
+            </a>
+            <a href="admin-clinics.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-hospital-o text-fuyang-gold"></i>
+                <span class="font-semibold">诊所管理</span>
+            </a>
+            <a href="admin-subscriptions.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-credit-card text-fuyang-gold"></i>
+                <span class="font-semibold">订阅管理</span>
+            </a>
+            <a href="admin-batch-import.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-upload text-fuyang-gold"></i>
+                <span class="font-semibold">批量导入</span>
+            </a>
+            <a href="admin-pharmacy-orders.html" class="nav-item active flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-flask text-fuyang-gold"></i>
+                <span class="font-semibold">药房订单</span>
+            </a>
+            <a href="admin-drugstore-orders.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-shopping-bag text-fuyang-gold"></i>
+                <span class="font-semibold">药店订单</span>
+            </a>
+        </nav>
+        </div>
+
+        <!-- 底部用户信息 -->
+        <div class="sidebar-footer p-4">
+            <div class="flex items-center justify-between px-4 py-2">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white text-sm font-bold">
+                        管
+                    </div>
+                    <span class="text-sm font-semibold" id="adminName">系统管理员</span>
+                </div>
+                <button onclick="logout()" class="text-gray-600 hover:text-fuyang-red" title="退出登录">
+                    <i class="fa fa-sign-out"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 顶部栏 -->
+        <div class="glass-effect shadow-lg sticky top-0 z-40">
+            <div class="px-8 py-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">药房煎药订单监控</h2>
+                        <p class="text-gray-600 text-sm mt-1">
+                            <i class="fa fa-flask text-fuyang-gold mr-2"></i>
+                            实时监控药房订单状态及配送情况
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="glass-effect rounded-lg px-4 py-2 border border-fuyang-gold/30">
+                            <span class="text-sm text-gray-600">实时更新</span>
+                            <span class="ml-2 inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <!-- 统计卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+                <!-- 总订单数 -->
+                <div class="stat-card glass-effect rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                            <i class="fa fa-list-alt text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-black text-gray-800 mb-1" id="totalOrders">0</h3>
+                    <p class="text-sm text-gray-600">总订单数</p>
+                </div>
+
+                <!-- 待处理 -->
+                <div class="stat-card glass-effect rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
+                            <i class="fa fa-clock-o text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-black text-gray-800 mb-1" id="pendingOrders">0</h3>
+                    <p class="text-sm text-gray-600">待处理</p>
+                </div>
+
+                <!-- 煎制中 -->
+                <div class="stat-card glass-effect rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+                            <i class="fa fa-flask text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-black text-gray-800 mb-1" id="processingOrders">0</h3>
+                    <p class="text-sm text-gray-600">煎制中</p>
+                </div>
+
+                <!-- 配送中 -->
+                <div class="stat-card glass-effect rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
+                            <i class="fa fa-truck text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-black text-gray-800 mb-1" id="shippedOrders">0</h3>
+                    <p class="text-sm text-gray-600">配送中</p>
+                </div>
+
+                <!-- 已签收 -->
+                <div class="stat-card glass-effect rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-fuyang-red to-red-800 flex items-center justify-center">
+                            <i class="fa fa-check-circle text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-black text-gray-800 mb-1" id="receivedOrders">0</h3>
+                    <p class="text-sm text-gray-600">已签收</p>
+                </div>
+            </div>
+
+            <!-- 状态筛选 -->
+            <div class="glass-effect rounded-2xl p-6 shadow-lg mb-8">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fa fa-filter text-fuyang-gold mr-3"></i>
+                    订单筛选
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="filterOrders('all')" class="filter-btn active glass-effect px-6 py-2 rounded-lg border border-gray-300 hover:border-fuyang-gold">
+                        全部订单
+                    </button>
+                    <button onclick="filterOrders('pending')" class="filter-btn glass-effect px-6 py-2 rounded-lg border border-gray-300 hover:border-fuyang-gold">
+                        <i class="fa fa-clock-o text-orange-500 mr-2"></i>待处理
+                    </button>
+                    <button onclick="filterOrders('processing')" class="filter-btn glass-effect px-6 py-2 rounded-lg border border-gray-300 hover:border-fuyang-gold">
+                        <i class="fa fa-flask text-purple-500 mr-2"></i>煎制中
+                    </button>
+                    <button onclick="filterOrders('completed')" class="filter-btn glass-effect px-6 py-2 rounded-lg border border-gray-300 hover:border-fuyang-gold">
+                        <i class="fa fa-check text-blue-500 mr-2"></i>已完成
+                    </button>
+                    <button onclick="filterOrders('shipped')" class="filter-btn glass-effect px-6 py-2 rounded-lg border border-gray-300 hover:border-fuyang-gold">
+                        <i class="fa fa-truck text-green-500 mr-2"></i>配送中
+                    </button>
+                    <button onclick="filterOrders('received')" class="filter-btn glass-effect px-6 py-2 rounded-lg border border-gray-300 hover:border-fuyang-gold">
+                        <i class="fa fa-check-circle text-red-500 mr-2"></i>已签收
+                    </button>
+                </div>
+            </div>
+
+            <!-- 订单列表 -->
+            <div class="glass-effect rounded-2xl p-6 shadow-lg">
+                <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fa fa-list text-fuyang-gold mr-3"></i>
+                    订单列表
+                </h3>
+                <div id="ordersList" class="space-y-4">
+                    <!-- 动态生成订单卡片 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 订单详情弹窗 -->
+    <div id="orderModal" class="modal">
+        <div class="glass-effect rounded-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 glass-effect border-b border-gray-200 px-8 py-6 flex justify-between items-center rounded-t-2xl">
+                <h3 class="text-2xl font-bold text-gray-800">订单详情</h3>
+                <button onclick="closeModal()" class="text-gray-600 hover:text-fuyang-red text-2xl">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div id="modalContent" class="p-8">
+                <!-- 动态生成订单详情 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-data.js"></script>
+    <script>
+        // 显示管理员名称
+        const adminName = localStorage.getItem('adminUsername') || '系统管理员';
+        document.getElementById('adminName').textContent = adminName;
+
+        // 获取订单数据和统计
+        const orders = getAllPharmacyOrders();
+        const stats = getPharmacyOrdersStatistics();
+
+        // 更新统计卡片
+        document.getElementById('totalOrders').textContent = stats.total;
+        document.getElementById('pendingOrders').textContent = stats.pending;
+        document.getElementById('processingOrders').textContent = stats.processing;
+        document.getElementById('shippedOrders').textContent = stats.shipped;
+        document.getElementById('receivedOrders').textContent = stats.received;
+
+        // 当前筛选状态
+        let currentFilter = 'all';
+
+        // 获取状态标签HTML
+        function getStatusBadge(status) {
+            const statusConfig = {
+                'pending': { text: '待处理', color: 'bg-orange-100 text-orange-700', icon: 'clock-o' },
+                'processing': { text: '煎制中', color: 'bg-purple-100 text-purple-700', icon: 'flask' },
+                'completed': { text: '已完成', color: 'bg-blue-100 text-blue-700', icon: 'check' },
+                'shipped': { text: '配送中', color: 'bg-green-100 text-green-700', icon: 'truck' },
+                'received': { text: '已签收', color: 'bg-red-100 text-red-700', icon: 'check-circle' }
+            };
+            const config = statusConfig[status] || statusConfig['pending'];
+            return `<span class="status-badge ${config.color}">
+                <i class="fa fa-${config.icon} mr-1"></i>${config.text}
+            </span>`;
+        }
+
+        // 渲染订单列表
+        function renderOrders(filter = 'all') {
+            const container = document.getElementById('ordersList');
+            const filteredOrders = filter === 'all' ? orders : orders.filter(o => o.status === filter);
+
+            if (filteredOrders.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-gray-500">
+                        <i class="fa fa-inbox text-6xl mb-4"></i>
+                        <p class="text-lg">暂无${filter === 'all' ? '' : getStatusBadge(filter)}订单</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredOrders.map(order => `
+                <div class="order-card glass-effect rounded-xl p-6 border border-gray-200">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <h4 class="text-lg font-bold text-gray-800">${order.orderId}</h4>
+                                ${getStatusBadge(order.status)}
+                            </div>
+                            <div class="text-sm text-gray-600 space-y-1">
+                                <p><i class="fa fa-calendar text-fuyang-gold mr-2"></i>下单时间: ${order.orderDate}</p>
+                                <p><i class="fa fa-user text-fuyang-gold mr-2"></i>患者: ${order.patientName} (${order.patientPhone})</p>
+                            </div>
+                        </div>
+                        <button onclick="viewOrderDetail('${order.orderId}')" class="glass-effect px-6 py-2 rounded-lg border border-fuyang-gold text-fuyang-red hover:bg-fuyang-gold hover:text-white transition-all">
+                            <i class="fa fa-eye mr-2"></i>查看详情
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 p-4 bg-gradient-to-r from-gray-50 to-white rounded-lg">
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">处方信息</p>
+                            <p class="text-sm font-semibold text-gray-800">${order.prescription.diagnosis}</p>
+                            <p class="text-xs text-gray-600 mt-1">${order.prescription.method}</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-1">配送信息</p>
+                            <p class="text-sm text-gray-700">${order.shippingAddress}</p>
+                            ${order.trackingNumber ? `<p class="text-xs text-gray-600 mt-1">
+                                <i class="fa fa-truck text-green-500 mr-1"></i>${order.courier}: ${order.trackingNumber}
+                            </p>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 rounded-full ${order.status === 'received' ? 'bg-green-500' : 'bg-orange-500'} animate-pulse"></div>
+                            <span class="text-sm text-gray-600">
+                                ${order.status === 'received' ? `签收时间: ${order.receivedDate}` :
+                                  order.status === 'shipped' ? `预计送达: ${order.estimatedDelivery}` :
+                                  order.status === 'processing' ? '正在煎制药物' :
+                                  '等待药房处理'}
+                            </span>
+                        </div>
+                        <span class="text-xs text-gray-500">${order.prescription.doses}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 筛选订单
+        function filterOrders(status) {
+            currentFilter = status;
+            renderOrders(status);
+
+            // 更新按钮状态
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.filter-btn').classList.add('active');
+        }
+
+        // 查看订单详情
+        function viewOrderDetail(orderId) {
+            const order = orders.find(o => o.orderId === orderId);
+            if (!order) return;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div class="space-y-6">
+                    <!-- 基本信息 -->
+                    <div class="glass-effect rounded-xl p-6 border border-gray-200">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-info-circle text-fuyang-gold mr-2"></i>订单信息
+                        </h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-500">订单编号</p>
+                                <p class="text-base font-semibold text-gray-800">${order.orderId}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">订单状态</p>
+                                <p class="text-base">${getStatusBadge(order.status)}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">下单时间</p>
+                                <p class="text-base text-gray-700">${order.orderDate}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">处方编号</p>
+                                <p class="text-base text-gray-700">${order.prescriptionId}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 患者信息 -->
+                    <div class="glass-effect rounded-xl p-6 border border-gray-200">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-user text-fuyang-gold mr-2"></i>患者信息
+                        </h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-500">患者姓名</p>
+                                <p class="text-base font-semibold text-gray-800">${order.patientName}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">联系电话</p>
+                                <p class="text-base text-gray-700">${order.patientPhone}</p>
+                            </div>
+                            <div class="col-span-2">
+                                <p class="text-sm text-gray-500">收货地址</p>
+                                <p class="text-base text-gray-700">${order.shippingAddress}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">收货人</p>
+                                <p class="text-base text-gray-700">${order.receiverName}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">收货电话</p>
+                                <p class="text-base text-gray-700">${order.shippingPhone}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 处方详情 -->
+                    <div class="glass-effect rounded-xl p-6 border border-gray-200">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-file-text text-fuyang-gold mr-2"></i>处方详情
+                        </h4>
+                        <div class="space-y-3">
+                            <div>
+                                <p class="text-sm text-gray-500">诊断</p>
+                                <p class="text-base font-semibold text-gray-800">${order.prescription.diagnosis}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">治法</p>
+                                <p class="text-base text-gray-700">${order.prescription.method}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">处方</p>
+                                <p class="text-base text-gray-700 leading-relaxed">${order.prescription.medicines}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">用法用量</p>
+                                <p class="text-base font-semibold text-fuyang-red">${order.prescription.doses}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 物流信息 -->
+                    ${order.trackingNumber ? `
+                    <div class="glass-effect rounded-xl p-6 border border-gray-200">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-truck text-fuyang-gold mr-2"></i>物流信息
+                        </h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-500">快递公司</p>
+                                <p class="text-base font-semibold text-gray-800">${order.courier}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">快递单号</p>
+                                <p class="text-base text-gray-700">${order.trackingNumber}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">预计送达</p>
+                                <p class="text-base text-gray-700">${order.estimatedDelivery}</p>
+                            </div>
+                            ${order.actualDelivery ? `
+                            <div>
+                                <p class="text-sm text-gray-500">实际送达</p>
+                                <p class="text-base text-gray-700">${order.actualDelivery}</p>
+                            </div>` : ''}
+                            ${order.receivedDate ? `
+                            <div>
+                                <p class="text-sm text-gray-500">签收时间</p>
+                                <p class="text-base font-semibold text-green-600">${order.receivedDate}</p>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    <!-- 状态历史 -->
+                    <div class="glass-effect rounded-xl p-6 border border-gray-200">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fa fa-history text-fuyang-gold mr-2"></i>状态历史
+                        </h4>
+                        <div class="space-y-4">
+                            ${order.statusHistory.map((history, index) => `
+                                <div class="flex items-start space-x-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-10 h-10 rounded-full ${index === 0 ? 'bg-gradient-to-br from-fuyang-gold to-amber-600' : 'bg-gray-300'} flex items-center justify-center text-white">
+                                            ${index + 1}
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 ${index !== order.statusHistory.length - 1 ? 'border-l-2 border-gray-200 pb-4 pl-6' : 'pl-6'}">
+                                        <div class="flex items-center space-x-2 mb-1">
+                                            ${getStatusBadge(history.status)}
+                                            <span class="text-xs text-gray-500">${history.time}</span>
+                                        </div>
+                                        <p class="text-sm text-gray-700">${history.note}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('orderModal').classList.add('show');
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            document.getElementById('orderModal').classList.remove('show');
+        }
+
+        // 点击弹窗外部关闭
+        document.getElementById('orderModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // 退出登录
+        function logout() {
+            if (confirm('确定要退出管理后台吗?')) {
+                localStorage.removeItem('adminLoggedIn');
+                localStorage.removeItem('adminUsername');
+                window.location.href = 'admin-login.html';
+            }
+        }
+
+        // 检查登录状态
+        if (!localStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'admin-login.html';
+        }
+
+        // 初始化渲染
+        renderOrders();
+    </script>
+</body>
+</html>

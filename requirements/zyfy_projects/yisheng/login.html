@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                        'fuyang-darkgold': '#B8941F',
+                        'tcm-green': '#2D5016',
+                        'tcm-cream': '#F5F1E8',
+                        'tcm-brown': '#5C4033',
+                    },
+                    fontFamily: {
+                        'serif-sc': ['"Noto Serif SC"', 'serif'],
+                        'calligraphy': ['"Ma Shan Zheng"', 'cursive'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        /* 中国风背景纹理 */
+        .chinese-pattern {
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 26, 26, 0.03) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(92, 64, 51, 0.02) 10px, rgba(92, 64, 51, 0.02) 20px);
+        }
+
+        /* 祥云背景 */
+        .cloud-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 50 Q 30 30, 40 50 T 60 50 Q 70 70, 80 50' stroke='rgba(212,175,55,0.1)' fill='none' stroke-width='2'/%3E%3Cpath d='M15 70 Q 25 50, 35 70 T 55 70 Q 65 90, 75 70' stroke='rgba(212,175,55,0.08)' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+        }
+
+        /* 太阳光晕动画 */
+        @keyframes sun-glow {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(212, 175, 55, 0.4),
+                            0 0 60px rgba(212, 175, 55, 0.2),
+                            0 0 90px rgba(212, 175, 55, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(212, 175, 55, 0.6),
+                            0 0 80px rgba(212, 175, 55, 0.3),
+                            0 0 120px rgba(212, 175, 55, 0.15);
+            }
+        }
+
+        .sun-glow {
+            animation: sun-glow 3s ease-in-out infinite;
+        }
+
+        /* 太极旋转动画 */
+        @keyframes rotate-taiji {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .rotate-slow {
+            animation: rotate-taiji 30s linear infinite;
+        }
+
+        /* 输入框聚焦效果 */
+        .input-fuyang:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2),
+                        inset 0 2px 4px rgba(139, 26, 26, 0.05);
+        }
+
+        /* 卡片毛玻璃效果 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* 渐变文字 */
+        .text-gradient {
+            background: linear-gradient(135deg, #8B1A1A 0%, #D4AF37 50%, #8B1A1A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 回纹边框 */
+        .border-pattern {
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #8B1A1A, #D4AF37, #8B1A1A) 1;
+        }
+
+        /* 悬浮效果 */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 26, 26, 0.2);
+        }
+
+        /* 火焰图标动画 */
+        @keyframes flame-flicker {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.05); }
+        }
+
+        .flame-animation {
+            animation: flame-flicker 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen chinese-pattern" style="background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);">
+    <div class="min-h-screen flex flex-col lg:flex-row relative overflow-hidden">
+        <!-- 装饰性太极图 -->
+        <div class="absolute top-10 right-10 w-32 h-32 opacity-5 rotate-slow hidden lg:block">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="none" stroke="#8B1A1A" stroke-width="2"/>
+                <path d="M 50 2 A 48 48 0 0 1 50 98 A 24 24 0 0 0 50 50 A 24 24 0 0 1 50 2" fill="#8B1A1A"/>
+                <circle cx="50" cy="26" r="8" fill="#F5F1E8"/>
+                <circle cx="50" cy="74" r="8" fill="#8B1A1A"/>
+            </svg>
+        </div>
+
+        <!-- 左侧品牌展示区 -->
+        <div class="lg:w-1/2 p-12 flex flex-col justify-center relative hidden lg:flex cloud-pattern">
+            <div class="relative z-10 max-w-lg mx-auto">
+                <!-- Logo区域 -->
+                <div class="text-center mb-12">
+                    <div class="inline-flex items-center justify-center mb-6">
+                        <div class="relative">
+                            <!-- 太阳图标 -->
+                            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-fuyang-gold via-yellow-400 to-fuyang-gold flex items-center justify-center sun-glow">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-fuyang-red to-red-700 flex items-center justify-center flame-animation">
+                                    <i class="fa fa-fire text-white text-3xl"></i>
+                                </div>
+                            </div>
+                            <!-- 光芒 -->
+                            <div class="absolute inset-0 -z-10">
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-8 w-1 h-8 bg-gradient-to-t from-fuyang-gold to-transparent"></div>
+                                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-8 w-1 h-8 bg-gradient-to-b from-fuyang-gold to-transparent"></div>
+                                <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-8 w-8 h-1 bg-gradient-to-l from-fuyang-gold to-transparent"></div>
+                                <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-8 w-8 h-1 bg-gradient-to-r from-fuyang-gold to-transparent"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h1 class="text-4xl font-black text-gradient font-serif-sc mb-3 tracking-wide" style="font-family: 'Ma Shan Zheng', cursive;">
+                        中原火神诊疗工具
+                    </h1>
+                </div>
+
+                <!-- 核心理念 -->
+                <div class="bg-white/40 backdrop-blur-sm rounded-2xl p-6 mb-8 border border-fuyang-gold/30">
+                    <p class="text-center text-lg text-gray-700 leading-relaxed font-serif-sc">
+                        传承中医医学精髓<br/>
+                        以<span class="text-fuyang-gold font-bold">阳主阴从</span>为核心理念<br/>
+                        <span class="text-tcm-green font-semibold">扶阳固本 · 调和阴阳</span>
+                    </p>
+                </div>
+
+                <!-- 特色功能 -->
+                <div class="space-y-4">
+                    <div class="flex items-start glass-card rounded-xl p-4 hover-lift">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-fuyang-red to-red-700 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fa fa-video-camera text-white text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-fuyang-red mb-1 font-serif-sc">远程视频问诊</h3>
+                            <p class="text-sm text-gray-600">支持视频问诊与舌诊，跨越地域限制</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start glass-card rounded-xl p-4 hover-lift">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-fuyang-gold to-fuyang-darkgold flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fa fa-hand-paper-o text-white text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-fuyang-gold mb-1 font-serif-sc">12井穴热感诊断</h3>
+                            <p class="text-sm text-gray-600">基于阴阳数字辩证法，精准把握阴阳虚实</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start glass-card rounded-xl p-4 hover-lift">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-tcm-green to-green-700 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fa fa-folder-open text-white text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-tcm-green mb-1 font-serif-sc">患者数据智能管理</h3>
+                            <p class="text-sm text-gray-600">完整记录问诊、诊断、处方及复诊全过程</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧登录表单区 -->
+        <div class="lg:w-1/2 flex items-center justify-center p-8">
+            <div class="w-full max-w-md">
+                <!-- 移动端Logo -->
+                <div class="text-center mb-10 lg:hidden">
+                    <div class="inline-flex items-center justify-center mb-4">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-fuyang-gold via-yellow-400 to-fuyang-gold flex items-center justify-center sun-glow">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-fuyang-red to-red-700 flex items-center justify-center">
+                                <i class="fa fa-fire text-white text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <h1 class="text-3xl font-bold text-gradient font-serif-sc">中原火神诊疗工具</h1>
+                </div>
+
+                <!-- 登录卡片 -->
+                <div class="glass-card rounded-3xl shadow-2xl p-8 md:p-10 border-2">
+                    <!-- 标题 -->
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-fuyang-red mb-2 font-serif-sc">医生登录</h2>
+                        <div class="h-0.5 w-16 mx-auto bg-gradient-to-r from-transparent via-fuyang-gold to-transparent mb-4"></div>
+                        <p class="text-gray-600">请输入账号信息，进入诊疗系统</p>
+                    </div>
+
+                    <form id="loginForm" class="space-y-6">
+                        <!-- 用户名 -->
+                        <div>
+                            <label for="username" class="block text-gray-700 font-semibold mb-3 flex items-center font-serif-sc">
+                                <i class="fa fa-user-md text-fuyang-red mr-2"></i>
+                                用户名
+                            </label>
+                            <div class="relative">
+                                <input
+                                    type="text"
+                                    id="username"
+                                    class="input-fuyang w-full px-4 py-4 border-2 border-gray-200 rounded-xl outline-none transition-all bg-white/80"
+                                    placeholder="请输入用户名"
+                                >
+                                <div class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">
+                                    <i class="fa fa-user-circle text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 密码 -->
+                        <div>
+                            <label for="password" class="block text-gray-700 font-semibold mb-3 flex items-center font-serif-sc">
+                                <i class="fa fa-lock text-fuyang-gold mr-2"></i>
+                                密码
+                            </label>
+                            <div class="relative">
+                                <input
+                                    type="password"
+                                    id="password"
+                                    class="input-fuyang w-full px-4 py-4 border-2 border-gray-200 rounded-xl outline-none transition-all bg-white/80"
+                                    placeholder="请输入密码"
+                                >
+                                <div class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">
+                                    <i class="fa fa-key text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 记住密码 -->
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" id="remember" class="w-4 h-4 text-fuyang-red border-gray-300 rounded">
+                                <span class="ml-2 text-gray-700">记住我</span>
+                            </label>
+                            <a href="#" class="text-fuyang-gold hover:text-fuyang-darkgold text-sm font-semibold transition-colors">忘记密码?</a>
+                        </div>
+
+                        <!-- 登录按钮 -->
+                        <button
+                            type="submit"
+                            class="w-full bg-gradient-to-r from-fuyang-red via-red-700 to-fuyang-red hover:from-red-800 hover:via-fuyang-red hover:to-red-800 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 font-serif-sc text-lg"
+                            style="box-shadow: 0 10px 30px rgba(139, 26, 26, 0.3);"
+                        >
+                            <i class="fa fa-sign-in mr-2"></i> 登录系统
+                        </button>
+
+                        <!-- 注册提示 -->
+                        <div class="text-center pt-4 border-t border-gray-200">
+                            <span class="text-gray-600">还没有账号? </span>
+                            <a href="#" class="text-fuyang-red font-semibold hover:text-red-800 transition-colors">联系管理员注册</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 版权信息 -->
+                <div class="text-center mt-8">
+                    <p class="text-gray-500 text-sm flex items-center justify-center">
+                        <i class="fa fa-copyright text-fuyang-gold mr-2"></i>
+                        <span>2025 中原火神诊疗工具 · 版权所有</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 获取输入的账号密码（允许为空）
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            // 直接允许登录，不验证账号密码
+            // 添加加载动画
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> 登录中...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                window.location.href = './mode-select.html';
+            }, 800);
+        });
+
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const card = document.querySelector('.glass-card');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+
+            setTimeout(() => {
+                card.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

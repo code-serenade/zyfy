@@ -1,0 +1,1147 @@
+use sea_orm_migration::prelude::*;
+
+#[derive(DeriveMigrationName)]
+pub struct Migration;
+
+#[async_trait::async_trait]
+impl MigrationTrait for Migration {
+    async fn up(&self, manager: &SchemaManager) -> Result<(), DbErr> {
+        manager
+            .create_table(
+                Table::create()
+                    .table(Clinics::Table)
+                    .if_not_exists()
+                    .col(ColumnDef::new(Clinics::Id).uuid().not_null().primary_key())
+                    .col(ColumnDef::new(Clinics::Name).string_len(128).not_null())
+                    .col(ColumnDef::new(Clinics::ContactPhone).string_len(32).null())
+                    .col(ColumnDef::new(Clinics::Address).text().null())
+                    .col(
+                        ColumnDef::new(Clinics::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("active"),
+                    )
+                    .col(
+                        ColumnDef::new(Clinics::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(Clinics::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(DoctorSubscriptions::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(DoctorSubscriptions::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorSubscriptions::DoctorId)
+                            .uuid()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorSubscriptions::PlanName)
+                            .string_len(64)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorSubscriptions::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("active"),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorSubscriptions::StartDate)
+                            .date()
+                            .not_null(),
+                    )
+                    .col(ColumnDef::new(DoctorSubscriptions::EndDate).date().null())
+                    .col(
+                        ColumnDef::new(DoctorSubscriptions::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorSubscriptions::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_doctor_subscriptions_doctor_id")
+                            .from(DoctorSubscriptions::Table, DoctorSubscriptions::DoctorId)
+                            .to(DoctorProfiles::Table, DoctorProfiles::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_index(
+                Index::create()
+                    .name("idx_doctor_subscriptions_doctor")
+                    .table(DoctorSubscriptions::Table)
+                    .col(DoctorSubscriptions::DoctorId)
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(ImportJobs::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(ImportJobs::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(ImportJobs::CreatedByUserId)
+                            .uuid()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(ImportJobs::JobType)
+                            .string_len(32)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(ImportJobs::FileName)
+                            .string_len(255)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(ImportJobs::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("pending"),
+                    )
+                    .col(
+                        ColumnDef::new(ImportJobs::TotalCount)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(ImportJobs::SuccessCount)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(ImportJobs::FailedCount)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(ColumnDef::new(ImportJobs::ErrorMessage).text().null())
+                    .col(
+                        ColumnDef::new(ImportJobs::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(ImportJobs::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_import_jobs_created_by_user_id")
+                            .from(ImportJobs::Table, ImportJobs::CreatedByUserId)
+                            .to(Users::Table, Users::Id)
+                            .on_delete(ForeignKeyAction::Restrict),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(LearningCourses::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(LearningCourses::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(LearningCourses::Title)
+                            .string_len(255)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(LearningCourses::CourseType)
+                            .string_len(32)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(LearningCourses::CategoryId)
+                            .string_len(64)
+                            .null(),
+                    )
+                    .col(ColumnDef::new(LearningCourses::CoverUrl).text().null())
+                    .col(ColumnDef::new(LearningCourses::Summary).text().null())
+                    .col(
+                        ColumnDef::new(LearningCourses::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("published"),
+                    )
+                    .col(
+                        ColumnDef::new(LearningCourses::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(LearningCourses::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(LessonProgress::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(LessonProgress::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(LessonProgress::UserId).uuid().not_null())
+                    .col(ColumnDef::new(LessonProgress::CourseId).uuid().not_null())
+                    .col(
+                        ColumnDef::new(LessonProgress::ProgressPercent)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(LessonProgress::LastPositionSec)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(LessonProgress::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_lesson_progress_user_id")
+                            .from(LessonProgress::Table, LessonProgress::UserId)
+                            .to(Users::Table, Users::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_lesson_progress_course_id")
+                            .from(LessonProgress::Table, LessonProgress::CourseId)
+                            .to(LearningCourses::Table, LearningCourses::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .index(
+                        Index::create()
+                            .name("uk_lesson_progress_user_course")
+                            .col(LessonProgress::UserId)
+                            .col(LessonProgress::CourseId)
+                            .unique(),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(Activities::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(Activities::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(Activities::Title).string_len(255).not_null())
+                    .col(ColumnDef::new(Activities::Category).string_len(64).null())
+                    .col(
+                        ColumnDef::new(Activities::StartAt)
+                            .timestamp_with_time_zone()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(Activities::EndAt)
+                            .timestamp_with_time_zone()
+                            .null(),
+                    )
+                    .col(ColumnDef::new(Activities::Location).string_len(255).null())
+                    .col(ColumnDef::new(Activities::Capacity).integer().null())
+                    .col(
+                        ColumnDef::new(Activities::RegisteredCount)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(Activities::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("published"),
+                    )
+                    .col(
+                        ColumnDef::new(Activities::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(Activities::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(ActivityRegistrations::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(ActivityRegistrations::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(ActivityRegistrations::ActivityId)
+                            .uuid()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(ActivityRegistrations::UserId)
+                            .uuid()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(ActivityRegistrations::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("registered"),
+                    )
+                    .col(
+                        ColumnDef::new(ActivityRegistrations::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_activity_registrations_activity_id")
+                            .from(
+                                ActivityRegistrations::Table,
+                                ActivityRegistrations::ActivityId,
+                            )
+                            .to(Activities::Table, Activities::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_activity_registrations_user_id")
+                            .from(ActivityRegistrations::Table, ActivityRegistrations::UserId)
+                            .to(Users::Table, Users::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .index(
+                        Index::create()
+                            .name("uk_activity_registration_user")
+                            .col(ActivityRegistrations::ActivityId)
+                            .col(ActivityRegistrations::UserId)
+                            .unique(),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(Favorites::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(Favorites::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(Favorites::UserId).uuid().not_null())
+                    .col(
+                        ColumnDef::new(Favorites::ResourceType)
+                            .string_len(32)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(Favorites::ResourceId)
+                            .string_len(64)
+                            .not_null(),
+                    )
+                    .col(ColumnDef::new(Favorites::Title).string_len(255).null())
+                    .col(
+                        ColumnDef::new(Favorites::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_favorites_user_id")
+                            .from(Favorites::Table, Favorites::UserId)
+                            .to(Users::Table, Users::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .index(
+                        Index::create()
+                            .name("uk_favorites_user_resource")
+                            .col(Favorites::UserId)
+                            .col(Favorites::ResourceType)
+                            .col(Favorites::ResourceId)
+                            .unique(),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(PointAccounts::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(PointAccounts::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(PointAccounts::UserId)
+                            .uuid()
+                            .not_null()
+                            .unique_key(),
+                    )
+                    .col(
+                        ColumnDef::new(PointAccounts::Balance)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(PointAccounts::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_point_accounts_user_id")
+                            .from(PointAccounts::Table, PointAccounts::UserId)
+                            .to(Users::Table, Users::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(PointLedger::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(PointLedger::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(PointLedger::AccountId).uuid().not_null())
+                    .col(
+                        ColumnDef::new(PointLedger::ChangeAmount)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(PointLedger::BizType)
+                            .string_len(32)
+                            .not_null(),
+                    )
+                    .col(ColumnDef::new(PointLedger::BizId).string_len(64).null())
+                    .col(ColumnDef::new(PointLedger::Remark).text().null())
+                    .col(
+                        ColumnDef::new(PointLedger::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_point_ledger_account_id")
+                            .from(PointLedger::Table, PointLedger::AccountId)
+                            .to(PointAccounts::Table, PointAccounts::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_index(
+                Index::create()
+                    .name("idx_point_ledger_account_created")
+                    .table(PointLedger::Table)
+                    .col(PointLedger::AccountId)
+                    .col(PointLedger::CreatedAt)
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(MallProducts::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(MallProducts::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(MallProducts::Name)
+                            .string_len(255)
+                            .not_null(),
+                    )
+                    .col(ColumnDef::new(MallProducts::Category).string_len(64).null())
+                    .col(
+                        ColumnDef::new(MallProducts::PointsCost)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(MallProducts::Stock)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .col(
+                        ColumnDef::new(MallProducts::IsVirtual)
+                            .boolean()
+                            .not_null()
+                            .default(false),
+                    )
+                    .col(
+                        ColumnDef::new(MallProducts::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("active"),
+                    )
+                    .col(ColumnDef::new(MallProducts::CoverUrl).text().null())
+                    .col(ColumnDef::new(MallProducts::Description).text().null())
+                    .col(
+                        ColumnDef::new(MallProducts::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(MallProducts::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(MallOrders::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(MallOrders::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(MallOrders::OrderNo)
+                            .string_len(64)
+                            .not_null()
+                            .unique_key(),
+                    )
+                    .col(ColumnDef::new(MallOrders::UserId).uuid().not_null())
+                    .col(
+                        ColumnDef::new(MallOrders::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("pending"),
+                    )
+                    .col(ColumnDef::new(MallOrders::TotalPoints).integer().not_null())
+                    .col(ColumnDef::new(MallOrders::ShippingAddress).text().null())
+                    .col(
+                        ColumnDef::new(MallOrders::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(MallOrders::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_mall_orders_user_id")
+                            .from(MallOrders::Table, MallOrders::UserId)
+                            .to(Users::Table, Users::Id)
+                            .on_delete(ForeignKeyAction::Restrict),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(MallOrderItems::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(MallOrderItems::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(MallOrderItems::OrderId).uuid().not_null())
+                    .col(ColumnDef::new(MallOrderItems::ProductId).uuid().not_null())
+                    .col(
+                        ColumnDef::new(MallOrderItems::ProductName)
+                            .string_len(255)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(MallOrderItems::PointsCost)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(MallOrderItems::Quantity)
+                            .integer()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(MallOrderItems::SubtotalPoints)
+                            .integer()
+                            .not_null(),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_mall_order_items_order_id")
+                            .from(MallOrderItems::Table, MallOrderItems::OrderId)
+                            .to(MallOrders::Table, MallOrders::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_mall_order_items_product_id")
+                            .from(MallOrderItems::Table, MallOrderItems::ProductId)
+                            .to(MallProducts::Table, MallProducts::Id)
+                            .on_delete(ForeignKeyAction::Restrict),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(UserMessages::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(UserMessages::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(UserMessages::UserId).uuid().not_null())
+                    .col(
+                        ColumnDef::new(UserMessages::Title)
+                            .string_len(255)
+                            .not_null(),
+                    )
+                    .col(ColumnDef::new(UserMessages::Content).text().not_null())
+                    .col(
+                        ColumnDef::new(UserMessages::MessageType)
+                            .string_len(32)
+                            .not_null()
+                            .default("system"),
+                    )
+                    .col(
+                        ColumnDef::new(UserMessages::IsRead)
+                            .boolean()
+                            .not_null()
+                            .default(false),
+                    )
+                    .col(
+                        ColumnDef::new(UserMessages::ReadAt)
+                            .timestamp_with_time_zone()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(UserMessages::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_user_messages_user_id")
+                            .from(UserMessages::Table, UserMessages::UserId)
+                            .to(Users::Table, Users::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_index(
+                Index::create()
+                    .name("idx_user_messages_user_created")
+                    .table(UserMessages::Table)
+                    .col(UserMessages::UserId)
+                    .col(UserMessages::CreatedAt)
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(Feedbacks::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(Feedbacks::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(Feedbacks::UserId).uuid().not_null())
+                    .col(
+                        ColumnDef::new(Feedbacks::SourceModule)
+                            .string_len(64)
+                            .not_null(),
+                    )
+                    .col(ColumnDef::new(Feedbacks::Content).text().not_null())
+                    .col(ColumnDef::new(Feedbacks::Contact).string_len(128).null())
+                    .col(
+                        ColumnDef::new(Feedbacks::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("new"),
+                    )
+                    .col(
+                        ColumnDef::new(Feedbacks::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_feedbacks_user_id")
+                            .from(Feedbacks::Table, Feedbacks::UserId)
+                            .to(Users::Table, Users::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        Ok(())
+    }
+
+    async fn down(&self, manager: &SchemaManager) -> Result<(), DbErr> {
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(Feedbacks::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(UserMessages::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(MallOrderItems::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(MallOrders::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(MallProducts::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(PointLedger::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(PointAccounts::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(Favorites::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(ActivityRegistrations::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(Activities::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(LessonProgress::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(LearningCourses::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(ImportJobs::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(DoctorSubscriptions::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(Clinics::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+
+        Ok(())
+    }
+}
+
+#[derive(DeriveIden)]
+enum Users {
+    Table,
+    Id,
+}
+
+#[derive(DeriveIden)]
+enum DoctorProfiles {
+    Table,
+    Id,
+}
+
+#[derive(DeriveIden)]
+enum Clinics {
+    Table,
+    Id,
+    Name,
+    ContactPhone,
+    Address,
+    Status,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum DoctorSubscriptions {
+    Table,
+    Id,
+    DoctorId,
+    PlanName,
+    Status,
+    StartDate,
+    EndDate,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum ImportJobs {
+    Table,
+    Id,
+    CreatedByUserId,
+    JobType,
+    FileName,
+    Status,
+    TotalCount,
+    SuccessCount,
+    FailedCount,
+    ErrorMessage,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum LearningCourses {
+    Table,
+    Id,
+    Title,
+    CourseType,
+    CategoryId,
+    CoverUrl,
+    Summary,
+    Status,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum LessonProgress {
+    Table,
+    Id,
+    UserId,
+    CourseId,
+    ProgressPercent,
+    LastPositionSec,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum Activities {
+    Table,
+    Id,
+    Title,
+    Category,
+    StartAt,
+    EndAt,
+    Location,
+    Capacity,
+    RegisteredCount,
+    Status,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum ActivityRegistrations {
+    Table,
+    Id,
+    ActivityId,
+    UserId,
+    Status,
+    CreatedAt,
+}
+
+#[derive(DeriveIden)]
+enum Favorites {
+    Table,
+    Id,
+    UserId,
+    ResourceType,
+    ResourceId,
+    Title,
+    CreatedAt,
+}
+
+#[derive(DeriveIden)]
+enum PointAccounts {
+    Table,
+    Id,
+    UserId,
+    Balance,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum PointLedger {
+    Table,
+    Id,
+    AccountId,
+    ChangeAmount,
+    BizType,
+    BizId,
+    Remark,
+    CreatedAt,
+}
+
+#[derive(DeriveIden)]
+enum MallProducts {
+    Table,
+    Id,
+    Name,
+    Category,
+    PointsCost,
+    Stock,
+    IsVirtual,
+    Status,
+    CoverUrl,
+    Description,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum MallOrders {
+    Table,
+    Id,
+    OrderNo,
+    UserId,
+    Status,
+    TotalPoints,
+    ShippingAddress,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum MallOrderItems {
+    Table,
+    Id,
+    OrderId,
+    ProductId,
+    ProductName,
+    PointsCost,
+    Quantity,
+    SubtotalPoints,
+}
+
+#[derive(DeriveIden)]
+enum UserMessages {
+    Table,
+    Id,
+    UserId,
+    Title,
+    Content,
+    MessageType,
+    IsRead,
+    ReadAt,
+    CreatedAt,
+}
+
+#[derive(DeriveIden)]
+enum Feedbacks {
+    Table,
+    Id,
+    UserId,
+    SourceModule,
+    Content,
+    Contact,
+    Status,
+    CreatedAt,
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阳主阴从论 - 课程详情 | 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .btn-lg { padding: 14px 48px; font-size: 16px; border-radius: 4px; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .breadcrumb { padding: 16px 0; font-size: 14px; color: #999; }
+        .breadcrumb a { color: #666; }
+        .breadcrumb a:hover { color: #FF6633; }
+        .breadcrumb span { margin: 0 8px; }
+        .course-header { display: flex; gap: 30px; margin-bottom: 30px; }
+        .course-cover { width: 420px; height: 280px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+        .course-cover img { width: 100%; height: 100%; object-fit: cover; }
+        .course-info { flex: 1; }
+        .course-title-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+        .course-title { font-size: 26px; font-weight: bold; color: #333; }
+        .course-actions { display: flex; align-items: center; gap: 20px; color: #999; font-size: 14px; }
+        .course-actions span { cursor: pointer; }
+        .course-actions span:hover { color: #FF6633; }
+        .course-meta { display: flex; gap: 24px; color: #666; font-size: 14px; margin-bottom: 24px; }
+        .course-price { font-size: 24px; color: #FF6633; font-weight: 500; margin-bottom: 30px; }
+        .course-detail { display: flex; gap: 30px; }
+        .course-main { flex: 1; background: #fff; border-radius: 8px; overflow: hidden; }
+        .course-sidebar { width: 300px; flex-shrink: 0; }
+        .tabs { display: flex; border-bottom: 1px solid #eee; background: #fff; }
+        .tab { padding: 16px 24px; font-size: 15px; color: #666; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+        .tab:hover { color: #FF6633; }
+        .tab.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .tab-content { padding: 24px; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+        .sidebar-card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .sidebar-title { font-size: 16px; font-weight: 500; color: #333; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .sidebar-title::before { content: ''; width: 3px; height: 16px; background: #FF6633; border-radius: 2px; }
+        .teacher-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f5f5f5; }
+        .teacher-item:last-child { border-bottom: none; }
+        .teacher-avatar { width: 48px; height: 48px; border-radius: 50%; background: #e0f0ff; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .teacher-info h4 { font-size: 14px; color: #333; margin-bottom: 4px; }
+        .teacher-info p { font-size: 12px; color: #999; }
+        .related-course { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f5f5f5; cursor: pointer; }
+        .related-course:last-child { border-bottom: none; }
+        .related-course:hover .related-title { color: #FF6633; }
+        .related-cover { width: 80px; height: 50px; border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+        .related-cover img { width: 100%; height: 100%; object-fit: cover; }
+        .related-info { flex: 1; }
+        .related-title { font-size: 13px; color: #333; margin-bottom: 8px; line-height: 1.4; }
+        .related-students { font-size: 12px; color: #999; }
+        .ai-float { position: fixed; right: 20px; bottom: 100px; z-index: 100; }
+        .ai-float-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 28px; }
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; }
+        .footer-links { display: flex; gap: 60px; }
+        .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+        .footer-col a { display: block; color: #999; font-size: 13px; margin-bottom: 10px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+        .chapter-item { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; justify-content: space-between; }
+        .chapter-item:hover { background: #fafafa; }
+        .knowledge-point { background: #fff8f5; padding: 16px; margin: 16px 0; border-radius: 8px; border-left: 3px solid #FF6633; }
+        .knowledge-point h4 { color: #333; margin-bottom: 8px; font-size: 15px; }
+        .knowledge-point p { color: #666; font-size: 14px; line-height: 1.8; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="premium.html" class="active">理论课程</a>
+                <a href="resource.html">资源库</a>
+                <a href="mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <nav class="breadcrumb">
+            <a href="../../index.html">首页</a>
+            <span>></span>
+            <a href="premium.html">理论课程</a>
+            <span>></span>
+            <span style="color:#333;">阳主阴从论</span>
+        </nav>
+
+        <div class="course-header">
+            <div class="course-cover">
+                <img src="../../images/course-yangzhu.jpg" alt="阳主阴从论" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22280%22%3E%3Crect fill=%22%234CAF50%22 width=%22420%22 height=%22280%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2228%22 fill=%22%23FFF%22%3E阳主阴从论%3C/text%3E%3C/svg%3E'">
+            </div>
+            <div class="course-info">
+                <div class="course-title-row">
+                    <h1 class="course-title">阳主阴从论</h1>
+                    <div class="course-actions">
+                        <span>☆ 收藏</span>
+                        <span>分享到: 💬 👤 🔄</span>
+                    </div>
+                </div>
+                <div class="course-meta">
+                    <span>共12节</span>
+                    <span>·</span>
+                    <span>学习人数：956</span>
+                    <span>·</span>
+                    <span>综合评分：4.95</span>
+                </div>
+                <div class="course-price">免费</div>
+                <a href="video-study.html" class="btn btn-primary btn-lg">📹 开始学习</a>
+            </div>
+        </div>
+
+        <div class="course-detail">
+            <div class="course-main">
+                <div class="tabs">
+                    <div class="tab active" data-tab="intro">课程介绍</div>
+                    <div class="tab" data-tab="outline">学习大纲</div>
+                    <div class="tab" data-tab="review">课程评价</div>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="intro">
+                        <h3 style="font-size:16px;margin-bottom:16px;color:#333;">课程简介</h3>
+                        <p style="color:#666;line-height:1.8;font-size:14px;margin-bottom:20px;">
+                            阳主阴从论是中原火神扶阳传承的核心理论。在《医理真传》中指出："阴阳化生五行，其中消长盈虚，发为疾病"。本课程深入讲解阳气在人体生命中的主导地位，以及阴阳辨证的临床应用方法。
+                        </p>
+
+                        <div class="knowledge-point">
+                            <h4>核心观点一：阳为主，阴为从</h4>
+                            <p>中原火神扶阳传承认为，人体以阳气为本，阴液为末。阳气充足则脏腑功能正常，阴液得以化生；阳气不足则百病丛生。正如所言："人身立命在于以火立极"。</p>
+                        </div>
+
+                        <div class="knowledge-point">
+                            <h4>核心观点二：坎离水火</h4>
+                            <p>坎中真阳，肇自乾元；离中真阴，肇自坤元。坎离互济，水火交融，是人体生命活动的根本。中原火神扶阳传承强调补坎填离，使后天返回先天状态。</p>
+                        </div>
+
+                        <div class="knowledge-point">
+                            <h4>核心观点三：在中宫上用力</h4>
+                            <p>指出"务必要在中宫上用力"，因为脾胃为后天之本，气血生化之源。中原火神扶阳传承重视水火土三者的关系，通过温阳健脾达到阴阳平衡。</p>
+                        </div>
+
+                        <h3 style="font-size:16px;margin:24px 0 16px;color:#333;">适合人群</h3>
+                        <ul style="color:#666;line-height:2;font-size:14px;padding-left:20px;">
+                            <li>中医药专业学生</li>
+                            <li>临床中医师</li>
+                            <li>中医爱好者</li>
+                            <li>希望系统学习中原火神扶阳理论的从业者</li>
+                        </ul>
+                    </div>
+                    <div class="tab-pane" id="outline">
+                        <div style="padding:20px 0;">
+                            <div style="margin-bottom:24px;">
+                                <h3 style="font-size:16px;font-weight:bold;color:#333;margin-bottom:8px;">第1章 阳主阴从的哲学基础</h3>
+                                <p style="font-size:13px;color:#999;margin-bottom:16px;">从中华传统文化角度理解阳主阴从的哲学渊源</p>
+                                <div style="padding-left:16px;">
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">1-1 刘沅槐轩学说与中原火神扶阳理念</span>
+                                        <span style="color:#999;font-size:12px;">25:30</span>
+                                    </div>
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">1-2 太极、阴阳与人体生命</span>
+                                        <span style="color:#999;font-size:12px;">32:15</span>
+                                    </div>
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">1-3 乾元一气与真元阳气</span>
+                                        <span style="color:#999;font-size:12px;">28:40</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:24px;">
+                                <h3 style="font-size:16px;font-weight:bold;color:#333;margin-bottom:8px;">第2章 坎离水火理论</h3>
+                                <p style="font-size:13px;color:#999;margin-bottom:16px;">深入理解坎离互济、水火既济的医学原理</p>
+                                <div style="padding-left:16px;">
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">2-1 先天乾坤与后天坎离</span>
+                                        <span style="color:#999;font-size:12px;">35:20</span>
+                                    </div>
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">2-2 坎中一阳的临床意义</span>
+                                        <span style="color:#999;font-size:12px;">30:45</span>
+                                    </div>
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">2-3 补坎填离的治疗思路</span>
+                                        <span style="color:#999;font-size:12px;">28:10</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:24px;">
+                                <h3 style="font-size:16px;font-weight:bold;color:#333;margin-bottom:8px;">第3章 阴阳辨证法门</h3>
+                                <p style="font-size:13px;color:#999;margin-bottom:16px;">掌握创立的阴阳辨识法门</p>
+                                <div style="padding-left:16px;">
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">3-1 阳虚证的辨识要点</span>
+                                        <span style="color:#999;font-size:12px;">40:25</span>
+                                    </div>
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">3-2 阴虚证的辨识要点</span>
+                                        <span style="color:#999;font-size:12px;">35:50</span>
+                                    </div>
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">3-3 临床阴阳辨证案例分析</span>
+                                        <span style="color:#999;font-size:12px;">45:30</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:24px;">
+                                <h3 style="font-size:16px;font-weight:bold;color:#333;margin-bottom:8px;">第4章 临床应用</h3>
+                                <p style="font-size:13px;color:#999;margin-bottom:16px;">阳主阴从论在临床实践中的具体应用</p>
+                                <div style="padding-left:16px;">
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">4-1 中原火神扶阳法的临床运用原则</span>
+                                        <span style="color:#999;font-size:12px;">38:15</span>
+                                    </div>
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">4-2 姜桂附的配伍规律</span>
+                                        <span style="color:#999;font-size:12px;">42:30</span>
+                                    </div>
+                                    <div class="chapter-item">
+                                        <span style="font-size:14px;color:#333;">4-3 医案赏析与临床体会</span>
+                                        <span style="color:#999;font-size:12px;">50:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="review">
+                        <div style="padding:20px 0;">
+                            <div style="display:flex;gap:16px;padding:16px;border-bottom:1px solid #f0f0f0;">
+                                <div style="width:40px;height:40px;border-radius:50%;background:#e3f2fd;display:flex;align-items:center;justify-content:center;">李</div>
+                                <div style="flex:1;">
+                                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                                        <span style="font-size:14px;color:#333;">李医师</span>
+                                        <span style="color:#FF6633;">★★★★★</span>
+                                    </div>
+                                    <p style="color:#666;font-size:13px;line-height:1.6;">课程内容深入浅出，对阳主阴从的理论讲解透彻。特别是坎离水火部分，让我对中原火神扶阳传承有了更深的理解。</p>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:16px;padding:16px;border-bottom:1px solid #f0f0f0;">
+                                <div style="width:40px;height:40px;border-radius:50%;background:#fce4ec;display:flex;align-items:center;justify-content:center;">王</div>
+                                <div style="flex:1;">
+                                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                                        <span style="font-size:14px;color:#333;">王学员</span>
+                                        <span style="color:#FF6633;">★★★★★</span>
+                                    </div>
+                                    <p style="color:#666;font-size:13px;line-height:1.6;">作为中医爱好者，这门课程让我系统地了解了中原火神扶阳派的核心理论，非常受益！</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="course-sidebar">
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">传承师资</h3>
+                    <div class="teacher-item">
+                        <div class="teacher-avatar" style="background:#fff3e0;">🔥</div>
+                        <div class="teacher-info">
+                            <h4></h4>
+                            <p>中原火神扶阳派创始人 | 著《医理真传》</p>
+                        </div>
+                    </div>
+                    <div class="teacher-item">
+                        <div class="teacher-avatar" style="background:#e0f7fa;">🏔</div>
+                        <div class="teacher-info">
+                            <h4></h4>
+                            <p>中原火神扶阳派传承人 | 金寿老人</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">相关课程</h3>
+                    <a href="detail-shezhen.html" class="related-course">
+                        <div class="related-cover">
+                            <img src="../../images/related1.jpg" alt="中原火神扶阳全息舌诊" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2250%22%3E%3Crect fill=%22%23E91E63%22 width=%2280%22 height=%2250%22/%3E%3C/svg%3E'">
+                        </div>
+                        <div class="related-info">
+                            <div class="related-title">中原火神扶阳全息舌诊</div>
+                            <div class="related-students">👥 823人学习</div>
+                        </div>
+                    </a>
+                    <a href="detail-guizhi.html" class="related-course">
+                        <div class="related-cover">
+                            <img src="../../images/related2.jpg" alt="桂枝法与附子法" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2250%22%3E%3Crect fill=%22%239B59B6%22 width=%2280%22 height=%2250%22/%3E%3C/svg%3E'">
+                        </div>
+                        <div class="related-info">
+                            <div class="related-title">桂枝法与附子法</div>
+                            <div class="related-students">👥 1567人学习</div>
+                        </div>
+                    </a>
+                    <a href="detail-shezhen.html" class="related-course">
+                        <div class="related-cover">
+                            <img src="../../images/related3.jpg" alt="中原火神扶阳全息舌诊" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2250%22%3E%3Crect fill=%22%23E91E63%22 width=%2280%22 height=%2250%22/%3E%3C/svg%3E'">
+                        </div>
+                        <div class="related-info">
+                            <div class="related-title">中原火神扶阳全息舌诊</div>
+                            <div class="related-students">👥 823人学习</div>
+                        </div>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a></div>
+                <div class="footer-col"><h4>传承</h4><a href="#"></a><a href="#"></a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

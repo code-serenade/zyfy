@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技能认证 - 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+
+        /* 顶部导航 */
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid #ddd; color: #666; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+
+        /* 主内容 */
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+
+        /* 页面标题 */
+        .page-title { font-size: 20px; color: #333; margin-bottom: 8px; }
+        .page-title-underline { width: 30px; height: 3px; background: #333; margin-bottom: 30px; }
+
+        /* 竞技卡片网格 */
+        .competition-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+        /* 竞技卡片 */
+        .competition-card { display: block; background: #fff; border-radius: 12px; overflow: hidden; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .competition-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+        .competition-banner { width: 100%; height: 200px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; overflow: hidden; }
+
+        /* 圣诞主题 */
+        .competition-banner.xmas { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); }
+        .competition-banner.xmas::before { content: 'MERRY XMAS'; position: absolute; top: 15px; left: 20px; font-size: 14px; font-weight: bold; letter-spacing: 2px; }
+        .competition-banner.xmas .banner-title { font-size: 28px; font-weight: bold; }
+        .competition-banner.xmas .banner-subtitle { font-size: 32px; font-weight: bold; margin-top: 8px; }
+        .competition-banner.xmas .banner-tag { background: #f39c12; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-top: 10px; }
+        .competition-banner.xmas .banner-date { position: absolute; bottom: 20px; left: 20px; font-size: 24px; font-weight: bold; }
+
+        /* 客服之星主题 */
+        .competition-banner.service { background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 50%, #3498db 100%); }
+        .competition-banner.service .banner-edition { font-size: 14px; margin-bottom: 10px; }
+        .competition-banner.service .banner-title { font-size: 36px; font-weight: bold; }
+        .competition-banner.service .banner-subtitle { font-size: 18px; margin-top: 10px; }
+        .competition-banner.service .banner-date-box { background: rgba(255,255,255,0.9); color: #333; padding: 8px 16px; border-radius: 4px; margin-top: 15px; font-size: 14px; }
+
+        /* 新媒体运营主题 */
+        .competition-banner.media { background: linear-gradient(135deg, #e91e63 0%, #f06292 100%); }
+        .competition-banner.media .banner-edition { background: rgba(255,255,255,0.3); padding: 4px 12px; border-radius: 12px; font-size: 12px; margin-bottom: 10px; }
+        .competition-banner.media .banner-title { font-size: 36px; font-weight: bold; }
+        .competition-banner.media .banner-subtitle { font-size: 16px; margin-top: 15px; }
+
+        /* 数据分析主题 */
+        .competition-banner.data { background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); }
+        .competition-banner.data .banner-edition { background: rgba(255,255,255,0.3); padding: 4px 12px; border-radius: 12px; font-size: 12px; margin-bottom: 10px; }
+        .competition-banner.data .banner-title { font-size: 36px; font-weight: bold; }
+        .competition-banner.data .banner-subtitle { font-size: 14px; margin-top: 15px; display: flex; align-items: center; gap: 8px; }
+        .competition-banner.data .banner-date-info { position: absolute; bottom: 15px; left: 20px; font-size: 12px; opacity: 0.9; }
+
+        /* 卡片底部信息 */
+        .competition-info { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .competition-title { font-size: 16px; color: #333; font-weight: 500; }
+        .competition-meta { display: flex; align-items: center; gap: 20px; }
+        .competition-date { font-size: 13px; color: #999; }
+        .competition-status { padding: 4px 16px; background: #f5f5f5; color: #999; font-size: 13px; border-radius: 4px; }
+        .competition-participants { font-size: 13px; color: #999; }
+
+        /* 页脚 */
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; }
+        .footer-links { display: flex; gap: 60px; }
+        .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+        .footer-col a { display: block; color: #999; font-size: 13px; margin-bottom: 10px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+
+        /* AI助手浮窗 */
+        .ai-float { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 100; display: flex; flex-direction: column; gap: 12px; }
+        .ai-float-btn { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 20px; }
+        .help-btn { width: 48px; height: 48px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); font-size: 12px; color: #666; }
+        .help-btn span:first-child { font-size: 18px; }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="skills.html" class="active">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 页面标题 -->
+        <h1 class="page-title">中原火神扶阳技能认证</h1>
+        <div class="page-title-underline"></div>
+
+        <!-- 认证卡片网格 -->
+        <div class="competition-grid">
+            <!-- 脉诊技能认证 -->
+            <a href="skill-maizhen.html" class="competition-card">
+                <div class="competition-banner xmas" style="background: linear-gradient(135deg, #FF8C00 0%, #FF6633 100%);">
+                    <div class="banner-title">脉诊技能</div>
+                    <div class="banner-subtitle">认证考核</div>
+                    <div class="banner-tag">中原火神扶阳传承</div>
+                    <div class="banner-date">常年开放</div>
+                </div>
+                <div class="competition-info">
+                    <div>
+                        <div class="competition-title">脉诊技能认证考核</div>
+                        <div class="competition-date">浮沉迟数·辨证施治</div>
+                    </div>
+                    <div class="competition-meta">
+                        <span class="competition-status" style="background:#e8f5e9;color:#4CAF50;">报名中</span>
+                        <span class="competition-participants">已认证：267人</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 方剂学认证 -->
+            <a href="skill-fangji.html" class="competition-card">
+                <div class="competition-banner service" style="background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);">
+                    <div class="banner-edition">·初/中/高级·</div>
+                    <div class="banner-title">方剂学认证</div>
+                    <div class="banner-subtitle">君臣佐使·配伍精要</div>
+                    <div class="banner-date-box">认证时间：全年开放</div>
+                </div>
+                <div class="competition-info">
+                    <div>
+                        <div class="competition-title">方剂学技能认证</div>
+                        <div class="competition-date">桂枝法·附子法</div>
+                    </div>
+                    <div class="competition-meta">
+                        <span class="competition-status" style="background:#e8f5e9;color:#4CAF50;">报名中</span>
+                        <span class="competition-participants">已认证：593人</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 经络腧穴认证 -->
+            <a href="skill-jingluo.html" class="competition-card">
+                <div class="competition-banner media" style="background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);">
+                    <div class="banner-edition">·初/中/高级·</div>
+                    <div class="banner-title">经络腧穴认证</div>
+                    <div class="banner-subtitle">十二正经·奇经八脉</div>
+                </div>
+                <div class="competition-info">
+                    <div>
+                        <div class="competition-title">经络腧穴技能认证</div>
+                        <div class="competition-date">针灸·推拿·艾灸</div>
+                    </div>
+                    <div class="competition-meta">
+                        <span class="competition-status" style="background:#e8f5e9;color:#4CAF50;">报名中</span>
+                        <span class="competition-participants">已认证：856人</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 中原火神扶阳理论认证 -->
+            <a href="skill-fuyang.html" class="competition-card">
+                <div class="competition-banner data" style="background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);">
+                    <div class="banner-edition">高级认证</div>
+                    <div class="banner-title">中原火神扶阳理论认证</div>
+                    <div class="banner-subtitle">>>> 阳主阴从·脉法药三位一体</div>
+                    <div class="banner-date-info">◎·学派传承</div>
+                </div>
+                <div class="competition-info">
+                    <div>
+                        <div class="competition-title">中原火神扶阳传承理论认证</div>
+                        <div class="competition-date">阴阳辨证·中原火神扶阳治法</div>
+                    </div>
+                    <div class="competition-meta">
+                        <span class="competition-status" style="background:#e8f5e9;color:#4CAF50;">报名中</span>
+                        <span class="competition-participants">已认证：341人</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a></div>
+                <div class="footer-col"><h4>传承</h4><a href="#"></a><a href="#"></a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a></div>
+                <div class="footer-col"><h4>联系方式</h4><a href="#">客服热线</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+
+    <!-- AI助手浮窗 -->
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+        <div class="help-btn"><span>?</span><span>帮助</span></div>
+        <div class="help-btn"><span>💬</span><span>客服</span></div>
+        <div class="help-btn"><span>✉️</span><span>反馈</span></div>
+    </div>
+</body>
+</html>

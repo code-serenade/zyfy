@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诊所管理 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .sidebar {
+    width: 250px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+.sidebar-footer {
+    flex-shrink: 0;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    background: rgba(255, 255, 255, 0.98);
+}
+        .main-content {
+            margin-left: 250px;
+        }
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+        .nav-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid #D4AF37;
+        }
+        .nav-item.active {
+            background: rgba(139, 26, 26, 0.1);
+            border-left: 4px solid #8B1A1A;
+        }
+    
+/* 自定义滚动条 */
+.sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar-nav::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.5);
+}
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 左侧导航栏 -->
+    <div class="sidebar glass-effect shadow-2xl">
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center">
+                    <i class="fa fa-shield text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-fuyang-red">管理后台</h1>
+                    <p class="text-xs text-gray-500">Admin System</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 导航菜单 -->
+        <div class="sidebar-nav">
+            <nav class="p-4">
+            <a href="admin-home.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-home text-fuyang-gold"></i>
+                <span class="font-semibold">数据统计</span>
+            </a>
+            <a href="admin-doctors.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-user-md text-fuyang-gold"></i>
+                <span class="font-semibold">医生管理</span>
+            </a>
+            <a href="admin-patients.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-users text-fuyang-gold"></i>
+                <span class="font-semibold">患者管理</span>
+            </a>
+            <a href="admin-records.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-file-text text-fuyang-gold"></i>
+                <span class="font-semibold">病案管理</span>
+            </a>
+            <a href="admin-clinics.html" class="nav-item active flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-hospital-o text-fuyang-gold"></i>
+                <span class="font-semibold">诊所管理</span>
+            </a>
+            <a href="admin-subscriptions.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-credit-card text-fuyang-gold"></i>
+                <span class="font-semibold">订阅管理</span>
+            </a>
+            <a href="admin-batch-import.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-upload text-fuyang-gold"></i>
+                <span class="font-semibold">批量导入</span>
+            </a>
+            <a href="admin-pharmacy-orders.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-flask text-fuyang-gold"></i>
+                <span class="font-semibold">药房订单</span>
+            </a>
+            <a href="admin-drugstore-orders.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-shopping-bag text-fuyang-gold"></i>
+                <span class="font-semibold">药店订单</span>
+            </a>
+        </nav>
+        </div>
+
+        <!-- 底部用户信息 -->
+        <div class="sidebar-footer p-4">
+            <div class="flex items-center justify-between px-4 py-2">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white text-sm font-bold">
+                        管
+                    </div>
+                    <span class="text-sm font-semibold" id="adminName">系统管理员</span>
+                </div>
+                <button onclick="logout()" class="text-gray-600 hover:text-fuyang-red" title="退出登录">
+                    <i class="fa fa-sign-out"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 顶部栏 -->
+        <div class="glass-effect shadow-lg sticky top-0 z-40">
+            <div class="px-8 py-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">诊所管理</h2>
+                        <p class="text-gray-600 text-sm mt-1">
+                            <i class="fa fa-hospital-o text-fuyang-gold mr-2"></i>
+                            管理可接收处方的诊所
+                        </p>
+                    </div>
+                    <button onclick="showAddClinicModal()" class="px-6 py-3 bg-gradient-to-r from-fuyang-red to-red-700 text-white rounded-xl font-bold shadow-lg hover:shadow-xl transition-all">
+                        <i class="fa fa-plus mr-2"></i>添加诊所
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <!-- 统计卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="glass-effect rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-2">总诊所数</p>
+                            <h3 class="text-3xl font-black text-gray-800" id="totalClinics">0</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                            <i class="fa fa-hospital-o text-white text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-2">活跃诊所</p>
+                            <h3 class="text-3xl font-black text-green-600" id="activeClinics">0</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
+                            <i class="fa fa-check-circle text-white text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-2">暂停服务</p>
+                            <h3 class="text-3xl font-black text-gray-500" id="inactiveClinics">0</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-gray-400 to-gray-500 flex items-center justify-center">
+                            <i class="fa fa-pause-circle text-white text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 诊所列表 -->
+            <div class="glass-effect rounded-2xl shadow-lg overflow-hidden">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-gray-800">
+                            <i class="fa fa-list text-fuyang-gold mr-2"></i>
+                            诊所列表
+                        </h3>
+                        <div class="flex space-x-3">
+                            <input type="text" id="searchInput" placeholder="搜索诊所名称..."
+                                   class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold"
+                                   oninput="filterClinics()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gradient-to-r from-fuyang-gold/20 to-amber-300/20">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">诊所名称</th>
+                                <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">地址</th>
+                                <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">联系人</th>
+                                <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">联系电话</th>
+                                <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">服务类型</th>
+                                <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">状态</th>
+                                <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clinicsTableBody">
+                            <!-- 动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加/编辑诊所模态框 -->
+    <div id="clinicModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-2xl w-full mx-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800" id="modalTitle">添加诊所</h3>
+                <button onclick="closeClinicModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <form id="clinicForm" onsubmit="saveClinic(event)">
+                <input type="hidden" id="clinicId">
+
+                <div class="space-y-4">
+                    <!-- 诊所名称 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fa fa-hospital-o text-fuyang-gold mr-2"></i>诊所名称 *
+                        </label>
+                        <input type="text" id="clinicName" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold"
+                               placeholder="例如：中原扶阳药房">
+                    </div>
+
+                    <!-- 详细地址 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fa fa-map-marker text-fuyang-gold mr-2"></i>详细地址 *
+                        </label>
+                        <input type="text" id="clinicAddress" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold"
+                               placeholder="例如：河南省郑州市中原区建设路123号">
+                    </div>
+
+                    <!-- 联系人 -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fa fa-user text-fuyang-gold mr-2"></i>联系人 *
+                            </label>
+                            <input type="text" id="clinicContact" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold"
+                                   placeholder="姓名">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fa fa-phone text-fuyang-gold mr-2"></i>联系电话 *
+                            </label>
+                            <input type="tel" id="clinicPhone" required pattern="[0-9]{11}"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold"
+                                   placeholder="11位手机号">
+                        </div>
+                    </div>
+
+                    <!-- 服务类型 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fa fa-medkit text-fuyang-gold mr-2"></i>服务类型 *
+                        </label>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input type="checkbox" name="serviceType" value="煎药" class="w-5 h-5 text-fuyang-red">
+                                <span class="text-gray-700">煎药服务（煎制中药包）</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input type="checkbox" name="serviceType" value="配送" class="w-5 h-5 text-fuyang-red">
+                                <span class="text-gray-700">配送服务（药品配送）</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input type="checkbox" name="serviceType" value="代煎" class="w-5 h-5 text-fuyang-red">
+                                <span class="text-gray-700">代煎代配（全套服务）</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 备注 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fa fa-comment text-fuyang-gold mr-2"></i>备注说明
+                        </label>
+                        <textarea id="clinicNotes" rows="3"
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold"
+                                  placeholder="可填写诊所特色、营业时间等信息"></textarea>
+                    </div>
+
+                    <!-- 状态 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fa fa-toggle-on text-fuyang-gold mr-2"></i>诊所状态 *
+                        </label>
+                        <div class="flex space-x-4">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="radio" name="clinicStatus" value="active" checked class="w-4 h-4 text-fuyang-red">
+                                <span class="text-gray-700">正常营业</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="radio" name="clinicStatus" value="inactive" class="w-4 h-4 text-fuyang-red">
+                                <span class="text-gray-700">暂停服务</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex space-x-4 mt-6">
+                    <button type="submit" class="flex-1 py-3 bg-gradient-to-r from-fuyang-red to-red-700 text-white rounded-xl font-bold shadow-lg hover:shadow-xl transition-all">
+                        <i class="fa fa-save mr-2"></i>保存
+                    </button>
+                    <button type="button" onclick="closeClinicModal()" class="flex-1 py-3 border border-gray-300 rounded-xl text-gray-600 hover:bg-gray-50">
+                        取消
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 初始化诊所列表
+        if (!localStorage.getItem('clinics')) {
+            // 初始化默认诊所（中原扶阳药房）
+            const defaultClinics = [
+                {
+                    id: 'clinic_default_pharmacy',
+                    name: '中原扶阳药房',
+                    address: '河南省郑州市中原区建设路88号',
+                    contact: '张师傅',
+                    phone: '13800138000',
+                    serviceTypes: ['煎药', '配送', '代煎'],
+                    notes: '平台默认合作药房，提供专业中药煎制和配送服务',
+                    status: 'active',
+                    createdAt: new Date().toISOString()
+                }
+            ];
+            localStorage.setItem('clinics', JSON.stringify(defaultClinics));
+        }
+
+        // 加载诊所数据
+        function loadClinics() {
+            const clinics = JSON.parse(localStorage.getItem('clinics') || '[]');
+            const tableBody = document.getElementById('clinicsTableBody');
+
+            // 更新统计数据
+            document.getElementById('totalClinics').textContent = clinics.length;
+            document.getElementById('activeClinics').textContent = clinics.filter(c => c.status === 'active').length;
+            document.getElementById('inactiveClinics').textContent = clinics.filter(c => c.status === 'inactive').length;
+
+            // 渲染表格
+            if (clinics.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="px-6 py-12 text-center text-gray-500">
+                            <i class="fa fa-inbox text-4xl mb-4 block text-gray-300"></i>
+                            暂无诊所数据，请点击"添加诊所"按钮添加
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = clinics.map(clinic => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <td class="px-6 py-4">
+                        <div class="font-semibold text-gray-800">${clinic.name}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="text-sm text-gray-600 max-w-xs truncate" title="${clinic.address}">
+                            <i class="fa fa-map-marker text-fuyang-gold mr-1"></i>${clinic.address}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="text-sm text-gray-700">${clinic.contact}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="text-sm text-gray-700">${clinic.phone}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-wrap gap-1">
+                            ${clinic.serviceTypes.map(type => `
+                                <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">${type}</span>
+                            `).join('')}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        ${clinic.status === 'active'
+                            ? '<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold"><i class="fa fa-check-circle mr-1"></i>正常</span>'
+                            : '<span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm font-semibold"><i class="fa fa-pause-circle mr-1"></i>暂停</span>'
+                        }
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex space-x-2">
+                            <button onclick="editClinic('${clinic.id}')" class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-sm">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button onclick="deleteClinic('${clinic.id}')" class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-sm">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // 显示添加诊所模态框
+        function showAddClinicModal() {
+            document.getElementById('modalTitle').textContent = '添加诊所';
+            document.getElementById('clinicForm').reset();
+            document.getElementById('clinicId').value = '';
+            document.getElementById('clinicModal').classList.remove('hidden');
+        }
+
+        // 关闭模态框
+        function closeClinicModal() {
+            document.getElementById('clinicModal').classList.add('hidden');
+        }
+
+        // 保存诊所
+        function saveClinic(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('clinicId').value;
+            const name = document.getElementById('clinicName').value.trim();
+            const address = document.getElementById('clinicAddress').value.trim();
+            const contact = document.getElementById('clinicContact').value.trim();
+            const phone = document.getElementById('clinicPhone').value.trim();
+            const notes = document.getElementById('clinicNotes').value.trim();
+            const status = document.querySelector('input[name="clinicStatus"]:checked').value;
+
+            // 获取选中的服务类型
+            const serviceTypes = Array.from(document.querySelectorAll('input[name="serviceType"]:checked'))
+                .map(checkbox => checkbox.value);
+
+            if (serviceTypes.length === 0) {
+                alert('请至少选择一种服务类型！');
+                return;
+            }
+
+            const clinics = JSON.parse(localStorage.getItem('clinics') || '[]');
+
+            if (id) {
+                // 编辑现有诊所
+                const index = clinics.findIndex(c => c.id === id);
+                if (index !== -1) {
+                    clinics[index] = {
+                        ...clinics[index],
+                        name,
+                        address,
+                        contact,
+                        phone,
+                        serviceTypes,
+                        notes,
+                        status,
+                        updatedAt: new Date().toISOString()
+                    };
+                }
+            } else {
+                // 添加新诊所
+                const newClinic = {
+                    id: 'clinic_' + Date.now(),
+                    name,
+                    address,
+                    contact,
+                    phone,
+                    serviceTypes,
+                    notes,
+                    status,
+                    createdAt: new Date().toISOString()
+                };
+                clinics.push(newClinic);
+            }
+
+            localStorage.setItem('clinics', JSON.stringify(clinics));
+            closeClinicModal();
+            loadClinics();
+            alert(id ? '诊所信息已更新！' : '诊所添加成功！');
+        }
+
+        // 编辑诊所
+        function editClinic(id) {
+            const clinics = JSON.parse(localStorage.getItem('clinics') || '[]');
+            const clinic = clinics.find(c => c.id === id);
+
+            if (!clinic) return;
+
+            document.getElementById('modalTitle').textContent = '编辑诊所';
+            document.getElementById('clinicId').value = clinic.id;
+            document.getElementById('clinicName').value = clinic.name;
+            document.getElementById('clinicAddress').value = clinic.address;
+            document.getElementById('clinicContact').value = clinic.contact;
+            document.getElementById('clinicPhone').value = clinic.phone;
+            document.getElementById('clinicNotes').value = clinic.notes || '';
+
+            // 设置服务类型
+            document.querySelectorAll('input[name="serviceType"]').forEach(checkbox => {
+                checkbox.checked = clinic.serviceTypes.includes(checkbox.value);
+            });
+
+            // 设置状态
+            document.querySelector(`input[name="clinicStatus"][value="${clinic.status}"]`).checked = true;
+
+            document.getElementById('clinicModal').classList.remove('hidden');
+        }
+
+        // 删除诊所
+        function deleteClinic(id) {
+            if (!confirm('确定要删除该诊所吗？删除后将无法恢复！')) {
+                return;
+            }
+
+            const clinics = JSON.parse(localStorage.getItem('clinics') || '[]');
+            const filtered = clinics.filter(c => c.id !== id);
+
+            localStorage.setItem('clinics', JSON.stringify(filtered));
+            loadClinics();
+            alert('诊所已删除！');
+        }
+
+        // 搜索过滤
+        function filterClinics() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const clinics = JSON.parse(localStorage.getItem('clinics') || '[]');
+            const filtered = clinics.filter(clinic =>
+                clinic.name.toLowerCase().includes(searchTerm) ||
+                clinic.address.toLowerCase().includes(searchTerm)
+            );
+
+            const tableBody = document.getElementById('clinicsTableBody');
+            if (filtered.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="px-6 py-12 text-center text-gray-500">
+                            <i class="fa fa-search text-4xl mb-4 block text-gray-300"></i>
+                            未找到匹配的诊所
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = filtered.map(clinic => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <td class="px-6 py-4">
+                        <div class="font-semibold text-gray-800">${clinic.name}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="text-sm text-gray-600 max-w-xs truncate" title="${clinic.address}">
+                            <i class="fa fa-map-marker text-fuyang-gold mr-1"></i>${clinic.address}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="text-sm text-gray-700">${clinic.contact}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="text-sm text-gray-700">${clinic.phone}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-wrap gap-1">
+                            ${clinic.serviceTypes.map(type => `
+                                <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">${type}</span>
+                            `).join('')}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        ${clinic.status === 'active'
+                            ? '<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold"><i class="fa fa-check-circle mr-1"></i>正常</span>'
+                            : '<span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm font-semibold"><i class="fa fa-pause-circle mr-1"></i>暂停</span>'
+                        }
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex space-x-2">
+                            <button onclick="editClinic('${clinic.id}')" class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-sm">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button onclick="deleteClinic('${clinic.id}')" class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-sm">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // 退出登录
+        function logout() {
+            if (confirm('确定要退出管理后台吗?')) {
+                localStorage.removeItem('adminLoggedIn');
+                localStorage.removeItem('adminUsername');
+                window.location.href = 'admin-login.html';
+            }
+        }
+
+        // 显示管理员名称
+        const adminName = localStorage.getItem('adminUsername') || '系统管理员';
+        document.getElementById('adminName').textContent = adminName;
+
+        // 检查登录状态
+        if (!localStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'admin-login.html';
+        }
+
+        // 页面加载时初始化
+        loadClinics();
+    </script>
+</body>
+</html>

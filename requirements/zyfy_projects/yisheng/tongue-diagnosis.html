@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">舌诊 - 扶阳诊疗系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <style>
+        .video-container {
+            position: relative;
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+        .tongue-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover {
+            border-color: #f59e0b;
+            background-color: #fffbeb;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-orange-50 min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="bg-white shadow-lg mb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <button onclick="goHome()" class="text-gray-600 hover:text-amber-600" title="回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <button onclick="goBack()" class="text-gray-600 hover:text-amber-600" title="返回上一步">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <h1 id="pageHeading" class="text-xl font-bold text-gray-800">舌诊（七要素拍舌法）</h1>
+                    <span id="modeLabel" class="ml-3 px-2 py-1 text-xs rounded-full font-semibold"></span>
+                    <span id="patientName" class="ml-4 text-gray-600"></span>
+                </div>
+                <div class="text-gray-600">
+                    <i class="fa fa-user-md text-amber-600 mr-2"></i>张医生
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <!-- 流程指示器 -->
+        <div class="bg-white rounded-xl p-4 mb-6 shadow-lg">
+            <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span class="ml-2 text-green-600 font-medium">患者信息</span>
+                </div>
+                <div class="w-8 h-1 bg-green-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span id="step2Label" class="ml-2 text-green-600 font-medium">问诊</span>
+                </div>
+                <div class="w-8 h-1 bg-amber-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                    <span class="ml-2 text-amber-600 font-medium">舌诊</span>
+                </div>
+                <div class="w-8 h-1 bg-gray-200"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">4</div>
+                    <span id="step4Label" class="ml-2 text-gray-400">井穴/脉诊</span>
+                </div>
+                <div class="w-8 h-1 bg-gray-200"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">5</div>
+                    <span class="ml-2 text-gray-400">诊断处方</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 七要素拍舌法说明 -->
+        <div class="bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl p-6 mb-6 text-white shadow-xl">
+            <h2 class="text-2xl font-bold mb-4 flex items-center">
+                <i class="fa fa-list-ol mr-3"></i>
+                扶阳派七要素拍舌法
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="flex items-start">
+                    <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0 font-bold">1</span>
+                    <p class="text-sm">打开手机<strong>闪光灯</strong>，关闭相机美颜</p>
+                </div>
+                <div class="flex items-start">
+                    <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0 font-bold">2</span>
+                    <p class="text-sm">患者端坐微抬头，<strong>自然伸舌</strong>静听拍</p>
+                </div>
+                <div class="flex items-start">
+                    <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0 font-bold">3</span>
+                    <p class="text-sm">舌体显示清晰，<strong>必须拍到舌根</strong></p>
+                </div>
+                <div class="flex items-start">
+                    <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0 font-bold">4</span>
+                    <p class="text-sm">包括<strong>鼻尖和下巴</strong>，且在同一条直线上</p>
+                </div>
+                <div class="flex items-start">
+                    <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0 font-bold">5</span>
+                    <p class="text-sm">拍摄完毕，<strong>标注性别和年龄</strong></p>
+                </div>
+                <div class="flex items-start">
+                    <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0 font-bold">6</span>
+                    <p class="text-sm">最好请别人帮忙，<strong>不要自拍</strong></p>
+                </div>
+            </div>
+            <div class="mt-4 p-4 bg-red-500/30 rounded-lg border-2 border-white/50">
+                <div class="flex items-start">
+                    <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0 font-bold">7</span>
+                    <div>
+                        <p class="text-lg font-bold mb-1">
+                            <i class="fa fa-exclamation-triangle mr-2"></i>
+                            舌背和舌腹两面都要拍！
+                        </p>
+                        <p class="text-sm">舌背（阳面）看舌质舌苔，舌腹（阴面）看舌下络脉，缺一不可</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- 左侧：舌象拍摄区 -->
+            <div class="lg:col-span-2">
+                <!-- 舌背拍摄 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa fa-camera text-amber-600 mr-2"></i>
+                        舌背拍摄（阳面 - 看舌质舌苔）
+                    </h2>
+
+                    <!-- 视频区域/上传区域 -->
+                    <div class="video-container mb-4">
+                        <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-700 to-gray-900 text-white">
+                            <div class="text-center">
+                                <i class="fa fa-video-camera text-6xl mb-4 opacity-50"></i>
+                                <p class="text-xl">舌背拍摄区域</p>
+                                <p class="text-sm mt-2 opacity-75">指导患者伸舌，确保光线充足</p>
+                                <button id="startVideoBtn" class="mt-4 px-6 py-2 bg-green-500 hover:bg-green-600 rounded-lg transition-colors">
+                                    <i class="fa fa-play mr-2"></i>开始拍摄舌背
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 舌背拍照记录 -->
+                    <div class="mb-4">
+                        <h4 class="text-sm font-bold text-gray-700 mb-2">舌背照片：</h4>
+                        <div id="tongueBackImages" class="grid grid-cols-4 gap-3 min-h-[80px] p-3 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+                            <div class="text-center text-gray-400 text-sm col-span-4">暂无舌背照片</div>
+                        </div>
+                        <button id="captureTongueBackBtn" class="mt-2 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg transition-colors w-full">
+                            <i class="fa fa-camera mr-2"></i>拍摄舌背照片
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 舌腹拍摄 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa fa-camera text-blue-600 mr-2"></i>
+                        舌腹拍摄（阴面 - 看舌下络脉）
+                    </h2>
+
+                    <!-- 舌腹拍摄提示 -->
+                    <div class="mb-4 p-3 bg-blue-50 border-l-4 border-blue-500 rounded">
+                        <p class="text-sm text-blue-800">
+                            <i class="fa fa-info-circle mr-2"></i>
+                            <strong>舌腹拍摄方法</strong>：患者舌尖抵上颚，舌面向上翻卷，拍摄舌下络脉
+                        </p>
+                    </div>
+
+                    <!-- 舌腹视频/上传区域 -->
+                    <div class="video-container mb-4">
+                        <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-700 to-blue-900 text-white">
+                            <div class="text-center">
+                                <i class="fa fa-video-camera text-6xl mb-4 opacity-50"></i>
+                                <p class="text-xl">舌腹拍摄区域</p>
+                                <p class="text-sm mt-2 opacity-75">舌尖抵上颚，舌面向上翻卷</p>
+                                <button id="startBellyVideoBtn" class="mt-4 px-6 py-2 bg-green-500 hover:bg-green-600 rounded-lg transition-colors">
+                                    <i class="fa fa-play mr-2"></i>开始拍摄舌腹
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 舌腹拍照记录 -->
+                    <div class="mb-4">
+                        <h4 class="text-sm font-bold text-gray-700 mb-2">舌腹照片：</h4>
+                        <div id="tongueBellyImages" class="grid grid-cols-4 gap-3 min-h-[80px] p-3 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+                            <div class="text-center text-gray-400 text-sm col-span-4">暂无舌腹照片</div>
+                        </div>
+                        <button id="captureTongueBellyBtn" class="mt-2 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors w-full">
+                            <i class="fa fa-camera mr-2"></i>拍摄舌腹照片
+                        </button>
+                    </div>
+
+                    <!-- 舌下络脉说明 -->
+                    <div class="p-3 bg-yellow-50 border-l-4 border-yellow-500 rounded">
+                        <p class="text-sm text-yellow-800">
+                            <i class="fa fa-lightbulb-o mr-2"></i>
+                            <strong>舌下络脉观察要点</strong>：颜色（青紫/淡红）、粗细、长度、曲张程度，判断血瘀、寒凝等
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：舌诊记录区 -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-lg p-6 sticky top-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa fa-file-text-o text-amber-600 mr-2"></i>
+                        舌诊记录
+                    </h3>
+
+                    <form id="tongueForm">
+                        <div class="space-y-4">
+                            <!-- 舌质 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-tint mr-1 text-red-500"></i>舌质颜色
+                                </label>
+                                <select id="tongueColor" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none text-sm">
+                                    <option value="">请选择</option>
+                                    <option value="pale">淡白舌（阳虚、气血不足）</option>
+                                    <option value="light-red">淡红舌（正常）</option>
+                                    <option value="red">红舌（热证、阴虚）</option>
+                                    <option value="crimson">绛舌（热盛伤阴）</option>
+                                    <option value="purple">紫舌（血瘀、寒凝）</option>
+                                </select>
+                            </div>
+
+                            <!-- 舌苔颜色 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-eyedropper mr-1 text-amber-600"></i>舌苔颜色
+                                </label>
+                                <select id="coatingColor" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none text-sm">
+                                    <option value="">请选择</option>
+                                    <option value="white">白苔（寒证、表证）</option>
+                                    <option value="yellow">黄苔（热证、里证）</option>
+                                    <option value="gray">灰苔</option>
+                                    <option value="black">黑苔</option>
+                                </select>
+                            </div>
+
+                            <!-- 舌苔厚薄 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-align-center mr-1 text-amber-600"></i>舌苔厚薄
+                                </label>
+                                <select id="coatingThickness" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none text-sm">
+                                    <option value="">请选择</option>
+                                    <option value="thin">薄苔（正常/病轻）</option>
+                                    <option value="thick">厚苔（邪气盛）</option>
+                                    <option value="thick-greasy">厚腻苔（湿浊痰饮盛）</option>
+                                    <option value="none">无苔（胃气虚）</option>
+                                </select>
+                            </div>
+
+                            <!-- 舌苔润燥 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-tint mr-1 text-blue-500"></i>舌苔润燥
+                                </label>
+                                <select id="coatingMoisture" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none text-sm">
+                                    <option value="">请选择</option>
+                                    <option value="moist">润苔（津液充足）</option>
+                                    <option value="dry">燥苔（津液亏虚）</option>
+                                    <option value="greasy">腻苔（湿浊、痰饮）</option>
+                                </select>
+                            </div>
+
+                            <!-- 舌形 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-expand mr-1 text-amber-600"></i>舌形分类（中原火神理论13种标准舌形）
+                                </label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="triangle">
+                                        <span class="text-sm">三角舌：气机聚集头顶无法下降</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="diamond">
+                                        <span class="text-sm">菱形舌：中焦拥堵，气机上下不行</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="long-strip">
+                                        <span class="text-sm">长条舌：气血不足</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="bag">
+                                        <span class="text-sm">布袋舌：能量聚集在头部无法下降</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="apple">
+                                        <span class="text-sm">苹果舌：先天性不足</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="tongue-on-tongue">
+                                        <span class="text-sm">舌上舌：太阳病携带者，肝胆有问题</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="square">
+                                        <span class="text-sm">方形舌：左升右降产生了郁滞</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="stick">
+                                        <span class="text-sm">棍形舌：膀胱经被寒邪收引</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="deviated">
+                                        <span class="text-sm">歪斜舌：中风倾向或外伤</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="map">
+                                        <span class="text-sm">地图舌：中焦气化不足</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="spoon">
+                                        <span class="text-sm">勺形舌：气机升降产生停滞</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="strawberry">
+                                        <span class="text-sm">草莓舌：有形之火外漏</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500 tongue-shape-checkbox" value="fissured">
+                                        <span class="text-sm">裂纹舌：精气亏虚，阳不化气</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 舌面特征 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-eye mr-1 text-amber-600"></i>舌面特征
+                                </label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500" name="tongue-surface" value="bulge">
+                                        <span class="text-sm">舌隆起</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2 text-amber-500" name="tongue-surface" value="reflection">
+                                        <span class="text-sm">反光点</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 舌相（骨盆） -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-adjust mr-1 text-purple-600"></i>舌相（骨盆）
+                                </label>
+                                <select id="pelvisCondition" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none text-sm">
+                                    <option value="">请选择</option>
+                                    <option value="normal">正常</option>
+                                    <option value="left-rotation">骨盆左旋</option>
+                                    <option value="right-rotation">骨盆右旋</option>
+                                    <option value="forward-tilt">骨盆前倾</option>
+                                    <option value="backward-tilt">骨盆后倾</option>
+                                </select>
+                            </div>
+
+                            <!-- 舌腹观察 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-eye mr-1 text-blue-600"></i>舌腹观察（舌下络脉）
+                                </label>
+
+                                <div class="space-y-3">
+                                    <div>
+                                        <label class="block text-xs text-gray-600 mb-1">舌系韧带长短</label>
+                                        <select id="frenulumLength" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none text-sm">
+                                            <option value="">请选择</option>
+                                            <option value="normal">正常</option>
+                                            <option value="short">偏短（舌系短缩）</option>
+                                            <option value="long">偏长</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs text-gray-600 mb-1">舌下静脉</label>
+                                        <div class="space-y-2">
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="mr-2" name="sublingual-veins" value="normal">
+                                                <span class="text-sm">正常（细小、色浅）</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="mr-2" name="sublingual-veins" value="engorged">
+                                                <span class="text-sm">怒张（粗大明显）</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="mr-2" name="sublingual-veins" value="tortuous">
+                                                <span class="text-sm">曲张（弯曲扭曲）</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="mr-2" name="sublingual-veins" value="dark-purple">
+                                                <span class="text-sm">色紫暗（瘀血）</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 舌态 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-hand-paper-o mr-1 text-amber-600"></i>舌态
+                                </label>
+                                <select id="tongueState" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none text-sm">
+                                    <option value="">请选择</option>
+                                    <option value="normal">舌态正常</option>
+                                    <option value="stiff">强硬（热盛、痰阻）</option>
+                                    <option value="weak">痿软（气血虚弱）</option>
+                                    <option value="trembling">震颤（气虚、风动）</option>
+                                    <option value="deviated">歪斜（中风先兆）</option>
+                                </select>
+                            </div>
+
+                            <!-- 综合描述 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-comments-o mr-1 text-amber-600"></i>舌象综合描述
+                                </label>
+                                <textarea id="tongueNotes" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none text-sm" placeholder="详细描述舌象特征..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部操作按钮 -->
+        <div class="flex justify-end space-x-4 mt-6">
+            <button onclick="goBack()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                <i class="fa fa-arrow-left mr-2"></i>上一步
+            </button>
+            <button onclick="nextStep()" id="nextButton" class="px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg hover:from-amber-600 hover:to-orange-700 transition-all shadow-lg">
+                <i class="fa fa-arrow-right mr-2"></i><span id="nextStepText">下一步</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script>
+        // 回首页函数 - 根据模式跳转到对应的首页
+        function goHome() {
+            const mode = localStorage.getItem('consultationMode') || 'online';
+            if (mode === 'online') {
+                location.href = 'home.html';
+            } else {
+                location.href = 'home-offline.html';
+            }
+        }
+
+        // 加载患者信息
+        let patientData = JSON.parse(localStorage.getItem('currentPatient') || '{}');
+        if (patientData.name) {
+            document.getElementById('patientName').textContent = `患者：${patientData.name}`;
+        }
+
+        // 获取诊疗模式（直接从localStorage读取,确保可靠）
+        const consultationMode = localStorage.getItem('consultationMode') || 'online';
+        const isOnline = consultationMode === 'online';
+
+        console.log('舌诊页面 - 当前模式:', consultationMode);
+        console.log('舌诊页面 - isOnline:', isOnline);
+
+        // 更新页面标题和标签
+        if (isOnline) {
+            document.getElementById('pageTitle').textContent = '线上舌诊 - 扶阳诊疗系统';
+            document.getElementById('pageHeading').textContent = '舌诊（七要素拍舌法）';
+            document.getElementById('modeLabel').textContent = '线上模式';
+            document.getElementById('modeLabel').className = 'ml-3 px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-semibold';
+            document.getElementById('step2Label').textContent = '视频问诊';
+            document.getElementById('step4Label').textContent = '12井穴';
+            document.getElementById('nextStepText').textContent = '下一步：12井穴检测';
+        } else {
+            document.getElementById('pageTitle').textContent = '线下舌诊 - 扶阳诊疗系统';
+            document.getElementById('pageHeading').textContent = '舌诊（七要素拍舌法）';
+            document.getElementById('modeLabel').textContent = '线下模式';
+            document.getElementById('modeLabel').className = 'ml-3 px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold';
+            document.getElementById('step2Label').textContent = '现场问诊';
+            document.getElementById('step4Label').textContent = '脉诊';
+            document.getElementById('nextStepText').textContent = '下一步：脉诊';
+        }
+
+        let isBackVideoStarted = false;
+        let isBellyVideoStarted = false;
+        let tongueBackCount = 0;
+        let tongueBellyCount = 0;
+
+        // 开始舌背视频
+        document.getElementById('startVideoBtn').addEventListener('click', function() {
+            const container = this.closest('.video-container');
+            container.innerHTML = `
+                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-pink-100 to-red-100">
+                    <div class="text-center">
+                        <div class="w-48 h-48 mx-auto mb-4 bg-red-300 rounded-full flex items-center justify-center">
+                            <span class="text-6xl">👅</span>
+                        </div>
+                        <p class="text-gray-700 text-lg">舌背拍摄中...</p>
+                        <p class="text-sm text-gray-500 mt-2">患者自然伸舌，拍摄舌质舌苔</p>
+                    </div>
+                </div>
+            `;
+            isBackVideoStarted = true;
+        });
+
+        // 开始舌腹视频
+        document.getElementById('startBellyVideoBtn').addEventListener('click', function() {
+            const container = this.closest('.video-container');
+            container.innerHTML = `
+                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-100 to-blue-200">
+                    <div class="text-center">
+                        <div class="w-48 h-48 mx-auto mb-4 bg-blue-300 rounded-full flex items-center justify-center">
+                            <span class="text-6xl">👅</span>
+                        </div>
+                        <p class="text-gray-700 text-lg">舌腹拍摄中...</p>
+                        <p class="text-sm text-gray-500 mt-2">舌尖抵上颚，拍摄舌下络脉</p>
+                    </div>
+                </div>
+            `;
+            isBellyVideoStarted = true;
+        });
+
+        // 拍摄舌背照片
+        document.getElementById('captureTongueBackBtn').addEventListener('click', function() {
+            if (!isBackVideoStarted) {
+                alert('请先开始舌背拍摄');
+                return;
+            }
+
+            tongueBackCount++;
+            const container = document.getElementById('tongueBackImages');
+
+            // 移除"暂无照片"提示
+            if (tongueBackCount === 1) {
+                container.innerHTML = '';
+            }
+
+            const imgDiv = document.createElement('div');
+            imgDiv.className = 'relative bg-gray-200 rounded-lg overflow-hidden aspect-square';
+            imgDiv.innerHTML = `
+                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-pink-200 to-red-200">
+                    <span class="text-4xl">👅</span>
+                </div>
+                <div class="absolute top-1 right-1">
+                    <button onclick="this.closest('.relative').remove(); tongueBackCount--;" class="w-6 h-6 bg-red-500 text-white rounded-full text-xs hover:bg-red-600">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-xs p-1 text-center">
+                    舌背${tongueBackCount}
+                </div>
+            `;
+            container.appendChild(imgDiv);
+        });
+
+        // 拍摄舌腹照片
+        document.getElementById('captureTongueBellyBtn').addEventListener('click', function() {
+            if (!isBellyVideoStarted) {
+                alert('请先开始舌腹拍摄');
+                return;
+            }
+
+            tongueBellyCount++;
+            const container = document.getElementById('tongueBellyImages');
+
+            // 移除"暂无照片"提示
+            if (tongueBellyCount === 1) {
+                container.innerHTML = '';
+            }
+
+            const imgDiv = document.createElement('div');
+            imgDiv.className = 'relative bg-gray-200 rounded-lg overflow-hidden aspect-square';
+            imgDiv.innerHTML = `
+                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-200 to-blue-300">
+                    <span class="text-4xl">👅</span>
+                </div>
+                <div class="absolute top-1 right-1">
+                    <button onclick="this.closest('.relative').remove(); tongueBellyCount--;" class="w-6 h-6 bg-red-500 text-white rounded-full text-xs hover:bg-red-600">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-xs p-1 text-center">
+                    舌腹${tongueBellyCount}
+                </div>
+            `;
+            container.appendChild(imgDiv);
+        });
+
+        function goBack() {
+            if (confirm('返回上一步将丢失当前舌诊记录，确定返回吗？')) {
+                window.location.href = 'video-consultation.html';
+            }
+        }
+
+        function nextStep() {
+            console.log('===== 开始跳转 =====');
+            console.log('当前模式:', consultationMode);
+            console.log('isOnline:', isOnline);
+
+            // 收集舌形特征
+            const tongueShapes = [];
+            document.querySelectorAll('.tongue-shape-checkbox:checked').forEach(checkbox => {
+                tongueShapes.push(checkbox.value);
+            });
+
+            // 保存舌诊记录（允许空数据）
+            patientData.tongueData = {
+                color: document.getElementById('tongueColor').value,
+                coatingColor: document.getElementById('coatingColor').value,
+                coatingThickness: document.getElementById('coatingThickness').value,
+                coatingMoisture: document.getElementById('coatingMoisture').value,
+                shapes: tongueShapes,
+                state: document.getElementById('tongueState').value,
+                sublingualVeins: document.getElementById('sublingualVeins').value,
+                notes: document.getElementById('tongueNotes').value,
+                tongueBackCount: tongueBackCount,
+                tongueBellyCount: tongueBellyCount
+            };
+
+            localStorage.setItem('currentPatient', JSON.stringify(patientData));
+            console.log('数据已保存');
+
+            // 根据模式跳转到不同页面（无任何限制）
+            let targetPage = '';
+            if (isOnline) {
+                targetPage = 'well-points.html'; // 线上：12井穴测量
+            } else {
+                targetPage = 'pulse-diagnosis.html'; // 线下：脉诊
+            }
+
+            console.log('即将跳转到:', targetPage);
+            window.location.href = targetPage;
+        }
+    </script>
+    <!-- 建议收集浮动按钮 -->
+    <!-- 设备数据管理 -->
+    <script src="js/device-data-manager.js"></script>
+
+    <script src="js/feedback-float-button.js"></script>
+</body>
+</html>

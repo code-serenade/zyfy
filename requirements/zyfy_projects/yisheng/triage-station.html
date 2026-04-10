@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分诊台 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 100%);
+            font-family: 'SimSun', serif;
+        }
+        .blink {
+            animation: blink 1s linear infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        #reader {
+            border: 3px solid #1E5E8B;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-7xl">
+
+        <!-- 页面标题 -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                    <i class="fas fa-clipboard-check text-blue-700 mr-2"></i>
+                    分诊台签到
+                </h1>
+                <p class="text-gray-600">扫描患者二维码进行签到</p>
+            </div>
+            <button onclick="window.location.href='index.html'" class="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+                <i class="fas fa-home mr-2"></i>返回首页
+            </button>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">已登记</p>
+                        <p class="text-3xl font-bold text-blue-600" id="totalRegistered">0</p>
+                    </div>
+                    <i class="fas fa-user-plus text-4xl text-blue-500"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">已签到</p>
+                        <p class="text-3xl font-bold text-green-600" id="totalCheckedIn">0</p>
+                    </div>
+                    <i class="fas fa-check-circle text-4xl text-green-500"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">问诊中</p>
+                        <p class="text-3xl font-bold text-amber-600" id="totalConsulting">0</p>
+                    </div>
+                    <i class="fas fa-user-md text-4xl text-amber-500"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">已完成</p>
+                        <p class="text-3xl font-bold text-purple-600" id="totalCompleted">0</p>
+                    </div>
+                    <i class="fas fa-flag-checkered text-4xl text-purple-500"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+            <!-- 扫码区域 -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-blue-700 pb-2">
+                    <i class="fas fa-qrcode text-blue-700 mr-2"></i>
+                    扫描签到
+                </h2>
+
+                <!-- 扫码器 -->
+                <div id="reader" class="mb-6"></div>
+
+                <!-- 扫码状态 -->
+                <div id="scanStatus" class="text-center py-4">
+                    <i class="fas fa-camera text-6xl text-gray-300 mb-3"></i>
+                    <p class="text-gray-500">请将患者二维码对准摄像头</p>
+                </div>
+
+                <!-- 手动输入 -->
+                <div class="mt-6 pt-6 border-t-2 border-gray-200">
+                    <p class="text-gray-600 mb-3 text-center">
+                        <i class="fas fa-keyboard mr-2"></i>
+                        也可以手动输入预约号
+                    </p>
+                    <div class="flex space-x-3 mb-3">
+                        <input type="text" id="manualQueueNo" placeholder="输入预约号（如：FC123456）" class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-700 outline-none">
+                        <button onclick="manualCheckIn()" class="px-6 py-3 bg-blue-700 text-white font-bold rounded-lg hover:bg-blue-800">
+                            签到
+                        </button>
+                    </div>
+                    <!-- 快速体验按钮 -->
+                    <button onclick="quickTestCheckIn()" class="w-full px-4 py-2 bg-amber-500 text-white font-bold rounded-lg hover:bg-amber-600">
+                        <i class="fas fa-bolt mr-2"></i>快速体验（模拟签到）
+                    </button>
+                </div>
+            </div>
+
+            <!-- 患者信息显示 -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-blue-700 pb-2">
+                    <i class="fas fa-user text-blue-700 mr-2"></i>
+                    患者信息
+                </h2>
+
+                <div id="patientInfoEmpty" class="text-center py-12">
+                    <i class="fas fa-user-circle text-8xl text-gray-300 mb-4"></i>
+                    <p class="text-gray-500">扫码后显示患者信息</p>
+                </div>
+
+                <div id="patientInfoCard" class="hidden">
+                    <!-- 患者基本信息 -->
+                    <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl p-6 mb-6 border-2 border-red-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-800" id="patientName"></h3>
+                            <span id="statusBadge" class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-bold">
+                                <i class="fas fa-check-circle mr-1"></i>已签到
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div><strong>预约号：</strong><span id="patientQueueNo" class="text-blue-700 font-bold"></span></div>
+                            <div><strong>性别：</strong><span id="patientGender"></span></div>
+                            <div><strong>年龄：</strong><span id="patientAge"></span>岁</div>
+                            <div><strong>联系电话：</strong><span id="patientPhone"></span></div>
+                            <div class="col-span-2"><strong>登记时间：</strong><span id="registrationTime"></span></div>
+                            <div class="col-span-2"><strong>签到时间：</strong><span id="checkInTime"></span></div>
+                        </div>
+                    </div>
+
+                    <!-- 症状信息 -->
+                    <div class="bg-blue-50 rounded-xl p-4 mb-6 border-2 border-blue-200">
+                        <p class="font-bold text-blue-800 mb-2">主要症状：</p>
+                        <p class="text-gray-700" id="patientSymptoms"></p>
+                    </div>
+
+                    <!-- 既往病史 -->
+                    <div id="medicalHistorySection" class="bg-amber-50 rounded-xl p-4 mb-6 border-2 border-amber-200 hidden">
+                        <p class="font-bold text-amber-800 mb-2">既往病史：</p>
+                        <p class="text-gray-700" id="patientMedicalHistory"></p>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div id="beforeCheckInBtns" class="flex space-x-3">
+                        <button id="checkInBtn" onclick="confirmCheckIn()" class="flex-1 px-6 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 hidden">
+                            <i class="fas fa-check mr-2"></i>确认签到
+                        </button>
+                        <button onclick="clearPatientInfo()" class="flex-1 px-6 py-3 bg-gray-600 text-white font-bold rounded-lg hover:bg-gray-700">
+                            <i class="fas fa-redo mr-2"></i>继续扫码
+                        </button>
+                    </div>
+
+                    <!-- 签到成功后的按钮 -->
+                    <div id="afterCheckInBtns" class="space-y-3 hidden">
+                        <button onclick="window.location.href='free-clinic-doctor.html'" class="w-full px-6 py-4 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 text-lg">
+                            <i class="fas fa-arrow-right mr-2"></i>转到医生工作台开始问诊
+                        </button>
+                        <button onclick="clearPatientInfo()" class="w-full px-6 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700">
+                            <i class="fas fa-user-plus mr-2"></i>继续签到下一位患者
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 等待队列 -->
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-blue-700 pb-2">
+                <i class="fas fa-list text-blue-700 mr-2"></i>
+                等待队列（已签到）
+            </h2>
+
+            <div id="queueList" class="space-y-3">
+                <!-- 队列将动态生成 -->
+            </div>
+
+            <div id="queueEmpty" class="text-center py-12">
+                <i class="fas fa-inbox text-8xl text-gray-300 mb-4"></i>
+                <p class="text-gray-500">暂无等待患者</p>
+            </div>
+        </div>
+
+        <!-- 快速导航 -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">
+                <i class="fas fa-sitemap text-blue-700 mr-2"></i>工作台快速切换
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">义诊工作人员专用导航</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <a href="../huanzhe/free-clinic-register.html" class="block p-4 bg-gradient-to-br from-red-50 to-red-100 rounded-lg hover:shadow-lg transition-all border-2 border-red-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-user-plus text-orange-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">帮患者登记</p>
+                            <p class="text-xs text-gray-600">现场代理登记</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="free-clinic-doctor.html" class="block p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg hover:shadow-lg transition-all border-2 border-blue-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-user-md text-blue-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">医生工作台</p>
+                            <p class="text-xs text-gray-600">问诊开方管理</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="pharmacy-dispense.html" class="block p-4 bg-gradient-to-br from-green-50 to-green-100 rounded-lg hover:shadow-lg transition-all border-2 border-green-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-pills text-green-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">药房配药</p>
+                            <p class="text-xs text-gray-600">扫码配药管理</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="../guanli/free-clinic-stats.html" class="block p-4 bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg hover:shadow-lg transition-all border-2 border-purple-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-chart-bar text-purple-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">统计后台</p>
+                            <p class="text-xs text-gray-600">数据统计分析</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 签到成功提示 -->
+    <div id="successToast" class="fixed top-4 right-4 bg-green-500 text-white px-6 py-4 rounded-lg shadow-2xl hidden z-50">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle text-3xl mr-3"></i>
+            <div>
+                <p class="font-bold text-lg">签到成功！</p>
+                <p class="text-sm">请患者到等候区等待</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let html5QrcodeScanner = null;
+        let currentPatient = null;
+
+        // 页面加载时初始化
+        window.onload = function() {
+            initScanner();
+            updateStatistics();
+            renderQueue();
+
+            // 检测URL参数，如果有scan参数，自动处理扫码
+            const urlParams = new URLSearchParams(window.location.search);
+            const scanQueueNo = urlParams.get('scan');
+            if (scanQueueNo) {
+                // 自动填入预约号并处理签到
+                document.getElementById('manualQueueNo').value = scanQueueNo;
+                setTimeout(() => {
+                    processCheckIn(scanQueueNo);
+                }, 500);
+            }
+        };
+
+        // 初始化扫码器
+        function initScanner() {
+            html5QrcodeScanner = new Html5Qrcode("reader");
+
+            Html5Qrcode.getCameras().then(cameras => {
+                if (cameras && cameras.length) {
+                    html5QrcodeScanner.start(
+                        cameras[0].id,
+                        {
+                            fps: 10,
+                            qrbox: { width: 250, height: 250 }
+                        },
+                        onScanSuccess,
+                        onScanError
+                    ).catch(err => {
+                        console.error('扫码器启动失败:', err);
+                        document.getElementById('scanStatus').innerHTML = `
+                            <i class="fas fa-exclamation-triangle text-6xl text-orange-500 mb-3"></i>
+                            <p class="text-orange-600">摄像头启动失败，请使用手动输入</p>
+                        `;
+                    });
+                } else {
+                    document.getElementById('scanStatus').innerHTML = `
+                        <i class="fas fa-camera-slash text-6xl text-gray-400 mb-3"></i>
+                        <p class="text-gray-500">未检测到摄像头，请使用手动输入</p>
+                    `;
+                }
+            });
+        }
+
+        // 扫码成功回调
+        function onScanSuccess(decodedText, decodedResult) {
+            try {
+                const data = JSON.parse(decodedText);
+                if (data.type === 'free-clinic-patient') {
+                    processCheckIn(data.queueNo);
+                    // 停止扫描
+                    html5QrcodeScanner.stop();
+                }
+            } catch (e) {
+                // 不是有效的二维码数据
+                console.error('二维码数据解析失败:', e);
+            }
+        }
+
+        // 扫码错误回调
+        function onScanError(error) {
+            // 忽略扫码错误（正常情况）
+        }
+
+        // 手动签到
+        function manualCheckIn() {
+            const queueNo = document.getElementById('manualQueueNo').value.trim();
+            if (!queueNo) {
+                alert('请输入预约号');
+                return;
+            }
+            processCheckIn(queueNo);
+        }
+
+        // 快速体验（模拟签到）
+        function quickTestCheckIn() {
+            // 创建模拟患者数据
+            const queueNo = 'FC' + Date.now();
+            const mockPatient = {
+                queueNo: queueNo,
+                name: '测试患者' + queueNo.slice(-4),
+                gender: '男',
+                age: '45',
+                phone: '13800138000',
+                symptoms: '手脚冰凉，畏寒怕冷，腰膝酸软',
+                medicalHistory: '无重大病史',
+                needMedicine: true,
+                registrationTime: new Date().toISOString(),
+                status: 'registered',
+                checkInTime: null,
+                consultationTime: null,
+                completionTime: null
+            };
+
+            // 保存到localStorage
+            let clinicPatients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            clinicPatients.push(mockPatient);
+            localStorage.setItem('clinicPatients', JSON.stringify(clinicPatients));
+
+            // 自动签到
+            processCheckIn(queueNo);
+
+            // 提示
+            showToast(`✅ 已创建模拟患者：${mockPatient.name}`);
+        }
+
+        // 处理签到
+        function processCheckIn(queueNo) {
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const patient = patients.find(p => p.queueNo === queueNo);
+
+            if (!patient) {
+                alert('未找到该预约号的患者信息，请确认预约号是否正确');
+                return;
+            }
+
+            if (patient.status === 'checked-in' || patient.status === 'consulting' || patient.status === 'completed') {
+                alert('该患者已经签到过了');
+                return;
+            }
+
+            // 显示患者信息
+            currentPatient = patient;
+            displayPatientInfo(patient);
+        }
+
+        // 显示患者信息
+        function displayPatientInfo(patient) {
+            document.getElementById('patientInfoEmpty').classList.add('hidden');
+            document.getElementById('patientInfoCard').classList.remove('hidden');
+
+            document.getElementById('patientName').textContent = patient.name;
+            document.getElementById('patientQueueNo').textContent = patient.queueNo;
+            document.getElementById('patientGender').textContent = patient.gender;
+            document.getElementById('patientAge').textContent = patient.age;
+            document.getElementById('patientPhone').textContent = patient.phone;
+            document.getElementById('patientSymptoms').textContent = patient.symptoms;
+            document.getElementById('registrationTime').textContent = new Date(patient.registrationTime).toLocaleString('zh-CN');
+
+            if (patient.medicalHistory) {
+                document.getElementById('medicalHistorySection').classList.remove('hidden');
+                document.getElementById('patientMedicalHistory').textContent = patient.medicalHistory;
+            } else {
+                document.getElementById('medicalHistorySection').classList.add('hidden');
+            }
+
+            if (patient.status === 'registered') {
+                document.getElementById('statusBadge').innerHTML = '<i class="fas fa-clock mr-1"></i>待签到';
+                document.getElementById('statusBadge').className = 'px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-bold';
+                document.getElementById('checkInBtn').classList.remove('hidden');
+                document.getElementById('checkInTime').textContent = '未签到';
+            } else {
+                document.getElementById('statusBadge').innerHTML = '<i class="fas fa-check-circle mr-1"></i>已签到';
+                document.getElementById('statusBadge').className = 'px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-bold';
+                document.getElementById('checkInBtn').classList.add('hidden');
+                document.getElementById('checkInTime').textContent = new Date(patient.checkInTime).toLocaleString('zh-CN');
+            }
+        }
+
+        // 确认签到
+        function confirmCheckIn() {
+            if (!currentPatient) return;
+
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const index = patients.findIndex(p => p.queueNo === currentPatient.queueNo);
+
+            if (index !== -1) {
+                patients[index].status = 'checked-in';
+                patients[index].checkInTime = new Date().toISOString();
+                localStorage.setItem('clinicPatients', JSON.stringify(patients));
+
+                const patientName = patients[index].name;
+
+                // 显示成功提示
+                showSuccessToast();
+
+                // 更新显示
+                updateStatistics();
+                renderQueue();
+
+                // 更新当前患者信息显示为已签到状态
+                currentPatient = patients[index];
+                displayPatientInfo(currentPatient);
+
+                // 切换按钮组：隐藏签到按钮，显示后续操作按钮
+                document.getElementById('beforeCheckInBtns').classList.add('hidden');
+                document.getElementById('afterCheckInBtns').classList.remove('hidden');
+            }
+        }
+
+        // 显示成功提示
+        function showSuccessToast() {
+            const toast = document.getElementById('successToast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // 清除患者信息
+        function clearPatientInfo() {
+            currentPatient = null;
+            document.getElementById('patientInfoCard').classList.add('hidden');
+            document.getElementById('patientInfoEmpty').classList.remove('hidden');
+            document.getElementById('manualQueueNo').value = '';
+
+            // 重置按钮组显示状态
+            document.getElementById('beforeCheckInBtns').classList.remove('hidden');
+            document.getElementById('afterCheckInBtns').classList.add('hidden');
+
+            // 重新启动扫描
+            if (html5QrcodeScanner) {
+                Html5Qrcode.getCameras().then(cameras => {
+                    if (cameras && cameras.length) {
+                        html5QrcodeScanner.start(
+                            cameras[0].id,
+                            { fps: 10, qrbox: { width: 250, height: 250 } },
+                            onScanSuccess,
+                            onScanError
+                        );
+                    }
+                });
+            }
+        }
+
+        // 更新统计数据
+        function updateStatistics() {
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+
+            const registered = patients.length;
+            const checkedIn = patients.filter(p => p.status === 'checked-in').length;
+            const consulting = patients.filter(p => p.status === 'consulting').length;
+            const completed = patients.filter(p => p.status === 'completed').length;
+
+            document.getElementById('totalRegistered').textContent = registered;
+            document.getElementById('totalCheckedIn').textContent = checkedIn;
+            document.getElementById('totalConsulting').textContent = consulting;
+            document.getElementById('totalCompleted').textContent = completed;
+        }
+
+        // 渲染等待队列
+        function renderQueue() {
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const checkedInPatients = patients.filter(p => p.status === 'checked-in')
+                .sort((a, b) => new Date(a.checkInTime) - new Date(b.checkInTime));
+
+            const queueList = document.getElementById('queueList');
+            const queueEmpty = document.getElementById('queueEmpty');
+
+            if (checkedInPatients.length === 0) {
+                queueList.innerHTML = '';
+                queueEmpty.classList.remove('hidden');
+                return;
+            }
+
+            queueEmpty.classList.add('hidden');
+            queueList.innerHTML = '';
+
+            checkedInPatients.forEach((patient, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-4 border-2 border-blue-200';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-blue-700 text-white rounded-full flex items-center justify-center font-bold text-xl">
+                                ${index + 1}
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-800">${patient.name}</p>
+                                <p class="text-sm text-gray-600">${patient.gender} | ${patient.age}岁 | ${patient.phone}</p>
+                                <p class="text-xs text-gray-500">预约号：${patient.queueNo}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">签到时间</p>
+                            <p class="text-xs text-gray-500">${new Date(patient.checkInTime).toLocaleTimeString('zh-CN')}</p>
+                        </div>
+                    </div>
+                `;
+                queueList.appendChild(card);
+            });
+        }
+
+        // 每10秒刷新一次数据
+        setInterval(() => {
+            updateStatistics();
+            renderQueue();
+        }, 10000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者申请 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                        'tcm-green': '#2D5016',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .request-card {
+            transition: all 0.3s ease;
+        }
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(139, 26, 26, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl border-b-2 border-fuyang-gold/20 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-4">
+                    <button onclick="location.href='home.html'" class="mr-4 text-gray-600 hover:text-fuyang-gold">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-fuyang-red">患者在线申请</h1>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white font-bold">
+                        张
+                    </div>
+                    <span class="font-semibold">张医生</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- 统计概览 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="glass-effect rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">待处理申请</p>
+                        <p class="text-3xl font-black text-fuyang-red" id="pendingCount">0</p>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-fuyang-red to-red-700 rounded-xl flex items-center justify-center">
+                        <i class="fa fa-clock-o text-white text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">今日已接诊</p>
+                        <p class="text-3xl font-black text-fuyang-gold" id="acceptedCount">0</p>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-fuyang-gold to-amber-600 rounded-xl flex items-center justify-center">
+                        <i class="fa fa-check-circle text-white text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 mb-1">全部申请</p>
+                        <p class="text-3xl font-black text-tcm-green" id="totalCount">0</p>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-tcm-green to-green-700 rounded-xl flex items-center justify-center">
+                        <i class="fa fa-users text-white text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 筛选标签 -->
+        <div class="glass-effect rounded-xl p-4 mb-6 shadow-lg">
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-600 font-semibold">筛选：</span>
+                <button onclick="filterRequests('all')" class="filter-btn px-4 py-2 rounded-lg bg-fuyang-red text-white">
+                    全部
+                </button>
+                <button onclick="filterRequests('pending')" class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">
+                    待处理
+                </button>
+                <button onclick="filterRequests('accepted')" class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">
+                    已接诊
+                </button>
+                <button onclick="filterRequests('rejected')" class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">
+                    已拒绝
+                </button>
+            </div>
+        </div>
+
+        <!-- 申请列表 -->
+        <div id="requestsList" class="space-y-4">
+            <!-- 动态加载 -->
+        </div>
+    </div>
+
+    <script>
+        // 模拟患者申请数据
+        const patientRequests = [
+            {
+                id: 1,
+                name: '李明',
+                gender: '男',
+                age: 45,
+                phone: '138****8888',
+                symptoms: '近期畏寒怕冷严重，四肢冰凉，特别是手脚末端，晚上盖厚被子还是感觉冷。精神疲乏，容易困倦，早上起床困难。食欲一般，大便偏稀。',
+                submitTime: '2025-01-18 09:30',
+                status: 'pending',
+                urgent: true
+            },
+            {
+                id: 2,
+                name: '王芳',
+                gender: '女',
+                age: 38,
+                phone: '139****6666',
+                symptoms: '胃胀气严重，饭后尤其明显，伴有反酸、烧心。睡眠质量差，入睡困难，多梦易醒。月经周期不规律，量少色淡。',
+                submitTime: '2025-01-18 08:15',
+                status: 'pending',
+                urgent: false
+            },
+            {
+                id: 3,
+                name: '张强',
+                gender: '男',
+                age: 52,
+                phone: '136****9999',
+                symptoms: '腰膝酸软无力，小便频繁但量少，夜尿2-3次。怕冷，手脚凉，腰部冷痛。精神不振，容易疲劳。',
+                submitTime: '2025-01-18 07:45',
+                status: 'accepted',
+                urgent: false
+            },
+            {
+                id: 4,
+                name: '赵敏',
+                gender: '女',
+                age: 28,
+                phone: '135****7777',
+                symptoms: '长期手脚冰凉，痛经严重，经期腹痛难忍。面色苍白，容易头晕。怕冷，冬天即使穿很多衣服还是觉得冷。',
+                submitTime: '2025-01-17 16:20',
+                status: 'accepted',
+                urgent: true
+            },
+            {
+                id: 5,
+                name: '刘建国',
+                gender: '男',
+                age: 60,
+                phone: '137****5555',
+                symptoms: '关节疼痛，特别是膝关节和腰部，阴雨天加重。活动受限，早晨起床时僵硬感明显。畏寒，下肢发凉。',
+                submitTime: '2025-01-17 14:10',
+                status: 'pending',
+                urgent: false
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function loadRequests() {
+            const list = document.getElementById('requestsList');
+            const filtered = currentFilter === 'all'
+                ? patientRequests
+                : patientRequests.filter(r => r.status === currentFilter);
+
+            // 更新统计
+            document.getElementById('pendingCount').textContent = patientRequests.filter(r => r.status === 'pending').length;
+            document.getElementById('acceptedCount').textContent = patientRequests.filter(r => r.status === 'accepted').length;
+            document.getElementById('totalCount').textContent = patientRequests.length;
+
+            const html = filtered.map(req => {
+                const statusConfig = {
+                    'pending': { text: '待处理', color: 'bg-amber-100 text-amber-800 border-amber-300', icon: 'clock-o' },
+                    'accepted': { text: '已接诊', color: 'bg-green-100 text-green-800 border-green-300', icon: 'check' },
+                    'rejected': { text: '已拒绝', color: 'bg-red-100 text-red-800 border-red-300', icon: 'times' }
+                };
+
+                const config = statusConfig[req.status];
+                const urgentBadge = req.urgent ? '<span class="px-2 py-1 bg-red-500 text-white text-xs rounded-full ml-2">紧急</span>' : '';
+
+                return `
+                    <div class="request-card glass-effect rounded-2xl p-6 shadow-lg border-2 ${req.status === 'pending' ? 'border-fuyang-gold/30' : 'border-gray-200'}">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white text-2xl font-bold mr-4">
+                                    ${req.name.charAt(0)}
+                                </div>
+                                <div>
+                                    <div class="flex items-center mb-1">
+                                        <h3 class="text-xl font-bold text-gray-800 mr-2">${req.name}</h3>
+                                        <span class="px-3 py-1 text-xs font-medium rounded-full border ${config.color}">
+                                            <i class="fa fa-${config.icon} mr-1"></i>${config.text}
+                                        </span>
+                                        ${urgentBadge}
+                                    </div>
+                                    <div class="flex items-center space-x-4 text-sm text-gray-600">
+                                        <span><i class="fa fa-venus-mars text-fuyang-gold mr-1"></i>${req.gender} / ${req.age}岁</span>
+                                        <span><i class="fa fa-phone text-fuyang-gold mr-1"></i>${req.phone}</span>
+                                        <span><i class="fa fa-clock-o text-fuyang-gold mr-1"></i>${req.submitTime}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                ${req.status === 'pending' ? `
+                                    <button onclick="acceptRequest(${req.id})" class="px-4 py-2 bg-gradient-to-r from-fuyang-red to-red-700 text-white rounded-lg hover:from-red-800 hover:to-fuyang-red transition-all shadow-lg">
+                                        <i class="fa fa-check mr-1"></i>接诊
+                                    </button>
+                                    <button onclick="rejectRequest(${req.id})" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+                                        <i class="fa fa-times mr-1"></i>拒绝
+                                    </button>
+                                ` : ''}
+                                <button onclick="viewDetails(${req.id})" class="px-4 py-2 bg-fuyang-gold text-white rounded-lg hover:bg-amber-600 transition-colors">
+                                    <i class="fa fa-eye mr-1"></i>详情
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
+                            <p class="text-sm font-semibold text-blue-800 mb-2">
+                                <i class="fa fa-heartbeat mr-2"></i>主诉症状：
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">${req.symptoms}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            list.innerHTML = html || '<div class="text-center py-12 text-gray-500">暂无申请记录</div>';
+        }
+
+        function filterRequests(status) {
+            currentFilter = status;
+            // 更新按钮样式
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-fuyang-red', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-fuyang-red', 'text-white');
+
+            loadRequests();
+        }
+
+        function acceptRequest(id) {
+            if (confirm('确定接诊此患者吗？接诊后将进入正式诊疗流程。')) {
+                const req = patientRequests.find(r => r.id === id);
+                if (req) {
+                    req.status = 'accepted';
+                    // 保存患者信息到localStorage
+                    localStorage.setItem('currentPatient', JSON.stringify({
+                        name: req.name,
+                        gender: req.gender === '男' ? 'male' : 'female',
+                        age: req.age,
+                        phone: req.phone.replace(/\*/g, '1'),
+                        symptoms: req.symptoms,
+                        requestTime: req.submitTime
+                    }));
+                    loadRequests();
+                    alert('接诊成功！即将进入诊疗流程。');
+                    // 跳转到患者信息页面
+                    window.location.href = 'patient-info.html';
+                }
+            }
+        }
+
+        function rejectRequest(id) {
+            const reason = prompt('请输入拒绝原因：');
+            if (reason) {
+                const req = patientRequests.find(r => r.id === id);
+                if (req) {
+                    req.status = 'rejected';
+                    loadRequests();
+                    alert('已拒绝该申请');
+                }
+            }
+        }
+
+        function viewDetails(id) {
+            const req = patientRequests.find(r => r.id === id);
+            if (req) {
+                alert(`患者详细信息：\n\n姓名：${req.name}\n性别：${req.gender}\n年龄：${req.age}岁\n电话：${req.phone}\n申请时间：${req.submitTime}\n\n症状：\n${req.symptoms}`);
+            }
+        }
+
+        // 页面加载时执行
+        window.onload = function() {
+            loadRequests();
+        };
+    </script>
+</body>
+</html>

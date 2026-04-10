@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单中心 - 中原火神扶阳传承平台</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <style>
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: #F5F5F5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #999;
+        }
+
+        .empty-text {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .coupon-note {
+            font-size: 13px;
+            color: #999;
+            line-height: 1.8;
+            margin-top: 20px;
+            text-align: left;
+            padding: 20px;
+            background: #FAFAFA;
+            border-radius: 8px;
+        }
+
+        .invoice-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #FF6633;
+            font-size: 14px;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content" style="background: #F5F5F5; min-height: calc(100vh - 200px);">
+        <div class="container" style="padding: 30px 0;">
+            <div style="display: flex; gap: 30px;">
+                <!-- 左侧菜单 -->
+                <aside style="width: 200px;">
+                    <div style="font-size: 16px; font-weight: 600; color: #333; margin-bottom: 20px;">订单中心</div>
+                    <div style="background: #FFF; border-radius: 8px; overflow: hidden;">
+                        <a href="#" style="display: block; padding: 14px 20px; color: #FF6633; border-left: 3px solid #FF6633; background: #FFF5F0; text-decoration: none;">我的订单</a>
+                        <a href="#" style="display: block; padding: 14px 20px; color: #333; border-left: 3px solid transparent; text-decoration: none;">优惠券</a>
+                    </div>
+                </aside>
+
+                <!-- 右侧主内容区 -->
+                <div style="flex: 1;">
+                    <!-- 页面标题 -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h1 style="font-size: 18px; font-weight: 600; color: #333; border-bottom: 3px solid #FF6633; padding-bottom: 10px;">我的订单</h1>
+                        <a href="#" style="color: #333; font-size: 14px; text-decoration: none;">申请发票</a>
+                    </div>
+
+                    <!-- 标签页 - 隐藏 -->
+                    <div class="tabs" style="display: none;">
+                        <div class="tab-item active">我的订单</div>
+                        <div class="tab-item">优惠券</div>
+                    </div>
+
+                    <!-- 我的订单内容 -->
+                    <div class="tab-content active">
+                        <div style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);">
+                            <div class="empty-state">
+                                <div class="empty-icon">📦</div>
+                                <div class="empty-text">暂无订单信息</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 优惠券内容 -->
+                    <div class="tab-content">
+                        <!-- 优惠券子标签 -->
+                        <div style="display: flex; gap: 30px; border-bottom: 2px solid #F0F0F0; margin-bottom: 30px;">
+                            <div class="tab-item active">未使用 (0)</div>
+                            <div class="tab-item">已使用 (0)</div>
+                            <div class="tab-item">已过期 (0)</div>
+                        </div>
+
+                        <div style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);">
+                            <div class="empty-state">
+                                <div class="empty-icon">🎫</div>
+                                <div class="empty-text">暂无优惠券信息</div>
+
+                                <div class="coupon-note">
+                                    <strong>优惠券说明：</strong><br>
+                                    1. 优惠券领取后请在有效期内使用，过期将自动失效<br>
+                                    2. 每张优惠券仅限使用一次，不可重复使用<br>
+                                    3. 优惠券使用条件详见各券的具体说明<br>
+                                    4. 优惠券不可兑换现金，不找零
+                                </div>
+
+                                <a href="#" class="invoice-link">申请发票 ></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>我们</h3>
+                    <div class="footer-links">
+                        <a href="#">平台介绍</a>
+                        <a href="#">联系我们</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>产品</h3>
+                    <div class="footer-links">
+                        <a href="#">精品课程</a>
+                        <a href="#">慕课专区</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>案例</h3>
+                    <div class="footer-links">
+                        <a href="#">成功案例</a>
+                        <a href="#">合作院校</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>计划</h3>
+                    <div class="footer-links">
+                        <a href="#">发展规划</a>
+                        <a href="#">最新动态</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>联系方式</h3>
+                    <div class="footer-links">
+                        <a href="#">客服热线</a>
+                        <a href="#">在线咨询</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 中原火神扶阳传承平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI助手 -->
+    <div class="ai-assistant">
+        <button class="ai-assistant-btn" title="AI助手">🤖</button>
+    </div>
+
+    <script src="../../js/app.js"></script>
+</body>
+</html>

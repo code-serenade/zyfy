@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 中原火神扶阳传承平台</title>
+    <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <div class="container">
+            <div style="display: flex; gap: 30px;">
+                <!-- 左侧边栏 -->
+                <aside style="width: 260px;">
+                    <!-- 用户信息卡片 -->
+                    <div class="user-card">
+                        <div class="user-card-avatar">
+                            <img src="../../images/default-avatar.png" alt="用户头像" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%2340A9FF%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22%23FFF%22%3E用%3C/text%3E%3C/svg%3E'">
+                        </div>
+                        <div class="user-card-name">学员</div>
+                        <div class="user-card-school">中原火神扶阳传承平台 · 中医学员</div>
+
+                        <div class="user-card-actions">
+                            <button class="user-card-btn">签到</button>
+                            <button class="user-card-btn">编辑资料</button>
+                        </div>
+
+                        <div class="user-card-points">
+                            <div class="user-card-point-item">
+                                <div class="user-card-point-value">10</div>
+                                <div class="user-card-point-label">学分</div>
+                            </div>
+                            <div class="user-card-point-item">
+                                <div class="user-card-point-value">1234</div>
+                                <div class="user-card-point-label">积分</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 侧边菜单 -->
+                    <div class="sidebar" style="margin-top: 20px;">
+                        <div class="sidebar-menu">
+                            <a href="my-courses.html" class="sidebar-menu-item active">
+                                📹 我的课程
+                            </a>
+                            <a href="class.html" class="sidebar-menu-item">
+                                🎓 我的班级
+                            </a>
+                            <a href="subscription.html" class="sidebar-menu-item" style="background: linear-gradient(135deg, #FF6633 0%, #FF8855 100%); color: #fff;">
+                                👑 会员订阅
+                            </a>
+                            <a href="certificates.html" class="sidebar-menu-item">
+                                📜 我的证书
+                            </a>
+                            <a href="favorites.html" class="sidebar-menu-item">
+                                ⭐ 我的收藏
+                            </a>
+                            <a href="settings.html" class="sidebar-menu-item">
+                                ⚙️ 个人设置
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- 右侧主内容区 -->
+                <div style="flex: 1;">
+                    <!-- 页面标题 -->
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px;">
+                        <h1 style="font-size: 28px; font-weight: bold;">我的课程</h1>
+                        <button class="btn btn-primary">
+                            ➕ 加入班级
+                        </button>
+                    </div>
+
+                    <!-- 课程类型切换 -->
+                    <div class="tabs">
+                        <div class="tab-item active">理论课程 (5)</div>
+                        <div class="tab-item">慕课培训 (3)</div>
+                        <div class="tab-item">已完成 (12)</div>
+                    </div>
+
+                    <!-- 精品课列表 -->
+                    <div class="tab-content active">
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+                            <!-- 课程卡片1 -->
+                            <div class="course-card" data-course-id="1">
+                                <div class="course-card-cover">
+                                    <img src="../../images/course1.jpg" alt="中原火神扶阳传承导论" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect fill=%22%23FF6633%22 width=%22300%22 height=%22180%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22%23FFF%22%3E中原火神扶阳传承导论%3C/text%3E%3C/svg%3E'">
+                                    <!-- 学习进度覆盖层 -->
+                                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 10px; color: #FFF;">
+                                        <div style="font-size: 12px; margin-bottom: 4px;">学习进度</div>
+                                        <div style="background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; overflow: hidden;">
+                                            <div style="width: 65%; height: 100%; background: #52C41A;"></div>
+                                        </div>
+                                        <div style="font-size: 11px; margin-top: 4px; text-align: right;">65%</div>
+                                    </div>
+                                </div>
+                                <div class="course-card-body">
+                                    <h3 class="course-card-title">中原火神扶阳传承导论</h3>
+                                    <div class="course-card-meta">
+                                        <span class="course-card-meta-item">
+                                            📚 已学8/12节
+                                        </span>
+                                        <span class="course-card-meta-item">
+                                            ⏰ 剩余2天
+                                        </span>
+                                    </div>
+                                    <div style="padding-top: 12px; border-top: 1px solid #F0F0F0;">
+                                        <button class="btn btn-success" style="width: 100%;">
+                                            继续学习
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 课程卡片2 -->
+                            <div class="course-card" data-course-id="5">
+                                <div class="course-card-cover">
+                                    <img src="../../images/course5.jpg" alt="阳主阴从论" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect fill=%22%2352C41A%22 width=%22300%22 height=%22180%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22%23FFF%22%3E阳主阴从论%3C/text%3E%3C/svg%3E'">
+                                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 10px; color: #FFF;">
+                                        <div style="font-size: 12px; margin-bottom: 4px;">学习进度</div>
+                                        <div style="background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; overflow: hidden;">
+                                            <div style="width: 42%; height: 100%; background: #52C41A;"></div>
+                                        </div>
+                                        <div style="font-size: 11px; margin-top: 4px; text-align: right;">42%</div>
+                                    </div>
+                                </div>
+                                <div class="course-card-body">
+                                    <h3 class="course-card-title">阳主阴从论</h3>
+                                    <div class="course-card-meta">
+                                        <span class="course-card-meta-item">
+                                            📚 已学6/14节
+                                        </span>
+                                        <span class="course-card-meta-item">
+                                            ⏰ 剩余5天
+                                        </span>
+                                    </div>
+                                    <div style="padding-top: 12px; border-top: 1px solid #F0F0F0;">
+                                        <button class="btn btn-success" style="width: 100%;">
+                                            继续学习
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 课程卡片3 -->
+                            <div class="course-card" data-course-id="7">
+                                <div class="course-card-cover">
+                                    <img src="../../images/course7.jpg" alt="脉诊技术入门" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect fill=%22%23722ED1%22 width=%22300%22 height=%22180%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22%23FFF%22%3E脉诊技术入门%3C/text%3E%3C/svg%3E'">
+                                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 10px; color: #FFF;">
+                                        <div style="font-size: 12px; margin-bottom: 4px;">学习进度</div>
+                                        <div style="background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; overflow: hidden;">
+                                            <div style="width: 85%; height: 100%; background: #52C41A;"></div>
+                                        </div>
+                                        <div style="font-size: 11px; margin-top: 4px; text-align: right;">85%</div>
+                                    </div>
+                                </div>
+                                <div class="course-card-body">
+                                    <h3 class="course-card-title">脉诊技术入门</h3>
+                                    <div class="course-card-meta">
+                                        <span class="course-card-meta-item">
+                                            📚 已学17/20节
+                                        </span>
+                                        <span class="course-card-meta-item">
+                                            ⏰ 剩余1天
+                                        </span>
+                                    </div>
+                                    <div style="padding-top: 12px; border-top: 1px solid #F0F0F0;">
+                                        <button class="btn btn-success" style="width: 100%;">
+                                            继续学习
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 课程卡片4 -->
+                            <div class="course-card" data-course-id="2">
+                                <div class="course-card-cover">
+                                    <img src="../../images/course2.jpg" alt="方剂学基础" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect fill=%22%231890FF%22 width=%22300%22 height=%22180%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22%23FFF%22%3E方剂学基础%3C/text%3E%3C/svg%3E'">
+                                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 10px; color: #FFF;">
+                                        <div style="font-size: 12px; margin-bottom: 4px;">学习进度</div>
+                                        <div style="background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; overflow: hidden;">
+                                            <div style="width: 30%; height: 100%; background: #52C41A;"></div>
+                                        </div>
+                                        <div style="font-size: 11px; margin-top: 4px; text-align: right;">30%</div>
+                                    </div>
+                                </div>
+                                <div class="course-card-body">
+                                    <h3 class="course-card-title">方剂学基础-君臣佐使</h3>
+                                    <div class="course-card-meta">
+                                        <span class="course-card-meta-item">
+                                            📚 已学4/15节
+                                        </span>
+                                        <span class="course-card-meta-item">
+                                            ⏰ 剩余7天
+                                        </span>
+                                    </div>
+                                    <div style="padding-top: 12px; border-top: 1px solid #F0F0F0;">
+                                        <button class="btn btn-success" style="width: 100%;">
+                                            继续学习
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 课程卡片5 -->
+                            <div class="course-card" data-course-id="6">
+                                <div class="course-card-cover">
+                                    <img src="../../images/course6.jpg" alt="经络腧穴" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect fill=%22%23FA8C16%22 width=%22300%22 height=%22180%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22%23FFF%22%3E经络腧穴%3C/text%3E%3C/svg%3E'">
+                                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 10px; color: #FFF;">
+                                        <div style="font-size: 12px; margin-bottom: 4px;">学习进度</div>
+                                        <div style="background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; overflow: hidden;">
+                                            <div style="width: 56%; height: 100%; background: #52C41A;"></div>
+                                        </div>
+                                        <div style="font-size: 11px; margin-top: 4px; text-align: right;">56%</div>
+                                    </div>
+                                </div>
+                                <div class="course-card-body">
+                                    <h3 class="course-card-title">经络腧穴-十二正经</h3>
+                                    <div class="course-card-meta">
+                                        <span class="course-card-meta-item">
+                                            📚 已学9/16节
+                                        </span>
+                                        <span class="course-card-meta-item">
+                                            ⏰ 剩余4天
+                                        </span>
+                                    </div>
+                                    <div style="padding-top: 12px; border-top: 1px solid #F0F0F0;">
+                                        <button class="btn btn-success" style="width: 100%;">
+                                            继续学习
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 慕课列表 -->
+                    <div class="tab-content">
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+                            <!-- 慕课卡片1 -->
+                            <div class="course-card" data-course-id="101">
+                                <div class="course-card-cover">
+                                    <img src="../../images/mooc1.jpg" alt="脉诊入门" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect fill=%22%23FF6633%22 width=%22300%22 height=%22180%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22%23FFF%22%3E脉诊入门%3C/text%3E%3C/svg%3E'">
+                                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 10px; color: #FFF;">
+                                        <div style="font-size: 12px; margin-bottom: 4px;">课程进度</div>
+                                        <div style="background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; overflow: hidden;">
+                                            <div style="width: 50%; height: 100%; background: #52C41A;"></div>
+                                        </div>
+                                        <div style="font-size: 11px; margin-top: 4px; text-align: right;">第4周/共8周</div>
+                                    </div>
+                                </div>
+                                <div class="course-card-body">
+                                    <h3 class="course-card-title">脉诊入门-浮沉迟数</h3>
+                                    <div class="course-card-meta">
+                                        <span class="course-card-meta-item">
+                                            📆 进行中
+                                        </span>
+                                        <span class="course-card-meta-item">
+                                            ✅ 作业已提交
+                                        </span>
+                                    </div>
+                                    <div style="padding-top: 12px; border-top: 1px solid #F0F0F0;">
+                                        <button class="btn btn-success" style="width: 100%;">
+                                            进入学习
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 慕课卡片2 -->
+                            <div class="course-card" data-course-id="102">
+                                <div class="course-card-cover">
+                                    <img src="../../images/mooc2.jpg" alt="方剂学基础" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect fill=%22%234CAF50%22 width=%22300%22 height=%22180%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22%23FFF%22%3E方剂学基础%3C/text%3E%3C/svg%3E'">
+                                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 10px; color: #FFF;">
+                                        <div style="font-size: 12px; margin-bottom: 4px;">课程进度</div>
+                                        <div style="background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; overflow: hidden;">
+                                            <div style="width: 0%; height: 100%; background: #52C41A;"></div>
+                                        </div>
+                                        <div style="font-size: 11px; margin-top: 4px; text-align: right;">未开始</div>
+                                    </div>
+                                </div>
+                                <div class="course-card-body">
+                                    <h3 class="course-card-title">方剂学基础-君臣佐使</h3>
+                                    <div class="course-card-meta">
+                                        <span class="course-card-meta-item">
+                                            📆 1月5日开课
+                                        </span>
+                                        <span class="course-card-meta-item">
+                                            ⏰ 即将开始
+                                        </span>
+                                    </div>
+                                    <div style="padding-top: 12px; border-top: 1px solid #F0F0F0;">
+                                        <button class="btn btn-outline" style="width: 100%;">
+                                            查看详情
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 慕课卡片3 -->
+                            <div class="course-card" data-course-id="103">
+                                <div class="course-card-cover">
+                                    <img src="../../images/mooc3.jpg" alt="中原火神扶阳理论" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect fill=%22%239B59B6%22 width=%22300%22 height=%22180%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22%23FFF%22%3E中原火神扶阳理论%3C/text%3E%3C/svg%3E'">
+                                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 10px; color: #FFF;">
+                                        <div style="font-size: 12px; margin-bottom: 4px;">课程进度</div>
+                                        <div style="background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; overflow: hidden;">
+                                            <div style="width: 75%; height: 100%; background: #52C41A;"></div>
+                                        </div>
+                                        <div style="font-size: 11px; margin-top: 4px; text-align: right;">第6周/共8周</div>
+                                    </div>
+                                </div>
+                                <div class="course-card-body">
+                                    <h3 class="course-card-title">中原火神扶阳理论-阳主阴从</h3>
+                                    <div class="course-card-meta">
+                                        <span class="course-card-meta-item">
+                                            📆 进行中
+                                        </span>
+                                        <span class="course-card-meta-item">
+                                            ⚠️ 有作业待提交
+                                        </span>
+                                    </div>
+                                    <div style="padding-top: 12px; border-top: 1px solid #F0F0F0;">
+                                        <button class="btn btn-success" style="width: 100%;">
+                                            进入学习
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 已完成课程 -->
+                    <div class="tab-content">
+                        <div style="background: #FFFFFF; padding: 30px; border-radius: 12px; text-align: center;">
+                            <div style="font-size: 80px; margin-bottom: 20px; opacity: 0.3;">🎓</div>
+                            <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">您已完成12门课程</h3>
+                            <p style="color: #666; margin-bottom: 20px;">继续努力，不断提升自己！</p>
+                            <button class="btn btn-primary">查看我的证书</button>
+                        </div>
+                    </div>
+
+                    <!-- 学习统计 -->
+                    <div style="margin-top: 40px;">
+                        <h2 style="font-size: 22px; font-weight: bold; margin-bottom: 20px;">本周学习统计</h2>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                            <!-- 统计卡片1 -->
+                            <div style="background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); padding: 24px; border-radius: 12px; color: #FFF;">
+                                <div style="font-size: 14px; opacity: 0.9; margin-bottom: 10px;">学习时长</div>
+                                <div style="font-size: 32px; font-weight: bold; margin-bottom: 6px;">12.5</div>
+                                <div style="font-size: 13px; opacity: 0.8;">小时</div>
+                            </div>
+
+                            <!-- 统计卡片2 -->
+                            <div style="background: linear-gradient(135deg, #FF6633 0%, #FF8855 100%); padding: 24px; border-radius: 12px; color: #FFF;">
+                                <div style="font-size: 14px; opacity: 0.9; margin-bottom: 10px;">完成课时</div>
+                                <div style="font-size: 32px; font-weight: bold; margin-bottom: 6px;">24</div>
+                                <div style="font-size: 13px; opacity: 0.8;">节</div>
+                            </div>
+
+                            <!-- 统计卡片3 -->
+                            <div style="background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%); padding: 24px; border-radius: 12px; color: #FFF;">
+                                <div style="font-size: 14px; opacity: 0.9; margin-bottom: 10px;">提交作业</div>
+                                <div style="font-size: 32px; font-weight: bold; margin-bottom: 6px;">8</div>
+                                <div style="font-size: 13px; opacity: 0.8;">份</div>
+                            </div>
+
+                            <!-- 统计卡片4 -->
+                            <div style="background: linear-gradient(135deg, #1890FF 0%, #40A9FF 100%); padding: 24px; border-radius: 12px; color: #FFF;">
+                                <div style="font-size: 14px; opacity: 0.9; margin-bottom: 10px;">累计学分</div>
+                                <div style="font-size: 32px; font-weight: bold; margin-bottom: 6px;">45</div>
+                                <div style="font-size: 13px; opacity: 0.8;">分</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于中原火神扶阳传承</h3>
+                    <div class="footer-links">
+                        <a href="#">平台介绍</a>
+                        <a href="#">联系我们</a>
+                        <a href="#"></a>
+                        <a href="#"></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>学习中心</h3>
+                    <div class="footer-links">
+                        <a href="#">理论课程</a>
+                        <a href="#">资源库</a>
+                        <a href="#">慕课培训</a>
+                        <a href="#">技能认证</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>帮助支持</h3>
+                    <div class="footer-links">
+                        <a href="#">使用指南</a>
+                        <a href="#">常见问题</a>
+                        <a href="#">意见反馈</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="footer-links">
+                        <a href="#">官方微信</a>
+                        <a href="#">官方微博</a>
+                        <a href="#">客服热线</a>
+                        <a href="#">合作伙伴</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 中原火神扶阳传承平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI助手 -->
+    <div class="ai-assistant">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-assistant-btn" title="AI知识问答">🤖</a>
+    </div>
+
+    <script src="../../js/app.js"></script>
+</body>
+</html>

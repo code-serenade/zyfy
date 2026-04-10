@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊预约登记 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 100%);
+            font-family: 'SimSun', serif;
+        }
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-2xl">
+
+        <!-- 义诊活动信息 -->
+        <div class="bg-gradient-to-r from-blue-700 to-blue-900 text-white rounded-xl p-6 mb-6 shadow-lg">
+            <div class="text-center">
+                <h1 class="text-3xl font-bold mb-2">
+                    <i class="fas fa-heart mr-2"></i>
+                    中原火神门义诊活动
+                </h1>
+                <p class="text-lg opacity-90">甘孜阿坝地区大型义诊</p>
+                <div class="mt-4 flex justify-center space-x-6 text-sm">
+                    <div>
+                        <i class="fas fa-calendar mr-1"></i>
+                        <span>2026年1月15日 - 1月20日</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-map-marker-alt mr-1"></i>
+                        <span>甘孜州人民医院广场</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 预约日期和坐诊时间选择 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-blue-700 pb-2">
+                <i class="fas fa-calendar-check text-blue-700 mr-2"></i>
+                选择预约日期和时间
+            </h2>
+
+            <!-- 预约日期选择 -->
+            <div class="mb-5">
+                <label class="block text-gray-700 font-medium mb-3">选择就诊日期 *</label>
+                <div id="dateSelector" class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    <!-- 动态生成日期选项 -->
+                </div>
+            </div>
+
+            <!-- 坐诊时间段选择 -->
+            <div class="mb-5">
+                <label class="block text-gray-700 font-medium mb-3">选择坐诊时间段 *</label>
+                <div id="timeSlotSelector" class="grid grid-cols-2 gap-3">
+                    <!-- 动态生成时间段选项 -->
+                </div>
+            </div>
+
+            <!-- 坐诊地点和医生信息 -->
+            <div id="scheduleInfo" class="bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-300 rounded-lg p-4 hidden">
+                <h3 class="font-bold text-blue-900 mb-3 flex items-center">
+                    <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                    坐诊信息
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                    <div>
+                        <span class="text-gray-600">坐诊地点：</span>
+                        <strong id="displayLocation" class="text-gray-800"></strong>
+                    </div>
+                    <div>
+                        <span class="text-gray-600">坐诊时间：</span>
+                        <strong id="displayTime" class="text-gray-800"></strong>
+                    </div>
+                    <div>
+                        <span class="text-gray-600">坐诊医生：</span>
+                        <strong id="displayDoctor" class="text-blue-700"></strong>
+                    </div>
+                    <div>
+                        <span class="text-gray-600">剩余名额：</span>
+                        <strong id="displayQuota" class="text-green-700"></strong>
+                    </div>
+                </div>
+                <div class="mt-3 text-xs text-blue-700">
+                    <i class="fas fa-lightbulb mr-1"></i>
+                    请按选定的日期和时间到达现场，过号需重新排队
+                </div>
+            </div>
+        </div>
+
+        <!-- 登记表单 -->
+        <div id="registrationForm" class="bg-white rounded-xl shadow-lg p-8 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-blue-700 pb-2">
+                <i class="fas fa-user-plus text-blue-700 mr-2"></i>
+                患者预约登记
+            </h2>
+
+            <form id="patientForm" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">姓名</label>
+                    <input type="text" id="name" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-700 outline-none" placeholder="请输入真实姓名（选填）">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">性别</label>
+                        <select id="gender" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-700 outline-none">
+                            <option value="">请选择</option>
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">年龄</label>
+                        <input type="number" id="age" min="1" max="120" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-700 outline-none" placeholder="岁（选填）">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">出生年月日</label>
+                        <input type="date" id="birthDate" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-700 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">出生时辰</label>
+                        <input type="time" id="birthTime" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-700 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">联系电话</label>
+                    <input type="tel" id="phone" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-700 outline-none" placeholder="11位手机号（选填）">
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">身份证号</label>
+                    <input type="text" id="idCard" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-700 outline-none" placeholder="18位身份证号（选填）">
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">地址</label>
+                    <input type="text" id="address" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-700 outline-none" placeholder="省市县村委（选填）">
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">主要想解决的问题</label>
+                    <textarea id="symptoms" rows="3" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-700 outline-none" placeholder="请简要描述您的主要不适症状（选填）"></textarea>
+                </div>
+
+                <!-- 身体指标 -->
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-300 rounded-lg p-5">
+                    <h3 class="text-lg font-bold text-blue-900 mb-4 flex items-center">
+                        <i class="fas fa-heartbeat text-blue-600 mr-2"></i>
+                        身体指标（选填）
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2 text-sm">收缩压 (高压)</label>
+                            <div class="flex items-center">
+                                <input type="number" id="systolic" min="60" max="250" class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 outline-none" placeholder="如：120">
+                                <span class="ml-2 text-gray-600 text-sm">mmHg</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2 text-sm">舒张压 (低压)</label>
+                            <div class="flex items-center">
+                                <input type="number" id="diastolic" min="40" max="150" class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 outline-none" placeholder="如：80">
+                                <span class="ml-2 text-gray-600 text-sm">mmHg</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2 text-sm">心率</label>
+                            <div class="flex items-center">
+                                <input type="number" id="heartRate" min="40" max="200" class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 outline-none" placeholder="如：75">
+                                <span class="ml-2 text-gray-600 text-sm">次/分</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2 text-sm">体温</label>
+                            <div class="flex items-center">
+                                <input type="number" id="temperature" min="35" max="42" step="0.1" class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 outline-none" placeholder="如：36.5">
+                                <span class="ml-2 text-gray-600 text-sm">°C</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2 text-sm">身高</label>
+                            <div class="flex items-center">
+                                <input type="number" id="height" min="50" max="250" class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 outline-none" placeholder="如：170">
+                                <span class="ml-2 text-gray-600 text-sm">cm</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2 text-sm">体重</label>
+                            <div class="flex items-center">
+                                <input type="number" id="weight" min="20" max="300" step="0.1" class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 outline-none" placeholder="如：65">
+                                <span class="ml-2 text-gray-600 text-sm">kg</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-xs text-blue-700">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        提前填写身体指标可帮助医生快速评估您的健康状况
+                    </div>
+                </div>
+
+                <!-- 身体状况问诊 10项 -->
+                <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-300 rounded-lg p-5">
+                    <h3 class="text-lg font-bold text-amber-900 mb-4 flex items-center">
+                        <i class="fas fa-clipboard-list text-amber-600 mr-2"></i>
+                        身体状况自查（选填）
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-4">请根据您的身体状况在以下选项中勾选，横线上填写数字</p>
+
+                    <!-- 1. 睡眠状况 -->
+                    <div class="mb-4 p-3 bg-white rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-800 mb-2">1. 睡眠状况</p>
+                        <div class="flex flex-wrap gap-3 text-sm">
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="sleep" value="正常" class="mr-1"> 正常</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="sleep" value="入睡困难" class="mr-1"> 入睡困难</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="sleep" value="不定时" class="mr-1"> 不定时</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="sleep" value="多梦" class="mr-1"> 多梦</label>
+                        </div>
+                        <div class="flex flex-wrap gap-3 text-sm mt-2">
+                            <span class="text-gray-600">易醒时间：</span>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="wakeTime" value="23-1点" class="mr-1"> 23~1点</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="wakeTime" value="1-3点" class="mr-1"> 1~3点</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="wakeTime" value="3-5点" class="mr-1"> 3~5点</label>
+                        </div>
+                    </div>
+
+                    <!-- 2. 食欲情况 -->
+                    <div class="mb-4 p-3 bg-white rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-800 mb-2">2. 食欲情况</p>
+                        <div class="flex flex-wrap gap-3 text-sm">
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="appetite" value="正常" class="mr-1"> 正常</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="appetite" value="胃胀" class="mr-1"> 胃胀</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="appetite" value="胃酸" class="mr-1"> 胃酸</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="appetite" value="胃痛" class="mr-1"> 胃痛</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="appetite" value="呕吐或其他" class="mr-1"> 呕吐或其他</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="appetite" value="不想吃" class="mr-1"> 不想吃</label>
+                        </div>
+                    </div>
+
+                    <!-- 3. 大便情况 -->
+                    <div class="mb-4 p-3 bg-white rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-800 mb-2">3. 大便情况</p>
+                        <div class="flex flex-wrap gap-3 text-sm items-center">
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="bowel" value="正常每天1次" class="mr-1"> 正常每天1次</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="bowel" value="便稀" class="mr-1"> 便稀</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="bowel" value="便干" class="mr-1"> 便干</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="bowel" value="便秘" class="mr-1"> 便秘</label>
+                            <span class="flex items-center"><input type="number" id="constipationDays" min="1" max="30" class="w-12 px-2 py-1 border rounded text-center" placeholder="">天/次</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. 小便情况 -->
+                    <div class="mb-4 p-3 bg-white rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-800 mb-2">4. 小便情况</p>
+                        <div class="flex flex-wrap gap-3 text-sm">
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="urination" value="正常每天5-7次" class="mr-1"> 正常每天5~7次</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="urination" value="白天多" class="mr-1"> 白天多</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="urination" value="夜晚多" class="mr-1"> 夜晚多</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="urination" value="色黄" class="mr-1"> 色黄</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="urination" value="色白" class="mr-1"> 色白</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="urination" value="色红" class="mr-1"> 色红</label>
+                        </div>
+                    </div>
+
+                    <!-- 5. 手脚温热 -->
+                    <div class="mb-4 p-3 bg-white rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-800 mb-2">5. 手脚温热</p>
+                        <div class="flex flex-wrap gap-3 text-sm">
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="limbTemp" value="正常" class="mr-1"> 正常</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="limbTemp" value="冬天手脚凉" class="mr-1"> 冬天手脚凉</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="limbTemp" value="手脚发热" class="mr-1"> 手脚发热</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="limbTemp" value="手热脚凉" class="mr-1"> 手热脚凉</label>
+                        </div>
+                    </div>
+
+                    <!-- 6. 出汗情况 -->
+                    <div class="mb-4 p-3 bg-white rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-800 mb-2">6. 出汗情况</p>
+                        <div class="flex flex-wrap gap-3 text-sm">
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="sweat" value="与正常人一样" class="mr-1"> 与正常人一样</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="sweat" value="汗多" class="mr-1"> 汗多</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="sweat" value="无汗" class="mr-1"> 无汗</label>
+                        </div>
+                    </div>
+
+                    <!-- 7. 精气神情况 -->
+                    <div class="mb-4 p-3 bg-white rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-800 mb-2">7. 精气神情况</p>
+                        <div class="flex flex-wrap gap-3 text-sm">
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="spirit" value="正常" class="mr-1"> 正常</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="spirit" value="疲乏" class="mr-1"> 疲乏</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="spirit" value="犯困" class="mr-1"> 犯困</label>
+                        </div>
+                    </div>
+
+                    <!-- 8. 月经情况（女性） -->
+                    <div class="mb-4 p-3 bg-white rounded-lg border border-pink-200 bg-pink-50" id="menstruationSection">
+                        <p class="font-semibold text-gray-800 mb-2">8. 月经情况（女性填写）</p>
+                        <div class="flex flex-wrap gap-3 text-sm mb-2">
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="menstruation" value="周期正常" class="mr-1"> 周期正常</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="menstruation" value="提前" class="mr-1"> 提前</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="menstruation" value="延后" class="mr-1"> 延后</label>
+                            <span class="flex items-center">行经约<input type="number" id="menstruationDays" min="1" max="15" class="w-12 px-2 py-1 border rounded text-center mx-1" placeholder="">天左右</span>
+                            <span class="flex items-center">断经<input type="number" id="menopauseYears" min="0" max="50" class="w-12 px-2 py-1 border rounded text-center mx-1" placeholder="">年</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3 text-sm">
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="menstruation" value="月经量大" class="mr-1"> 月经量大</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="menstruation" value="月经量小" class="mr-1"> 月经量小</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="menstruation" value="小腹冷痛" class="mr-1"> 小腹冷痛</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="menstruation" value="血块" class="mr-1"> 血块</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="menstruation" value="白带多" class="mr-1"> 白带多</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="menstruation" value="痛经" class="mr-1"> 痛经</label>
+                        </div>
+                    </div>
+
+                    <!-- 9. 上火表现 -->
+                    <div class="mb-4 p-3 bg-white rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-800 mb-2">9. 上火表现</p>
+                        <div class="flex flex-wrap gap-3 text-sm">
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="heatSign" value="长痘外火" class="mr-1"> 长痘外火</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="heatSign" value="咽喉痛内火" class="mr-1"> 咽喉痛内火</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="heatSign" value="痔疮" class="mr-1"> 痔疮</label>
+                            <label class="flex items-center cursor-pointer"><input type="checkbox" name="heatSign" value="否" class="mr-1"> 否</label>
+                        </div>
+                    </div>
+
+                    <!-- 10. 其它情况 -->
+                    <div class="p-3 bg-white rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-800 mb-2">10. 其它情况</p>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="text-gray-600">慢性病情况：</span>
+                                <div class="flex flex-wrap gap-3 mt-1">
+                                    <label class="flex items-center cursor-pointer"><input type="checkbox" name="chronic" value="血压高" class="mr-1"> 血压高</label>
+                                    <label class="flex items-center cursor-pointer"><input type="checkbox" name="chronic" value="血糖高" class="mr-1"> 血糖高</label>
+                                    <label class="flex items-center cursor-pointer"><input type="checkbox" name="chronic" value="血脂高" class="mr-1"> 血脂高</label>
+                                    <label class="flex items-center cursor-pointer"><input type="checkbox" name="chronic" value="心脏病" class="mr-1"> 心脏病</label>
+                                    <label class="flex items-center cursor-pointer"><input type="checkbox" name="chronic" value="其它" class="mr-1"> 其它</label>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">正服用药物：</span>
+                                <div class="flex flex-wrap gap-3 mt-1">
+                                    <label class="flex items-center cursor-pointer"><input type="checkbox" name="medication" value="中药" class="mr-1"> 中药</label>
+                                    <label class="flex items-center cursor-pointer"><input type="checkbox" name="medication" value="其他药物" class="mr-1"> 其他药物</label>
+                                    <label class="flex items-center cursor-pointer"><input type="checkbox" name="medication" value="保健品" class="mr-1"> 保健品</label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-gray-600">其他检查（选填）：</label>
+                                <input type="text" id="westernExam" class="w-full mt-1 px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none" placeholder="如有其他检查结果可在此填写">
+                            </div>
+                            <div>
+                                <label class="text-gray-600">既往病史：</label>
+                                <input type="text" id="medicalHistory" class="w-full mt-1 px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none" placeholder="既往病史（选填）">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">是否需要药品</label>
+                    <div class="flex space-x-4">
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="needMedicine" value="yes" checked class="mr-2">
+                            <span>需要（义诊现场领药）</span>
+                        </label>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="needMedicine" value="no" class="mr-2">
+                            <span>不需要（仅问诊）</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 提示信息 -->
+                <div class="bg-blue-50 border-2 border-blue-300 rounded-lg p-4">
+                    <div class="text-sm text-gray-700">
+                        <p><i class="fas fa-info-circle mr-2 text-blue-600"></i>所有信息均为选填，可直接生成预约二维码快速体验</p>
+                    </div>
+                </div>
+
+                <div class="text-center pt-4 space-y-3">
+                    <button type="submit" class="w-full px-12 py-4 bg-blue-700 text-white text-xl font-bold rounded-lg hover:bg-blue-800 shadow-lg">
+                        <i class="fas fa-qrcode mr-2"></i>生成预约二维码
+                    </button>
+                    <button type="button" onclick="quickFillDemo()" class="w-full px-12 py-3 bg-amber-500 text-white text-lg font-bold rounded-lg hover:bg-amber-600 shadow-lg">
+                        <i class="fas fa-bolt mr-2"></i>一键填充示例数据
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 二维码展示 -->
+        <div id="qrCodeSection" class="bg-white rounded-xl shadow-lg p-8 hidden">
+            <div class="text-center">
+                <div class="mb-6">
+                    <i class="fas fa-check-circle text-6xl text-green-500 mb-3"></i>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">登记成功！</h2>
+                    <p class="text-gray-600">请保存您的预约二维码</p>
+                </div>
+
+                <!-- 患者信息卡片 -->
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 mb-6 border-2 border-blue-200">
+                    <div class="grid grid-cols-2 gap-3 text-left text-sm">
+                        <div><strong>预约号：</strong><span id="displayQueueNo" class="text-blue-700 font-bold"></span></div>
+                        <div><strong>姓名：</strong><span id="displayName"></span></div>
+                        <div><strong>性别：</strong><span id="displayGender"></span></div>
+                        <div><strong>年龄：</strong><span id="displayAge"></span>岁</div>
+                        <div class="col-span-2"><strong>联系电话：</strong><span id="displayPhone"></span></div>
+                        <div class="col-span-2"><strong>主要症状：</strong><span id="displaySymptoms"></span></div>
+                    </div>
+                    <!-- 预约日期和地点信息 -->
+                    <div class="mt-4 pt-4 border-t-2 border-blue-200">
+                        <div class="grid grid-cols-1 gap-2 text-sm">
+                            <div class="bg-white rounded-lg p-3">
+                                <strong class="text-blue-800"><i class="fas fa-calendar-alt mr-2"></i>预约日期：</strong>
+                                <span id="displayAppointmentDate" class="text-gray-800 font-bold"></span>
+                                <span id="displayAppointmentTime" class="text-green-700 font-bold ml-2"></span>
+                            </div>
+                            <div class="bg-white rounded-lg p-3">
+                                <strong class="text-blue-800"><i class="fas fa-map-marker-alt mr-2"></i>坐诊地点：</strong>
+                                <span id="displayAppointmentLocation" class="text-gray-800"></span>
+                            </div>
+                            <div class="bg-white rounded-lg p-3">
+                                <strong class="text-blue-800"><i class="fas fa-user-md mr-2"></i>坐诊医生：</strong>
+                                <span id="displayAppointmentDoctors" class="text-gray-800"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 二维码 -->
+                <div class="bg-white p-6 rounded-xl border-4 border-blue-700 inline-block mb-6">
+                    <canvas id="qrCanvas"></canvas>
+                    <p class="text-gray-700 font-bold mt-4 text-lg">预约号：<span id="displayQueueNo2" class="text-blue-700"></span></p>
+                </div>
+
+                <!-- 提示信息 -->
+                <div class="bg-blue-50 border-2 border-blue-300 rounded-lg p-4 mb-6 text-left">
+                    <p class="text-blue-800 font-bold mb-2">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        重要提示
+                    </p>
+                    <ul class="list-disc list-inside text-blue-700 text-sm space-y-1">
+                        <li>请截图保存此二维码，到达义诊现场后出示</li>
+                        <li>分诊台扫码后即可排队等候</li>
+                        <li>请注意听取叫号，不要错过问诊</li>
+                        <li>如需药品，问诊后凭二维码到药房领取</li>
+                    </ul>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="flex space-x-3 mb-6">
+                    <button onclick="downloadQRCode()" class="flex-1 px-6 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700">
+                        <i class="fas fa-download mr-2"></i>下载二维码
+                    </button>
+                    <button onclick="printQRCode()" class="flex-1 px-6 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700">
+                        <i class="fas fa-print mr-2"></i>打印
+                    </button>
+                    <button onclick="resetForm()" class="flex-1 px-6 py-3 bg-gray-600 text-white font-bold rounded-lg hover:bg-gray-700">
+                        <i class="fas fa-redo mr-2"></i>再次登记
+                    </button>
+                </div>
+
+                <!-- 原型演示：模拟扫码跳转 -->
+                <div class="bg-amber-50 border-2 border-amber-400 rounded-lg p-5">
+                    <div class="flex items-center justify-center mb-4">
+                        <i class="fas fa-flask text-amber-600 text-xl mr-2"></i>
+                        <p class="text-amber-800 font-bold">原型演示功能</p>
+                        <i class="fas fa-flask text-amber-600 text-xl ml-2"></i>
+                    </div>
+                    <p class="text-amber-700 text-sm text-center mb-4">
+                        以下按钮模拟"患者扫码后看到的界面"，用于演示完整业务流程
+                    </p>
+
+                    <div class="space-y-3">
+                        <!-- 模拟分诊台扫码 -->
+                        <div class="bg-white rounded-lg p-3 border-2 border-blue-300">
+                            <div class="flex items-center justify-between">
+                                <div class="flex-1">
+                                    <p class="font-bold text-blue-800 mb-1">
+                                        <i class="fas fa-mobile-alt text-blue-600 mr-2"></i>
+                                        场景1：患者到达分诊台
+                                    </p>
+                                    <p class="text-xs text-gray-600">患者用手机扫码 → 查看签到状态和排队情况</p>
+                                </div>
+                                <button onclick="simulateTriageCheckIn()" class="ml-3 px-4 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 whitespace-nowrap">
+                                    查看界面
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 模拟医生扫码 -->
+                        <div class="bg-white rounded-lg p-3 border-2 border-purple-300">
+                            <div class="flex items-center justify-between">
+                                <div class="flex-1">
+                                    <p class="font-bold text-purple-800 mb-1">
+                                        <i class="fas fa-mobile-alt text-purple-600 mr-2"></i>
+                                        场景2：患者等待问诊
+                                    </p>
+                                    <p class="text-xs text-gray-600">患者用手机扫码 → 查看问诊进度和排队位置</p>
+                                </div>
+                                <button onclick="simulateDoctorScan()" class="ml-3 px-4 py-2 bg-purple-600 text-white font-bold rounded-lg hover:bg-purple-700 whitespace-nowrap">
+                                    查看界面
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 模拟药房扫码 -->
+                        <div class="bg-white rounded-lg p-3 border-2 border-green-300">
+                            <div class="flex items-center justify-between">
+                                <div class="flex-1">
+                                    <p class="font-bold text-green-800 mb-1">
+                                        <i class="fas fa-mobile-alt text-green-600 mr-2"></i>
+                                        场景3：患者等待取药
+                                    </p>
+                                    <p class="text-xs text-gray-600">患者用手机扫码 → 查看配药状态和取药通知</p>
+                                </div>
+                                <button onclick="simulatePharmacyScan()" class="ml-3 px-4 py-2 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 whitespace-nowrap">
+                                    查看界面
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-amber-600 text-center mt-4">
+                        <i class="fas fa-lightbulb mr-1"></i>
+                        实际使用时，患者用手机扫描自己的二维码即可查看实时状态
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 返回按钮 -->
+        <div class="text-center mt-6">
+            <a href="index.html" class="text-gray-600 hover:text-gray-800">
+                <i class="fas fa-arrow-left mr-2"></i>返回首页
+            </a>
+        </div>
+
+        <!-- 温馨提示（仅患者看到） -->
+        <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl shadow-lg p-6 mt-6 border-2 border-blue-300">
+            <h3 class="text-lg font-bold text-blue-800 mb-3">
+                <i class="fas fa-info-circle text-blue-600 mr-2"></i>义诊流程说明
+            </h3>
+            <div class="space-y-2 text-sm text-gray-700">
+                <div class="flex items-start">
+                    <span class="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center mr-3 mt-0.5 text-xs">1</span>
+                    <p><strong>生成二维码：</strong>完成登记后，下载或截图保存您的预约二维码</p>
+                </div>
+                <div class="flex items-start">
+                    <span class="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center mr-3 mt-0.5 text-xs">2</span>
+                    <p><strong>到达现场：</strong>携带二维码前往义诊地点（甘孜州人民医院广场）</p>
+                </div>
+                <div class="flex items-start">
+                    <span class="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center mr-3 mt-0.5 text-xs">3</span>
+                    <p><strong>分诊签到：</strong>在分诊台出示二维码，工作人员扫码后您将进入等待队列</p>
+                </div>
+                <div class="flex items-start">
+                    <span class="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center mr-3 mt-0.5 text-xs">4</span>
+                    <p><strong>等待问诊：</strong>请注意听取叫号，轮到您时前往诊台接受医生问诊</p>
+                </div>
+                <div class="flex items-start">
+                    <span class="flex-shrink-0 w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center mr-3 mt-0.5 text-xs">5</span>
+                    <p><strong>领取药品：</strong>如需药品，问诊后凭二维码到药房领取（免费）</p>
+                </div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-blue-200">
+                <p class="text-sm text-blue-700">
+                    <i class="fas fa-phone mr-2"></i>
+                    <strong>咨询电话：</strong>400-8888-8888
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentPatientData = null;
+        let selectedDate = null;
+        let selectedTimeSlot = null;
+
+        // 义诊坐诊安排数据
+        const clinicSchedule = {
+            '2026-01-15': {
+                weekday: '周三',
+                location: '甘孜州人民医院广场 - 1号诊台',
+                doctors: ['李教授', '王医生'],
+                timeSlots: [
+                    { id: 'morning', name: '上午场', time: '09:00 - 12:00', quota: 50, registered: 12 },
+                    { id: 'afternoon', name: '下午场', time: '14:00 - 17:00', quota: 50, registered: 8 }
+                ]
+            },
+            '2026-01-16': {
+                weekday: '周四',
+                location: '甘孜州人民医院广场 - 1号诊台',
+                doctors: ['李教授', '张医生'],
+                timeSlots: [
+                    { id: 'morning', name: '上午场', time: '09:00 - 12:00', quota: 50, registered: 25 },
+                    { id: 'afternoon', name: '下午场', time: '14:00 - 17:00', quota: 50, registered: 15 }
+                ]
+            },
+            '2026-01-17': {
+                weekday: '周五',
+                location: '甘孜州人民医院广场 - 2号诊台',
+                doctors: ['王教授', '李医生'],
+                timeSlots: [
+                    { id: 'morning', name: '上午场', time: '09:00 - 12:00', quota: 60, registered: 30 },
+                    { id: 'afternoon', name: '下午场', time: '14:00 - 17:00', quota: 60, registered: 20 }
+                ]
+            },
+            '2026-01-18': {
+                weekday: '周六',
+                location: '康定市中医院门诊大厅',
+                doctors: ['李教授', '王教授', '张医生'],
+                timeSlots: [
+                    { id: 'morning', name: '上午场', time: '08:30 - 11:30', quota: 80, registered: 45 },
+                    { id: 'afternoon', name: '下午场', time: '13:30 - 16:30', quota: 80, registered: 35 }
+                ]
+            },
+            '2026-01-19': {
+                weekday: '周日',
+                location: '康定市中医院门诊大厅',
+                doctors: ['李教授', '王教授'],
+                timeSlots: [
+                    { id: 'morning', name: '上午场', time: '08:30 - 11:30', quota: 80, registered: 60 },
+                    { id: 'afternoon', name: '下午场', time: '13:30 - 16:30', quota: 80, registered: 50 }
+                ]
+            },
+            '2026-01-20': {
+                weekday: '周一',
+                location: '甘孜州人民医院广场 - 1号诊台',
+                doctors: ['王教授'],
+                timeSlots: [
+                    { id: 'morning', name: '上午场', time: '09:00 - 12:00', quota: 40, registered: 38 },
+                    { id: 'afternoon', name: '下午场', time: '14:00 - 17:00', quota: 40, registered: 25 }
+                ]
+            }
+        };
+
+        // 页面加载时初始化日期选择
+        window.onload = function() {
+            initializeDateSelector();
+        };
+
+        // 初始化日期选择器
+        function initializeDateSelector() {
+            const dateSelector = document.getElementById('dateSelector');
+            dateSelector.innerHTML = '';
+
+            for (const [date, schedule] of Object.entries(clinicSchedule)) {
+                const dateObj = new Date(date);
+                const month = dateObj.getMonth() + 1;
+                const day = dateObj.getDate();
+
+                // 计算总剩余名额
+                const totalQuota = schedule.timeSlots.reduce((sum, slot) => sum + slot.quota, 0);
+                const totalRegistered = schedule.timeSlots.reduce((sum, slot) => sum + slot.registered, 0);
+                const remaining = totalQuota - totalRegistered;
+
+                const isFull = remaining <= 0;
+
+                const dateBtn = document.createElement('div');
+                dateBtn.className = `p-3 border-2 rounded-lg cursor-pointer transition-all text-center ${
+                    isFull
+                        ? 'border-gray-300 bg-gray-100 cursor-not-allowed opacity-60'
+                        : 'border-gray-300 hover:border-blue-500 hover:bg-blue-50'
+                }`;
+                dateBtn.innerHTML = `
+                    <div class="font-bold text-lg ${isFull ? 'text-gray-400' : 'text-gray-800'}">${month}月${day}日</div>
+                    <div class="text-xs ${isFull ? 'text-gray-400' : 'text-gray-600'}">${schedule.weekday}</div>
+                    <div class="text-xs mt-1 ${isFull ? 'text-red-400' : remaining < 20 ? 'text-orange-600' : 'text-green-600'}">
+                        ${isFull ? '已约满' : `剩余${remaining}个名额`}
+                    </div>
+                `;
+
+                if (!isFull) {
+                    dateBtn.onclick = () => selectDate(date, dateBtn);
+                }
+
+                dateSelector.appendChild(dateBtn);
+            }
+        }
+
+        // 选择日期
+        function selectDate(date, element) {
+            // 清除之前的选中状态
+            document.querySelectorAll('#dateSelector > div').forEach(btn => {
+                btn.classList.remove('border-blue-700', 'bg-blue-100');
+                btn.classList.add('border-gray-300');
+            });
+
+            // 设置当前选中状态
+            element.classList.remove('border-gray-300');
+            element.classList.add('border-blue-700', 'bg-blue-100');
+
+            selectedDate = date;
+            selectedTimeSlot = null;
+
+            // 更新时间段选择
+            updateTimeSlotSelector();
+        }
+
+        // 更新时间段选择器
+        function updateTimeSlotSelector() {
+            const timeSlotSelector = document.getElementById('timeSlotSelector');
+            const scheduleInfo = document.getElementById('scheduleInfo');
+
+            if (!selectedDate) {
+                timeSlotSelector.innerHTML = '<p class="col-span-2 text-gray-500 text-center py-4">请先选择就诊日期</p>';
+                scheduleInfo.classList.add('hidden');
+                return;
+            }
+
+            const schedule = clinicSchedule[selectedDate];
+            timeSlotSelector.innerHTML = '';
+
+            schedule.timeSlots.forEach(slot => {
+                const remaining = slot.quota - slot.registered;
+                const isFull = remaining <= 0;
+
+                const slotBtn = document.createElement('div');
+                slotBtn.className = `p-4 border-2 rounded-lg cursor-pointer transition-all ${
+                    isFull
+                        ? 'border-gray-300 bg-gray-100 cursor-not-allowed opacity-60'
+                        : 'border-gray-300 hover:border-green-500 hover:bg-green-50'
+                }`;
+                slotBtn.innerHTML = `
+                    <div class="font-bold ${isFull ? 'text-gray-400' : 'text-gray-800'}">${slot.name}</div>
+                    <div class="text-sm ${isFull ? 'text-gray-400' : 'text-gray-600'}">${slot.time}</div>
+                    <div class="text-xs mt-2 ${isFull ? 'text-red-400' : remaining < 10 ? 'text-orange-600' : 'text-green-600'}">
+                        ${isFull ? '已约满' : `剩余${remaining}个名额`}
+                    </div>
+                `;
+
+                if (!isFull) {
+                    slotBtn.onclick = () => selectTimeSlot(slot, slotBtn);
+                }
+
+                timeSlotSelector.appendChild(slotBtn);
+            });
+        }
+
+        // 选择时间段
+        function selectTimeSlot(slot, element) {
+            // 清除之前的选中状态
+            document.querySelectorAll('#timeSlotSelector > div').forEach(btn => {
+                btn.classList.remove('border-green-700', 'bg-green-100');
+                btn.classList.add('border-gray-300');
+            });
+
+            // 设置当前选中状态
+            element.classList.remove('border-gray-300');
+            element.classList.add('border-green-700', 'bg-green-100');
+
+            selectedTimeSlot = slot;
+
+            // 显示坐诊信息
+            updateScheduleInfo();
+        }
+
+        // 更新坐诊信息显示
+        function updateScheduleInfo() {
+            const scheduleInfo = document.getElementById('scheduleInfo');
+
+            if (!selectedDate || !selectedTimeSlot) {
+                scheduleInfo.classList.add('hidden');
+                return;
+            }
+
+            const schedule = clinicSchedule[selectedDate];
+            const dateObj = new Date(selectedDate);
+            const month = dateObj.getMonth() + 1;
+            const day = dateObj.getDate();
+
+            document.getElementById('displayLocation').textContent = schedule.location;
+            document.getElementById('displayTime').textContent = `${month}月${day}日 ${selectedTimeSlot.time}`;
+            document.getElementById('displayDoctor').textContent = schedule.doctors.join('、');
+            document.getElementById('displayQuota').textContent = `${selectedTimeSlot.quota - selectedTimeSlot.registered}个`;
+
+            scheduleInfo.classList.remove('hidden');
+        }
+
+        // 一键填充示例数据
+        function quickFillDemo() {
+            document.getElementById('name').value = '张三';
+            document.getElementById('gender').value = '男';
+            document.getElementById('age').value = '45';
+            document.getElementById('birthDate').value = '1980-01-15';
+            document.getElementById('birthTime').value = '08:30';
+            document.getElementById('phone').value = '13800138000';
+            document.getElementById('address').value = '河南省郑州市金水区';
+            document.getElementById('symptoms').value = '手脚冰凉，畏寒怕冷，腰膝酸软';
+            document.getElementById('medicalHistory').value = '无重大病史';
+
+            // 填充身体指标示例数据
+            document.getElementById('systolic').value = '135';
+            document.getElementById('diastolic').value = '85';
+            document.getElementById('heartRate').value = '72';
+            document.getElementById('temperature').value = '36.5';
+            document.getElementById('height').value = '170';
+            document.getElementById('weight').value = '65';
+
+            // 填充身体状况示例数据
+            document.querySelector('input[name="sleep"][value="正常"]').checked = true;
+            document.querySelector('input[name="appetite"][value="正常"]').checked = true;
+            document.querySelector('input[name="bowel"][value="正常每天1次"]').checked = true;
+            document.querySelector('input[name="urination"][value="正常每天5-7次"]').checked = true;
+            document.querySelector('input[name="limbTemp"][value="冬天手脚凉"]').checked = true;
+            document.querySelector('input[name="sweat"][value="与正常人一样"]').checked = true;
+            document.querySelector('input[name="spirit"][value="疲乏"]').checked = true;
+            document.querySelector('input[name="heatSign"][value="否"]').checked = true;
+        }
+
+        // 收集复选框数据的辅助函数
+        function getCheckedValues(name) {
+            const checkboxes = document.querySelectorAll(`input[name="${name}"]:checked`);
+            return Array.from(checkboxes).map(cb => cb.value);
+        }
+
+        // 提交表单
+        document.getElementById('patientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 验证日期和时间选择
+            if (!selectedDate) {
+                alert('请选择就诊日期！');
+                document.getElementById('dateSelector').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            if (!selectedTimeSlot) {
+                alert('请选择坐诊时间段！');
+                document.getElementById('timeSlotSelector').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            // 生成唯一ID的辅助函数
+            function generateUniqueId(prefix) {
+                const today = new Date();
+                const dateStr = today.getFullYear() +
+                    String(today.getMonth() + 1).padStart(2, '0') +
+                    String(today.getDate()).padStart(2, '0');
+
+                // 从LocalStorage获取今天的计数器
+                const counterKey = `freeClinic_counter_${dateStr}`;
+                let counter = parseInt(localStorage.getItem(counterKey) || '0') + 1;
+                localStorage.setItem(counterKey, counter.toString());
+
+                // 生成ID: 前缀 + 日期(YYYYMMDD) + 序号(3位)
+                return prefix + dateStr + String(counter).padStart(3, '0');
+            }
+
+            // 收集表单数据（允许空值）
+            const queueNo = generateUniqueId('YZ'); // YZ + 日期 + 序号
+            const patientId = generateUniqueId('P'); // P + 日期 + 序号
+            const needMedicine = document.querySelector('input[name="needMedicine"]:checked').value === 'yes';
+
+            // 使用默认值处理空字段
+            const name = document.getElementById('name').value.trim() || '患者' + queueNo.slice(-6);
+            const gender = document.getElementById('gender').value || '未填写';
+            const age = document.getElementById('age').value || '未填写';
+            const phone = document.getElementById('phone').value.trim() || '未填写';
+            const symptoms = document.getElementById('symptoms').value.trim() || '未填写';
+
+            // 收集身体指标数据
+            const vitalSigns = {
+                systolic: document.getElementById('systolic').value || '',
+                diastolic: document.getElementById('diastolic').value || '',
+                heartRate: document.getElementById('heartRate').value || '',
+                temperature: document.getElementById('temperature').value || '',
+                height: document.getElementById('height').value || '',
+                weight: document.getElementById('weight').value || ''
+            };
+
+            // 计算BMI（如果身高体重都填写了）
+            let bmi = '';
+            if (vitalSigns.height && vitalSigns.weight) {
+                const heightInMeters = parseFloat(vitalSigns.height) / 100;
+                bmi = (parseFloat(vitalSigns.weight) / (heightInMeters * heightInMeters)).toFixed(1);
+            }
+
+            // 获取坐诊安排信息
+            const schedule = clinicSchedule[selectedDate];
+
+            currentPatientData = {
+                patientId: patientId,  // 新增：患者唯一ID
+                queueNo: queueNo,
+                name: name,
+                gender: gender,
+                age: age,
+                birthDate: document.getElementById('birthDate').value || '',
+                birthTime: document.getElementById('birthTime').value || '',
+                phone: phone,
+                address: document.getElementById('address').value.trim() || '',
+                idCard: document.getElementById('idCard').value.trim() || '',
+                symptoms: symptoms,
+                medicalHistory: document.getElementById('medicalHistory').value.trim() || '',
+                westernExam: document.getElementById('westernExam').value.trim() || '',
+                needMedicine: needMedicine,
+                vitalSigns: vitalSigns,  // 身体指标
+                bmi: bmi,  // BMI指数
+                // 预约日期和时间信息
+                appointmentDate: selectedDate,
+                appointmentTimeSlot: selectedTimeSlot.id,
+                appointmentTimeName: selectedTimeSlot.name,
+                appointmentTime: selectedTimeSlot.time,
+                appointmentLocation: schedule.location,
+                appointmentDoctors: schedule.doctors,
+                // 身体状况10项
+                bodyCondition: {
+                    sleep: getCheckedValues('sleep'),
+                    wakeTime: getCheckedValues('wakeTime'),
+                    appetite: getCheckedValues('appetite'),
+                    bowel: getCheckedValues('bowel'),
+                    constipationDays: document.getElementById('constipationDays').value || '',
+                    urination: getCheckedValues('urination'),
+                    limbTemp: getCheckedValues('limbTemp'),
+                    sweat: getCheckedValues('sweat'),
+                    spirit: getCheckedValues('spirit'),
+                    menstruation: getCheckedValues('menstruation'),
+                    menstruationDays: document.getElementById('menstruationDays').value || '',
+                    menopauseYears: document.getElementById('menopauseYears').value || '',
+                    heatSign: getCheckedValues('heatSign'),
+                    chronic: getCheckedValues('chronic'),
+                    medication: getCheckedValues('medication')
+                },
+                registrationTime: new Date().toISOString(),
+                triageStatus: 'registered', // 新增：状态（registered/triaged/consulting/prescribed/dispensed）
+                prescriptionId: null,  // 新增：处方编号（初始为null，医生开方后填入）
+                checkInTime: null,
+                consultationTime: null,
+                completionTime: null,
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+
+            // 保存到localStorage（使用规范的数据结构）
+            // 患者数据按patientId存储
+            const patientsKey = 'freeClinic_patients';
+            let allPatients = JSON.parse(localStorage.getItem(patientsKey) || '{}');
+            allPatients[currentPatientData.patientId] = currentPatientData;
+            localStorage.setItem(patientsKey, JSON.stringify(allPatients));
+
+            // 同时保留数组形式的存储（兼容旧代码）
+            let clinicPatients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            clinicPatients.push(currentPatientData);
+            localStorage.setItem('clinicPatients', JSON.stringify(clinicPatients));
+
+            // 显示二维码
+            displayQRCode();
+        });
+
+        // 显示二维码
+        function displayQRCode() {
+            // 隐藏表单，显示二维码
+            document.getElementById('registrationForm').classList.add('hidden');
+            document.getElementById('qrCodeSection').classList.remove('hidden');
+
+            // 填充患者信息
+            document.getElementById('displayQueueNo').textContent = currentPatientData.queueNo;
+            document.getElementById('displayQueueNo2').textContent = currentPatientData.queueNo;
+            document.getElementById('displayName').textContent = currentPatientData.name;
+            document.getElementById('displayGender').textContent = currentPatientData.gender;
+            document.getElementById('displayAge').textContent = currentPatientData.age;
+            document.getElementById('displayPhone').textContent = currentPatientData.phone;
+            document.getElementById('displaySymptoms').textContent = currentPatientData.symptoms;
+
+            // 填充预约日期和地点信息
+            const dateObj = new Date(currentPatientData.appointmentDate);
+            const dateStr = `${dateObj.getFullYear()}年${dateObj.getMonth() + 1}月${dateObj.getDate()}日`;
+            document.getElementById('displayAppointmentDate').textContent = dateStr;
+            document.getElementById('displayAppointmentTime').textContent = currentPatientData.appointmentTimeName + ' ' + currentPatientData.appointmentTime;
+            document.getElementById('displayAppointmentLocation').textContent = currentPatientData.appointmentLocation;
+            document.getElementById('displayAppointmentDoctors').textContent = currentPatientData.appointmentDoctors.join('、');
+
+            // 生成二维码（包含患者ID和预留处方编号字段）
+            const qrData = JSON.stringify({
+                type: 'free-clinic-patient',
+                patientId: currentPatientData.patientId,  // 患者唯一ID
+                queueNo: currentPatientData.queueNo,
+                name: currentPatientData.name,
+                gender: currentPatientData.gender,
+                age: currentPatientData.age,
+                phone: currentPatientData.phone,
+                appointmentDate: currentPatientData.appointmentDate,
+                appointmentTime: currentPatientData.appointmentTime,
+                prescriptionId: currentPatientData.prescriptionId,  // 处方编号（初始为null）
+                triageStatus: currentPatientData.triageStatus  // 当前状态
+            });
+
+            QRCode.toCanvas(
+                document.getElementById('qrCanvas'),
+                qrData,
+                {
+                    width: 300,
+                    margin: 2,
+                    color: {
+                        dark: '#1E5E8B',
+                        light: '#FFFFFF'
+                    }
+                },
+                function(error) {
+                    if (error) console.error(error);
+                }
+            );
+
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+        }
+
+        // 下载二维码
+        function downloadQRCode() {
+            const canvas = document.getElementById('qrCanvas');
+            const url = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = `义诊预约_${currentPatientData.name}_${currentPatientData.queueNo}.png`;
+            link.href = url;
+            link.click();
+        }
+
+        // 打印二维码
+        function printQRCode() {
+            window.print();
+        }
+
+        // 重置表单
+        function resetForm() {
+            if (confirm('确认要登记新的患者吗？')) {
+                document.getElementById('patientForm').reset();
+                document.getElementById('registrationForm').classList.remove('hidden');
+                document.getElementById('qrCodeSection').classList.add('hidden');
+                currentPatientData = null;
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // 模拟分诊台扫码 - 跳转到患者查看签到状态页面（演示模式，显示示例数据）
+        function simulateTriageCheckIn() {
+            if (!currentPatientData) {
+                alert('请先完成患者登记');
+                return;
+            }
+            // 患者扫码查看自己的签到状态（演示模式：显示案例数据和切换器）
+            window.location.href = `my-checkin-status.html?queueNo=${currentPatientData.queueNo}&demo=true`;
+        }
+
+        // 模拟医生扫码 - 跳转到患者查看问诊进度页面（演示模式，显示示例数据）
+        function simulateDoctorScan() {
+            if (!currentPatientData) {
+                alert('请先完成患者登记');
+                return;
+            }
+            // 患者扫码查看自己的问诊进度（演示模式：显示案例数据和切换器）
+            window.location.href = `my-consultation-status.html?queueNo=${currentPatientData.queueNo}&demo=true`;
+        }
+
+        // 模拟药房扫码 - 跳转到患者查看取药状态页面（演示模式，显示示例数据）
+        function simulatePharmacyScan() {
+            if (!currentPatientData) {
+                alert('请先完成患者登记');
+                return;
+            }
+            // 患者扫码查看自己的配药状态（演示模式：显示案例数据和切换器）
+            window.location.href = `my-prescription-status.html?queueNo=${currentPatientData.queueNo}&demo=true`;
+        }
+
+        // 打印样式
+        const printStyles = `
+            @media print {
+                body * {
+                    visibility: hidden;
+                }
+                #qrCodeSection, #qrCodeSection * {
+                    visibility: visible;
+                }
+                #qrCodeSection {
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                }
+            }
+        `;
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = printStyles;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>

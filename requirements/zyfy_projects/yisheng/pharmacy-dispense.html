@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药房配药 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 100%);
+            font-family: 'SimSun', serif;
+        }
+        #reader {
+            border: 3px solid #16A34A;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-7xl">
+
+        <!-- 页面标题 -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                    <i class="fas fa-pills text-green-700 mr-2"></i>
+                    药房配药
+                </h1>
+                <p class="text-gray-600">扫描处方二维码进行配药</p>
+            </div>
+            <button onclick="window.location.href='index.html'" class="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+                <i class="fas fa-home mr-2"></i>返回首页
+            </button>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">待配药</p>
+                        <p class="text-3xl font-bold text-amber-600" id="pendingCount">0</p>
+                    </div>
+                    <i class="fas fa-hourglass-half text-4xl text-amber-500"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">配药中</p>
+                        <p class="text-3xl font-bold text-blue-600" id="processingCount">0</p>
+                    </div>
+                    <i class="fas fa-cog fa-spin text-4xl text-blue-500"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">已完成</p>
+                        <p class="text-3xl font-bold text-green-600" id="completedCount">0</p>
+                    </div>
+                    <i class="fas fa-check-circle text-4xl text-green-500"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">今日总数</p>
+                        <p class="text-3xl font-bold text-purple-600" id="totalCount">0</p>
+                    </div>
+                    <i class="fas fa-chart-line text-4xl text-purple-500"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+            <!-- 扫码区域 -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-green-700 pb-2">
+                    <i class="fas fa-qrcode text-green-700 mr-2"></i>
+                    扫描处方
+                </h2>
+
+                <!-- 扫码器 -->
+                <div id="reader" class="mb-6"></div>
+
+                <!-- 扫码状态 -->
+                <div id="scanStatus" class="text-center py-4">
+                    <i class="fas fa-camera text-6xl text-gray-300 mb-3"></i>
+                    <p class="text-gray-500">请扫描患者处方二维码</p>
+                </div>
+
+                <!-- 手动输入 -->
+                <div class="mt-6 pt-6 border-t-2 border-gray-200">
+                    <p class="text-gray-600 mb-3 text-center">
+                        <i class="fas fa-keyboard mr-2"></i>
+                        也可以手动输入预约号
+                    </p>
+                    <div class="flex space-x-3 mb-3">
+                        <input type="text" id="manualQueueNo" placeholder="输入预约号（如：FC123456）" class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-700 outline-none">
+                        <button onclick="manualDispense()" class="px-6 py-3 bg-green-700 text-white font-bold rounded-lg hover:bg-green-800">
+                            查询
+                        </button>
+                    </div>
+                    <!-- 快速体验按钮 -->
+                    <button onclick="quickTestDispense()" class="w-full px-4 py-2 bg-amber-500 text-white font-bold rounded-lg hover:bg-amber-600">
+                        <i class="fas fa-bolt mr-2"></i>快速体验（模拟配药）
+                    </button>
+                </div>
+            </div>
+
+            <!-- 处方信息显示 -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-green-700 pb-2">
+                    <i class="fas fa-file-prescription text-green-700 mr-2"></i>
+                    处方信息
+                </h2>
+
+                <div id="prescriptionEmpty" class="text-center py-12">
+                    <i class="fas fa-prescription text-8xl text-gray-300 mb-4"></i>
+                    <p class="text-gray-500">扫码后显示处方信息</p>
+                </div>
+
+                <div id="prescriptionCard" class="hidden">
+                    <!-- 患者信息 -->
+                    <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl p-4 mb-4 border-2 border-blue-200">
+                        <h3 class="font-bold text-blue-800 mb-2">患者信息</h3>
+                        <div class="grid grid-cols-2 gap-2 text-sm">
+                            <div><strong>预约号：</strong><span id="dispenseQueueNo" class="text-blue-700 font-bold"></span></div>
+                            <div><strong>姓名：</strong><span id="dispenseName"></span></div>
+                            <div><strong>性别/年龄：</strong><span id="dispenseGenderAge"></span></div>
+                            <div><strong>电话：</strong><span id="dispensePhone"></span></div>
+                        </div>
+                    </div>
+
+                    <!-- 诊断信息 -->
+                    <div id="diagnosisSection" class="bg-gradient-to-r from-purple-50 to-purple-100 rounded-xl p-4 mb-4 border-2 border-purple-200">
+                        <h3 class="font-bold text-purple-800 mb-2">
+                            <i class="fas fa-stethoscope mr-2"></i>诊断信息
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <div><strong>中医诊断：</strong><span id="diagnosis"></span></div>
+                            <div><strong>治法：</strong><span id="treatmentMethod" class="text-purple-700 font-bold"></span></div>
+                        </div>
+                    </div>
+
+                    <!-- 处方内容 -->
+                    <div class="bg-gradient-to-r from-green-50 to-green-100 rounded-xl p-4 mb-4 border-2 border-green-200">
+                        <h3 class="font-bold text-green-800 mb-2">
+                            <i class="fas fa-pills mr-2"></i>处方药品
+                        </h3>
+                        <div id="prescriptionText" class="text-sm whitespace-pre-wrap bg-white p-3 rounded border border-green-300 mb-3">
+                            <!-- 处方内容 -->
+                        </div>
+                        <div class="space-y-1 text-sm">
+                            <p><strong>用法用量：</strong><span id="dosageInfo"></span></p>
+                            <p id="adviceSection" class="hidden"><strong>医嘱：</strong><span id="adviceInfo"></span></p>
+                        </div>
+                    </div>
+
+                    <!-- 配药状态 -->
+                    <div class="bg-amber-50 rounded-xl p-4 mb-4 border-2 border-amber-200">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-amber-800">配药状态：</span>
+                            <span id="dispenseStatus" class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-bold">
+                                待配药
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div id="beforeDispenseBtns" class="space-y-3">
+                        <button id="startDispenseBtn" onclick="startDispense()" class="w-full px-6 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-play mr-2"></i>开始配药
+                        </button>
+                        <button id="completeDispenseBtn" onclick="completeDispense()" class="w-full px-6 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 hidden">
+                            <i class="fas fa-check mr-2"></i>配药完成
+                        </button>
+                        <button onclick="clearPrescriptionInfo()" class="w-full px-6 py-3 bg-gray-600 text-white font-bold rounded-lg hover:bg-gray-700">
+                            <i class="fas fa-redo mr-2"></i>继续扫码
+                        </button>
+                    </div>
+
+                    <!-- 配药完成后的按钮 -->
+                    <div id="afterDispenseBtns" class="space-y-3 hidden">
+                        <div class="bg-green-100 border-2 border-green-400 rounded-lg p-4 mb-3">
+                            <p class="text-green-800 font-bold text-center">
+                                <i class="fas fa-check-circle mr-2"></i>配药已完成，请通知患者取药
+                            </p>
+                        </div>
+                        <button onclick="window.location.href='free-clinic-doctor.html'" class="w-full px-6 py-4 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 text-lg">
+                            <i class="fas fa-user-md mr-2"></i>返回医生工作台
+                        </button>
+                        <button onclick="clearPrescriptionInfo()" class="w-full px-6 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700">
+                            <i class="fas fa-pills mr-2"></i>继续配药下一位
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 配药队列 -->
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-green-700 pb-2">
+                <i class="fas fa-list text-green-700 mr-2"></i>
+                配药队列
+            </h2>
+
+            <!-- 标签切换 -->
+            <div class="flex space-x-2 mb-6">
+                <button onclick="switchTab('pending')" id="tabPending" class="px-6 py-2 bg-amber-600 text-white font-bold rounded-lg">
+                    待配药 (<span id="tabPendingCount">0</span>)
+                </button>
+                <button onclick="switchTab('processing')" id="tabProcessing" class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg">
+                    配药中 (<span id="tabProcessingCount">0</span>)
+                </button>
+                <button onclick="switchTab('completed')" id="tabCompleted" class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg">
+                    已完成 (<span id="tabCompletedCount">0</span>)
+                </button>
+            </div>
+
+            <div id="queueList" class="space-y-3">
+                <!-- 队列将动态生成 -->
+            </div>
+
+            <div id="queueEmpty" class="text-center py-12">
+                <i class="fas fa-inbox text-8xl text-gray-300 mb-4"></i>
+                <p class="text-gray-500">暂无记录</p>
+            </div>
+        </div>
+
+        <!-- 快速导航 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mt-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">
+                <i class="fas fa-sitemap text-green-700 mr-2"></i>工作台快速切换
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">义诊工作人员专用导航</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <a href="../huanzhe/free-clinic-register.html" class="block p-4 bg-gradient-to-br from-red-50 to-red-100 rounded-lg hover:shadow-lg transition-all border-2 border-red-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-user-plus text-red-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">帮患者登记</p>
+                            <p class="text-xs text-gray-600">现场代理登记</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="triage-station.html" class="block p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg hover:shadow-lg transition-all border-2 border-blue-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-blue-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">分诊台签到</p>
+                            <p class="text-xs text-gray-600">扫码签到管理</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="free-clinic-doctor.html" class="block p-4 bg-gradient-to-br from-amber-50 to-amber-100 rounded-lg hover:shadow-lg transition-all border-2 border-amber-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-user-md text-amber-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">医生工作台</p>
+                            <p class="text-xs text-gray-600">问诊开方管理</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="../guanli/free-clinic-stats.html" class="block p-4 bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg hover:shadow-lg transition-all border-2 border-purple-200">
+                    <div class="flex items-center">
+                        <i class="fas fa-chart-bar text-purple-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">统计后台</p>
+                            <p class="text-xs text-gray-600">数据统计分析</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 成功提示 -->
+    <div id="successToast" class="fixed top-4 right-4 bg-green-500 text-white px-6 py-4 rounded-lg shadow-2xl hidden z-50">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle text-3xl mr-3"></i>
+            <div>
+                <p class="font-bold text-lg">配药完成！</p>
+                <p class="text-sm">请通知患者取药</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let html5QrcodeScanner = null;
+        let currentPrescription = null;
+        let currentTab = 'pending';
+
+        // 页面加载时初始化
+        window.onload = function() {
+            initScanner();
+            updateStatistics();
+            renderQueue();
+
+            // 检测URL参数，如果有scan参数，自动处理扫码
+            const urlParams = new URLSearchParams(window.location.search);
+            const scanQueueNo = urlParams.get('scan');
+            if (scanQueueNo) {
+                // 自动填入预约号并处理配药
+                document.getElementById('manualQueueNo').value = scanQueueNo;
+                setTimeout(() => {
+                    processDispense(scanQueueNo);
+                }, 500);
+            }
+        };
+
+        // 初始化扫码器
+        function initScanner() {
+            html5QrcodeScanner = new Html5Qrcode("reader");
+
+            Html5Qrcode.getCameras().then(cameras => {
+                if (cameras && cameras.length) {
+                    html5QrcodeScanner.start(
+                        cameras[0].id,
+                        { fps: 10, qrbox: { width: 250, height: 250 } },
+                        onScanSuccess,
+                        onScanError
+                    ).catch(err => {
+                        document.getElementById('scanStatus').innerHTML = `
+                            <i class="fas fa-exclamation-triangle text-6xl text-red-500 mb-3"></i>
+                            <p class="text-red-600">摄像头启动失败，请使用手动输入</p>
+                        `;
+                    });
+                } else {
+                    document.getElementById('scanStatus').innerHTML = `
+                        <i class="fas fa-camera-slash text-6xl text-gray-400 mb-3"></i>
+                        <p class="text-gray-500">未检测到摄像头，请使用手动输入</p>
+                    `;
+                }
+            });
+        }
+
+        // 扫码成功回调
+        function onScanSuccess(decodedText, decodedResult) {
+            try {
+                const data = JSON.parse(decodedText);
+                if (data.type === 'free-clinic-patient') {
+                    processDispense(data.queueNo);
+                    html5QrcodeScanner.stop();
+                }
+            } catch (e) {
+                console.error('二维码数据解析失败:', e);
+            }
+        }
+
+        // 扫码错误回调
+        function onScanError(error) {
+            // 忽略
+        }
+
+        // 手动配药
+        function manualDispense() {
+            const queueNo = document.getElementById('manualQueueNo').value.trim();
+            if (!queueNo) {
+                alert('请输入预约号');
+                return;
+            }
+            processDispense(queueNo);
+        }
+
+        // 快速体验（模拟配药）
+        function quickTestDispense() {
+            // 创建模拟患者和处方数据
+            const queueNo = 'FC' + Date.now();
+            const mockPatient = {
+                queueNo: queueNo,
+                name: '测试患者' + queueNo.slice(-4),
+                gender: '男',
+                age: '45',
+                phone: '13800138000',
+                symptoms: '手脚冰凉，畏寒怕冷，腰膝酸软',
+                medicalHistory: '无重大病史',
+                needMedicine: true,
+                registrationTime: new Date().toISOString(),
+                status: 'completed',  // 已完成问诊
+                checkInTime: new Date().toISOString(),
+                consultationTime: new Date().toISOString(),
+                consultationCompleteTime: new Date().toISOString(),
+                completionTime: new Date().toISOString(),
+                dispenseStatus: 'pending',  // 待配药
+                // 添加问诊数据
+                consultationData: {
+                    diagnosis: '阳虚体质，四肢厥冷',
+                    treatmentMethod: '附子法',
+                    prescription: '主药：炮附子 30g（先煎30分钟）、干姜 15g、炙甘草 10g\n配伍：桂枝 10g、白芍 10g、党参 15g',
+                    dosage: '每日一剂，水煎服，早晚分服',
+                    advice: '服药期间忌食生冷寒凉食物，注意保暖'
+                }
+            };
+
+            // 保存到localStorage
+            let clinicPatients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            clinicPatients.push(mockPatient);
+            localStorage.setItem('clinicPatients', JSON.stringify(clinicPatients));
+
+            // 自动处理配药
+            processDispense(queueNo);
+
+            // 提示
+            alert(`✅ 已创建模拟处方：${mockPatient.name}\n预约号：${queueNo}`);
+        }
+
+        // 处理配药
+        function processDispense(queueNo) {
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const patient = patients.find(p => p.queueNo === queueNo);
+
+            if (!patient) {
+                alert('未找到该预约号的患者信息');
+                return;
+            }
+
+            if (!patient.needMedicine) {
+                alert('该患者不需要药品');
+                return;
+            }
+
+            if (patient.status !== 'completed') {
+                alert('该患者尚未完成问诊，无法配药');
+                return;
+            }
+
+            // 读取真实的问诊数据
+            const consultationData = patient.consultationData;
+
+            if (!consultationData) {
+                alert('未找到该患者的处方信息，请确认医生已完成问诊');
+                return;
+            }
+
+            // 构建处方对象
+            const prescription = {
+                queueNo: patient.queueNo,
+                patientName: patient.name,
+                gender: patient.gender,
+                age: patient.age,
+                phone: patient.phone,
+                diagnosis: consultationData.diagnosis || '未填写',
+                treatmentMethod: consultationData.treatmentMethod || '未选择',
+                prescription: consultationData.prescription || '未填写处方',
+                dosage: consultationData.dosage || '遵医嘱',
+                advice: consultationData.advice || '',
+                dispenseStatus: patient.dispenseStatus || 'pending' // pending, processing, completed
+            };
+
+            currentPrescription = prescription;
+            displayPrescriptionInfo(prescription);
+        }
+
+        // 显示处方信息
+        function displayPrescriptionInfo(prescription) {
+            document.getElementById('prescriptionEmpty').classList.add('hidden');
+            document.getElementById('prescriptionCard').classList.remove('hidden');
+
+            // 患者基本信息
+            document.getElementById('dispenseQueueNo').textContent = prescription.queueNo;
+            document.getElementById('dispenseName').textContent = prescription.patientName;
+            document.getElementById('dispenseGenderAge').textContent = `${prescription.gender} / ${prescription.age}岁`;
+            document.getElementById('dispensePhone').textContent = prescription.phone;
+
+            // 诊断信息
+            document.getElementById('diagnosis').textContent = prescription.diagnosis;
+            document.getElementById('treatmentMethod').textContent = prescription.treatmentMethod;
+
+            // 处方内容
+            document.getElementById('prescriptionText').textContent = prescription.prescription;
+            document.getElementById('dosageInfo').textContent = prescription.dosage;
+
+            // 医嘱（如果有）
+            if (prescription.advice) {
+                document.getElementById('adviceSection').classList.remove('hidden');
+                document.getElementById('adviceInfo').textContent = prescription.advice;
+            } else {
+                document.getElementById('adviceSection').classList.add('hidden');
+            }
+
+            // 更新状态
+            updateDispenseButtons(prescription.dispenseStatus);
+        }
+
+        // 更新配药按钮
+        function updateDispenseButtons(status) {
+            const startBtn = document.getElementById('startDispenseBtn');
+            const completeBtn = document.getElementById('completeDispenseBtn');
+            const statusBadge = document.getElementById('dispenseStatus');
+
+            if (status === 'pending') {
+                statusBadge.innerHTML = '待配药';
+                statusBadge.className = 'px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-bold';
+                startBtn.classList.remove('hidden');
+                completeBtn.classList.add('hidden');
+            } else if (status === 'processing') {
+                statusBadge.innerHTML = '<i class="fas fa-cog fa-spin mr-1"></i>配药中';
+                statusBadge.className = 'px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-bold';
+                startBtn.classList.add('hidden');
+                completeBtn.classList.remove('hidden');
+            } else if (status === 'completed') {
+                statusBadge.innerHTML = '<i class="fas fa-check-circle mr-1"></i>已完成';
+                statusBadge.className = 'px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-bold';
+                startBtn.classList.add('hidden');
+                completeBtn.classList.add('hidden');
+            }
+        }
+
+        // 开始配药
+        function startDispense() {
+            if (!currentPrescription) return;
+
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const index = patients.findIndex(p => p.queueNo === currentPrescription.queueNo);
+
+            if (index !== -1) {
+                patients[index].dispenseStatus = 'processing';
+                patients[index].dispenseStartTime = new Date().toISOString();
+                localStorage.setItem('clinicPatients', JSON.stringify(patients));
+
+                currentPrescription.dispenseStatus = 'processing';
+                updateDispenseButtons('processing');
+                updateStatistics();
+                renderQueue();
+            }
+        }
+
+        // 配药完成
+        function completeDispense() {
+            if (!currentPrescription) return;
+
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const index = patients.findIndex(p => p.queueNo === currentPrescription.queueNo);
+
+            if (index !== -1) {
+                patients[index].dispenseStatus = 'completed';
+                patients[index].dispenseCompleteTime = new Date().toISOString();
+                localStorage.setItem('clinicPatients', JSON.stringify(patients));
+
+                showSuccessToast();
+                updateStatistics();
+                renderQueue();
+
+                // 更新当前处方状态
+                currentPrescription.dispenseStatus = 'completed';
+                updateDispenseButtons('completed');
+
+                // 切换按钮组：隐藏配药按钮，显示后续操作按钮
+                document.getElementById('beforeDispenseBtns').classList.add('hidden');
+                document.getElementById('afterDispenseBtns').classList.remove('hidden');
+            }
+        }
+
+        // 显示成功提示
+        function showSuccessToast() {
+            const toast = document.getElementById('successToast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // 清除处方信息
+        function clearPrescriptionInfo() {
+            currentPrescription = null;
+            document.getElementById('prescriptionCard').classList.add('hidden');
+            document.getElementById('prescriptionEmpty').classList.remove('hidden');
+            document.getElementById('manualQueueNo').value = '';
+
+            // 重置按钮组显示状态
+            document.getElementById('beforeDispenseBtns').classList.remove('hidden');
+            document.getElementById('afterDispenseBtns').classList.add('hidden');
+
+            // 重新启动扫描
+            if (html5QrcodeScanner) {
+                Html5Qrcode.getCameras().then(cameras => {
+                    if (cameras && cameras.length) {
+                        html5QrcodeScanner.start(
+                            cameras[0].id,
+                            { fps: 10, qrbox: { width: 250, height: 250 } },
+                            onScanSuccess,
+                            onScanError
+                        );
+                    }
+                });
+            }
+        }
+
+        // 更新统计数据
+        function updateStatistics() {
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const needMedicinePatients = patients.filter(p => p.needMedicine && p.status === 'completed');
+
+            const pending = needMedicinePatients.filter(p => !p.dispenseStatus || p.dispenseStatus === 'pending').length;
+            const processing = needMedicinePatients.filter(p => p.dispenseStatus === 'processing').length;
+            const completed = needMedicinePatients.filter(p => p.dispenseStatus === 'completed').length;
+            const total = needMedicinePatients.length;
+
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('processingCount').textContent = processing;
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('totalCount').textContent = total;
+
+            document.getElementById('tabPendingCount').textContent = pending;
+            document.getElementById('tabProcessingCount').textContent = processing;
+            document.getElementById('tabCompletedCount').textContent = completed;
+        }
+
+        // 切换标签
+        function switchTab(tab) {
+            currentTab = tab;
+
+            // 更新标签样式
+            document.getElementById('tabPending').className = tab === 'pending' ?
+                'px-6 py-2 bg-amber-600 text-white font-bold rounded-lg' :
+                'px-6 py-2 bg-gray-300 text-gray-700 rounded-lg';
+            document.getElementById('tabProcessing').className = tab === 'processing' ?
+                'px-6 py-2 bg-blue-600 text-white font-bold rounded-lg' :
+                'px-6 py-2 bg-gray-300 text-gray-700 rounded-lg';
+            document.getElementById('tabCompleted').className = tab === 'completed' ?
+                'px-6 py-2 bg-green-600 text-white font-bold rounded-lg' :
+                'px-6 py-2 bg-gray-300 text-gray-700 rounded-lg';
+
+            renderQueue();
+        }
+
+        // 渲染队列
+        function renderQueue() {
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const needMedicinePatients = patients.filter(p => p.needMedicine && p.status === 'completed');
+
+            let filteredPatients = [];
+            if (currentTab === 'pending') {
+                filteredPatients = needMedicinePatients.filter(p => !p.dispenseStatus || p.dispenseStatus === 'pending');
+            } else if (currentTab === 'processing') {
+                filteredPatients = needMedicinePatients.filter(p => p.dispenseStatus === 'processing');
+            } else if (currentTab === 'completed') {
+                filteredPatients = needMedicinePatients.filter(p => p.dispenseStatus === 'completed');
+            }
+
+            const queueList = document.getElementById('queueList');
+            const queueEmpty = document.getElementById('queueEmpty');
+
+            if (filteredPatients.length === 0) {
+                queueList.innerHTML = '';
+                queueEmpty.classList.remove('hidden');
+                return;
+            }
+
+            queueEmpty.classList.add('hidden');
+            queueList.innerHTML = '';
+
+            filteredPatients.forEach(patient => {
+                const card = document.createElement('div');
+                let bgColor = 'from-amber-50 to-amber-100';
+                let borderColor = 'border-amber-200';
+                if (currentTab === 'processing') {
+                    bgColor = 'from-blue-50 to-blue-100';
+                    borderColor = 'border-blue-200';
+                } else if (currentTab === 'completed') {
+                    bgColor = 'from-green-50 to-green-100';
+                    borderColor = 'border-green-200';
+                }
+
+                card.className = `bg-gradient-to-r ${bgColor} rounded-lg p-4 border-2 ${borderColor}`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-gray-800">${patient.name} (${patient.gender}, ${patient.age}岁)</p>
+                            <p class="text-sm text-gray-600">预约号：${patient.queueNo} | ${patient.phone}</p>
+                            ${patient.dispenseCompleteTime ? `<p class="text-xs text-gray-500 mt-1">完成时间：${new Date(patient.dispenseCompleteTime).toLocaleString('zh-CN')}</p>` : ''}
+                        </div>
+                        ${currentTab !== 'completed' ? `
+                            <button onclick="processDispense('${patient.queueNo}')" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                                <i class="fas fa-eye mr-1"></i>查看
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                queueList.appendChild(card);
+            });
+        }
+
+        // 每10秒刷新一次数据
+        setInterval(() => {
+            updateStatistics();
+            if (!currentPrescription) {
+                renderQueue();
+            }
+        }, 10000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@workspace/ui-icon": ["../../packages/ui-icon/src/index.ts"],
+      "@workspace/ui-icon/*": ["../../packages/ui-icon/src/*"],
+      "@workspace/ui-core/*": ["../../packages/ui-core/src/*"]
+    }
+  }
+}

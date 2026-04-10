@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设置角色 - 中原火神扶阳传承平台</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <style>
+        .role-select-container {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 40px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .role-select-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .role-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #FFF;
+        }
+
+        .role-option:hover {
+            border-color: #FF6633;
+            background: rgba(255, 102, 51, 0.02);
+        }
+
+        .role-option.selected {
+            border-color: #FF6633;
+            background: rgba(255, 102, 51, 0.05);
+        }
+
+        .role-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #FFF5F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .role-avatar img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .role-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            width: 80px;
+            font-size: 14px;
+            color: #333;
+            flex-shrink: 0;
+        }
+
+        .form-input-wrapper {
+            flex: 1;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            height: 40px;
+            padding: 0 12px;
+            border: 1px solid #E0E0E0;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+            background: #FFF;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: #FF6633;
+        }
+
+        .form-input::placeholder {
+            color: #999;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background: #FF6633;
+            color: #FFF;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #FF7744;
+        }
+
+        .upload-hint {
+            font-size: 12px;
+            color: #FF6633;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 48px;
+            background: #333;
+            color: #FFF;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: #444;
+        }
+
+        .role-form {
+            display: none;
+        }
+
+        .role-form.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content" style="background: #F5F5F5; min-height: calc(100vh - 70px);">
+        <div class="role-select-container">
+            <h1 class="role-select-title">设置角色</h1>
+
+            <!-- 角色选择 -->
+            <div class="role-grid">
+                <div class="role-option" data-role="teacher">
+                    <div class="role-avatar">
+                        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="16" r="8" fill="#FF6633"/>
+                            <path d="M8 42c0-8.8 7.2-16 16-16s16 7.2 16 16" stroke="#FF6633" stroke-width="3" fill="none"/>
+                            <rect x="20" y="8" width="8" height="4" rx="1" fill="#FF6633"/>
+                        </svg>
+                    </div>
+                    <div class="role-name">教师</div>
+                </div>
+                <div class="role-option selected" data-role="student">
+                    <div class="role-avatar">
+                        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="16" r="8" fill="#FFB366"/>
+                            <path d="M8 42c0-8.8 7.2-16 16-16s16 7.2 16 16" stroke="#FFB366" stroke-width="3" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="role-name">学生</div>
+                </div>
+                <div class="role-option" data-role="enterprise">
+                    <div class="role-avatar">
+                        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="14" r="6" fill="#4A90D9"/>
+                            <path d="M12 42c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke="#4A90D9" stroke-width="3" fill="none"/>
+                            <rect x="18" y="22" width="12" height="8" rx="1" fill="#4A90D9"/>
+                        </svg>
+                    </div>
+                    <div class="role-name">企业</div>
+                </div>
+                <div class="role-option" data-role="expert">
+                    <div class="role-avatar">
+                        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="16" r="8" fill="#52C41A"/>
+                            <path d="M8 42c0-8.8 7.2-16 16-16s16 7.2 16 16" stroke="#52C41A" stroke-width="3" fill="none"/>
+                            <circle cx="24" cy="6" r="4" fill="#FFD700"/>
+                        </svg>
+                    </div>
+                    <div class="role-name">专家</div>
+                </div>
+            </div>
+
+            <!-- 教师表单 -->
+            <form id="teacherForm" class="role-form">
+                <div class="form-row">
+                    <label class="form-label">姓名:</label>
+                    <div class="form-input-wrapper">
+                        <input type="text" class="form-input" placeholder="请输入姓名">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label class="form-label">学校:</label>
+                    <div class="form-input-wrapper">
+                        <select class="form-select">
+                            <option value="">点击选择院校</option>
+                            <option value="北京大学">北京大学</option>
+                            <option value="清华大学">清华大学</option>
+                            <option value="复旦大学">复旦大学</option>
+                            <option value="上海交通大学">上海交通大学</option>
+                            <option value="浙江大学">浙江大学</option>
+                            <option value="南京大学">南京大学</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label class="form-label">所带课程:</label>
+                    <div class="form-input-wrapper">
+                        <select class="form-select">
+                            <option value="">请输入所带课程</option>
+                            <option value="网络营销">网络营销</option>
+                            <option value="电子商务">电子商务</option>
+                            <option value="市场营销">市场营销</option>
+                            <option value="数据分析">数据分析</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row" style="align-items: flex-start;">
+                    <label class="form-label" style="padding-top: 10px;"></label>
+                    <div class="form-input-wrapper">
+                        <button type="button" class="upload-btn">上传资质</button>
+                        <div class="upload-hint">认证资料：教师资格证，营业执照等，png，jpg，bmp，jpeg格式</div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">提交</button>
+            </form>
+
+            <!-- 学生表单 -->
+            <form id="studentForm" class="role-form active">
+                <div class="form-row">
+                    <label class="form-label">姓名:</label>
+                    <div class="form-input-wrapper">
+                        <input type="text" class="form-input" placeholder="请输入姓名">
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">提交</button>
+            </form>
+
+            <!-- 企业表单 -->
+            <form id="enterpriseForm" class="role-form">
+                <div class="form-row">
+                    <label class="form-label">企业名称:</label>
+                    <div class="form-input-wrapper">
+                        <input type="text" class="form-input" placeholder="请输入企业名称">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label class="form-label">联系人:</label>
+                    <div class="form-input-wrapper">
+                        <input type="text" class="form-input" placeholder="请输入联系人姓名">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label class="form-label">联系电话:</label>
+                    <div class="form-input-wrapper">
+                        <input type="text" class="form-input" placeholder="请输入联系电话">
+                    </div>
+                </div>
+                <div class="form-row" style="align-items: flex-start;">
+                    <label class="form-label" style="padding-top: 10px;"></label>
+                    <div class="form-input-wrapper">
+                        <button type="button" class="upload-btn">上传资质</button>
+                        <div class="upload-hint">认证资料：营业执照等，png，jpg，bmp，jpeg格式</div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">提交</button>
+            </form>
+
+            <!-- 专家表单 -->
+            <form id="expertForm" class="role-form">
+                <div class="form-row">
+                    <label class="form-label">姓名:</label>
+                    <div class="form-input-wrapper">
+                        <input type="text" class="form-input" placeholder="请输入姓名">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label class="form-label">所属单位:</label>
+                    <div class="form-input-wrapper">
+                        <input type="text" class="form-input" placeholder="请输入所属单位">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label class="form-label">专业领域:</label>
+                    <div class="form-input-wrapper">
+                        <select class="form-select">
+                            <option value="">请选择专业领域</option>
+                            <option value="电子商务">电子商务</option>
+                            <option value="市场营销">市场营销</option>
+                            <option value="数据分析">数据分析</option>
+                            <option value="人工智能">人工智能</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row" style="align-items: flex-start;">
+                    <label class="form-label" style="padding-top: 10px;"></label>
+                    <div class="form-input-wrapper">
+                        <button type="button" class="upload-btn">上传资质</button>
+                        <div class="upload-hint">认证资料：专业资格证书等，png，jpg，bmp，jpeg格式</div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">提交</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- AI助手 -->
+    <div class="ai-assistant">
+        <button class="ai-assistant-btn" title="AI助手">🤖</button>
+    </div>
+
+    <script src="../../js/app.js"></script>
+    <script>
+        // 角色选择交互
+        const roleOptions = document.querySelectorAll('.role-option');
+        const roleForms = {
+            teacher: document.getElementById('teacherForm'),
+            student: document.getElementById('studentForm'),
+            enterprise: document.getElementById('enterpriseForm'),
+            expert: document.getElementById('expertForm')
+        };
+
+        roleOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // 更新选中状态
+                roleOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+
+                // 显示对应表单
+                const role = this.dataset.role;
+                Object.values(roleForms).forEach(form => form.classList.remove('active'));
+                if (roleForms[role]) {
+                    roleForms[role].classList.add('active');
+                }
+            });
+        });
+
+        // 表单提交
+        Object.values(roleForms).forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('角色设置成功！');
+                window.location.href = 'my-courses.html';
+            });
+        });
+    </script>
+</body>
+</html>

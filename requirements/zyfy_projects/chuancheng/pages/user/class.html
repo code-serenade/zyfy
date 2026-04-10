@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的班级 - 中原火神扶阳传承平台</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <style>
+        .user-center-layout {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        /* 左侧边栏 */
+        .user-sidebar {
+            width: 240px;
+            flex-shrink: 0;
+        }
+
+        .user-profile-card {
+            background: #FFF;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .user-avatar-lg {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #40A9FF;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .user-avatar-lg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .user-school {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .user-id {
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .sign-in-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .sign-in-btn {
+            flex: 1;
+            height: 36px;
+            background: #FF6633;
+            color: #FFF;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .points-badge {
+            height: 36px;
+            padding: 0 12px;
+            background: #FFF5F0;
+            border: 1px solid #FFE0D0;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #FF6633;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 侧边菜单 */
+        .sidebar-menu {
+            background: #FFF;
+            border-radius: 8px;
+            margin-top: 16px;
+            overflow: hidden;
+        }
+
+        .sidebar-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 20px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+            text-decoration: none;
+        }
+
+        .sidebar-menu-item:hover {
+            background: #FFF5F0;
+        }
+
+        .sidebar-menu-item.active {
+            background: #FFF5F0;
+            color: #FF6633;
+            border-left-color: #FF6633;
+        }
+
+        .sidebar-menu-item i {
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* 右侧主内容 */
+        .user-main-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .content-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .content-tabs {
+            display: flex;
+            border-bottom: 1px solid #E8E8E8;
+            margin-bottom: 20px;
+        }
+
+        .content-tab {
+            padding: 12px 24px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .content-tab:hover {
+            color: #FF6633;
+        }
+
+        .content-tab.active {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .content-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background: #FF6633;
+            border-radius: 2px;
+        }
+
+        .search-add-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #FFF;
+            border: 1px solid #E8E8E8;
+            border-radius: 4px;
+            padding: 0 12px;
+            width: 240px;
+        }
+
+        .search-box input {
+            flex: 1;
+            height: 36px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .search-box .search-icon {
+            color: #999;
+        }
+
+        .add-class-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: #FFF;
+            border: 1px solid #FF6633;
+            color: #FF6633;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-class-btn:hover {
+            background: #FF6633;
+            color: #FFF;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: #FFF;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 100px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-icon svg {
+            width: 80px;
+            height: 80px;
+            opacity: 0.3;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .empty-text a {
+            color: #FF6633;
+            text-decoration: none;
+        }
+
+        /* 弹窗样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: #FFF;
+            border-radius: 8px;
+            width: 400px;
+            max-width: 90%;
+            padding: 24px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 24px;
+        }
+
+        .modal-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 16px;
+            border: 1px solid #E8E8E8;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 24px;
+        }
+
+        .modal-input:focus {
+            border-color: #FF6633;
+        }
+
+        .modal-input::placeholder {
+            color: #999;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .modal-btn-cancel {
+            background: #FFF;
+            color: #666;
+            border: 1px solid #E8E8E8;
+        }
+
+        .modal-btn-confirm {
+            background: #999;
+            color: #FFF;
+        }
+
+        .modal-btn-confirm.active {
+            background: #FF6633;
+        }
+
+        /* AI助手 */
+        .ai-assistant-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .ai-assistant-float img {
+            width: 32px;
+            height: 32px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content" style="background: #F5F5F5;">
+        <div class="container">
+            <div class="user-center-layout">
+                <!-- 左侧边栏 -->
+                <aside class="user-sidebar">
+                    <div class="user-profile-card">
+                        <div class="user-avatar-lg">
+                            <img src="../../images/default-avatar.png" alt="头像" onerror="this.parentElement.innerHTML='<span style=color:#FFF;font-size:32px>用</span>'">
+                        </div>
+                        <div class="user-name">学员</div>
+                        <div class="user-school">中原火神扶阳传承平台 · 中医学员</div>
+                        <div class="user-id">
+                            <span>📋</span>
+                        </div>
+                        <div class="sign-in-row">
+                            <button class="sign-in-btn">签到</button>
+                            <div class="points-badge">学分: 10</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-menu">
+                        <a href="my-courses.html" class="sidebar-menu-item">
+                            <i>📹</i> 我的课程
+                        </a>
+                        <a href="class.html" class="sidebar-menu-item active">
+                            <i>🎓</i> 我的班级
+                        </a>
+                        <a href="certificates.html" class="sidebar-menu-item">
+                            <i>📜</i> 我的证书
+                        </a>
+                        <a href="favorites.html" class="sidebar-menu-item">
+                            <i>⭐</i> 我的收藏
+                        </a>
+                        <a href="settings.html" class="sidebar-menu-item">
+                            <i>⚙️</i> 个人设置
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- 右侧主内容 -->
+                <div class="user-main-content">
+                    <!-- 标题和搜索行 -->
+                    <div class="content-tabs">
+                        <div class="content-tab active">我加入的</div>
+                    </div>
+
+                    <div class="search-add-row">
+                        <div class="search-box">
+                            <input type="text" placeholder="搜索我的班级">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <button class="add-class-btn" onclick="showJoinModal()">
+                            <span>+</span> 加入班级
+                        </button>
+                    </div>
+
+                    <!-- 班级列表 -->
+                    <div style="display: grid; gap: 16px; margin-top: 20px;">
+                        <!-- 班级卡片1 -->
+                        <div style="background: #FFF; border-radius: 8px; padding: 20px; display: flex; gap: 20px; align-items: center;">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #FF6633 0%, #FF8855 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 32px;">🔥</div>
+                            <div style="flex: 1;">
+                                <h3 style="font-size: 16px; font-weight: 600; color: #333; margin-bottom: 8px;">扶阳医学入门班（2025春季）</h3>
+                                <p style="font-size: 13px; color: #666; margin-bottom: 8px;">学习扶阳医学基础理论，掌握阳主阴从辨证思想</p>
+                                <div style="display: flex; gap: 16px; font-size: 12px; color: #999;">
+                                    <span>👨‍🏫 卢崇汉教授</span>
+                                    <span>👥 56人</span>
+                                    <span>📅 2025.01.01 - 2025.06.30</span>
+                                </div>
+                            </div>
+                            <a href="../course/premium.html" style="padding: 8px 20px; background: #FF6633; color: #FFF; border-radius: 4px; font-size: 14px; text-decoration: none;">进入班级</a>
+                        </div>
+
+                        <!-- 班级卡片2 -->
+                        <div style="background: #FFF; border-radius: 8px; padding: 20px; display: flex; gap: 20px; align-items: center;">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 32px;">💊</div>
+                            <div style="flex: 1;">
+                                <h3 style="font-size: 16px; font-weight: 600; color: #333; margin-bottom: 8px;">方剂学研修班</h3>
+                                <p style="font-size: 13px; color: #666; margin-bottom: 8px;">深入学习桂枝法、附子法等扶阳三法用药配伍</p>
+                                <div style="display: flex; gap: 16px; font-size: 12px; color: #999;">
+                                    <span>👨‍🏫 彭重善老师</span>
+                                    <span>👥 42人</span>
+                                    <span>📅 2025.02.01 - 2025.07.31</span>
+                                </div>
+                            </div>
+                            <a href="../course/premium.html" style="padding: 8px 20px; background: #4CAF50; color: #FFF; border-radius: 4px; font-size: 14px; text-decoration: none;">进入班级</a>
+                        </div>
+
+                        <!-- 班级卡片3 -->
+                        <div style="background: #FFF; border-radius: 8px; padding: 20px; display: flex; gap: 20px; align-items: center;">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #FFF; font-size: 32px;">🩺</div>
+                            <div style="flex: 1;">
+                                <h3 style="font-size: 16px; font-weight: 600; color: #333; margin-bottom: 8px;">脉诊技能提高班</h3>
+                                <p style="font-size: 13px; color: #666; margin-bottom: 8px;">掌握脉法药三位一体治病模式，提升临床辨证能力</p>
+                                <div style="display: flex; gap: 16px; font-size: 12px; color: #999;">
+                                    <span>👨‍🏫 卢永定传人</span>
+                                    <span>👥 38人</span>
+                                    <span>📅 2025.03.01 - 2025.08.31</span>
+                                </div>
+                            </div>
+                            <a href="../course/premium.html" style="padding: 8px 20px; background: #9B59B6; color: #FFF; border-radius: 4px; font-size: 14px; text-decoration: none;">进入班级</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 加入班级弹窗 -->
+    <div class="modal-overlay" id="joinModal">
+        <div class="modal">
+            <button class="modal-close" onclick="hideJoinModal()">&times;</button>
+            <h3 class="modal-title">加入班级</h3>
+            <input type="text" class="modal-input" id="classCodeInput" placeholder="请输入班级码" oninput="checkInput()">
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" onclick="hideJoinModal()">取消</button>
+                <button class="modal-btn modal-btn-confirm" id="joinBtn" onclick="joinClass()">加入</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI助手 -->
+    <div class="ai-assistant-float">
+        <span style="font-size: 24px;">🤖</span>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>我们</h3>
+                    <div class="footer-links">
+                        <a href="#">平台介绍</a>
+                        <a href="#">联系我们</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>产品</h3>
+                    <div class="footer-links">
+                        <a href="#">精品课程</a>
+                        <a href="#">慕课专区</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>案例</h3>
+                    <div class="footer-links">
+                        <a href="#">成功案例</a>
+                        <a href="#">合作院校</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>计划</h3>
+                    <div class="footer-links">
+                        <a href="#">发展规划</a>
+                        <a href="#">最新动态</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>联系方式</h3>
+                    <div class="footer-links">
+                        <a href="#">客服热线</a>
+                        <a href="#">在线咨询</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 中原火神扶阳传承平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/app.js"></script>
+    <script>
+        function showJoinModal() {
+            document.getElementById('joinModal').classList.add('show');
+        }
+
+        function hideJoinModal() {
+            document.getElementById('joinModal').classList.remove('show');
+            document.getElementById('classCodeInput').value = '';
+            document.getElementById('joinBtn').classList.remove('active');
+        }
+
+        function checkInput() {
+            const input = document.getElementById('classCodeInput').value;
+            const btn = document.getElementById('joinBtn');
+            if (input.trim()) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        }
+
+        function joinClass() {
+            const code = document.getElementById('classCodeInput').value;
+            if (code.trim()) {
+                alert('班级加入成功！');
+                hideJoinModal();
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

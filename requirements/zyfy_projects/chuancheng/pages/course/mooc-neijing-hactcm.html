@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>内经选读 - 河南中医药大学 | 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .btn-lg { padding: 14px 48px; font-size: 16px; border-radius: 24px; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+        .course-hero { background: #3a3a3a; padding: 30px 0; }
+        .course-hero-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .breadcrumb { color: rgba(255,255,255,0.6); font-size: 13px; margin-bottom: 20px; }
+        .breadcrumb a { color: rgba(255,255,255,0.6); }
+        .course-hero-main { display: flex; gap: 30px; }
+        .course-hero-cover { width: 320px; height: 200px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+        .course-hero-info { flex: 1; color: #fff; }
+        .course-hero-title { font-size: 28px; font-weight: bold; margin-bottom: 16px; }
+        .course-hero-meta { display: flex; gap: 24px; font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 16px; }
+        .course-period { display: inline-block; background: #1890FF; color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 13px; margin-bottom: 24px; }
+        .course-stats { background: #fff; border-bottom: 1px solid #eee; }
+        .course-stats-content { max-width: 1200px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .stats-left { display: flex; gap: 32px; color: #666; font-size: 14px; }
+        .stats-right { display: flex; align-items: center; gap: 20px; }
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        .content-layout { display: flex; gap: 30px; }
+        .content-main { flex: 1; }
+        .content-sidebar { width: 300px; flex-shrink: 0; }
+        .tabs { display: flex; border-bottom: 1px solid #eee; background: #fff; border-radius: 8px 8px 0 0; }
+        .tab { padding: 16px 24px; font-size: 15px; color: #666; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+        .tab:hover { color: #FF6633; }
+        .tab.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .tab-content { background: #fff; padding: 24px; border-radius: 0 0 8px 8px; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+        .chapter { margin-bottom: 24px; }
+        .chapter-title { font-size: 16px; font-weight: 500; color: #333; padding: 12px 0; border-bottom: 1px solid #eee; margin-bottom: 12px; }
+        .lesson-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; cursor: pointer; }
+        .lesson-item:hover { background: #f9f9f9; }
+        .lesson-icon { width: 24px; height: 24px; border: 2px solid #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+        .lesson-name { flex: 1; font-size: 14px; color: #333; }
+        .sidebar-card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .sidebar-title { font-size: 16px; font-weight: 500; color: #333; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .sidebar-title::before { content: ''; width: 3px; height: 16px; background: #FF6633; border-radius: 2px; }
+        .teacher-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+        .teacher-avatar { width: 48px; height: 48px; border-radius: 50%; background: #e0f0ff; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .teacher-info h4 { font-size: 14px; color: #333; margin-bottom: 4px; }
+        .teacher-info p { font-size: 12px; color: #999; }
+        .related-course { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f5f5f5; }
+        .related-course:last-child { border-bottom: none; }
+        .related-cover { width: 80px; height: 50px; border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+        .related-info { flex: 1; }
+        .related-title { font-size: 13px; color: #333; margin-bottom: 8px; }
+        .related-students { font-size: 12px; color: #999; }
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; }
+        .footer-links { display: flex; gap: 60px; }
+        .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+        .footer-col a { display: block; color: #999; font-size: 13px; margin-bottom: 10px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+        .ai-float { position: fixed; right: 20px; bottom: 100px; z-index: 100; }
+        .ai-float-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 28px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo"><span class="header-logo-text">中原火神扶阳传承平台</span></a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="premium.html">理论课程</a>
+                <a href="resource.html">资源库</a>
+                <a href="mooc.html" class="active">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="course-hero">
+        <div class="course-hero-content">
+            <nav class="breadcrumb">
+                <a href="../../index.html">首页</a> > <a href="mooc.html">慕课培训</a> > <span>内经选读</span>
+            </nav>
+            <div class="course-hero-main">
+                <div class="course-hero-cover">
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg,#1890FF 0%,#40A9FF 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;">
+                        <div style="font-size:24px;font-weight:bold;">内经选读</div>
+                        <div style="font-size:14px;margin-top:8px;">河南中医药大学</div>
+                    </div>
+                </div>
+                <div class="course-hero-info">
+                    <h1 class="course-hero-title">内经选读</h1>
+                    <div class="course-hero-meta">
+                        <span>河南中医药大学</span>
+                        <span>经典著作研读</span>
+                    </div>
+                    <span class="course-period">黄帝内经精华研读</span>
+                    <p style="color:rgba(255,255,255,0.8);font-size:14px;line-height:1.8;margin-top:16px;">
+                        《黄帝内经》是中医学的奠基之作，本课程精选《内经》重要篇章进行深入讲解，帮助学习者理解中医学理论的源头，掌握经典研读的方法，为临床实践打下坚实的理论基础。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="course-stats">
+        <div class="course-stats-content">
+            <div class="stats-left">
+                <span>经典研读课程</span>
+                <span>· 7.8万人参加</span>
+                <span>· 综合评分：9.5</span>
+                <span>☆ 收藏</span>
+            </div>
+            <div class="stats-right">
+                <a href="https://www.icourse163.org/course/HACTCM-1456170164" target="_blank" class="btn btn-primary btn-lg">前往学习</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div class="content-layout">
+            <div class="content-main">
+                <div class="tabs">
+                    <div class="tab active" data-tab="intro">课程介绍</div>
+                    <div class="tab" data-tab="outline">学习大纲</div>
+                    <div class="tab" data-tab="review">课程评价</div>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="intro">
+                        <h3 style="font-size:16px;margin-bottom:16px;color:#333;">课程简介</h3>
+                        <p style="color:#666;line-height:1.8;font-size:14px;margin-bottom:16px;">
+                            《黄帝内经》是中医学的奠基之作，包括《素问》和《灵枢》两部分，是中医学理论体系的源头。本课程精选《内经》中的重要篇章进行深入讲解，旨在帮助学习者理解中医学理论的根源。
+                        </p>
+                        <h3 style="font-size:16px;margin:24px 0 16px;color:#333;">课程目标</h3>
+                        <ul style="color:#666;line-height:2;font-size:14px;padding-left:20px;">
+                            <li>理解《黄帝内经》的基本内容和理论体系</li>
+                            <li>掌握经典研读的方法和技巧</li>
+                            <li>理解中医学基本理论的源头</li>
+                            <li>为临床实践打下坚实的理论基础</li>
+                        </ul>
+                        <h3 style="font-size:16px;margin:24px 0 16px;color:#333;">适合人群</h3>
+                        <p style="color:#666;line-height:1.8;font-size:14px;">
+                            本课程适合中医药专业学生、从业人员以及对中医经典著作感兴趣的爱好者。
+                        </p>
+                    </div>
+                    <div class="tab-pane" id="outline">
+                        <div class="chapter">
+                            <h3 class="chapter-title">第一章 《内经》概论</h3>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">1.1 《黄帝内经》概述</span></a>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">1.2 《内经》的成书与流传</span></a>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">1.3 《内经》的学术价值</span></a>
+                        </div>
+                        <div class="chapter">
+                            <h3 class="chapter-title">第二章 养生理论</h3>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">2.1 上古天真论</span></a>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">2.2 四气调神大论</span></a>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">2.3 生气通天论</span></a>
+                        </div>
+                        <div class="chapter">
+                            <h3 class="chapter-title">第三章 阴阳五行</h3>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">3.1 阴阳应象大论</span></a>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">3.2 阴阳离合论</span></a>
+                        </div>
+                        <div class="chapter">
+                            <h3 class="chapter-title">第四章 藏象理论</h3>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">4.1 五脏生成篇</span></a>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">4.2 六节藏象论</span></a>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">4.3 灵兰秘典论</span></a>
+                        </div>
+                        <div class="chapter">
+                            <h3 class="chapter-title">第五章 病因病机</h3>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">5.1 调经论</span></a>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">5.2 至真要大论</span></a>
+                        </div>
+                        <div class="chapter">
+                            <h3 class="chapter-title">第六章 诊法</h3>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">6.1 脉要精微论</span></a>
+                            <a href="#" class="lesson-item"><span class="lesson-icon">○</span><span class="lesson-name">6.2 平人气象论</span></a>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="review">
+                        <div style="text-align:center;padding:60px 0;color:#999;">
+                            <div style="font-size:48px;margin-bottom:16px;">⭐</div>
+                            <p style="font-size:16px;color:#333;margin-bottom:8px;">综合评分 9.5</p>
+                            <p>7.8万学员好评</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="content-sidebar">
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">教学团队</h3>
+                    <div class="teacher-item">
+                        <div class="teacher-avatar">👨‍⚕️</div>
+                        <div class="teacher-info">
+                            <h4>河南中医药大学</h4>
+                            <p>内经教研室</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">相关课程</h3>
+                    <a href="mooc-jichulilun-hactcm.html" class="related-course">
+                        <div class="related-cover" style="background:linear-gradient(135deg,#FF6633 0%,#FF8855 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;">中医基础</div>
+                        <div class="related-info">
+                            <div class="related-title">中医基础理论-河南中医药大学</div>
+                            <div class="related-students">👥 22.3万人参加</div>
+                        </div>
+                    </a>
+                    <a href="mooc-zhongyao-hactcm.html" class="related-course">
+                        <div class="related-cover" style="background:linear-gradient(135deg,#52C41A 0%,#73D13D 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;">中药学</div>
+                        <div class="related-info">
+                            <div class="related-title">中药学-河南中医药大学</div>
+                            <div class="related-students">👥 8.9万人参加</div>
+                        </div>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a></div>
+                <div class="footer-col"><h4>传承</h4><a href="#"></a><a href="#"></a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

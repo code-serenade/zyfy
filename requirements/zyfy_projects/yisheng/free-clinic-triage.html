@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊分诊管理 - 中原火神派</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-red-900 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <i class="fas fa-clinic-medical text-2xl"></i>
+                <h1 class="text-xl font-bold">义诊分诊管理</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span id="currentTime" class="text-sm"></span>
+                <a href="free-clinic-register.html" class="hover:text-red-200">
+                    <i class="fas fa-user-plus"></i> 患者登记
+                </a>
+                <a href="dashboard.html" class="hover:text-red-200">
+                    <i class="fas fa-home"></i> 返回首页
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-6">
+        <!-- Statistics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">已登记</p>
+                        <p class="text-3xl font-bold text-blue-600" id="registeredCount">0</p>
+                    </div>
+                    <i class="fas fa-user-check text-4xl text-blue-200"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">等待分诊</p>
+                        <p class="text-3xl font-bold text-yellow-600" id="waitingCount">0</p>
+                    </div>
+                    <i class="fas fa-clock text-4xl text-yellow-200"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">已分诊</p>
+                        <p class="text-3xl font-bold text-green-600" id="triagedCount">0</p>
+                    </div>
+                    <i class="fas fa-user-md text-4xl text-green-200"></i>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">今日总数</p>
+                        <p class="text-3xl font-bold text-red-600" id="todayTotal">0</p>
+                    </div>
+                    <i class="fas fa-chart-line text-4xl text-red-200"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Left Column: Scan Section -->
+            <div>
+                <!-- Scan Patient QR Code -->
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-qrcode text-red-900 mr-2"></i>
+                        扫描患者二维码
+                    </h2>
+
+                    <div class="space-y-4">
+                        <!-- Simulated QR Code Scanner -->
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center bg-gray-50">
+                            <i class="fas fa-camera text-6xl text-gray-400 mb-4"></i>
+                            <p class="text-gray-600 mb-4">将患者二维码对准摄像头</p>
+                            <button onclick="toggleManualInput()" class="text-red-900 hover:text-red-700 text-sm">
+                                <i class="fas fa-keyboard"></i> 或手动输入患者编号
+                            </button>
+                        </div>
+
+                        <!-- Manual Input (Hidden by default) -->
+                        <div id="manualInputSection" class="hidden space-y-3">
+                            <label class="block text-sm font-medium text-gray-700">患者编号</label>
+                            <div class="flex space-x-2">
+                                <input type="text" id="patientIdInput"
+                                    class="flex-1 rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border"
+                                    placeholder="输入患者编号，如：FC_1737123456789_abc123">
+                                <button onclick="scanPatient()"
+                                    class="px-6 py-2 bg-red-900 text-white rounded-md hover:bg-red-800 transition">
+                                    <i class="fas fa-search"></i> 查询
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patient Info Card (Hidden by default) -->
+                <div id="patientInfoCard" class="bg-white rounded-lg shadow-lg p-6 hidden">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center justify-between">
+                        <span><i class="fas fa-user-circle text-red-900 mr-2"></i>患者信息</span>
+                        <span id="patientStatus" class="text-sm px-3 py-1 rounded-full bg-blue-100 text-blue-800">已登记</span>
+                    </h3>
+
+                    <div class="space-y-3 mb-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-500">姓名</p>
+                                <p class="font-semibold" id="patientNameDisplay">-</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">编号</p>
+                                <p class="font-semibold text-sm" id="patientIdDisplay">-</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-500">性别</p>
+                                <p class="font-semibold" id="patientGenderDisplay">-</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">年龄</p>
+                                <p class="font-semibold" id="patientAgeDisplay">-</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">电话</p>
+                                <p class="font-semibold" id="patientPhoneDisplay">-</p>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">地址</p>
+                            <p class="font-semibold" id="patientAddressDisplay">-</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">主诉</p>
+                            <p class="font-semibold text-gray-700" id="patientComplaintDisplay">-</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">既往史</p>
+                            <p class="font-semibold text-gray-700" id="patientHistoryDisplay">-</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">过敏史</p>
+                            <p class="font-semibold text-red-600" id="patientAllergiesDisplay">-</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">登记时间</p>
+                            <p class="font-semibold text-sm text-gray-600" id="registrationTimeDisplay">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Triage Actions -->
+                    <div id="triageActions" class="space-y-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">分配医生</label>
+                            <select id="doctorSelect" class="w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border">
+                                <option value="">请选择医生</option>
+                                <option value="doctor1">李明远 主任医师</option>
+                                <option value="doctor2">王晓红 副主任医师</option>
+                                <option value="doctor3">张伟 主治医师</option>
+                                <option value="doctor4">刘芳 主治医师</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">初步分诊类别</label>
+                            <select id="triageCategory" class="w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border">
+                                <option value="阳虚">阳虚证</option>
+                                <option value="阴虚">阴虚证</option>
+                                <option value="气虚">气虚证</option>
+                                <option value="血虚">血虚证</option>
+                                <option value="寒湿">寒湿证</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">分诊备注</label>
+                            <textarea id="triageNotes" rows="3"
+                                class="w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border"
+                                placeholder="记录患者体征、紧急程度等信息"></textarea>
+                        </div>
+
+                        <div class="flex space-x-3">
+                            <button onclick="completeTriage()"
+                                class="flex-1 px-6 py-3 bg-green-600 text-white rounded-md hover:bg-green-700 transition font-semibold">
+                                <i class="fas fa-check-circle mr-2"></i>确认分诊
+                            </button>
+                            <button onclick="clearPatientInfo()"
+                                class="px-6 py-3 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition">
+                                <i class="fas fa-times"></i> 取消
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Already Triaged Message -->
+                    <div id="alreadyTriagedMessage" class="hidden text-center py-4">
+                        <p class="text-green-600 mb-3">
+                            <i class="fas fa-check-circle text-2xl"></i>
+                        </p>
+                        <p class="font-semibold text-gray-700">该患者已完成分诊</p>
+                        <p class="text-sm text-gray-500 mt-2">分配医生：<span id="assignedDoctorDisplay">-</span></p>
+                        <p class="text-sm text-gray-500">分诊时间：<span id="triageTimeDisplay">-</span></p>
+                        <button onclick="clearPatientInfo()"
+                            class="mt-4 px-6 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition">
+                            扫描下一位
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Waiting Queue -->
+            <div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-list-ul text-red-900 mr-2"></i>
+                            等待队列
+                        </h2>
+                        <button onclick="refreshQueue()" class="text-red-900 hover:text-red-700">
+                            <i class="fas fa-sync-alt"></i> 刷新
+                        </button>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="flex space-x-2 mb-4 border-b">
+                        <button onclick="filterQueue('registered')" id="filterRegistered"
+                            class="px-4 py-2 text-sm font-medium border-b-2 border-red-900 text-red-900">
+                            等待分诊 (<span id="filterRegisteredCount">0</span>)
+                        </button>
+                        <button onclick="filterQueue('triaged')" id="filterTriaged"
+                            class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-800">
+                            已分诊 (<span id="filterTriagedCount">0</span>)
+                        </button>
+                        <button onclick="filterQueue('all')" id="filterAll"
+                            class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-800">
+                            全部 (<span id="filterAllCount">0</span>)
+                        </button>
+                    </div>
+
+                    <!-- Queue List -->
+                    <div id="queueList" class="space-y-3 max-h-[600px] overflow-y-auto">
+                        <!-- Queue items will be dynamically added here -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="emptyQueue" class="text-center py-12 text-gray-400 hidden">
+                        <i class="fas fa-inbox text-6xl mb-4"></i>
+                        <p>暂无患者在队列中</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-md mx-4">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4">
+                    <i class="fas fa-check text-3xl text-green-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">分诊成功</h3>
+                <p class="text-gray-600 mb-6">
+                    患者 <span id="successPatientName" class="font-semibold text-gray-900"></span> 已成功分诊
+                </p>
+                <button onclick="closeSuccessModal()"
+                    class="w-full px-6 py-3 bg-red-900 text-white rounded-md hover:bg-red-800 transition font-semibold">
+                    确定
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPatient = null;
+        let currentFilter = 'registered';
+        const doctorNames = {
+            'doctor1': '李明远 主任医师',
+            'doctor2': '王晓红 副主任医师',
+            'doctor3': '张伟 主治医师',
+            'doctor4': '刘芳 主治医师'
+        };
+
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('currentTime').textContent = timeString;
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Toggle manual input
+        function toggleManualInput() {
+            const section = document.getElementById('manualInputSection');
+            section.classList.toggle('hidden');
+        }
+
+        // Scan patient
+        function scanPatient() {
+            const patientId = document.getElementById('patientIdInput').value.trim();
+
+            if (!patientId) {
+                alert('请输入患者编号');
+                return;
+            }
+
+            // Load patient data from localStorage
+            const freeClinicPatients = JSON.parse(localStorage.getItem('freeClinicPatients') || '[]');
+            const patient = freeClinicPatients.find(p => p.id === patientId);
+
+            if (!patient) {
+                alert('未找到该患者，请检查编号是否正确');
+                return;
+            }
+
+            // Display patient info
+            displayPatientInfo(patient);
+        }
+
+        // Display patient info
+        function displayPatientInfo(patient) {
+            currentPatient = patient;
+
+            document.getElementById('patientNameDisplay').textContent = patient.name;
+            document.getElementById('patientIdDisplay').textContent = patient.id;
+            document.getElementById('patientGenderDisplay').textContent = patient.gender;
+            document.getElementById('patientAgeDisplay').textContent = patient.age + '岁';
+            document.getElementById('patientPhoneDisplay').textContent = patient.phone;
+            document.getElementById('patientAddressDisplay').textContent = patient.address;
+            document.getElementById('patientComplaintDisplay').textContent = patient.chiefComplaint;
+            document.getElementById('patientHistoryDisplay').textContent = patient.medicalHistory;
+            document.getElementById('patientAllergiesDisplay').textContent = patient.allergies;
+            document.getElementById('registrationTimeDisplay').textContent = new Date(patient.registrationTime).toLocaleString('zh-CN');
+
+            // Update status badge
+            const statusBadge = document.getElementById('patientStatus');
+            if (patient.status === 'registered') {
+                statusBadge.className = 'text-sm px-3 py-1 rounded-full bg-yellow-100 text-yellow-800';
+                statusBadge.textContent = '等待分诊';
+                document.getElementById('triageActions').classList.remove('hidden');
+                document.getElementById('alreadyTriagedMessage').classList.add('hidden');
+            } else if (patient.status === 'triaged') {
+                statusBadge.className = 'text-sm px-3 py-1 rounded-full bg-green-100 text-green-800';
+                statusBadge.textContent = '已分诊';
+                document.getElementById('triageActions').classList.add('hidden');
+                document.getElementById('alreadyTriagedMessage').classList.remove('hidden');
+
+                // Show assigned doctor and triage time
+                document.getElementById('assignedDoctorDisplay').textContent = doctorNames[patient.assignedDoctor] || patient.assignedDoctor;
+                document.getElementById('triageTimeDisplay').textContent = new Date(patient.triageTime).toLocaleString('zh-CN');
+            }
+
+            document.getElementById('patientInfoCard').classList.remove('hidden');
+        }
+
+        // Complete triage
+        function completeTriage() {
+            const selectedDoctor = document.getElementById('doctorSelect').value;
+            const triageCategory = document.getElementById('triageCategory').value;
+            const triageNotes = document.getElementById('triageNotes').value;
+
+            if (!selectedDoctor) {
+                alert('请选择分配的医生');
+                return;
+            }
+
+            // Update patient status
+            const freeClinicPatients = JSON.parse(localStorage.getItem('freeClinicPatients') || '[]');
+            const patientIndex = freeClinicPatients.findIndex(p => p.id === currentPatient.id);
+
+            if (patientIndex !== -1) {
+                freeClinicPatients[patientIndex].status = 'triaged';
+                freeClinicPatients[patientIndex].triageTime = new Date().toISOString();
+                freeClinicPatients[patientIndex].assignedDoctor = selectedDoctor;
+                freeClinicPatients[patientIndex].triageCategory = triageCategory;
+                freeClinicPatients[patientIndex].triageNotes = triageNotes;
+
+                localStorage.setItem('freeClinicPatients', JSON.stringify(freeClinicPatients));
+
+                // Show success modal
+                document.getElementById('successPatientName').textContent = currentPatient.name;
+                document.getElementById('successModal').classList.remove('hidden');
+                document.getElementById('successModal').classList.add('flex');
+
+                // Reset form
+                document.getElementById('doctorSelect').value = '';
+                document.getElementById('triageCategory').value = '阳虚';
+                document.getElementById('triageNotes').value = '';
+            }
+        }
+
+        // Close success modal
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('flex');
+            clearPatientInfo();
+            refreshQueue();
+        }
+
+        // Clear patient info
+        function clearPatientInfo() {
+            currentPatient = null;
+            document.getElementById('patientInfoCard').classList.add('hidden');
+            document.getElementById('patientIdInput').value = '';
+            document.getElementById('manualInputSection').classList.add('hidden');
+        }
+
+        // Filter queue
+        function filterQueue(filter) {
+            currentFilter = filter;
+
+            // Update tab styles
+            document.getElementById('filterRegistered').className = 'px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-800';
+            document.getElementById('filterTriaged').className = 'px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-800';
+            document.getElementById('filterAll').className = 'px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-800';
+
+            if (filter === 'registered') {
+                document.getElementById('filterRegistered').className = 'px-4 py-2 text-sm font-medium border-b-2 border-red-900 text-red-900';
+            } else if (filter === 'triaged') {
+                document.getElementById('filterTriaged').className = 'px-4 py-2 text-sm font-medium border-b-2 border-red-900 text-red-900';
+            } else {
+                document.getElementById('filterAll').className = 'px-4 py-2 text-sm font-medium border-b-2 border-red-900 text-red-900';
+            }
+
+            loadQueue();
+        }
+
+        // Load queue
+        function loadQueue() {
+            const freeClinicPatients = JSON.parse(localStorage.getItem('freeClinicPatients') || '[]');
+            const today = new Date().toISOString().split('T')[0];
+
+            // Filter today's patients
+            let todayPatients = freeClinicPatients.filter(p => {
+                const regDate = new Date(p.registrationTime).toISOString().split('T')[0];
+                return regDate === today;
+            });
+
+            // Apply status filter
+            if (currentFilter === 'registered') {
+                todayPatients = todayPatients.filter(p => p.status === 'registered');
+            } else if (currentFilter === 'triaged') {
+                todayPatients = todayPatients.filter(p => p.status === 'triaged');
+            }
+
+            // Sort by registration time (oldest first)
+            todayPatients.sort((a, b) => new Date(a.registrationTime) - new Date(b.registrationTime));
+
+            // Update queue list
+            const queueList = document.getElementById('queueList');
+            queueList.innerHTML = '';
+
+            if (todayPatients.length === 0) {
+                document.getElementById('emptyQueue').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('emptyQueue').classList.add('hidden');
+
+            todayPatients.forEach((patient, index) => {
+                const card = document.createElement('div');
+                card.className = 'border rounded-lg p-4 hover:shadow-md transition cursor-pointer';
+                card.onclick = () => {
+                    document.getElementById('patientIdInput').value = patient.id;
+                    scanPatient();
+                };
+
+                let statusBadge = '';
+                if (patient.status === 'registered') {
+                    statusBadge = '<span class="px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-800">等待分诊</span>';
+                } else if (patient.status === 'triaged') {
+                    statusBadge = '<span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">已分诊</span>';
+                }
+
+                let doctorInfo = '';
+                if (patient.status === 'triaged') {
+                    doctorInfo = `<p class="text-sm text-gray-600 mt-2">
+                        <i class="fas fa-user-md text-green-600 mr-1"></i>
+                        ${doctorNames[patient.assignedDoctor] || patient.assignedDoctor}
+                    </p>`;
+                }
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <span class="inline-block w-8 h-8 rounded-full bg-red-900 text-white text-center leading-8 font-bold mr-2">
+                                ${index + 1}
+                            </span>
+                            <span class="font-semibold text-gray-800">${patient.name}</span>
+                            <span class="text-sm text-gray-500 ml-2">${patient.gender} ${patient.age}岁</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-sm text-gray-600 ml-10">
+                        <i class="fas fa-comment-medical text-red-600 mr-1"></i>
+                        ${patient.chiefComplaint}
+                    </p>
+                    ${doctorInfo}
+                    <p class="text-xs text-gray-400 mt-2 ml-10">
+                        登记时间: ${new Date(patient.registrationTime).toLocaleTimeString('zh-CN')}
+                    </p>
+                `;
+
+                queueList.appendChild(card);
+            });
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            const freeClinicPatients = JSON.parse(localStorage.getItem('freeClinicPatients') || '[]');
+            const today = new Date().toISOString().split('T')[0];
+
+            // Filter today's patients
+            const todayPatients = freeClinicPatients.filter(p => {
+                const regDate = new Date(p.registrationTime).toISOString().split('T')[0];
+                return regDate === today;
+            });
+
+            const registeredCount = todayPatients.filter(p => p.status === 'registered').length;
+            const triagedCount = todayPatients.filter(p => p.status === 'triaged').length;
+
+            document.getElementById('registeredCount').textContent = registeredCount;
+            document.getElementById('waitingCount').textContent = registeredCount;
+            document.getElementById('triagedCount').textContent = triagedCount;
+            document.getElementById('todayTotal').textContent = todayPatients.length;
+
+            document.getElementById('filterRegisteredCount').textContent = registeredCount;
+            document.getElementById('filterTriagedCount').textContent = triagedCount;
+            document.getElementById('filterAllCount').textContent = todayPatients.length;
+        }
+
+        // Refresh queue
+        function refreshQueue() {
+            loadQueue();
+            updateStatistics();
+        }
+
+        // Initialize
+        refreshQueue();
+        setInterval(refreshQueue, 30000); // Refresh every 30 seconds
+    </script>
+</body>
+</html>

@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>挂号付费 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 100%);
+            font-family: 'SimSun', serif;
+        }
+        .payment-btn {
+            transition: all 0.3s ease;
+        }
+        .payment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .qr-code-container {
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <!-- 页面标题 -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                <i class="fas fa-hospital-user text-red-700 mr-2"></i>
+                挂号付费
+            </h1>
+            <p class="text-gray-600">中原火神门线上诊疗服务</p>
+        </div>
+
+        <!-- 主要内容卡片 -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
+
+            <!-- 步骤1：选择医生 -->
+            <div id="step1" class="step-content">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-red-700 pb-2">
+                    第一步：选择医生
+                </h2>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-medium mb-3">请选择您要挂号的医生 *</label>
+                    <select id="doctorSelect" onchange="selectDoctor()" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none text-lg">
+                        <option value="">-- 请选择医生 --</option>
+                    </select>
+                </div>
+
+                <!-- 医生信息展示 -->
+                <div id="doctorInfo" class="hidden bg-gradient-to-r from-red-50 to-orange-50 rounded-xl p-6 border-2 border-red-200">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-20 h-20 bg-red-700 rounded-full flex items-center justify-center text-white text-3xl">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2" id="infoName"></h3>
+                            <p class="text-gray-600 mb-1">
+                                <i class="fas fa-graduation-cap text-red-600 mr-2"></i>
+                                <span id="infoTitle"></span>
+                            </p>
+                            <p class="text-gray-600 mb-1">
+                                <i class="fas fa-hospital text-red-600 mr-2"></i>
+                                <span id="infoDepartment"></span>
+                            </p>
+                            <p class="text-gray-600 mb-1">
+                                <i class="fas fa-clock text-red-600 mr-2"></i>
+                                从医经验：<span id="infoExperience"></span>年
+                            </p>
+                            <div class="mt-3 p-3 bg-white rounded-lg border border-red-200">
+                                <p class="text-sm text-gray-700">
+                                    <i class="fas fa-star text-amber-500 mr-1"></i>
+                                    <strong>擅长：</strong><span id="infoSpecialty"></span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 坐诊地点和时间信息（仅线下问诊显示） -->
+                    <div id="locationInfo" class="hidden mt-4 pt-4 border-t-2 border-red-200">
+                        <h4 class="font-bold text-gray-800 mb-3">
+                            <i class="fas fa-map-marker-alt text-red-700 mr-2"></i>坐诊地点与时间
+                        </h4>
+                        <div class="bg-white rounded-lg p-4 space-y-2">
+                            <p class="text-gray-700">
+                                <i class="fas fa-clinic-medical text-red-600 mr-2"></i>
+                                <strong>地点：</strong><span id="infoLocation"></span>
+                            </p>
+                            <p class="text-gray-600 text-sm">
+                                <i class="fas fa-location-dot text-red-600 mr-2"></i>
+                                <span id="infoAddress"></span>
+                            </p>
+                            <div class="grid grid-cols-2 gap-3 mt-3">
+                                <div class="bg-blue-50 rounded p-2 text-center">
+                                    <i class="fas fa-sun text-amber-500"></i>
+                                    <span id="infoMorningTime" class="text-sm text-gray-700"></span>
+                                </div>
+                                <div class="bg-orange-50 rounded p-2 text-center">
+                                    <i class="fas fa-moon text-indigo-500"></i>
+                                    <span id="infoAfternoonTime" class="text-sm text-gray-700"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 挂号费展示 -->
+                <div id="feeDisplay" class="hidden mt-6 bg-gradient-to-r from-amber-400 to-orange-500 rounded-xl p-6 text-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-lg mb-1 opacity-90">挂号费</p>
+                            <p class="text-4xl font-bold">¥<span id="registrationFee">100</span></p>
+                        </div>
+                        <div class="text-right">
+                            <i class="fas fa-money-bill-wave text-6xl opacity-30"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-white/30">
+                        <p class="text-sm opacity-90">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            挂号费用于医生问诊服务，如需购药另计药费
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 继续按钮 -->
+                <div id="continueBtn1" class="hidden mt-8 text-center">
+                    <button onclick="goToDateSelection()" class="payment-btn px-12 py-4 bg-red-700 text-white text-xl font-bold rounded-lg hover:bg-red-800 shadow-lg">
+                        <i class="fas fa-calendar-check mr-2"></i>选择就诊时间
+                    </button>
+                </div>
+            </div>
+
+            <!-- 步骤1.5：选择就诊日期和时段 -->
+            <div id="stepDate" class="step-content hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-red-700 pb-2">
+                    第二步：选择就诊时间
+                </h2>
+
+                <!-- 医生简要信息 -->
+                <div class="bg-gray-50 rounded-xl p-4 mb-6 border-2 border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600">挂号医生</p>
+                            <p class="text-xl font-bold text-gray-800" id="dateStepDoctorName"></p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-right">挂号费</p>
+                            <p class="text-2xl font-bold text-red-700">¥<span id="dateStepFee"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 日期选择 -->
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-medium mb-3">
+                        <i class="fas fa-calendar-alt text-red-700 mr-2"></i>请选择就诊日期 *
+                    </label>
+                    <div id="dateGrid" class="grid grid-cols-3 md:grid-cols-4 gap-3">
+                        <!-- 动态生成日期选项 -->
+                    </div>
+                </div>
+
+                <!-- 时段选择 -->
+                <div id="timeSlotSection" class="hidden mb-6">
+                    <label class="block text-gray-700 font-medium mb-3">
+                        <i class="fas fa-clock text-red-700 mr-2"></i>请选择就诊时段 *
+                    </label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- 上午时段 -->
+                        <div id="morningSlot" class="time-slot-card border-2 border-gray-300 rounded-lg p-4 cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition-all" onclick="selectTimeSlot('morning')">
+                            <div class="text-center">
+                                <i class="fas fa-sun text-4xl text-amber-500 mb-2"></i>
+                                <h4 class="font-bold text-gray-800 mb-1">上午</h4>
+                                <p class="text-sm text-gray-600" id="morningTime"></p>
+                                <div class="mt-2 pt-2 border-t border-gray-200">
+                                    <span class="text-xs text-gray-500">剩余号源：</span>
+                                    <span class="text-sm font-bold" id="morningQuota"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 下午时段 -->
+                        <div id="afternoonSlot" class="time-slot-card border-2 border-gray-300 rounded-lg p-4 cursor-pointer hover:border-orange-500 hover:bg-orange-50 transition-all" onclick="selectTimeSlot('afternoon')">
+                            <div class="text-center">
+                                <i class="fas fa-moon text-4xl text-indigo-500 mb-2"></i>
+                                <h4 class="font-bold text-gray-800 mb-1">下午</h4>
+                                <p class="text-sm text-gray-600" id="afternoonTime"></p>
+                                <div class="mt-2 pt-2 border-t border-gray-200">
+                                    <span class="text-xs text-gray-500">剩余号源：</span>
+                                    <span class="text-sm font-bold" id="afternoonQuota"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 预约信息确认 -->
+                <div id="appointmentSummary" class="hidden bg-green-50 rounded-xl p-4 mb-6 border-2 border-green-300">
+                    <h4 class="font-bold text-gray-800 mb-3">
+                        <i class="fas fa-check-circle text-green-600 mr-2"></i>预约信息
+                    </h4>
+                    <div class="space-y-2 text-sm text-gray-700">
+                        <p><strong>就诊日期：</strong><span id="summaryDate"></span></p>
+                        <p><strong>就诊时段：</strong><span id="summaryTimeSlot"></span></p>
+                        <p id="summaryLocation"><strong>就诊地点：</strong><span id="summaryLocationText"></span></p>
+                    </div>
+                </div>
+
+                <!-- 按钮组 -->
+                <div class="flex gap-4 mt-8">
+                    <button onclick="goBackToStep1()" class="flex-1 px-8 py-3 bg-gray-400 text-white font-bold rounded-lg hover:bg-gray-500">
+                        <i class="fas fa-arrow-left mr-2"></i>返回
+                    </button>
+                    <button id="continueToPaymentBtn" onclick="goToStep2()" class="hidden flex-1 px-8 py-3 bg-red-700 text-white font-bold rounded-lg hover:bg-red-800">
+                        <i class="fas fa-arrow-right mr-2"></i>继续支付
+                    </button>
+                </div>
+            </div>
+
+            <!-- 步骤2：选择支付方式 -->
+            <div id="step2" class="step-content hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-red-700 pb-2">
+                    第三步：选择支付方式
+                </h2>
+
+                <!-- 订单信息 -->
+                <div class="bg-gray-50 rounded-xl p-6 mb-6 border-2 border-gray-200">
+                    <h3 class="font-bold text-gray-800 mb-4">
+                        <i class="fas fa-file-invoice text-red-700 mr-2"></i>订单信息
+                    </h3>
+                    <div class="space-y-2 text-gray-700">
+                        <div class="flex justify-between">
+                            <span>挂号医生：</span>
+                            <span class="font-bold" id="orderDoctorName"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>服务类型：</span>
+                            <span class="font-bold" id="orderServiceType">线下面诊</span>
+                        </div>
+                        <div id="orderDateInfo" class="hidden">
+                            <div class="flex justify-between">
+                                <span>就诊日期：</span>
+                                <span class="font-bold" id="orderDate"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>就诊时段：</span>
+                                <span class="font-bold" id="orderTimeSlot"></span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-xl">
+                            <span>应付金额：</span>
+                            <span class="font-bold text-red-700">¥<span id="orderAmount"></span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 支付方式选择 -->
+                <div class="mb-6">
+                    <h3 class="font-bold text-gray-800 mb-4">
+                        <i class="fas fa-credit-card text-red-700 mr-2"></i>选择支付方式
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- 微信支付 -->
+                        <button onclick="selectPaymentMethod('wechat')" id="wechatBtn" class="payment-method-btn payment-btn flex items-center justify-center p-6 border-3 border-gray-300 rounded-xl hover:border-green-500 bg-white">
+                            <i class="fab fa-weixin text-6xl text-green-500 mr-4"></i>
+                            <div class="text-left">
+                                <p class="text-xl font-bold text-gray-800">微信支付</p>
+                                <p class="text-sm text-gray-600">安全快捷</p>
+                            </div>
+                        </button>
+
+                        <!-- 支付宝支付 -->
+                        <button onclick="selectPaymentMethod('alipay')" id="alipayBtn" class="payment-method-btn payment-btn flex items-center justify-center p-6 border-3 border-gray-300 rounded-xl hover:border-blue-500 bg-white">
+                            <i class="fab fa-alipay text-6xl text-blue-500 mr-4"></i>
+                            <div class="text-left">
+                                <p class="text-xl font-bold text-gray-800">支付宝</p>
+                                <p class="text-sm text-gray-600">便捷支付</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 返回按钮 -->
+                <div class="text-center">
+                    <button onclick="goToStep1()" class="px-8 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
+                        <i class="fas fa-arrow-left mr-2"></i>返回上一步
+                    </button>
+                </div>
+            </div>
+
+            <!-- 步骤3：支付确认 -->
+            <div id="step3" class="step-content hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-red-700 pb-2">
+                    第四步：扫码支付
+                </h2>
+
+                <div class="text-center">
+                    <!-- 支付方式图标 -->
+                    <div id="paymentIcon" class="mb-6">
+                        <i class="fab fa-weixin text-8xl text-green-500"></i>
+                    </div>
+
+                    <!-- 二维码展示区域 -->
+                    <div class="qr-code-container inline-block bg-white p-8 rounded-xl shadow-lg mb-6">
+                        <div id="qrCodePlaceholder" class="w-64 h-64 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg flex items-center justify-center border-4 border-dashed border-gray-300">
+                            <div class="text-center">
+                                <i class="fas fa-qrcode text-6xl text-gray-400 mb-3"></i>
+                                <p class="text-gray-500 font-bold">模拟支付二维码</p>
+                                <p class="text-sm text-gray-400 mt-2">实际对接时显示真实二维码</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 金额提示 -->
+                    <div class="mb-6">
+                        <p class="text-gray-600 text-lg mb-2">应付金额</p>
+                        <p class="text-5xl font-bold text-red-700 pulse-animation">¥<span id="paymentAmount"></span></p>
+                    </div>
+
+                    <!-- 提示信息 -->
+                    <div class="bg-blue-50 border-2 border-blue-300 rounded-xl p-4 mb-6 text-left">
+                        <p class="text-blue-800">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            <strong>支付说明：</strong>
+                        </p>
+                        <ul class="list-disc list-inside text-blue-700 text-sm mt-2 space-y-1">
+                            <li>请使用<span id="paymentMethodName" class="font-bold"></span>扫描上方二维码完成支付</li>
+                            <li>支付成功后将自动跳转到问诊页面</li>
+                            <li>如遇问题，请联系客服：400-8888-8888</li>
+                        </ul>
+                    </div>
+
+                    <!-- 模拟支付按钮（仅用于演示） -->
+                    <div class="bg-yellow-50 border-2 border-yellow-300 rounded-xl p-4 mb-6">
+                        <p class="text-yellow-800 mb-3">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            <strong>演示模式：</strong>点击下方按钮模拟支付成功
+                        </p>
+                        <button onclick="simulatePaymentSuccess()" class="payment-btn px-8 py-3 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600">
+                            <i class="fas fa-check-circle mr-2"></i>模拟支付成功
+                        </button>
+                        <button onclick="simulatePaymentFail()" class="payment-btn px-8 py-3 bg-red-500 text-white font-bold rounded-lg hover:bg-red-600 ml-3">
+                            <i class="fas fa-times-circle mr-2"></i>模拟支付失败
+                        </button>
+                    </div>
+
+                    <!-- 取消按钮 -->
+                    <button onclick="goToStep2()" class="px-8 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
+                        <i class="fas fa-arrow-left mr-2"></i>返回支付方式
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 说明文字 -->
+        <div class="text-center text-gray-600 text-sm">
+            <p class="mb-2">
+                <i class="fas fa-shield-alt text-green-600 mr-1"></i>
+                支付安全由第三方支付平台保障
+            </p>
+            <p>如有疑问，请联系客服：400-8888-8888</p>
+        </div>
+
+    </div>
+
+    <!-- 支付成功弹窗 -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md mx-4 text-center animate-bounce">
+            <div class="mb-4">
+                <i class="fas fa-check-circle text-8xl text-green-500"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">支付成功！</h3>
+            <p class="text-gray-600 mb-4">挂号费已支付，正在进入问诊...</p>
+            <div class="bg-green-50 rounded-lg p-4 mb-4">
+                <p class="text-sm text-gray-700">
+                    <strong>订单号：</strong><span id="successOrderNo"></span>
+                </p>
+                <p class="text-sm text-gray-700 mt-1">
+                    <strong>支付金额：</strong>¥<span id="successAmount"></span>
+                </p>
+            </div>
+            <div class="text-sm text-gray-500">
+                <span id="redirectCountdown">3</span> 秒后自动跳转...
+            </div>
+        </div>
+    </div>
+
+    <!-- 支付失败弹窗 -->
+    <div id="failModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md mx-4 text-center">
+            <div class="mb-4">
+                <i class="fas fa-times-circle text-8xl text-red-500"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">支付失败</h3>
+            <p class="text-gray-600 mb-6">支付过程中出现问题，请重试</p>
+            <button onclick="closeFailModal()" class="px-8 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700">
+                <i class="fas fa-redo mr-2"></i>重新支付
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 模拟医生数据（实际应从后端获取）
+        const doctors = [
+            {
+                id: 'doc001',
+                name: '李明德',
+                title: '主任医师 / 教授',
+                department: '中原火神门传承人',
+                experience: 30,
+                specialty: '眩晕头痛、消渴症、胸痹心痛等疑难杂症，擅长运用附子、桂枝等扶阳大法',
+                registrationFee: 200,
+                location: '郑州中医馆总部',
+                address: '河南省郑州市金水区中原路123号',
+                availableDates: generateAvailableDates(14), // 未来14天
+                timeSlots: {
+                    morning: { time: '08:00-12:00', quota: 20, label: '上午' },
+                    afternoon: { time: '14:00-18:00', quota: 15, label: '下午' }
+                }
+            },
+            {
+                id: 'doc002',
+                name: '王建国',
+                title: '副主任医师',
+                department: '扶阳派骨干医师',
+                experience: 20,
+                specialty: '慢性胃肠疾病、妇科疾病、儿科常见病，擅长桂枝法调理',
+                registrationFee: 150,
+                location: '郑州中医馆分馆',
+                address: '河南省郑州市二七区建设路456号',
+                availableDates: generateAvailableDates(10), // 未来10天
+                timeSlots: {
+                    morning: { time: '08:30-12:00', quota: 15, label: '上午' },
+                    afternoon: { time: '14:30-17:30', quota: 10, label: '下午' }
+                }
+            },
+            {
+                id: 'doc003',
+                name: '张华',
+                title: '主治医师',
+                department: '扶阳派青年医师',
+                experience: 10,
+                specialty: '感冒发热、过敏性疾病、亚健康调理',
+                registrationFee: 100,
+                location: '洛阳中医馆',
+                address: '河南省洛阳市西工区解放路789号',
+                availableDates: generateAvailableDates(7), // 未来7天
+                timeSlots: {
+                    morning: { time: '09:00-12:00', quota: 12, label: '上午' },
+                    afternoon: { time: '14:00-17:00', quota: 8, label: '下午' }
+                }
+            }
+        ];
+
+        // 生成未来可预约日期
+        function generateAvailableDates(days) {
+            const dates = [];
+            const today = new Date();
+            for (let i = 1; i <= days; i++) {
+                const date = new Date(today);
+                date.setDate(today.getDate() + i);
+                dates.push({
+                    date: date.toISOString().split('T')[0],
+                    display: formatDate(date),
+                    weekday: getWeekday(date),
+                    // 模拟号源情况：随机生成剩余号数
+                    morningAvailable: Math.floor(Math.random() * 15) + 3,
+                    afternoonAvailable: Math.floor(Math.random() * 12) + 2
+                });
+            }
+            return dates;
+        }
+
+        // 格式化日期显示
+        function formatDate(date) {
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            return `${month}月${day}日`;
+        }
+
+        // 获取星期
+        function getWeekday(date) {
+            const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+            return weekdays[date.getDay()];
+        }
+
+        let selectedDoctor = null;
+        let selectedPaymentMethod = null;
+        let selectedDate = null;
+        let selectedTimeSlot = null; // 'morning' 或 'afternoon'
+        let consultationMode = 'offline'; // 默认线下，可以是 'online' 或 'offline'
+
+        // 页面加载时初始化医生列表
+        window.onload = function() {
+            // 读取问诊模式
+            consultationMode = localStorage.getItem('consultationMode') || 'offline';
+
+            // 更新页面标题和描述
+            updatePageTitle();
+
+            const select = document.getElementById('doctorSelect');
+            doctors.forEach(doctor => {
+                const option = document.createElement('option');
+                option.value = doctor.id;
+                option.textContent = `${doctor.name} - ${doctor.title}（挂号费：¥${doctor.registrationFee}）`;
+                select.appendChild(option);
+            });
+
+            // 检查是否从医生列表页面跳转过来
+            const selectedDoctorFromList = localStorage.getItem('selectedDoctor');
+            if (selectedDoctorFromList) {
+                try {
+                    const doctorData = JSON.parse(selectedDoctorFromList);
+                    // 查找匹配的医生
+                    const matchedDoctor = doctors.find(d => d.name === doctorData.name || d.id === doctorData.id);
+                    if (matchedDoctor) {
+                        // 自动选中该医生
+                        select.value = matchedDoctor.id;
+                        selectDoctor();
+                        // 清除localStorage中的数据
+                        localStorage.removeItem('selectedDoctor');
+                    }
+                } catch (e) {
+                    console.error('解析医生数据失败:', e);
+                }
+            }
+        };
+
+        // 更新页面标题和描述
+        function updatePageTitle() {
+            const title = document.querySelector('h1');
+            const description = document.querySelector('h1').nextElementSibling;
+
+            if (consultationMode === 'online') {
+                title.innerHTML = '<i class="fas fa-video text-blue-600 mr-2"></i>线上问诊挂号';
+                description.textContent = '在线视频问诊服务';
+            } else {
+                title.innerHTML = '<i class="fas fa-hospital-user text-red-700 mr-2"></i>线下问诊挂号';
+                description.textContent = '中医馆面诊服务';
+            }
+        }
+
+        // 选择医生
+        function selectDoctor() {
+            const doctorId = document.getElementById('doctorSelect').value;
+            if (!doctorId) {
+                document.getElementById('doctorInfo').classList.add('hidden');
+                document.getElementById('feeDisplay').classList.add('hidden');
+                document.getElementById('continueBtn1').classList.add('hidden');
+                return;
+            }
+
+            selectedDoctor = doctors.find(d => d.id === doctorId);
+            if (selectedDoctor) {
+                // 显示医生信息
+                document.getElementById('infoName').textContent = selectedDoctor.name;
+                document.getElementById('infoTitle').textContent = selectedDoctor.title;
+                document.getElementById('infoDepartment').textContent = selectedDoctor.department;
+                document.getElementById('infoExperience').textContent = selectedDoctor.experience;
+                document.getElementById('infoSpecialty').textContent = selectedDoctor.specialty;
+                document.getElementById('registrationFee').textContent = selectedDoctor.registrationFee;
+
+                // 如果是线下问诊，显示坐诊地点信息
+                if (consultationMode === 'offline') {
+                    const locationInfo = document.getElementById('locationInfo');
+                    if (locationInfo) {
+                        document.getElementById('infoLocation').textContent = selectedDoctor.location;
+                        document.getElementById('infoAddress').textContent = selectedDoctor.address;
+                        const morningTime = selectedDoctor.timeSlots.morning;
+                        const afternoonTime = selectedDoctor.timeSlots.afternoon;
+                        document.getElementById('infoMorningTime').textContent = `${morningTime.label}: ${morningTime.time}`;
+                        document.getElementById('infoAfternoonTime').textContent = `${afternoonTime.label}: ${afternoonTime.time}`;
+                        locationInfo.classList.remove('hidden');
+                    }
+                }
+
+                document.getElementById('doctorInfo').classList.remove('hidden');
+                document.getElementById('feeDisplay').classList.remove('hidden');
+                document.getElementById('continueBtn1').classList.remove('hidden');
+            }
+        }
+
+        // 进入日期选择步骤
+        function goToDateSelection() {
+            if (!selectedDoctor) {
+                alert('请先选择医生');
+                return;
+            }
+
+            // 如果是线上问诊，直接跳到支付步骤
+            if (consultationMode === 'online') {
+                goToStep2();
+                return;
+            }
+
+            // 线下问诊需要选择日期和时段
+            // 更新医生信息显示
+            document.getElementById('dateStepDoctorName').textContent = selectedDoctor.name;
+            document.getElementById('dateStepFee').textContent = selectedDoctor.registrationFee;
+
+            // 生成日期选择网格
+            generateDateGrid();
+
+            // 切换步骤
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('stepDate').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // 生成日期选择网格
+        function generateDateGrid() {
+            const dateGrid = document.getElementById('dateGrid');
+            dateGrid.innerHTML = '';
+
+            selectedDoctor.availableDates.forEach(dateInfo => {
+                const dateCard = document.createElement('div');
+                dateCard.className = 'date-card border-2 border-gray-300 rounded-lg p-3 cursor-pointer hover:border-red-500 hover:bg-red-50 transition-all text-center';
+                dateCard.onclick = () => selectDate(dateInfo);
+
+                const totalAvailable = dateInfo.morningAvailable + dateInfo.afternoonAvailable;
+                const isLowQuota = totalAvailable < 5;
+
+                dateCard.innerHTML = `
+                    <div class="font-bold text-lg text-gray-800">${dateInfo.display}</div>
+                    <div class="text-sm text-gray-600">${dateInfo.weekday}</div>
+                    <div class="mt-2 text-xs ${isLowQuota ? 'text-red-600 font-bold' : 'text-green-600'}">
+                        <i class="fas fa-circle mr-1"></i>
+                        ${totalAvailable > 0 ? `剩余${totalAvailable}号` : '已约满'}
+                    </div>
+                `;
+
+                if (totalAvailable === 0) {
+                    dateCard.classList.add('opacity-50', 'cursor-not-allowed');
+                    dateCard.onclick = () => alert('该日期号源已满，请选择其他日期');
+                }
+
+                dateGrid.appendChild(dateCard);
+            });
+        }
+
+        // 选择日期
+        function selectDate(dateInfo) {
+            if (dateInfo.morningAvailable + dateInfo.afternoonAvailable === 0) {
+                return;
+            }
+
+            selectedDate = dateInfo;
+
+            // 更新选中样式
+            document.querySelectorAll('.date-card').forEach(card => {
+                card.classList.remove('border-red-500', 'bg-red-50', 'border-4');
+                card.classList.add('border-gray-300', 'border-2');
+            });
+            event.currentTarget.classList.remove('border-gray-300', 'border-2');
+            event.currentTarget.classList.add('border-red-500', 'bg-red-50', 'border-4');
+
+            // 显示时段选择
+            document.getElementById('timeSlotSection').classList.remove('hidden');
+
+            // 更新时段信息
+            const morningSlot = document.getElementById('morningSlot');
+            const afternoonSlot = document.getElementById('afternoonSlot');
+
+            document.getElementById('morningTime').textContent = selectedDoctor.timeSlots.morning.time;
+            document.getElementById('morningQuota').textContent = dateInfo.morningAvailable + '人';
+
+            document.getElementById('afternoonTime').textContent = selectedDoctor.timeSlots.afternoon.time;
+            document.getElementById('afternoonQuota').textContent = dateInfo.afternoonAvailable + '人';
+
+            // 处理号源不足的情况
+            if (dateInfo.morningAvailable === 0) {
+                morningSlot.classList.add('opacity-50', 'cursor-not-allowed');
+                morningSlot.onclick = () => alert('上午号源已满，请选择下午时段');
+            } else {
+                morningSlot.classList.remove('opacity-50', 'cursor-not-allowed');
+                morningSlot.onclick = () => selectTimeSlot('morning');
+            }
+
+            if (dateInfo.afternoonAvailable === 0) {
+                afternoonSlot.classList.add('opacity-50', 'cursor-not-allowed');
+                afternoonSlot.onclick = () => alert('下午号源已满，请选择上午时段');
+            } else {
+                afternoonSlot.classList.remove('opacity-50', 'cursor-not-allowed');
+                afternoonSlot.onclick = () => selectTimeSlot('afternoon');
+            }
+
+            // 重置时段选择
+            selectedTimeSlot = null;
+            document.querySelectorAll('.time-slot-card').forEach(card => {
+                card.classList.remove('border-blue-500', 'bg-blue-50', 'border-orange-500', 'bg-orange-50', 'border-4');
+                card.classList.add('border-gray-300', 'border-2');
+            });
+            document.getElementById('appointmentSummary').classList.add('hidden');
+            document.getElementById('continueToPaymentBtn').classList.add('hidden');
+        }
+
+        // 选择时段
+        function selectTimeSlot(slot) {
+            if (!selectedDate) {
+                alert('请先选择日期');
+                return;
+            }
+
+            // 检查号源
+            if (slot === 'morning' && selectedDate.morningAvailable === 0) {
+                return;
+            }
+            if (slot === 'afternoon' && selectedDate.afternoonAvailable === 0) {
+                return;
+            }
+
+            selectedTimeSlot = slot;
+
+            // 更新选中样式
+            document.querySelectorAll('.time-slot-card').forEach(card => {
+                card.classList.remove('border-blue-500', 'bg-blue-50', 'border-orange-500', 'bg-orange-50', 'border-4');
+                card.classList.add('border-gray-300', 'border-2');
+            });
+
+            if (slot === 'morning') {
+                document.getElementById('morningSlot').classList.remove('border-gray-300', 'border-2');
+                document.getElementById('morningSlot').classList.add('border-blue-500', 'bg-blue-50', 'border-4');
+            } else {
+                document.getElementById('afternoonSlot').classList.remove('border-gray-300', 'border-2');
+                document.getElementById('afternoonSlot').classList.add('border-orange-500', 'bg-orange-50', 'border-4');
+            }
+
+            // 显示预约信息确认
+            const slotInfo = selectedDoctor.timeSlots[slot];
+            document.getElementById('summaryDate').textContent = `${selectedDate.display} ${selectedDate.weekday}`;
+            document.getElementById('summaryTimeSlot').textContent = `${slotInfo.label} ${slotInfo.time}`;
+
+            if (consultationMode === 'offline') {
+                document.getElementById('summaryLocationText').textContent = `${selectedDoctor.location} - ${selectedDoctor.address}`;
+                document.getElementById('summaryLocation').classList.remove('hidden');
+            } else {
+                document.getElementById('summaryLocation').classList.add('hidden');
+            }
+
+            document.getElementById('appointmentSummary').classList.remove('hidden');
+            document.getElementById('continueToPaymentBtn').classList.remove('hidden');
+        }
+
+        // 返回步骤1
+        function goBackToStep1() {
+            document.getElementById('stepDate').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // 进入步骤2（支付方式选择）
+        function goToStep2() {
+            // 如果是从日期选择页面过来，需要验证是否已选择日期和时段
+            if (consultationMode === 'offline' && !document.getElementById('stepDate').classList.contains('hidden')) {
+                if (!selectedDate || !selectedTimeSlot) {
+                    alert('请先选择就诊日期和时段');
+                    return;
+                }
+            }
+
+            if (!selectedDoctor) {
+                alert('请先选择医生');
+                return;
+            }
+
+            // 更新订单信息
+            document.getElementById('orderDoctorName').textContent = selectedDoctor.name;
+            document.getElementById('orderAmount').textContent = selectedDoctor.registrationFee;
+
+            // 更新服务类型显示
+            document.getElementById('orderServiceType').textContent = consultationMode === 'online' ? '线上视频问诊' : '线下面诊';
+
+            // 如果是线下问诊，显示预约信息
+            if (consultationMode === 'offline' && selectedDate && selectedTimeSlot) {
+                const slotInfo = selectedDoctor.timeSlots[selectedTimeSlot];
+                document.getElementById('orderDate').textContent = `${selectedDate.display} ${selectedDate.weekday}`;
+                document.getElementById('orderTimeSlot').textContent = `${slotInfo.label} ${slotInfo.time}`;
+                document.getElementById('orderDateInfo').classList.remove('hidden');
+            } else {
+                document.getElementById('orderDateInfo').classList.add('hidden');
+            }
+
+            // 切换步骤
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('stepDate').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // 返回日期选择步骤
+        function goToStep1() {
+            document.getElementById('step2').classList.add('hidden');
+            // 如果是线下问诊，返回到日期选择页面；否则返回到医生选择页面
+            if (consultationMode === 'offline') {
+                document.getElementById('stepDate').classList.remove('hidden');
+            } else {
+                document.getElementById('step1').classList.remove('hidden');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        // 选择支付方式
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+
+            // 更新按钮样式
+            document.querySelectorAll('.payment-method-btn').forEach(btn => {
+                btn.classList.remove('border-green-500', 'border-blue-500', 'bg-green-50', 'bg-blue-50');
+                btn.classList.add('border-gray-300', 'bg-white');
+            });
+
+            if (method === 'wechat') {
+                document.getElementById('wechatBtn').classList.remove('border-gray-300', 'bg-white');
+                document.getElementById('wechatBtn').classList.add('border-green-500', 'bg-green-50');
+            } else if (method === 'alipay') {
+                document.getElementById('alipayBtn').classList.remove('border-gray-300', 'bg-white');
+                document.getElementById('alipayBtn').classList.add('border-blue-500', 'bg-blue-50');
+            }
+
+            // 延迟0.5秒后跳转到支付确认页面
+            setTimeout(() => {
+                goToStep3();
+            }, 500);
+        }
+
+        // 进入步骤3
+        function goToStep3() {
+            if (!selectedPaymentMethod) {
+                alert('请先选择支付方式');
+                return;
+            }
+
+            // 更新支付图标和文字
+            if (selectedPaymentMethod === 'wechat') {
+                document.getElementById('paymentIcon').innerHTML = '<i class="fab fa-weixin text-8xl text-green-500"></i>';
+                document.getElementById('paymentMethodName').textContent = '微信';
+            } else if (selectedPaymentMethod === 'alipay') {
+                document.getElementById('paymentIcon').innerHTML = '<i class="fab fa-alipay text-8xl text-blue-500"></i>';
+                document.getElementById('paymentMethodName').textContent = '支付宝';
+            }
+
+            document.getElementById('paymentAmount').textContent = selectedDoctor.registrationFee;
+
+            // 切换步骤
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // 模拟支付成功
+        function simulatePaymentSuccess() {
+            // 生成订单号
+            const orderNo = 'REG' + Date.now();
+
+            // 保存支付信息到localStorage
+            const paymentRecord = {
+                orderNo: orderNo,
+                doctorId: selectedDoctor.id,
+                doctorName: selectedDoctor.name,
+                amount: selectedDoctor.registrationFee,
+                paymentMethod: selectedPaymentMethod,
+                paymentTime: new Date().toISOString(),
+                status: 'success',
+                type: 'registration',
+                consultationMode: consultationMode
+            };
+
+            // 如果是线下问诊，保存预约信息
+            if (consultationMode === 'offline' && selectedDate && selectedTimeSlot) {
+                const slotInfo = selectedDoctor.timeSlots[selectedTimeSlot];
+                paymentRecord.appointmentDate = selectedDate.date;
+                paymentRecord.appointmentDateDisplay = `${selectedDate.display} ${selectedDate.weekday}`;
+                paymentRecord.appointmentTimeSlot = selectedTimeSlot;
+                paymentRecord.appointmentTimeSlotDisplay = `${slotInfo.label} ${slotInfo.time}`;
+                paymentRecord.appointmentLocation = selectedDoctor.location;
+                paymentRecord.appointmentAddress = selectedDoctor.address;
+            }
+
+            // 保存到localStorage
+            localStorage.setItem('lastPayment', JSON.stringify(paymentRecord));
+
+            // 添加到支付历史
+            let paymentHistory = JSON.parse(localStorage.getItem('paymentHistory') || '[]');
+            paymentHistory.push(paymentRecord);
+            localStorage.setItem('paymentHistory', JSON.stringify(paymentHistory));
+
+            // 显示成功弹窗
+            document.getElementById('successOrderNo').textContent = orderNo;
+            document.getElementById('successAmount').textContent = selectedDoctor.registrationFee;
+            document.getElementById('successModal').classList.remove('hidden');
+
+            // 倒计时跳转
+            let countdown = 3;
+            const countdownElement = document.getElementById('redirectCountdown');
+            const timer = setInterval(() => {
+                countdown--;
+                countdownElement.textContent = countdown;
+                if (countdown <= 0) {
+                    clearInterval(timer);
+                    // 跳转到医生端的患者信息页面开始问诊
+                    window.location.href = '../yisheng/patient-info.html';
+                }
+            }, 1000);
+        }
+
+        // 模拟支付失败
+        function simulatePaymentFail() {
+            document.getElementById('failModal').classList.remove('hidden');
+        }
+
+        // 关闭失败弹窗
+        function closeFailModal() {
+            document.getElementById('failModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

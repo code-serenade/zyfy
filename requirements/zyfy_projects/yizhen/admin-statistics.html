@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊数据统计 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-primary': '#1E5E8B',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4">
+    <div class="max-w-7xl mx-auto">
+        <!-- 导航栏 -->
+        <div class="glass-effect rounded-xl p-3 shadow-lg mb-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center text-fuyang-primary hover:text-blue-800">
+                    <i class="fa fa-arrow-left mr-2"></i>返回主页
+                </a>
+                <div class="flex space-x-2">
+                    <a href="triage-checkin.html" class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full hover:bg-gray-300">分诊台</a>
+                    <a href="doctor-consult.html" class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full hover:bg-gray-300">医生台</a>
+                    <a href="pharmacy-dispense.html" class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full hover:bg-gray-300">药房</a>
+                    <span class="px-3 py-1 bg-green-600 text-white text-sm rounded-full">统计</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 头部 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg mb-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-fuyang-primary mb-2">义诊数据统计</h1>
+                    <p class="text-gray-600">
+                        <i class="fa fa-calendar text-fuyang-gold mr-2"></i>
+                        <span id="currentDate"></span>
+                    </p>
+                </div>
+                <button onclick="refreshData()" class="px-6 py-3 bg-blue-500 text-white rounded-xl font-bold hover:bg-blue-600">
+                    <i class="fa fa-refresh mr-2"></i>刷新数据
+                </button>
+            </div>
+        </div>
+
+        <!-- 核心统计卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- 总登记数 -->
+            <div class="stat-card glass-effect rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                        <i class="fa fa-users text-white text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">总登记</span>
+                </div>
+                <h3 class="text-4xl font-black text-gray-800 mb-1" id="totalRegistered">0</h3>
+                <p class="text-sm text-gray-600">预填登记人数</p>
+            </div>
+
+            <!-- 已签到 -->
+            <div class="stat-card glass-effect rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
+                        <i class="fa fa-check-circle text-white text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-green-700 bg-green-100 px-3 py-1 rounded-full">已签到</span>
+                </div>
+                <h3 class="text-4xl font-black text-gray-800 mb-1" id="totalCheckedIn">0</h3>
+                <p class="text-sm text-gray-600">完成分诊签到</p>
+            </div>
+
+            <!-- 已就诊 -->
+            <div class="stat-card glass-effect rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center">
+                        <i class="fa fa-stethoscope text-white text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">已就诊</span>
+                </div>
+                <h3 class="text-4xl font-black text-gray-800 mb-1" id="totalConsulted">0</h3>
+                <p class="text-sm text-gray-600">完成医生问诊</p>
+            </div>
+
+            <!-- 已配药 -->
+            <div class="stat-card glass-effect rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+                        <i class="fa fa-flask text-white text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-purple-700 bg-purple-100 px-3 py-1 rounded-full">已配药</span>
+                </div>
+                <h3 class="text-4xl font-black text-gray-800 mb-1" id="totalDispensed">0</h3>
+                <p class="text-sm text-gray-600">完成药房配药</p>
+            </div>
+        </div>
+
+        <!-- 流程转化率 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg mb-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">
+                <i class="fa fa-line-chart text-fuyang-gold mr-2"></i>
+                义诊流程数据
+            </h2>
+            <div style="position: relative; height: 300px;">
+                <canvas id="conversionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- 医生接诊统计 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg mb-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">
+                <i class="fa fa-bar-chart text-fuyang-gold mr-2"></i>
+                医生接诊排名
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gradient-to-r from-fuyang-gold/20 to-amber-300/20">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">排名</th>
+                            <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">医生姓名</th>
+                            <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">接诊人数</th>
+                            <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">配药完成率</th>
+                            <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">平均问诊时长</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doctorStatsBody">
+                        <!-- 动态生成 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 实时患者列表 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-gray-800">
+                    <i class="fa fa-list text-fuyang-gold mr-2"></i>
+                    患者实时状态
+                </h2>
+                <div class="flex space-x-2">
+                    <button onclick="filterStatus('all')" id="filterAll" class="px-4 py-2 bg-gray-200 rounded-lg text-sm font-semibold">
+                        全部
+                    </button>
+                    <button onclick="filterStatus('registered')" id="filterRegistered" class="px-4 py-2 bg-gray-100 rounded-lg text-sm">
+                        待签到
+                    </button>
+                    <button onclick="filterStatus('checked-in')" id="filterCheckedIn" class="px-4 py-2 bg-gray-100 rounded-lg text-sm">
+                        待就诊
+                    </button>
+                    <button onclick="filterStatus('consulted')" id="filterConsulted" class="px-4 py-2 bg-gray-100 rounded-lg text-sm">
+                        待配药
+                    </button>
+                    <button onclick="filterStatus('dispensed')" id="filterDispensed" class="px-4 py-2 bg-gray-100 rounded-lg text-sm">
+                        已完成
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">姓名</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">性别/年龄</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">手机号</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">登记时间</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">状态</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">当前医生</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientListBody">
+                        <!-- 动态生成 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFilter = 'all';
+
+        // 显示当前日期
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('zh-CN', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            weekday: 'long'
+        });
+
+        function refreshData() {
+            const clinicPatients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+
+            // 统计各状态人数
+            const stats = {
+                registered: clinicPatients.filter(p => p.status === 'registered').length,
+                checkedIn: clinicPatients.filter(p => p.status === 'checked-in' || p.status === 'consulted' || p.status === 'dispensed').length,
+                consulted: clinicPatients.filter(p => p.status === 'consulted' || p.status === 'dispensed').length,
+                dispensed: clinicPatients.filter(p => p.status === 'dispensed').length
+            };
+
+            // 更新统计卡片
+            document.getElementById('totalRegistered').textContent = clinicPatients.length;
+            document.getElementById('totalCheckedIn').textContent = stats.checkedIn;
+            document.getElementById('totalConsulted').textContent = stats.consulted;
+            document.getElementById('totalDispensed').textContent = stats.dispensed;
+
+            // 绘制转化率图表
+            drawConversionChart(clinicPatients.length, stats);
+
+            // 更新医生统计
+            updateDoctorStats(clinicPatients);
+
+            // 更新患者列表
+            updatePatientList(clinicPatients);
+        }
+
+        function drawConversionChart(total, stats) {
+            const ctx = document.getElementById('conversionChart').getContext('2d');
+
+            // 销毁旧图表
+            if (window.conversionChartInstance) {
+                window.conversionChartInstance.destroy();
+            }
+
+            window.conversionChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['预填登记', '分诊签到', '医生问诊', '药房配药'],
+                    datasets: [{
+                        label: '人数',
+                        data: [total, stats.checkedIn, stats.consulted, stats.dispensed],
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(34, 197, 94, 0.8)',
+                            'rgba(212, 175, 55, 0.8)',
+                            'rgba(168, 85, 247, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { stepSize: Math.max(1, Math.floor(total / 10)) }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function updateDoctorStats(patients) {
+            // 按医生统计
+            const doctorStats = {};
+
+            patients.filter(p => p.doctorName).forEach(p => {
+                if (!doctorStats[p.doctorName]) {
+                    doctorStats[p.doctorName] = {
+                        name: p.doctorName,
+                        total: 0,
+                        dispensed: 0,
+                        consultTimes: []
+                    };
+                }
+
+                doctorStats[p.doctorName].total++;
+
+                if (p.status === 'dispensed') {
+                    doctorStats[p.doctorName].dispensed++;
+                }
+
+                if (p.checkInTime && p.consultationTime) {
+                    const duration = new Date(p.consultationTime) - new Date(p.checkInTime);
+                    doctorStats[p.doctorName].consultTimes.push(duration);
+                }
+            });
+
+            // 排序并显示
+            const sorted = Object.values(doctorStats).sort((a, b) => b.total - a.total);
+            const tbody = document.getElementById('doctorStatsBody');
+
+            if (sorted.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-gray-500">暂无医生接诊数据</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = sorted.map((doc, index) => {
+                const avgTime = doc.consultTimes.length > 0
+                    ? Math.round(doc.consultTimes.reduce((a, b) => a + b, 0) / doc.consultTimes.length / 60000)
+                    : 0;
+
+                const completionRate = doc.total > 0
+                    ? Math.round((doc.dispensed / doc.total) * 100)
+                    : 0;
+
+                return `
+                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                        <td class="px-6 py-4">
+                            <div class="w-8 h-8 rounded-full bg-fuyang-gold text-white flex items-center justify-center font-bold">
+                                ${index + 1}
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 font-semibold">${doc.name}</td>
+                        <td class="px-6 py-4">
+                            <span class="text-2xl font-bold text-fuyang-gold">${doc.total}</span>
+                            <span class="text-sm text-gray-600 ml-1">人</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center">
+                                <div class="w-24 bg-gray-200 rounded-full h-2 mr-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: ${completionRate}%"></div>
+                                </div>
+                                <span class="text-sm font-semibold">${completionRate}%</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-700">${avgTime > 0 ? avgTime + ' 分钟' : '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updatePatientList(patients) {
+            const filtered = currentFilter === 'all'
+                ? patients
+                : patients.filter(p => p.status === currentFilter);
+
+            const tbody = document.getElementById('patientListBody');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-gray-500">无符合条件的患者</td></tr>';
+                return;
+            }
+
+            const statusConfig = {
+                'registered': { label: '待签到', color: 'blue' },
+                'checked-in': { label: '待就诊', color: 'green' },
+                'consulted': { label: '待配药', color: 'amber' },
+                'dispensed': { label: '已完成', color: 'purple' }
+            };
+
+            tbody.innerHTML = filtered.sort((a, b) =>
+                new Date(b.registrationTime) - new Date(a.registrationTime)
+            ).map(p => {
+                const status = statusConfig[p.status];
+
+                return `
+                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                        <td class="px-4 py-3 font-semibold">${p.name}</td>
+                        <td class="px-4 py-3 text-sm">${p.gender === 'male' ? '男' : '女'} / ${p.age}岁</td>
+                        <td class="px-4 py-3 text-sm">${p.phone}</td>
+                        <td class="px-4 py-3 text-sm text-gray-600">${new Date(p.registrationTime).toLocaleTimeString('zh-CN', {hour: '2-digit', minute: '2-digit'})}</td>
+                        <td class="px-4 py-3">
+                            <span class="px-3 py-1 bg-${status.color}-100 text-${status.color}-700 rounded-full text-xs font-semibold">
+                                ${status.label}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3 text-sm">${p.doctorName || '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filterStatus(status) {
+            currentFilter = status;
+
+            // 更新按钮样式
+            ['filterAll', 'filterRegistered', 'filterCheckedIn', 'filterConsulted', 'filterDispensed'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (id === 'filter' + status.charAt(0).toUpperCase() + status.slice(1).replace('-', '')) {
+                    btn.className = 'px-4 py-2 bg-gray-200 rounded-lg text-sm font-semibold';
+                } else {
+                    btn.className = 'px-4 py-2 bg-gray-100 rounded-lg text-sm';
+                }
+            });
+
+            if (status === 'all') {
+                document.getElementById('filterAll').className = 'px-4 py-2 bg-gray-200 rounded-lg text-sm font-semibold';
+            }
+
+            refreshData();
+        }
+
+        // 页面加载时刷新数据
+        refreshData();
+
+        // 每30秒自动刷新
+        setInterval(refreshData, 30000);
+    </script>
+</body>
+</html>

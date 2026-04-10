@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>意见反馈 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-primary': '#1E5E8B',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <a href="index.html" class="text-fuyang-primary hover:text-fuyang-gold transition-colors">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </a>
+                    <div>
+                        <h1 class="text-xl font-bold text-fuyang-primary">意见反馈</h1>
+                        <p class="text-xs text-gray-500">您的建议是我们改进的动力</p>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center">
+                    <i class="fa fa-lightbulb-o text-white text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-6 py-8">
+        <!-- 提示信息 -->
+        <div class="glass-effect rounded-2xl p-6 mb-6 border-l-4 border-fuyang-gold">
+            <div class="flex items-start">
+                <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-500 to-yellow-600 flex items-center justify-center mr-4 flex-shrink-0">
+                    <i class="fa fa-heart text-white text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">感谢您的反馈</h3>
+                    <p class="text-gray-600 text-sm">
+                        我们非常重视每一位用户的意见和建议。您的反馈将帮助我们不断改进产品和服务，
+                        为您提供更好的中医诊疗体验。请放心提交，我们会认真对待每一条建议。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 反馈表单 -->
+        <div class="glass-effect rounded-2xl p-8 shadow-lg mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-fuyang-gold pb-2">
+                <i class="fa fa-pencil-square-o text-fuyang-gold mr-2"></i>
+                提交您的建议
+            </h2>
+
+            <form id="feedbackForm" class="space-y-6">
+                <!-- 反馈类型 -->
+                <div>
+                    <label class="block text-gray-700 font-bold mb-3">反馈类型 *</label>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <label class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-fuyang-gold transition-all">
+                            <input type="radio" name="feedbackType" value="功能建议" class="mr-2" required>
+                            <span class="text-sm">功能建议</span>
+                        </label>
+                        <label class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-fuyang-gold transition-all">
+                            <input type="radio" name="feedbackType" value="界面优化" class="mr-2">
+                            <span class="text-sm">界面优化</span>
+                        </label>
+                        <label class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-fuyang-gold transition-all">
+                            <input type="radio" name="feedbackType" value="流程改进" class="mr-2">
+                            <span class="text-sm">流程改进</span>
+                        </label>
+                        <label class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-fuyang-gold transition-all">
+                            <input type="radio" name="feedbackType" value="内容修改" class="mr-2">
+                            <span class="text-sm">内容修改</span>
+                        </label>
+                        <label class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-fuyang-gold transition-all">
+                            <input type="radio" name="feedbackType" value="Bug反馈" class="mr-2">
+                            <span class="text-sm">Bug反馈</span>
+                        </label>
+                        <label class="flex items-center p-3 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-fuyang-gold transition-all">
+                            <input type="radio" name="feedbackType" value="其他" class="mr-2">
+                            <span class="text-sm">其他</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 反馈内容 -->
+                <div>
+                    <label class="block text-gray-700 font-bold mb-3">反馈内容 *</label>
+                    <textarea id="feedbackContent" rows="6" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-fuyang-gold outline-none resize-none" placeholder="请详细描述您的建议或遇到的问题...&#10;&#10;例如：&#10;- 希望增加XX功能&#10;- 使用XX功能时遇到XX问题&#10;- 对XX方面的体验改进建议"></textarea>
+                    <p class="text-xs text-gray-500 mt-1">
+                        <i class="fa fa-info-circle mr-1"></i>
+                        详细的描述有助于我们更好地理解您的需求
+                    </p>
+                </div>
+
+                <!-- 截图上传 -->
+                <div>
+                    <label class="block text-gray-700 font-bold mb-3">上传截图（选填）</label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-fuyang-gold transition-all">
+                        <input type="file" id="screenshotUpload" accept="image/*" multiple class="hidden" onchange="handleFileSelect(event)">
+                        <label for="screenshotUpload" class="cursor-pointer">
+                            <div class="text-fuyang-gold mb-2">
+                                <i class="fa fa-cloud-upload text-4xl"></i>
+                            </div>
+                            <p class="text-gray-700 font-medium mb-1">点击上传截图</p>
+                            <p class="text-xs text-gray-500">支持 JPG、PNG、GIF 格式，最多5张</p>
+                        </label>
+                    </div>
+                    <!-- 预览区域 -->
+                    <div id="imagePreviewContainer" class="hidden mt-4 grid grid-cols-3 gap-3">
+                        <!-- 动态生成预览图片 -->
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">
+                        <i class="fa fa-lightbulb-o mr-1"></i>
+                        提示：截图能帮助我们更快地定位和解决问题
+                    </p>
+                </div>
+
+                <!-- 联系方式（选填） -->
+                <div>
+                    <label class="block text-gray-700 font-bold mb-3">联系方式（选填）</label>
+                    <input type="text" id="contactInfo" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-fuyang-gold outline-none" placeholder="手机号或微信号，方便我们联系您">
+                    <p class="text-xs text-gray-500 mt-1">
+                        <i class="fa fa-lock mr-1"></i>
+                        您的联系方式仅用于反馈沟通，我们会严格保密
+                    </p>
+                </div>
+
+                <!-- 满意度评分 -->
+                <div>
+                    <label class="block text-gray-700 font-bold mb-3">整体满意度</label>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm text-gray-600 mr-3">不满意</span>
+                        <div class="flex space-x-1" id="ratingStars">
+                            <button type="button" onclick="setRating(1)" class="text-3xl text-gray-300 hover:text-fuyang-gold transition-colors" data-rating="1">
+                                <i class="fa fa-star"></i>
+                            </button>
+                            <button type="button" onclick="setRating(2)" class="text-3xl text-gray-300 hover:text-fuyang-gold transition-colors" data-rating="2">
+                                <i class="fa fa-star"></i>
+                            </button>
+                            <button type="button" onclick="setRating(3)" class="text-3xl text-gray-300 hover:text-fuyang-gold transition-colors" data-rating="3">
+                                <i class="fa fa-star"></i>
+                            </button>
+                            <button type="button" onclick="setRating(4)" class="text-3xl text-gray-300 hover:text-fuyang-gold transition-colors" data-rating="4">
+                                <i class="fa fa-star"></i>
+                            </button>
+                            <button type="button" onclick="setRating(5)" class="text-3xl text-gray-300 hover:text-fuyang-gold transition-colors" data-rating="5">
+                                <i class="fa fa-star"></i>
+                            </button>
+                        </div>
+                        <span class="text-sm text-gray-600 ml-3">非常满意</span>
+                        <input type="hidden" id="rating" value="0">
+                    </div>
+                </div>
+
+                <!-- 提交按钮 -->
+                <div class="pt-4">
+                    <button type="submit" class="w-full px-8 py-4 bg-gradient-to-r from-fuyang-gold to-amber-600 text-white text-lg font-bold rounded-lg hover:from-amber-600 hover:to-amber-700 shadow-lg transition-all">
+                        <i class="fa fa-paper-plane mr-2"></i>提交反馈
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 常见问题 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg mb-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">
+                <i class="fa fa-question-circle text-fuyang-gold mr-2"></i>
+                常见问题
+            </h3>
+            <div class="space-y-3">
+                <div class="p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" onclick="toggleFAQ(1)">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">如何预约线上问诊？</span>
+                        <i class="fa fa-chevron-down text-gray-400" id="faq-icon-1"></i>
+                    </div>
+                    <div id="faq-1" class="hidden mt-3 text-sm text-gray-600">
+                        在首页点击"线上问诊"，选择医生后即可预约。预约成功后，您将在约定时间收到视频问诊提醒。
+                    </div>
+                </div>
+                <div class="p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" onclick="toggleFAQ(2)">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">药品配送需要多长时间？</span>
+                        <i class="fa fa-chevron-down text-gray-400" id="faq-icon-2"></i>
+                    </div>
+                    <div id="faq-2" class="hidden mt-3 text-sm text-gray-600">
+                        药品一般在1-2个工作日内完成煎制，之后通过快递配送。省内一般2-3天，省外3-5天送达。
+                    </div>
+                </div>
+                <div class="p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" onclick="toggleFAQ(3)">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">如何查看我的处方记录？</span>
+                        <i class="fa fa-chevron-down text-gray-400" id="faq-icon-3"></i>
+                    </div>
+                    <div id="faq-3" class="hidden mt-3 text-sm text-gray-600">
+                        在首页点击"处方记录"，即可查看所有历史处方和用药指导。您也可以在"健康数据流"中查看完整的诊疗时间线。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 联系我们 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">
+                <i class="fa fa-phone text-fuyang-gold mr-2"></i>
+                联系我们
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 bg-blue-50 rounded-lg text-center">
+                    <i class="fa fa-phone text-blue-600 text-2xl mb-2"></i>
+                    <p class="font-bold text-gray-800">客服电话</p>
+                    <p class="text-sm text-gray-600">400-8888-8888</p>
+                </div>
+                <div class="p-4 bg-green-50 rounded-lg text-center">
+                    <i class="fa fa-wechat text-green-600 text-2xl mb-2"></i>
+                    <p class="font-bold text-gray-800">微信公众号</p>
+                    <p class="text-sm text-gray-600">中原火神门</p>
+                </div>
+                <div class="p-4 bg-amber-50 rounded-lg text-center">
+                    <i class="fa fa-envelope text-amber-600 text-2xl mb-2"></i>
+                    <p class="font-bold text-gray-800">邮箱</p>
+                    <p class="text-sm text-gray-600">service@zyfy.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提交成功模态框 -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md text-center">
+            <div class="mb-6">
+                <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
+                    <i class="fa fa-check text-white text-4xl"></i>
+                </div>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">感谢您的反馈！</h3>
+            <p class="text-gray-600 mb-6">您的建议已成功提交，我们会认真对待并努力改进。</p>
+            <button onclick="closeSuccessModal()" class="w-full px-6 py-3 bg-gradient-to-r from-fuyang-gold to-amber-600 text-white font-bold rounded-lg hover:from-amber-600 hover:to-amber-700">
+                <i class="fa fa-check mr-2"></i>知道了
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentRating = 0;
+        let uploadedImages = []; // 存储上传的图片（base64格式）
+
+        // 处理文件选择
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            const previewContainer = document.getElementById('imagePreviewContainer');
+
+            if (uploadedImages.length + files.length > 5) {
+                alert('最多只能上传5张图片');
+                return;
+            }
+
+            Array.from(files).forEach(file => {
+                if (!file.type.startsWith('image/')) {
+                    alert('只能上传图片文件');
+                    return;
+                }
+
+                // 检查文件大小（最大5MB）
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('图片大小不能超过5MB');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImages.push({
+                        name: file.name,
+                        data: e.target.result,
+                        size: file.size
+                    });
+                    renderImagePreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // 渲染图片预览
+        function renderImagePreviews() {
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            if (uploadedImages.length === 0) {
+                previewContainer.classList.add('hidden');
+                return;
+            }
+
+            previewContainer.classList.remove('hidden');
+            previewContainer.innerHTML = uploadedImages.map((img, index) => `
+                <div class="relative group">
+                    <img src="${img.data}" alt="预览${index + 1}" class="w-full h-24 object-cover rounded-lg border-2 border-gray-300">
+                    <button type="button" onclick="removeImage(${index})" class="absolute top-1 right-1 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa fa-times text-xs"></i>
+                    </button>
+                    <p class="text-xs text-gray-500 mt-1 truncate">${img.name}</p>
+                </div>
+            `).join('');
+        }
+
+        // 删除图片
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            renderImagePreviews();
+            // 清空文件input，允许重新选择相同文件
+            document.getElementById('screenshotUpload').value = '';
+        }
+
+        // 设置满意度评分
+        function setRating(rating) {
+            currentRating = rating;
+            document.getElementById('rating').value = rating;
+
+            const stars = document.querySelectorAll('#ratingStars button');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('text-gray-300');
+                    star.classList.add('text-fuyang-gold');
+                } else {
+                    star.classList.remove('text-fuyang-gold');
+                    star.classList.add('text-gray-300');
+                }
+            });
+        }
+
+        // 切换FAQ展开/折叠
+        function toggleFAQ(id) {
+            const content = document.getElementById('faq-' + id);
+            const icon = document.getElementById('faq-icon-' + id);
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // 提交反馈表单
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const feedbackType = document.querySelector('input[name="feedbackType"]:checked')?.value;
+            const content = document.getElementById('feedbackContent').value.trim();
+            const contact = document.getElementById('contactInfo').value.trim();
+            const rating = document.getElementById('rating').value;
+
+            if (!feedbackType) {
+                alert('请选择反馈类型');
+                return;
+            }
+
+            if (!content) {
+                alert('请填写反馈内容');
+                return;
+            }
+
+            // 构建反馈数据
+            const feedbackData = {
+                id: 'FB' + Date.now(),
+                type: feedbackType,
+                content: content,
+                contact: contact,
+                rating: currentRating,
+                screenshots: uploadedImages, // 包含上传的截图
+                submitTime: new Date().toISOString(),
+                status: 'pending', // pending, processing, resolved
+                source: 'doctor', // patient, doctor, admin
+                doctorName: localStorage.getItem('doctorName') || '匿名医生'
+            };
+
+            // 保存到localStorage
+            let feedbacks = JSON.parse(localStorage.getItem('userFeedbacks') || '[]');
+            feedbacks.push(feedbackData);
+            localStorage.setItem('userFeedbacks', JSON.stringify(feedbacks));
+
+            // 显示成功提示
+            document.getElementById('successModal').classList.remove('hidden');
+
+            // 重置表单
+            document.getElementById('feedbackForm').reset();
+            setRating(0);
+        });
+
+        // 关闭成功模态框
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+
+        // 高亮选中的反馈类型
+        document.querySelectorAll('input[name="feedbackType"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('input[name="feedbackType"]').forEach(r => {
+                    r.closest('label').classList.remove('border-fuyang-gold', 'bg-amber-50');
+                    r.closest('label').classList.add('border-gray-300');
+                });
+                this.closest('label').classList.remove('border-gray-300');
+                this.closest('label').classList.add('border-fuyang-gold', 'bg-amber-50');
+            });
+        });
+    </script>
+</body>
+</html>

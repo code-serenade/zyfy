@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>脉诊技能认证 - 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+
+        /* 顶部导航 */
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid #ddd; color: #666; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+
+        /* 面包屑导航 */
+        .breadcrumb { max-width: 1200px; margin: 0 auto; padding: 16px 20px; font-size: 14px; color: #666; }
+        .breadcrumb a { color: #FF6633; }
+        .breadcrumb span { margin: 0 8px; }
+
+        /* 主内容区 */
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 0 20px 40px; display: flex; gap: 24px; }
+
+        /* 左侧内容 */
+        .content-left { flex: 1; }
+
+        /* 任务头部 */
+        .task-header { background: linear-gradient(135deg, #FF8C00 0%, #FF6633 100%); border-radius: 12px; padding: 32px; color: #fff; margin-bottom: 24px; }
+        .task-badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 12px; font-size: 12px; margin-bottom: 16px; }
+        .task-title { font-size: 28px; font-weight: bold; margin-bottom: 12px; }
+        .task-subtitle { font-size: 16px; opacity: 0.9; margin-bottom: 20px; }
+        .task-meta { display: flex; gap: 24px; font-size: 14px; opacity: 0.8; }
+
+        /* 内容卡片 */
+        .content-card { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .card-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #FF6633; display: flex; align-items: center; gap: 8px; }
+        .card-title .icon { font-size: 20px; }
+
+        /* 知识点列表 */
+        .knowledge-list { list-style: none; }
+        .knowledge-item { padding: 16px; background: #f9f9f9; border-radius: 8px; margin-bottom: 12px; border-left: 4px solid #FF6633; }
+        .knowledge-item h4 { font-size: 15px; color: #333; margin-bottom: 8px; }
+        .knowledge-item p { font-size: 14px; color: #666; line-height: 1.8; }
+
+        /* 技能点标签 */
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 12px; }
+        .skill-tag { background: #fff5f0; color: #FF6633; padding: 8px 16px; border-radius: 20px; font-size: 14px; border: 1px solid #ffe0d0; }
+
+        /* 课程列表 */
+        .course-list { display: grid; gap: 16px; }
+        .course-item { display: flex; gap: 16px; padding: 16px; background: #f9f9f9; border-radius: 8px; transition: all 0.3s; }
+        .course-item:hover { background: #fff5f0; transform: translateX(4px); }
+        .course-cover { width: 120px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px; }
+        .course-info { flex: 1; }
+        .course-info h4 { font-size: 15px; color: #333; margin-bottom: 8px; }
+        .course-info p { font-size: 13px; color: #666; margin-bottom: 8px; }
+        .course-info .meta { font-size: 12px; color: #999; }
+
+        /* 资料列表 */
+        .material-list { display: grid; gap: 12px; }
+        .material-item { display: flex; align-items: center; gap: 12px; padding: 16px; background: #f9f9f9; border-radius: 8px; transition: all 0.3s; }
+        .material-item:hover { background: #fff5f0; }
+        .material-icon { width: 40px; height: 40px; background: #FF6633; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; }
+        .material-info { flex: 1; }
+        .material-info h4 { font-size: 14px; color: #333; margin-bottom: 4px; }
+        .material-info p { font-size: 12px; color: #666; }
+
+        /* 右侧边栏 */
+        .content-right { width: 320px; }
+        .sidebar-card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .sidebar-title { font-size: 16px; font-weight: bold; color: #333; margin-bottom: 16px; }
+
+        /* 认证进度 */
+        .progress-info { text-align: center; padding: 20px 0; }
+        .progress-circle { width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(#FF6633 0deg, #FF6633 0deg, #eee 0deg); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; position: relative; }
+        .progress-circle::before { content: ''; position: absolute; width: 80px; height: 80px; background: #fff; border-radius: 50%; }
+        .progress-text { position: relative; z-index: 1; font-size: 24px; font-weight: bold; color: #FF6633; }
+        .progress-label { color: #666; font-size: 14px; }
+
+        /* 开始按钮 */
+        .start-btn { display: block; width: 100%; padding: 14px; background: #FF6633; color: #fff; text-align: center; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 20px; transition: all 0.3s; }
+        .start-btn:hover { background: #e55a2b; transform: translateY(-2px); }
+
+        /* 认证要求 */
+        .requirement-list { list-style: none; }
+        .requirement-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; color: #666; }
+        .requirement-item:last-child { border-bottom: none; }
+        .requirement-item .check { color: #52C41A; }
+
+        /* AI助手浮窗 */
+        .ai-float { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 100; display: flex; flex-direction: column; gap: 12px; }
+        .ai-float-btn { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 20px; }
+
+        /* 页脚 */
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 40px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="skills.html" class="active">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <div class="breadcrumb">
+        <a href="../../index.html">首页</a>
+        <span>></span>
+        <a href="skills.html">技能认证</a>
+        <span>></span>
+        <span>脉诊技能认证</span>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 左侧内容 -->
+        <div class="content-left">
+            <!-- 任务头部 -->
+            <div class="task-header">
+                <div class="task-badge">中原火神扶阳传承</div>
+                <h1 class="task-title">脉诊技能认证考核</h1>
+                <p class="task-subtitle">浮沉迟数·辨证施治 - 掌握扶阳医学脉法精髓</p>
+                <div class="task-meta">
+                    <span>认证等级：初/中/高级</span>
+                    <span>已认证：267人</span>
+                    <span>常年开放</span>
+                </div>
+            </div>
+
+            <!-- 任务巩固的知识点 -->
+            <div class="content-card">
+                <h2 class="card-title"><span class="icon">📚</span>任务巩固的知识点</h2>
+                <ul class="knowledge-list">
+                    <li class="knowledge-item">
+                        <h4>一、切脉约言 - 脉象基础</h4>
+                        <p>切脉一事，前贤无非借寸口动脉，以决人身气血之盛衰耳。盛者气之盈，脉动有力，皆为太过，为有余。火旺则阴必亏；衰者气之缩，皆为不及，为不足，为火虚。火虚则水必盛。以有力与无力，知之虚实。</p>
+                    </li>
+                    <li class="knowledge-item">
+                        <h4>二、阴阳脉象辨识</h4>
+                        <p>阳虚病脉象特点：脉浮空、细微无力。阴虚病脉象特点：六脉长大有力。万病都是一个气字，以盛衰两字判之便了。色理有神无神，定气之盛衰；闻声最微后，知气之盈缩；问病以饮食冷暖，知气之偏盛。</p>
+                    </li>
+                    <li class="knowledge-item">
+                        <h4>三、脉法药三位一体</h4>
+                        <p>扶阳医学讲究脉法药三位一体的治病模式，据脉立法，以脉或症选药，然后组方。切脉、辨证、立法、遣药、组方五个过程明显。切脉有表症阳虚用桂枝法；切脉有里症阳虚用附子法；切脉表里皆阳虚应用附子桂枝法。</p>
+                    </li>
+                    <li class="knowledge-item">
+                        <h4>四、四诊合参要诀</h4>
+                        <p>但见舌青，满口津液，脉息无神，其人安静，唇口淡白，口不渴，即渴而喜热饮，二便自利者，即外现大热、身疼、头痛、目肿、口疮，一切诸症，用药专在这先天立极真种子上治之，百发百中。</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 任务锻炼的技能点 -->
+            <div class="content-card">
+                <h2 class="card-title"><span class="icon">🎯</span>任务锻炼的技能点</h2>
+                <div class="skill-tags">
+                    <span class="skill-tag">寸口脉诊法</span>
+                    <span class="skill-tag">浮沉迟数辨识</span>
+                    <span class="skill-tag">有力无力判断</span>
+                    <span class="skill-tag">阴阳脉象区分</span>
+                    <span class="skill-tag">表里虚实判定</span>
+                    <span class="skill-tag">三阴三阳脉诊</span>
+                    <span class="skill-tag">气血盛衰评估</span>
+                    <span class="skill-tag">脉症合参技术</span>
+                    <span class="skill-tag">据脉立法能力</span>
+                    <span class="skill-tag">脉法药一体应用</span>
+                </div>
+            </div>
+
+            <!-- 建议学习的课程 -->
+            <div class="content-card">
+                <h2 class="card-title"><span class="icon">📖</span>建议学习的课程</h2>
+                <div class="course-list">
+                    <a href="../course/video-maifa.html" class="course-item">
+                        <div class="course-cover">🩺</div>
+                        <div class="course-info">
+                            <h4>脉法药三位一体</h4>
+                            <p>扶阳医学独特的治病模式，据脉立法，以脉或症选药组方</p>
+                            <div class="meta">52:30 · 治病模式</div>
+                        </div>
+                    </a>
+                    <a href="../course/video-linzheng.html" class="course-item">
+                        <div class="course-cover">📋</div>
+                        <div class="course-info">
+                            <h4>卢氏临证实验录</h4>
+                            <p>详解痹症案、慢性胃炎案等经典医案的脉诊与用药思路</p>
+                            <div class="meta">48:20 · 临床实践</div>
+                        </div>
+                    </a>
+                    <a href="../course/video-yangzhuyin.html" class="course-item">
+                        <div class="course-cover">☯️</div>
+                        <div class="course-info">
+                            <h4>阳主阴从论</h4>
+                            <p>理解阳虚脉象与阴虚脉象的本质区别及临床意义</p>
+                            <div class="meta">45:15 · 理论基础</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 必读的学习资料 -->
+            <div class="content-card">
+                <h2 class="card-title"><span class="icon">📄</span>必读的学习资料</h2>
+                <div class="material-list">
+                    <div class="material-item">
+                        <div class="material-icon">📕</div>
+                        <div class="material-info">
+                            <h4>《医理真传·切脉约言》</h4>
+                            <p>郑钦安脉诊理论精华，详解有力无力判虚实</p>
+                        </div>
+                    </div>
+                    <div class="material-item">
+                        <div class="material-icon">📗</div>
+                        <div class="material-info">
+                            <h4>《医法圆通·辨认阴阳病情》</h4>
+                            <p>58种阳虚阴衰及阳脱病情的脉象辨识方法</p>
+                        </div>
+                    </div>
+                    <div class="material-item">
+                        <div class="material-icon">📘</div>
+                        <div class="material-info">
+                            <h4>《卢氏临证实验录》</h4>
+                            <p>卢氏家族临床医案，展示脉法药三位一体实践</p>
+                        </div>
+                    </div>
+                    <div class="material-item">
+                        <div class="material-icon">📙</div>
+                        <div class="material-info">
+                            <h4>《扶阳讲记》脉诊章节</h4>
+                            <p>卢崇汉教授讲述扶阳脉法精要与临床心得</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧边栏 -->
+        <div class="content-right">
+            <!-- 认证进度 -->
+            <div class="sidebar-card">
+                <div class="sidebar-title">我的认证进度</div>
+                <div class="progress-info">
+                    <div class="progress-circle">
+                        <span class="progress-text">0%</span>
+                    </div>
+                    <div class="progress-label">尚未开始认证</div>
+                </div>
+                <a href="#" class="start-btn">开始认证考核</a>
+            </div>
+
+            <!-- 认证要求 -->
+            <div class="sidebar-card">
+                <div class="sidebar-title">认证要求</div>
+                <ul class="requirement-list">
+                    <li class="requirement-item">
+                        <span class="check">○</span>
+                        <span>完成脉诊理论学习</span>
+                    </li>
+                    <li class="requirement-item">
+                        <span class="check">○</span>
+                        <span>掌握阴阳脉象辨识</span>
+                    </li>
+                    <li class="requirement-item">
+                        <span class="check">○</span>
+                        <span>通过脉诊实操考核</span>
+                    </li>
+                    <li class="requirement-item">
+                        <span class="check">○</span>
+                        <span>完成10例临床案例分析</span>
+                    </li>
+                    <li class="requirement-item">
+                        <span class="check">○</span>
+                        <span>通过综合理论考试</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 相关认证 -->
+            <div class="sidebar-card">
+                <div class="sidebar-title">相关认证</div>
+                <div class="material-list">
+                    <a href="skill-fangji.html" class="material-item">
+                        <div class="material-icon" style="background:#4CAF50;">💊</div>
+                        <div class="material-info">
+                            <h4>方剂学认证</h4>
+                            <p>君臣佐使·配伍精要</p>
+                        </div>
+                    </a>
+                    <a href="skill-fuyang.html" class="material-item">
+                        <div class="material-icon" style="background:#2196F3;">🔥</div>
+                        <div class="material-info">
+                            <h4>扶阳理论认证</h4>
+                            <p>阳主阴从·脉法药三位一体</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI助手浮窗 -->
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>中原火神扶阳传承平台 - 传承经典，弘扬扶阳医学</p>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+</body>
+</html>

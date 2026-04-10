@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问诊进度 - 博导中原火神门义诊</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #1E5E8B 100%);
+            font-family: 'SimSun', serif;
+        }
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+    <div class="container mx-auto max-w-lg">
+
+        <!-- 页面标题 -->
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-white mb-2">
+                <i class="fas fa-stethoscope mr-2"></i>
+                问诊进度
+            </h1>
+            <p class="text-white text-opacity-80">查看您的问诊状态</p>
+        </div>
+
+        <!-- 演示案例切换器（仅演示模式显示） -->
+        <div id="demoCaseSelector" class="bg-white bg-opacity-90 rounded-xl shadow-lg p-4 mb-6 hidden">
+            <div class="flex items-center justify-center mb-3">
+                <i class="fas fa-flask text-purple-600 mr-2"></i>
+                <p class="font-bold text-purple-800">原型演示 - 案例切换</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="switchDemoCase('1')" id="caseBtn1" class="px-4 py-2 bg-purple-500 text-white font-bold rounded-lg hover:bg-purple-600">
+                    等待问诊
+                </button>
+                <button onclick="switchDemoCase('2')" id="caseBtn2" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
+                    问诊中
+                </button>
+                <button onclick="switchDemoCase('3')" id="caseBtn3" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
+                    问诊完成
+                </button>
+            </div>
+        </div>
+
+        <!-- 患者状态卡片 -->
+        <div id="statusCard" class="bg-white rounded-2xl shadow-2xl p-6 mb-6">
+            <!-- 状态指示器 - 等待中 -->
+            <div id="waitingStatus" class="text-center mb-6 hidden">
+                <div class="inline-block p-6 bg-blue-100 rounded-full mb-4 pulse">
+                    <i class="fas fa-hourglass-half text-6xl text-blue-500"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">请耐心等待</h2>
+                <p class="text-gray-600">医生正在为其他患者问诊</p>
+            </div>
+
+            <!-- 状态指示器 - 问诊中 -->
+            <div id="consultingStatus" class="text-center mb-6 hidden">
+                <div class="inline-block p-6 bg-purple-100 rounded-full mb-4">
+                    <i class="fas fa-user-md text-6xl text-purple-500"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">正在问诊中</h2>
+                <p class="text-gray-600">医生正在为您诊断</p>
+            </div>
+
+            <!-- 状态指示器 - 已完成 -->
+            <div id="completedStatus" class="text-center mb-6 hidden">
+                <div class="inline-block p-6 bg-green-100 rounded-full mb-4">
+                    <i class="fas fa-check-circle text-6xl text-green-500"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">问诊已完成</h2>
+                <p class="text-gray-600">请前往药房领取药品</p>
+            </div>
+
+            <!-- 患者基本信息 -->
+            <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl p-4 mb-4 border-2 border-blue-200">
+                <h3 class="font-bold text-blue-800 mb-3">您的信息</h3>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">姓名：</span>
+                        <span class="font-bold" id="patientName"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">预约号：</span>
+                        <span class="font-bold text-blue-700" id="queueNo"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 流程进度 -->
+            <div class="bg-gradient-to-r from-purple-50 to-purple-100 rounded-xl p-5 mb-4 border-2 border-purple-200">
+                <h3 class="font-bold text-purple-800 mb-4">
+                    <i class="fas fa-tasks mr-2"></i>流程进度
+                </h3>
+                <div class="space-y-3">
+                    <!-- 步骤1：签到 -->
+                    <div class="flex items-center">
+                        <div id="step1Icon" class="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center mr-3">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold text-gray-800">已签到</p>
+                            <p class="text-xs text-gray-500" id="step1Time"></p>
+                        </div>
+                    </div>
+
+                    <!-- 步骤2：问诊 -->
+                    <div class="flex items-center">
+                        <div id="step2Icon" class="w-8 h-8 rounded-full bg-gray-300 text-white flex items-center justify-center mr-3">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold text-gray-800" id="step2Text">等待问诊</p>
+                            <p class="text-xs text-gray-500" id="step2Time"></p>
+                        </div>
+                    </div>
+
+                    <!-- 步骤3：配药 -->
+                    <div class="flex items-center">
+                        <div id="step3Icon" class="w-8 h-8 rounded-full bg-gray-300 text-white flex items-center justify-center mr-3">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold text-gray-800">等待配药</p>
+                            <p class="text-xs text-gray-500" id="step3Time"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 排队信息（仅等待时显示） -->
+            <div id="queueInfo" class="bg-gradient-to-r from-amber-50 to-amber-100 rounded-xl p-4 mb-4 border-2 border-amber-200 hidden">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-bold text-amber-800">
+                            <i class="fas fa-users mr-2"></i>排队情况
+                        </p>
+                        <p class="text-amber-700 text-sm mt-1" id="queueMessage"></p>
+                    </div>
+                    <span class="text-3xl font-bold text-amber-600" id="queuePosition">-</span>
+                </div>
+            </div>
+
+            <!-- 诊断结果（问诊完成后显示） -->
+            <div id="diagnosisInfo" class="bg-gradient-to-r from-green-50 to-green-100 rounded-xl p-4 mb-4 border-2 border-green-200 hidden">
+                <h3 class="font-bold text-green-800 mb-3">
+                    <i class="fas fa-file-medical mr-2"></i>诊断信息
+                </h3>
+                <div class="space-y-2 text-sm">
+                    <div>
+                        <span class="text-gray-600">诊断：</span>
+                        <span class="font-bold" id="diagnosis"></span>
+                    </div>
+                    <div>
+                        <span class="text-gray-600">治法：</span>
+                        <span class="font-bold" id="treatmentMethod"></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 未找到信息提示 -->
+        <div id="notFoundCard" class="bg-white rounded-2xl shadow-2xl p-8 text-center hidden">
+            <i class="fas fa-exclamation-triangle text-6xl text-amber-500 mb-4"></i>
+            <h2 class="text-2xl font-bold text-gray-800 mb-3">未找到您的信息</h2>
+            <p class="text-gray-600 mb-6">请确认您的预约号是否正确</p>
+            <button onclick="window.location.href='free-clinic-register.html'" class="px-6 py-3 bg-blue-700 text-white font-bold rounded-lg hover:bg-blue-800">
+                返回登记页面
+            </button>
+        </div>
+
+        <!-- 返回按钮 -->
+        <div class="text-center mt-6">
+            <button onclick="window.location.href='free-clinic-register.html'" class="text-white hover:text-white text-opacity-80 hover:text-opacity-100">
+                <i class="fas fa-arrow-left mr-2"></i>返回登记页面
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const queueNo = urlParams.get('queueNo');
+        const demoMode = urlParams.get('demo');
+
+        // 如果是演示模式，显示案例切换器
+        if (demoMode === 'true') {
+            document.getElementById('demoCaseSelector').classList.remove('hidden');
+            updateCaseButtons();
+        }
+
+        if (!queueNo) {
+            showNotFound();
+        } else {
+            loadPatientStatus();
+        }
+
+        // 切换演示案例
+        function switchDemoCase(caseNumber) {
+            const newUrl = new URL(window.location.href);
+            newUrl.searchParams.set('case', caseNumber);
+            window.location.href = newUrl.toString();
+        }
+
+        // 更新案例按钮的高亮状态
+        function updateCaseButtons() {
+            const currentCase = urlParams.get('case') || '1';
+            ['1', '2', '3'].forEach(num => {
+                const btn = document.getElementById(`caseBtn${num}`);
+                if (num === currentCase) {
+                    btn.className = 'px-4 py-2 bg-purple-500 text-white font-bold rounded-lg hover:bg-purple-600';
+                } else {
+                    btn.className = 'px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400';
+                }
+            });
+        }
+
+        function getDemoPatientData() {
+            const demoCase = urlParams.get('case') || '1';
+            const baseTime = new Date(Date.now() - 15 * 60 * 1000); // 15分钟前签到
+
+            const demoCases = {
+                '1': {
+                    // 案例1：等待问诊
+                    queueNo: queueNo || 'DEMO001',
+                    name: '张三',
+                    status: 'checked-in',
+                    checkInTime: baseTime.toISOString(),
+                    position: 3,
+                    waitingBefore: 2
+                },
+                '2': {
+                    // 案例2：正在问诊
+                    queueNo: queueNo || 'DEMO002',
+                    name: '李四',
+                    status: 'consulting',
+                    checkInTime: new Date(baseTime.getTime() - 20 * 60 * 1000).toISOString(),
+                    consultationTime: new Date(Date.now() - 5 * 60 * 1000).toISOString()
+                },
+                '3': {
+                    // 案例3：问诊完成
+                    queueNo: queueNo || 'DEMO003',
+                    name: '王五',
+                    status: 'completed',
+                    checkInTime: new Date(baseTime.getTime() - 30 * 60 * 1000).toISOString(),
+                    consultationTime: new Date(Date.now() - 10 * 60 * 1000).toISOString(),
+                    consultationCompleteTime: new Date(Date.now() - 2 * 60 * 1000).toISOString(),
+                    consultationData: {
+                        diagnosis: '阳虚体质，四肢厥冷，畏寒怕冷',
+                        treatmentMethod: '附子法'
+                    },
+                    dispenseStatus: 'pending'
+                }
+            };
+
+            return demoCases[demoCase] || demoCases['1'];
+        }
+
+        function loadPatientStatus() {
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            let patient = patients.find(p => p.queueNo === queueNo);
+
+            // 如果找不到患者，使用示例数据（原型演示）
+            if (!patient && demoMode === 'true') {
+                patient = getDemoPatientData();
+            }
+
+            if (!patient) {
+                showNotFound();
+                return;
+            }
+
+            // 显示基本信息
+            document.getElementById('patientName').textContent = patient.name;
+            document.getElementById('queueNo').textContent = patient.queueNo;
+
+            // 更新流程进度
+            if (patient.checkInTime) {
+                document.getElementById('step1Time').textContent = new Date(patient.checkInTime).toLocaleTimeString('zh-CN');
+            }
+
+            // 根据状态显示不同内容
+            if (patient.status === 'checked-in') {
+                // 等待问诊
+                document.getElementById('waitingStatus').classList.remove('hidden');
+                document.getElementById('queueInfo').classList.remove('hidden');
+
+                // 计算排队位置（演示模式使用预设值）
+                let position;
+                if (demoMode === 'true' && patient.position) {
+                    position = patient.position;
+                } else {
+                    const waitingPatients = patients.filter(p =>
+                        p.status === 'checked-in' &&
+                        new Date(p.checkInTime) < new Date(patient.checkInTime)
+                    );
+                    position = waitingPatients.length + 1;
+                }
+
+                document.getElementById('queuePosition').textContent = `第${position}位`;
+                if (position === 1) {
+                    document.getElementById('queueMessage').textContent = '您是下一位，请做好准备！';
+                } else {
+                    document.getElementById('queueMessage').textContent = `前面还有 ${position - 1} 位患者`;
+                }
+
+            } else if (patient.status === 'consulting') {
+                // 问诊中
+                document.getElementById('consultingStatus').classList.remove('hidden');
+                document.getElementById('step2Icon').className = 'w-8 h-8 rounded-full bg-purple-500 text-white flex items-center justify-center mr-3 pulse';
+                document.getElementById('step2Icon').innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                document.getElementById('step2Text').textContent = '正在问诊';
+                if (patient.consultationTime) {
+                    document.getElementById('step2Time').textContent = new Date(patient.consultationTime).toLocaleTimeString('zh-CN');
+                }
+
+            } else if (patient.status === 'completed') {
+                // 问诊完成
+                document.getElementById('completedStatus').classList.remove('hidden');
+                document.getElementById('step2Icon').className = 'w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center mr-3';
+                document.getElementById('step2Icon').innerHTML = '<i class="fas fa-check"></i>';
+                document.getElementById('step2Text').textContent = '问诊完成';
+                if (patient.consultationCompleteTime) {
+                    document.getElementById('step2Time').textContent = new Date(patient.consultationCompleteTime).toLocaleTimeString('zh-CN');
+                }
+
+                // 显示诊断信息
+                if (patient.consultationData) {
+                    document.getElementById('diagnosisInfo').classList.remove('hidden');
+                    document.getElementById('diagnosis').textContent = patient.consultationData.diagnosis || '未填写';
+                    document.getElementById('treatmentMethod').textContent = patient.consultationData.treatmentMethod || '未填写';
+                }
+
+                // 更新配药状态
+                if (patient.dispenseStatus === 'completed') {
+                    document.getElementById('step3Icon').className = 'w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center mr-3';
+                    document.getElementById('step3Icon').innerHTML = '<i class="fas fa-check"></i>';
+                } else if (patient.dispenseStatus === 'processing') {
+                    document.getElementById('step3Icon').className = 'w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center mr-3';
+                    document.getElementById('step3Icon').innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                }
+            }
+
+            // 每10秒刷新一次（但演示模式不自动刷新）
+            if (!demoMode) {
+                setTimeout(loadPatientStatus, 10000);
+            }
+        }
+
+        function showNotFound() {
+            document.getElementById('statusCard').classList.add('hidden');
+            document.getElementById('notFoundCard').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

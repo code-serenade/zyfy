@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊工作站 - 中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-primary': '#1E5E8B',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(30, 94, 139, 0.15);
+        }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #D4AF37, #1E5E8B);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+        .step-line:last-child::after {
+            display: none;
+        }
+        .pulse-dot {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center">
+                        <i class="fa fa-medkit text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-fuyang-primary">义诊工作站</h1>
+                        <p class="text-xs text-gray-500">Free Clinic Workstation</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <p class="text-sm text-gray-600">当前时间</p>
+                        <p class="font-bold text-fuyang-primary" id="currentTime"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- 义诊活动信息 -->
+        <div class="bg-gradient-to-r from-fuyang-primary to-blue-800 text-white rounded-2xl p-8 mb-8 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-3xl font-bold mb-3">
+                        <i class="fa fa-heart mr-3"></i>
+                        中原火神门义诊活动
+                    </h2>
+                    <p class="text-xl opacity-90 mb-4">甘孜阿坝地区大型义诊</p>
+                    <div class="flex flex-wrap gap-6 text-sm">
+                        <div class="flex items-center">
+                            <i class="fa fa-calendar mr-2"></i>
+                            <span>2026年1月15日 - 1月20日</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-map-marker mr-2"></i>
+                            <span>甘孜州人民医院广场</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-clock-o mr-2"></i>
+                            <span>每日 08:00 - 18:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="bg-white bg-opacity-20 rounded-xl p-4">
+                        <p class="text-sm opacity-90">今日服务人数</p>
+                        <p class="text-5xl font-bold" id="todayCount">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 义诊流程步骤 -->
+        <div class="glass-effect rounded-2xl p-8 mb-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                <i class="fa fa-sitemap text-fuyang-gold mr-2"></i>
+                义诊服务流程
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
+                <!-- 步骤1：患者预约 -->
+                <div class="relative step-line text-center p-6">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center mb-4 shadow-lg relative z-10">
+                        <i class="fa fa-mobile text-white text-3xl"></i>
+                    </div>
+                    <div class="absolute top-6 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold z-20">1</div>
+                    <h4 class="font-bold text-gray-800 mb-2">患者预约</h4>
+                    <p class="text-sm text-gray-600">患者手机填写信息<br>生成预约二维码</p>
+                    <a href="../huanzhe/free-clinic-register.html" target="_blank" class="inline-block mt-3 text-xs text-green-600 hover:underline">
+                        <i class="fa fa-external-link mr-1"></i>患者登记入口
+                    </a>
+                </div>
+
+                <!-- 步骤2：分诊签到 -->
+                <div class="relative step-line text-center p-6">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center mb-4 shadow-lg relative z-10">
+                        <i class="fa fa-check-circle text-white text-3xl"></i>
+                    </div>
+                    <div class="absolute top-6 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold z-20">2</div>
+                    <h4 class="font-bold text-gray-800 mb-2">分诊签到</h4>
+                    <p class="text-sm text-gray-600">扫码确认到场<br>进入排队等候</p>
+                    <span class="inline-block mt-3 px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">
+                        <i class="fa fa-desktop mr-1"></i>分诊台操作
+                    </span>
+                </div>
+
+                <!-- 步骤3：医生问诊 -->
+                <div class="relative step-line text-center p-6">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center mb-4 shadow-lg relative z-10">
+                        <i class="fa fa-stethoscope text-white text-3xl"></i>
+                    </div>
+                    <div class="absolute top-6 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold z-20">3</div>
+                    <h4 class="font-bold text-gray-800 mb-2">医生问诊</h4>
+                    <p class="text-sm text-gray-600">扫码查看信息<br>开具处方</p>
+                    <span class="inline-block mt-3 px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded-full">
+                        <i class="fa fa-user-md mr-1"></i>医生操作
+                    </span>
+                </div>
+
+                <!-- 步骤4：药房配药 -->
+                <div class="relative text-center p-6">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4 shadow-lg relative z-10">
+                        <i class="fa fa-medkit text-white text-3xl"></i>
+                    </div>
+                    <div class="absolute top-6 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold z-20">4</div>
+                    <h4 class="font-bold text-gray-800 mb-2">药房配药</h4>
+                    <p class="text-sm text-gray-600">扫码获取处方<br>配药发放</p>
+                    <span class="inline-block mt-3 px-2 py-1 bg-amber-100 text-amber-700 text-xs rounded-full">
+                        <i class="fa fa-flask mr-1"></i>药房操作
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 工作站入口 -->
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">
+            <i class="fa fa-th-large text-fuyang-gold mr-2"></i>
+            工作站入口
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- 分诊台 -->
+            <a href="triage-checkin.html" class="glass-effect rounded-2xl p-6 shadow-lg card-hover block">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center mb-4">
+                    <i class="fa fa-check-circle text-white text-3xl"></i>
+                </div>
+                <h4 class="text-xl font-bold text-gray-800 mb-2">分诊签到台</h4>
+                <p class="text-gray-600 text-sm mb-4">扫描患者二维码，确认到场签到，安排排队</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded-full">
+                        <i class="fa fa-users mr-1"></i>等候 <span id="waitingCount">0</span> 人
+                    </span>
+                    <i class="fa fa-arrow-right text-fuyang-primary"></i>
+                </div>
+            </a>
+
+            <!-- 医生工作台 -->
+            <a href="doctor-consult.html" class="glass-effect rounded-2xl p-6 shadow-lg card-hover block">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center mb-4">
+                    <i class="fa fa-stethoscope text-white text-3xl"></i>
+                </div>
+                <h4 class="text-xl font-bold text-gray-800 mb-2">医生问诊台</h4>
+                <p class="text-gray-600 text-sm mb-4">扫码查看患者信息，进行问诊并开具处方</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs px-2 py-1 bg-purple-100 text-purple-700 rounded-full">
+                        <i class="fa fa-user-md mr-1"></i>问诊中 <span id="consultingCount">0</span> 人
+                    </span>
+                    <i class="fa fa-arrow-right text-fuyang-primary"></i>
+                </div>
+            </a>
+
+            <!-- 药房 -->
+            <a href="pharmacy-dispense.html" class="glass-effect rounded-2xl p-6 shadow-lg card-hover block">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4">
+                    <i class="fa fa-medkit text-white text-3xl"></i>
+                </div>
+                <h4 class="text-xl font-bold text-gray-800 mb-2">药房配药台</h4>
+                <p class="text-gray-600 text-sm mb-4">扫码获取处方信息，配药并发放给患者</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs px-2 py-1 bg-amber-100 text-amber-700 rounded-full">
+                        <i class="fa fa-flask mr-1"></i>待配药 <span id="pendingDispenseCount">0</span>
+                    </span>
+                    <i class="fa fa-arrow-right text-fuyang-primary"></i>
+                </div>
+            </a>
+
+            <!-- 统计后台 -->
+            <a href="admin-statistics.html" class="glass-effect rounded-2xl p-6 shadow-lg card-hover block">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center mb-4">
+                    <i class="fa fa-bar-chart text-white text-3xl"></i>
+                </div>
+                <h4 class="text-xl font-bold text-gray-800 mb-2">数据统计台</h4>
+                <p class="text-gray-600 text-sm mb-4">查看义诊活动数据统计，导出报表</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">
+                        <i class="fa fa-line-chart mr-1"></i>实时统计
+                    </span>
+                    <i class="fa fa-arrow-right text-fuyang-primary"></i>
+                </div>
+            </a>
+        </div>
+
+        <!-- 实时数据概览 -->
+        <div class="glass-effect rounded-2xl p-8 shadow-lg mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">
+                <i class="fa fa-dashboard text-fuyang-gold mr-2"></i>
+                实时数据概览
+                <span class="text-sm font-normal text-gray-500 ml-2">
+                    <i class="fa fa-refresh pulse-dot mr-1"></i>每10秒自动刷新
+                </span>
+            </h3>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="text-center p-4 bg-blue-50 rounded-xl border-2 border-blue-200">
+                    <p class="text-sm text-gray-600 mb-1">总预约</p>
+                    <p class="text-3xl font-bold text-blue-700" id="statRegistered">0</p>
+                </div>
+                <div class="text-center p-4 bg-green-50 rounded-xl border-2 border-green-200">
+                    <p class="text-sm text-gray-600 mb-1">已签到</p>
+                    <p class="text-3xl font-bold text-green-700" id="statCheckedIn">0</p>
+                </div>
+                <div class="text-center p-4 bg-purple-50 rounded-xl border-2 border-purple-200">
+                    <p class="text-sm text-gray-600 mb-1">问诊中</p>
+                    <p class="text-3xl font-bold text-purple-700" id="statConsulting">0</p>
+                </div>
+                <div class="text-center p-4 bg-amber-50 rounded-xl border-2 border-amber-200">
+                    <p class="text-sm text-gray-600 mb-1">待配药</p>
+                    <p class="text-3xl font-bold text-amber-700" id="statPendingDispense">0</p>
+                </div>
+                <div class="text-center p-4 bg-emerald-50 rounded-xl border-2 border-emerald-200">
+                    <p class="text-sm text-gray-600 mb-1">已完成</p>
+                    <p class="text-3xl font-bold text-emerald-700" id="statCompleted">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快捷操作 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">
+                <i class="fa fa-link text-fuyang-gold mr-2"></i>
+                相关链接
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <a href="../huanzhe/free-clinic-register.html" target="_blank" class="flex items-center p-4 bg-green-50 rounded-xl hover:bg-green-100 transition-all border-2 border-green-200">
+                    <i class="fa fa-user-plus text-green-600 text-2xl mr-3"></i>
+                    <div>
+                        <p class="font-bold text-gray-800">患者登记入口</p>
+                        <p class="text-xs text-gray-600">分享给患者提前登记</p>
+                    </div>
+                </a>
+                <a href="../guanli/free-clinic-stats.html" target="_blank" class="flex items-center p-4 bg-blue-50 rounded-xl hover:bg-blue-100 transition-all border-2 border-blue-200">
+                    <i class="fa fa-pie-chart text-blue-600 text-2xl mr-3"></i>
+                    <div>
+                        <p class="font-bold text-gray-800">详细统计报表</p>
+                        <p class="text-xs text-gray-600">管理后台数据分析</p>
+                    </div>
+                </a>
+                <a href="../yisheng/free-clinic-doctor.html" target="_blank" class="flex items-center p-4 bg-purple-50 rounded-xl hover:bg-purple-100 transition-all border-2 border-purple-200">
+                    <i class="fa fa-user-md text-purple-600 text-2xl mr-3"></i>
+                    <div>
+                        <p class="font-bold text-gray-800">医生端入口</p>
+                        <p class="text-xs text-gray-600">医生手机端操作</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="text-center mt-8 py-6 text-gray-500 text-sm">
+            <p>中原火神门 · 义诊工作站管理系统</p>
+            <p class="mt-1">为人民健康服务</p>
+        </div>
+    </div>
+
+    <script>
+        // 更新当前时间
+        function updateCurrentTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            setTimeout(updateCurrentTime, 1000);
+        }
+
+        // 更新统计数据
+        function updateStatistics() {
+            const patients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+
+            // 计算各状态人数
+            const registered = patients.filter(p => p.status === 'registered').length;
+            const checkedIn = patients.filter(p => p.status === 'checked-in').length;
+            const consulting = patients.filter(p => p.status === 'consulting').length;
+            const completed = patients.filter(p => p.status === 'completed').length;
+            const pendingDispense = patients.filter(p =>
+                p.needMedicine &&
+                p.status === 'completed' &&
+                (!p.dispenseStatus || p.dispenseStatus === 'pending')
+            ).length;
+
+            // 今日服务（简化：统计所有已完成）
+            const todayCount = completed;
+
+            // 更新页面显示
+            document.getElementById('todayCount').textContent = todayCount;
+            document.getElementById('statRegistered').textContent = patients.length;
+            document.getElementById('statCheckedIn').textContent = checkedIn;
+            document.getElementById('statConsulting').textContent = consulting;
+            document.getElementById('statPendingDispense').textContent = pendingDispense;
+            document.getElementById('statCompleted').textContent = completed;
+
+            // 更新卡片上的数字
+            document.getElementById('waitingCount').textContent = checkedIn;
+            document.getElementById('consultingCount').textContent = consulting;
+            document.getElementById('pendingDispenseCount').textContent = pendingDispense;
+        }
+
+        // 页面加载时初始化
+        window.onload = function() {
+            updateCurrentTime();
+            updateStatistics();
+
+            // 每10秒刷新一次统计数据
+            setInterval(updateStatistics, 10000);
+        };
+    </script>
+</body>
+</html>

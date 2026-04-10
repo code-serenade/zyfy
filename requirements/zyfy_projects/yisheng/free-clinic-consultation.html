@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊问诊 - 中原火神派</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-red-900 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <i class="fas fa-stethoscope text-2xl"></i>
+                <h1 class="text-xl font-bold">义诊问诊</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span id="doctorName" class="text-sm bg-red-800 px-3 py-1 rounded-full">李明远 主任医师</span>
+                <a href="free-clinic-triage.html" class="hover:text-red-200">
+                    <i class="fas fa-list-ul"></i> 分诊队列
+                </a>
+                <a href="dashboard.html" class="hover:text-red-200">
+                    <i class="fas fa-home"></i> 返回首页
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-6">
+        <!-- Statistics -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-lg shadow p-4">
+                <p class="text-gray-500 text-sm">今日已诊</p>
+                <p class="text-2xl font-bold text-green-600" id="diagnosedCount">0</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-4">
+                <p class="text-gray-500 text-sm">等待问诊</p>
+                <p class="text-2xl font-bold text-yellow-600" id="waitingCount">0</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-4">
+                <p class="text-gray-500 text-sm">平均诊疗时长</p>
+                <p class="text-2xl font-bold text-blue-600" id="avgTime">0分钟</p>
+            </div>
+            <div class="bg-white rounded-lg shadow p-4">
+                <p class="text-gray-500 text-sm">当前时间</p>
+                <p class="text-lg font-semibold text-gray-700" id="currentTime">--:--:--</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left: Scan & Patient Queue -->
+            <div class="space-y-6">
+                <!-- Scan Section -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-qrcode text-red-900 mr-2"></i>
+                        扫描患者二维码
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center bg-gray-50">
+                            <i class="fas fa-camera text-5xl text-gray-400 mb-3"></i>
+                            <p class="text-gray-600 mb-3 text-sm">扫描患者二维码</p>
+                            <button onclick="toggleManualInput()" class="text-red-900 hover:text-red-700 text-sm">
+                                <i class="fas fa-keyboard"></i> 手动输入
+                            </button>
+                        </div>
+
+                        <div id="manualInputSection" class="hidden">
+                            <div class="flex space-x-2">
+                                <input type="text" id="patientIdInput"
+                                    class="flex-1 rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border text-sm"
+                                    placeholder="患者编号">
+                                <button onclick="loadPatient()"
+                                    class="px-4 py-2 bg-red-900 text-white rounded-md hover:bg-red-800 transition text-sm">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Waiting Queue -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-users text-red-900 mr-2"></i>
+                            我的队列 (<span id="myQueueCount">0</span>)
+                        </h2>
+                        <button onclick="refreshQueue()" class="text-red-900 hover:text-red-700 text-sm">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+
+                    <div id="myQueueList" class="space-y-2 max-h-96 overflow-y-auto">
+                        <!-- Queue items -->
+                    </div>
+
+                    <div id="emptyQueue" class="text-center py-8 text-gray-400 hidden">
+                        <i class="fas fa-inbox text-4xl mb-2"></i>
+                        <p class="text-sm">暂无等待患者</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center & Right: Patient Info & Consultation -->
+            <div class="lg:col-span-2">
+                <!-- No Patient Selected -->
+                <div id="noPatientSection" class="bg-white rounded-lg shadow-lg p-12 text-center">
+                    <i class="fas fa-user-circle text-gray-300 text-6xl mb-4"></i>
+                    <p class="text-gray-500 text-lg">请扫描患者二维码开始问诊</p>
+                    <p class="text-gray-400 text-sm mt-2">或从右侧队列中选择患者</p>
+                </div>
+
+                <!-- Patient Consultation Section -->
+                <div id="consultationSection" class="hidden space-y-6">
+                    <!-- Patient Info Card -->
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h2 class="text-xl font-bold text-gray-800 flex items-center">
+                                <i class="fas fa-user-circle text-red-900 mr-2"></i>
+                                患者信息
+                            </h2>
+                            <button onclick="closeConsultation()" class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 mb-4">
+                            <div>
+                                <p class="text-sm text-gray-500">姓名</p>
+                                <p class="font-semibold text-lg" id="patientNameDisplay">-</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">性别/年龄</p>
+                                <p class="font-semibold" id="patientGenderAgeDisplay">-</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">电话</p>
+                                <p class="font-semibold" id="patientPhoneDisplay">-</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                            <p class="text-sm font-semibold text-yellow-800 mb-2">
+                                <i class="fas fa-comment-medical mr-1"></i>主诉
+                            </p>
+                            <p class="text-gray-700" id="patientComplaintDisplay">-</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <p class="text-gray-500">既往史</p>
+                                <p class="text-gray-700" id="patientHistoryDisplay">-</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-500">过敏史</p>
+                                <p class="text-red-600 font-semibold" id="patientAllergiesDisplay">-</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-500">分诊类别</p>
+                                <p class="text-gray-700" id="triageCategoryDisplay">-</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-500">分诊备注</p>
+                                <p class="text-gray-700" id="triageNotesDisplay">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diagnosis Form -->
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-notes-medical text-red-900 mr-2"></i>
+                            诊断信息
+                        </h3>
+
+                        <div class="space-y-4">
+                            <!-- Four Diagnosis -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">望诊</label>
+                                    <textarea id="inspection" rows="2"
+                                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border text-sm"
+                                        placeholder="面色、舌象、神态等"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">闻诊</label>
+                                    <textarea id="auscultation" rows="2"
+                                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border text-sm"
+                                        placeholder="声音、气息、气味等"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">问诊</label>
+                                    <textarea id="inquiry" rows="2"
+                                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border text-sm"
+                                        placeholder="症状、病史、饮食起居等"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">切诊</label>
+                                    <textarea id="palpation" rows="2"
+                                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border text-sm"
+                                        placeholder="脉象、触诊等"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Diagnosis Conclusion -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">中医诊断</label>
+                                <input type="text" id="diagnosis"
+                                    class="w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border"
+                                    placeholder="如：阳虚证、寒湿证等">
+                            </div>
+
+                            <!-- Treatment Method -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">治疗方法</label>
+                                <select id="treatmentMethod"
+                                    class="w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border">
+                                    <option value="桂枝法">桂枝法（温阳解表）</option>
+                                    <option value="附子法">附子法（温阳回阳）</option>
+                                    <option value="非附桂法">非附桂法（其他扶阳方法）</option>
+                                </select>
+                            </div>
+
+                            <!-- Prescription -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">处方</label>
+                                <textarea id="prescription" rows="4"
+                                    class="w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border"
+                                    placeholder="中药处方：药材名称、剂量、煎服法等"></textarea>
+                            </div>
+
+                            <!-- Medical Advice -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">医嘱</label>
+                                <textarea id="medicalAdvice" rows="3"
+                                    class="w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring focus:ring-red-200 p-2 border"
+                                    placeholder="饮食起居建议、注意事项、复诊时间等"></textarea>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex space-x-3 pt-4">
+                                <button onclick="saveDiagnosis()"
+                                    class="flex-1 px-6 py-3 bg-green-600 text-white rounded-md hover:bg-green-700 transition font-semibold">
+                                    <i class="fas fa-check-circle mr-2"></i>完成诊断
+                                </button>
+                                <button onclick="clearForm()"
+                                    class="px-6 py-3 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition">
+                                    <i class="fas fa-redo mr-2"></i>重置
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-md mx-4">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4">
+                    <i class="fas fa-check text-3xl text-green-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">诊断完成</h3>
+                <p class="text-gray-600 mb-6">
+                    患者 <span id="successPatientName" class="font-semibold text-gray-900"></span> 的诊断已保存
+                </p>
+                <div class="space-y-2">
+                    <button onclick="closeSuccessModal()"
+                        class="w-full px-6 py-3 bg-red-900 text-white rounded-md hover:bg-red-800 transition font-semibold">
+                        继续问诊下一位
+                    </button>
+                    <button onclick="viewPrescription()"
+                        class="w-full px-6 py-3 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition">
+                        查看处方详情
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPatient = null;
+        let currentDoctor = 'doctor1'; // Simulated logged-in doctor
+        let consultationStartTime = null;
+
+        // Update time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN');
+            document.getElementById('currentTime').textContent = timeString;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Toggle manual input
+        function toggleManualInput() {
+            document.getElementById('manualInputSection').classList.toggle('hidden');
+        }
+
+        // Load patient (新数据结构：支持patientId和queueNo)
+        function loadPatient() {
+            const inputValue = document.getElementById('patientIdInput').value.trim();
+            if (!inputValue) {
+                alert('请输入患者编号或预约号');
+                return;
+            }
+
+            // 从新的对象结构读取患者数据
+            const allPatients = JSON.parse(localStorage.getItem('freeClinic_patients') || '{}');
+
+            // 尝试通过patientId或queueNo查找患者
+            let patient = null;
+            let patientId = null;
+
+            // 方法1: 直接通过patientId查找
+            if (allPatients[inputValue]) {
+                patient = allPatients[inputValue];
+                patientId = inputValue;
+            } else {
+                // 方法2: 通过queueNo查找
+                for (const [pid, p] of Object.entries(allPatients)) {
+                    if (p.queueNo === inputValue) {
+                        patient = p;
+                        patientId = pid;
+                        break;
+                    }
+                }
+            }
+
+            if (!patient) {
+                alert('未找到该患者');
+                return;
+            }
+
+            // 检查状态 (使用新的triageStatus字段)
+            if (patient.triageStatus !== 'triaged') {
+                alert(`该患者尚未分诊，当前状态：${patient.triageStatus}`);
+                return;
+            }
+
+            displayPatientConsultation(patient);
+        }
+
+        // Display patient consultation (新数据结构兼容)
+        function displayPatientConsultation(patient) {
+            currentPatient = patient;
+            consultationStartTime = new Date();
+
+            // Hide no patient section, show consultation section
+            document.getElementById('noPatientSection').classList.add('hidden');
+            document.getElementById('consultationSection').classList.remove('hidden');
+
+            // Fill patient info (兼容新旧字段名)
+            document.getElementById('patientNameDisplay').textContent = patient.name || '-';
+            document.getElementById('patientGenderAgeDisplay').textContent = `${patient.gender || '-'} / ${patient.age || '-'}岁`;
+            document.getElementById('patientPhoneDisplay').textContent = patient.phone || '-';
+            document.getElementById('patientComplaintDisplay').textContent = patient.symptoms || patient.chiefComplaint || '无主诉';
+            document.getElementById('patientHistoryDisplay').textContent = patient.medicalHistory || '-';
+            document.getElementById('patientAllergiesDisplay').textContent = patient.allergies || '无';
+            document.getElementById('triageCategoryDisplay').textContent = patient.triageCategory || '-';
+            document.getElementById('triageNotesDisplay').textContent = patient.triageNotes || '-';
+
+            // Clear form
+            clearForm();
+        }
+
+        // Clear form
+        function clearForm() {
+            document.getElementById('inspection').value = '';
+            document.getElementById('auscultation').value = '';
+            document.getElementById('inquiry').value = '';
+            document.getElementById('palpation').value = '';
+            document.getElementById('diagnosis').value = '';
+            document.getElementById('treatmentMethod').value = '桂枝法';
+            document.getElementById('prescription').value = '';
+            document.getElementById('medicalAdvice').value = '';
+        }
+
+        // 生成唯一处方编号
+        function generatePrescriptionId() {
+            const today = new Date();
+            const dateStr = today.getFullYear() +
+                String(today.getMonth() + 1).padStart(2, '0') +
+                String(today.getDate()).padStart(2, '0');
+
+            // 从LocalStorage获取今天的处方计数器
+            const counterKey = `freeClinic_prescriptionCounter_${dateStr}`;
+            let counter = parseInt(localStorage.getItem(counterKey) || '0') + 1;
+            localStorage.setItem(counterKey, counter.toString());
+
+            // 生成处方ID: RX + 日期(YYYYMMDD) + 序号(3位)
+            return 'RX' + dateStr + String(counter).padStart(3, '0');
+        }
+
+        // Save diagnosis (新流程：生成处方编号，分离存储)
+        function saveDiagnosis() {
+            const inspection = document.getElementById('inspection').value.trim();
+            const auscultation = document.getElementById('auscultation').value.trim();
+            const inquiry = document.getElementById('inquiry').value.trim();
+            const palpation = document.getElementById('palpation').value.trim();
+            const diagnosis = document.getElementById('diagnosis').value.trim();
+            const treatmentMethod = document.getElementById('treatmentMethod').value;
+            const prescription = document.getElementById('prescription').value.trim();
+            const medicalAdvice = document.getElementById('medicalAdvice').value.trim();
+
+            if (!diagnosis) {
+                alert('请填写中医诊断');
+                return;
+            }
+
+            if (!prescription) {
+                alert('请填写处方');
+                return;
+            }
+
+            // Calculate consultation duration
+            const consultationEndTime = new Date();
+            const durationMinutes = Math.round((consultationEndTime - consultationStartTime) / 60000);
+
+            // 生成唯一处方编号
+            const prescriptionId = generatePrescriptionId(); // 如：RX20260205001
+
+            // 创建处方记录（单独存储，患者不可见详情）
+            const prescriptionRecord = {
+                prescriptionId: prescriptionId,
+                patientId: currentPatient.patientId,
+                patientName: currentPatient.name,
+                patientGender: currentPatient.gender,
+                patientAge: currentPatient.age,
+                treatmentMethod: treatmentMethod,
+                prescriptionContent: prescription, // 处方内容（患者不可见）
+                dosage: medicalAdvice, // 用法用量
+                diagnosis: diagnosis,
+                inspection: inspection,
+                auscultation: auscultation,
+                inquiry: inquiry,
+                palpation: palpation,
+                doctorId: currentDoctor,
+                doctorName: '李明远 主任医师', // TODO: 从登录信息获取
+                createdAt: new Date().toISOString(),
+                dispensedAt: null, // 配药时间（初始为null）
+                dispensedBy: null, // 配药人员
+                dispensedStatus: 'pending' // pending/dispensed
+            };
+
+            // 保存处方到单独的数据库
+            const allPrescriptions = JSON.parse(localStorage.getItem('freeClinic_prescriptions') || '{}');
+            allPrescriptions[prescriptionId] = prescriptionRecord;
+            localStorage.setItem('freeClinic_prescriptions', JSON.stringify(allPrescriptions));
+
+            // 更新患者数据：写入处方编号，更新状态
+            const allPatients = JSON.parse(localStorage.getItem('freeClinic_patients') || '{}');
+            if (allPatients[currentPatient.patientId]) {
+                allPatients[currentPatient.patientId].prescriptionId = prescriptionId; // 关键：写入处方编号
+                allPatients[currentPatient.patientId].triageStatus = 'prescribed'; // 更新状态
+                allPatients[currentPatient.patientId].consultationTime = new Date().toISOString();
+                allPatients[currentPatient.patientId].updatedAt = new Date().toISOString();
+                localStorage.setItem('freeClinic_patients', JSON.stringify(allPatients));
+
+                // 同步更新数组存储（兼容性）
+                const clinicPatients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+                const patientIndex = clinicPatients.findIndex(p => p.patientId === currentPatient.patientId);
+                if (patientIndex !== -1) {
+                    clinicPatients[patientIndex].prescriptionId = prescriptionId;
+                    clinicPatients[patientIndex].triageStatus = 'prescribed';
+                    clinicPatients[patientIndex].consultationTime = new Date().toISOString();
+                    clinicPatients[patientIndex].updatedAt = new Date().toISOString();
+                    localStorage.setItem('clinicPatients', JSON.stringify(clinicPatients));
+                }
+            }
+
+            // Create diagnosis record (诊断记录，包含处方编号引用)
+            const diagnosisRecord = {
+                id: 'FC_DIAG_' + Date.now(),
+                patientId: currentPatient.patientId,
+                patientName: currentPatient.name,
+                prescriptionId: prescriptionId, // 关联处方编号
+                doctorId: currentDoctor,
+                consultationDate: new Date().toISOString(),
+                inspection,
+                auscultation,
+                inquiry,
+                palpation,
+                diagnosis,
+                treatmentMethod,
+                durationMinutes,
+                type: 'freeClinic'
+            };
+
+            // Save diagnosis record to localStorage
+            const diagnosisRecords = JSON.parse(localStorage.getItem('freeClinicDiagnosis') || '[]');
+            diagnosisRecords.push(diagnosisRecord);
+            localStorage.setItem('freeClinicDiagnosis', JSON.stringify(diagnosisRecords));
+
+            // Show success modal
+            document.getElementById('successPatientName').textContent = currentPatient.name;
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successModal').classList.add('flex');
+
+            console.log('✅ 处方已生成:', prescriptionId);
+            console.log('✅ 患者处方编号已更新:', currentPatient.patientId, '→', prescriptionId);
+        }
+
+        // Close success modal
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('flex');
+            closeConsultation();
+            refreshQueue();
+        }
+
+        // View prescription
+        function viewPrescription() {
+            // This would open prescription detail page
+            alert('查看处方详情功能');
+            closeSuccessModal();
+        }
+
+        // Close consultation
+        function closeConsultation() {
+            currentPatient = null;
+            consultationStartTime = null;
+            document.getElementById('consultationSection').classList.add('hidden');
+            document.getElementById('noPatientSection').classList.remove('hidden');
+            document.getElementById('patientIdInput').value = '';
+        }
+
+        // Load queue (新数据结构：从对象读取)
+        function loadQueue() {
+            const allPatients = JSON.parse(localStorage.getItem('freeClinic_patients') || '{}');
+            const today = new Date().toISOString().split('T')[0];
+
+            // 过滤今天的已分诊患者
+            let myPatients = [];
+            for (const [patientId, patient] of Object.entries(allPatients)) {
+                const regDate = new Date(patient.registrationTime || patient.createdAt).toISOString().split('T')[0];
+                // 使用新的triageStatus字段
+                if (regDate === today && patient.triageStatus === 'triaged') {
+                    myPatients.push(patient);
+                }
+            }
+
+            // Sort by registration time
+            myPatients.sort((a, b) => {
+                const timeA = new Date(a.registrationTime || a.createdAt);
+                const timeB = new Date(b.registrationTime || b.createdAt);
+                return timeA - timeB;
+            });
+
+            const queueList = document.getElementById('myQueueList');
+            queueList.innerHTML = '';
+
+            if (myPatients.length === 0) {
+                document.getElementById('emptyQueue').classList.remove('hidden');
+                document.getElementById('myQueueCount').textContent = '0';
+                return;
+            }
+
+            document.getElementById('emptyQueue').classList.add('hidden');
+            document.getElementById('myQueueCount').textContent = myPatients.length;
+
+            myPatients.forEach((patient, index) => {
+                const card = document.createElement('div');
+                card.className = 'border rounded-lg p-3 hover:shadow-md transition cursor-pointer bg-yellow-50 border-yellow-200';
+                card.onclick = () => {
+                    document.getElementById('patientIdInput').value = patient.patientId || patient.queueNo;
+                    loadPatient();
+                };
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-semibold text-gray-800">${index + 1}. ${patient.name}</span>
+                        <span class="text-xs text-gray-500">${patient.gender} ${patient.age}岁</span>
+                    </div>
+                    <p class="text-sm text-gray-600 truncate">
+                        <i class="fas fa-comment-medical text-yellow-600 mr-1"></i>
+                        ${patient.symptoms || '无主诉'}
+                    </p>
+                    <p class="text-xs text-gray-500 mt-1">
+                        预约号：${patient.queueNo}
+                    </p>
+                `;
+
+                queueList.appendChild(card);
+            });
+        }
+
+        // Update statistics (新数据结构：从对象读取)
+        function updateStatistics() {
+            const allPatients = JSON.parse(localStorage.getItem('freeClinic_patients') || '{}');
+            const freeClinicDiagnosis = JSON.parse(localStorage.getItem('freeClinicDiagnosis') || '[]');
+            const today = new Date().toISOString().split('T')[0];
+
+            // Count today's patients
+            let todayPatients = [];
+            for (const [patientId, patient] of Object.entries(allPatients)) {
+                const regDate = new Date(patient.registrationTime || patient.createdAt).toISOString().split('T')[0];
+                if (regDate === today) {
+                    todayPatients.push(patient);
+                }
+            }
+
+            // 使用新的triageStatus字段
+            const diagnosedCount = todayPatients.filter(p => p.triageStatus === 'prescribed' || p.triageStatus === 'dispensed').length;
+            const waitingCount = todayPatients.filter(p => p.triageStatus === 'triaged').length;
+
+            document.getElementById('diagnosedCount').textContent = diagnosedCount;
+            document.getElementById('waitingCount').textContent = waitingCount;
+
+            // Calculate average time
+            const todayDiagnosis = freeClinicDiagnosis.filter(d => {
+                const diagDate = new Date(d.consultationDate).toISOString().split('T')[0];
+                return diagDate === today && d.doctorId === currentDoctor;
+            });
+
+            if (todayDiagnosis.length > 0) {
+                const totalMinutes = todayDiagnosis.reduce((sum, d) => sum + (d.durationMinutes || 0), 0);
+                const avgMinutes = Math.round(totalMinutes / todayDiagnosis.length);
+                document.getElementById('avgTime').textContent = avgMinutes + '分钟';
+            } else {
+                document.getElementById('avgTime').textContent = '0分钟';
+            }
+        }
+
+        // Refresh queue
+        function refreshQueue() {
+            loadQueue();
+            updateStatistics();
+        }
+
+        // Initialize
+        refreshQueue();
+        setInterval(refreshQueue, 30000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊医生端 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFE4B5 100%);
+        }
+        .formula-card {
+            transition: all 0.3s ease;
+        }
+        .formula-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .selected {
+            border: 3px solid #DC2626 !important;
+            background: #FEF2F2 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-6">
+    <div class="container mx-auto px-4 max-w-7xl">
+
+        <!-- 顶部标题栏 -->
+        <div class="bg-gradient-to-r from-red-700 to-red-900 text-white rounded-xl p-6 mb-6 shadow-lg">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold">
+                        <i class="fas fa-user-md mr-2"></i>
+                        义诊医生工作台
+                    </h1>
+                    <p class="text-sm opacity-90 mt-2">医生：<span id="doctorName">郑医生</span> | 诊室：<span id="roomName">火神派诊室</span></p>
+                </div>
+                <div class="text-right">
+                    <div class="text-2xl font-bold" id="currentTime"></div>
+                    <div class="text-sm">今日诊疗：<span id="todayCount" class="text-yellow-300 font-bold text-lg">0</span> 人</div>
+                    <div class="text-sm">当前排队：<span id="queueCount" class="text-green-300 font-bold text-lg">5</span> 人</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- 左侧：患者扫码和信息 -->
+            <div class="lg:col-span-1">
+                <!-- 扫码区域 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-red-600 pb-2">
+                        <i class="fas fa-qrcode text-red-600 mr-2"></i>
+                        扫描患者二维码
+                    </h2>
+
+                    <div class="mb-4">
+                        <button onclick="startCamera()" id="startCameraBtn" class="w-full bg-red-600 text-white px-6 py-4 rounded-lg hover:bg-red-700 transition text-lg font-bold">
+                            <i class="fas fa-camera mr-2"></i>
+                            启动摄像头扫码
+                        </button>
+                        <button onclick="stopCamera()" id="stopCameraBtn" class="hidden w-full bg-gray-600 text-white px-6 py-4 rounded-lg hover:bg-gray-700 transition">
+                            <i class="fas fa-stop mr-2"></i>
+                            停止扫码
+                        </button>
+                    </div>
+
+                    <div id="cameraPreview" class="hidden mb-4">
+                        <video id="qrVideo" class="w-full rounded-lg border-4 border-red-500"></video>
+                        <canvas id="qrCanvas" class="hidden"></canvas>
+                        <p class="text-sm text-center text-gray-600 mt-2">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            请对准患者二维码
+                        </p>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t-2 border-gray-200">
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">或输入排队号</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="manualQueueNo" class="flex-1 px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-red-500 outline-none" placeholder="R01-001">
+                            <button onclick="searchByQueueNo()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 当前患者信息 -->
+                <div id="patientInfoCard" class="hidden bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 border-b-2 border-blue-600 pb-2">
+                        <i class="fas fa-user text-blue-600 mr-2"></i>
+                        当前患者
+                    </h3>
+                    <div class="space-y-2 text-sm bg-blue-50 rounded-lg p-4">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">排队号：</span>
+                            <strong id="patientQueueNo" class="text-red-600 text-lg"></strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">姓名：</span>
+                            <strong id="patientName" class="text-lg"></strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">性别/年龄：</span>
+                            <span id="patientGenderAge"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">身份证号：</span>
+                            <span id="patientIDCard" class="text-xs font-mono"></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">主诉症状</label>
+                        <div id="patientSymptoms" class="bg-yellow-50 border border-yellow-300 rounded-lg p-3 text-sm text-gray-700 min-h-16"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：症状选择和组方 -->
+            <div class="lg:col-span-2">
+                <div id="prescriptionPanel" class="hidden">
+                    <!-- 症状一级分类 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-red-600 pb-2">
+                            <i class="fas fa-stethoscope text-red-600 mr-2"></i>
+                            症状分类选择
+                        </h2>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <button onclick="selectCategory('gynecology')" class="category-btn p-4 bg-gradient-to-br from-pink-100 to-pink-200 border-2 border-pink-300 rounded-lg hover:shadow-lg transition">
+                                <i class="fas fa-venus text-3xl text-pink-600 mb-2"></i>
+                                <div class="font-bold text-gray-800">妇科症状</div>
+                            </button>
+                            <button onclick="selectCategory('male')" class="category-btn p-4 bg-gradient-to-br from-blue-100 to-blue-200 border-2 border-blue-300 rounded-lg hover:shadow-lg transition">
+                                <i class="fas fa-mars text-3xl text-blue-600 mb-2"></i>
+                                <div class="font-bold text-gray-800">男科症状</div>
+                            </button>
+                            <button onclick="selectCategory('digestive')" class="category-btn p-4 bg-gradient-to-br from-green-100 to-green-200 border-2 border-green-300 rounded-lg hover:shadow-lg transition">
+                                <i class="fas fa-apple-alt text-3xl text-green-600 mb-2"></i>
+                                <div class="font-bold text-gray-800">消化系统</div>
+                            </button>
+                            <button onclick="selectCategory('respiratory')" class="category-btn p-4 bg-gradient-to-br from-cyan-100 to-cyan-200 border-2 border-cyan-300 rounded-lg hover:shadow-lg transition">
+                                <i class="fas fa-lungs text-3xl text-cyan-600 mb-2"></i>
+                                <div class="font-bold text-gray-800">呼吸系统</div>
+                            </button>
+                            <button onclick="selectCategory('cardiovascular')" class="category-btn p-4 bg-gradient-to-br from-red-100 to-red-200 border-2 border-red-300 rounded-lg hover:shadow-lg transition">
+                                <i class="fas fa-heartbeat text-3xl text-red-600 mb-2"></i>
+                                <div class="font-bold text-gray-800">心血管</div>
+                            </button>
+                            <button onclick="selectCategory('pain')" class="category-btn p-4 bg-gradient-to-br from-orange-100 to-orange-200 border-2 border-orange-300 rounded-lg hover:shadow-lg transition">
+                                <i class="fas fa-hand-paper text-3xl text-orange-600 mb-2"></i>
+                                <div class="font-bold text-gray-800">疼痛症状</div>
+                            </button>
+                            <button onclick="selectCategory('mental')" class="category-btn p-4 bg-gradient-to-br from-purple-100 to-purple-200 border-2 border-purple-300 rounded-lg hover:shadow-lg transition">
+                                <i class="fas fa-brain text-3xl text-purple-600 mb-2"></i>
+                                <div class="font-bold text-gray-800">精神神经</div>
+                            </button>
+                            <button onclick="selectCategory('other')" class="category-btn p-4 bg-gradient-to-br from-gray-100 to-gray-200 border-2 border-gray-300 rounded-lg hover:shadow-lg transition">
+                                <i class="fas fa-ellipsis-h text-3xl text-gray-600 mb-2"></i>
+                                <div class="font-bold text-gray-800">其他</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 二级选项和组方编号 -->
+                    <div id="formulaPanel" class="hidden bg-white rounded-xl shadow-lg p-6 mb-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-green-600 pb-2">
+                            <i class="fas fa-prescription text-green-600 mr-2"></i>
+                            选择组方编号
+                        </h2>
+
+                        <div class="mb-4 bg-blue-50 border border-blue-300 rounded-lg p-4">
+                            <p class="text-sm text-gray-700">
+                                <strong>当前分类：</strong><span id="currentCategory" class="text-blue-700 ml-2"></span>
+                            </p>
+                        </div>
+
+                        <div id="formulaList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- 组方卡片动态生成 -->
+                        </div>
+                    </div>
+
+                    <!-- 药房选择 -->
+                    <div id="pharmacyPanel" class="hidden bg-white rounded-xl shadow-lg p-6 mb-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-purple-600 pb-2">
+                            <i class="fas fa-prescription-bottle text-purple-600 mr-2"></i>
+                            选择药房
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button onclick="selectPharmacy('tcm')" class="pharmacy-btn p-6 bg-gradient-to-br from-amber-100 to-amber-200 border-2 border-amber-300 rounded-lg hover:shadow-lg transition">
+                                <i class="fas fa-mortar-pestle text-4xl text-amber-700 mb-3"></i>
+                                <div class="font-bold text-xl text-gray-800">中药房</div>
+                                <div class="text-sm text-gray-600 mt-2">中药饮片、方剂</div>
+                            </button>
+                            <button onclick="selectPharmacy('western')" class="pharmacy-btn p-6 bg-gradient-to-br from-blue-100 to-blue-200 border-2 border-blue-300 rounded-lg hover:shadow-lg transition">
+                                <i class="fas fa-pills text-4xl text-blue-700 mb-3"></i>
+                                <div class="font-bold text-xl text-gray-800">西药房</div>
+                                <div class="text-sm text-gray-600 mt-2">西药制剂</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 处方预览和确认 -->
+                    <div id="confirmPanel" class="hidden bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-red-600 pb-2">
+                            <i class="fas fa-file-prescription text-red-600 mr-2"></i>
+                            处方确认
+                        </h2>
+
+                        <div class="bg-gradient-to-br from-red-50 to-orange-50 border-2 border-red-300 rounded-xl p-6 mb-6">
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <span class="text-gray-600">患者：</span>
+                                    <strong id="confirmName" class="text-lg"></strong>
+                                </div>
+                                <div>
+                                    <span class="text-gray-600">排队号：</span>
+                                    <strong id="confirmQueueNo" class="text-blue-700 text-lg"></strong>
+                                </div>
+                                <div class="col-span-2 border-t-2 border-red-200 pt-3">
+                                    <span class="text-gray-600">组方编号：</span>
+                                    <strong id="confirmFormulaNo" class="text-red-700 text-2xl ml-2"></strong>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-gray-600">组方名称：</span>
+                                    <strong id="confirmFormulaName" class="text-gray-800 text-lg"></strong>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-gray-600">药房：</span>
+                                    <strong id="confirmPharmacy" class="text-purple-700 text-lg"></strong>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 p-4 bg-white rounded-lg border-2 border-yellow-400">
+                                <div class="text-center text-6xl font-bold text-red-700 mb-2">
+                                    <i class="fas fa-stamp mr-2"></i>
+                                    <span id="stampText"></span>
+                                </div>
+                                <div class="text-center text-sm text-gray-600">数字处方章</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="cancelPrescription()" class="bg-gray-400 text-white px-6 py-4 rounded-lg hover:bg-gray-500 transition text-lg font-bold">
+                                <i class="fas fa-times mr-2"></i>
+                                重新选择
+                            </button>
+                            <button onclick="confirmPrescription()" class="bg-red-600 text-white px-6 py-4 rounded-lg hover:bg-red-700 transition text-lg font-bold">
+                                <i class="fas fa-stamp mr-2"></i>
+                                盖章确认
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 等待扫码提示 -->
+                <div id="waitingPanel" class="bg-white rounded-xl shadow-lg p-12 text-center">
+                    <i class="fas fa-qrcode text-8xl text-gray-300 mb-6"></i>
+                    <h3 class="text-2xl font-bold text-gray-600 mb-4">请扫描患者二维码开始诊疗</h3>
+                    <p class="text-gray-500">使用摄像头扫描或手动输入排队号</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 全局变量
+        let currentPatient = null;
+        let selectedCategory = null;
+        let selectedFormula = null;
+        let selectedPharmacy = null;
+        let qrStream = null;
+
+        // 组方数据库（简化版，实际应从服务器加载）
+        const formulaDatabase = {
+            gynecology: [
+                { id: 'FG001', name: '妇科三法-月经前期', description: '调经、理气、暖宫', type: 'tcm' },
+                { id: 'FG002', name: '妇科三法-月经期', description: '活血化瘀、温经散寒', type: 'tcm' },
+                { id: 'FG003', name: '妇科三法-月经后期', description: '补益气血、温肾助阳', type: 'tcm' }
+            ],
+            male: [
+                { id: 'FM001', name: '男性扶阳三法-前期', description: '温阳益肾、固精强腰', type: 'tcm' },
+                { id: 'FM002', name: '男性扶阳三法-中期', description: '温肾助阳、补益精气', type: 'tcm' }
+            ],
+            digestive: [
+                { id: 'FD001', name: '健脾消食方', description: '健脾和胃、消食化积', type: 'tcm' },
+                { id: 'FD002', name: '温中散寒方', description: '温中散寒、理气止痛', type: 'tcm' },
+                { id: 'FD003', name: '胃肠动力药', description: '促进胃肠蠕动', type: 'western' }
+            ],
+            respiratory: [
+                { id: 'FR001', name: '宣肺止咳方', description: '宣肺化痰、止咳平喘', type: 'tcm' },
+                { id: 'FR002', name: '止咳糖浆', description: '镇咳祛痰', type: 'western' }
+            ],
+            cardiovascular: [
+                { id: 'FC001', name: '活血化瘀方', description: '活血化瘀、通脉止痛', type: 'tcm' },
+                { id: 'FC002', name: '降压药组合', description: '平稳降压', type: 'western' }
+            ],
+            pain: [
+                { id: 'FP001', name: '止痛散寒方', description: '散寒止痛、温经通络', type: 'tcm' },
+                { id: 'FP002', name: '止痛片', description: '快速止痛', type: 'western' }
+            ],
+            mental: [
+                { id: 'FN001', name: '安神定志方', description: '养心安神、镇静助眠', type: 'tcm' },
+                { id: 'FN002', name: '镇静安神药', description: '改善睡眠', type: 'western' }
+            ],
+            other: [
+                { id: 'FO001', name: '综合调理方', description: '整体调理、扶正固本', type: 'tcm' }
+            ]
+        };
+
+        // 页面加载初始化
+        window.onload = function() {
+            updateTime();
+            setInterval(updateTime, 1000);
+            updateTodayCount();
+        };
+
+        // 更新时间
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString('zh-CN');
+        }
+
+        // 启动摄像头
+        async function startCamera() {
+            try {
+                const video = document.getElementById('qrVideo');
+                qrStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'environment' }
+                });
+                video.srcObject = qrStream;
+                video.play();
+
+                document.getElementById('startCameraBtn').classList.add('hidden');
+                document.getElementById('stopCameraBtn').classList.remove('hidden');
+                document.getElementById('cameraPreview').classList.remove('hidden');
+
+                scanQRCode();
+            } catch (err) {
+                console.error('摄像头启动失败:', err);
+                alert('无法启动摄像头');
+            }
+        }
+
+        // 停止摄像头
+        function stopCamera() {
+            if (qrStream) {
+                qrStream.getTracks().forEach(track => track.stop());
+                qrStream = null;
+            }
+            document.getElementById('startCameraBtn').classList.remove('hidden');
+            document.getElementById('stopCameraBtn').classList.add('hidden');
+            document.getElementById('cameraPreview').classList.add('hidden');
+        }
+
+        // 扫描二维码
+        function scanQRCode() {
+            const video = document.getElementById('qrVideo');
+            const canvas = document.getElementById('qrCanvas');
+            const ctx = canvas.getContext('2d');
+
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const code = jsQR(imageData.data, imageData.width, imageData.height);
+
+                if (code) {
+                    console.log('扫描到二维码:', code.data);
+                    handleQRData(code.data);
+                    stopCamera();
+                    return;
+                }
+            }
+
+            if (qrStream) {
+                requestAnimationFrame(scanQRCode);
+            }
+        }
+
+        // 处理二维码数据
+        function handleQRData(qrData) {
+            try {
+                const patient = JSON.parse(qrData);
+                loadPatientInfo(patient);
+            } catch (err) {
+                console.error('二维码数据解析失败:', err);
+                alert('无效的二维码');
+            }
+        }
+
+        // 手动搜索排队号
+        function searchByQueueNo() {
+            const queueNo = document.getElementById('manualQueueNo').value.trim();
+            if (!queueNo) {
+                alert('请输入排队号');
+                return;
+            }
+
+            const history = JSON.parse(localStorage.getItem('triageHistory') || '[]');
+            const patient = history.find(r => r.queueNumber === queueNo);
+
+            if (patient) {
+                loadPatientInfo(patient);
+            } else {
+                alert('未找到该排队号的患者');
+            }
+        }
+
+        // 加载患者信息
+        function loadPatientInfo(patient) {
+            currentPatient = patient;
+
+            document.getElementById('patientInfoCard').classList.remove('hidden');
+            document.getElementById('patientQueueNo').textContent = patient.queueNumber || patient.regNo;
+            document.getElementById('patientName').textContent = patient.name;
+            document.getElementById('patientGenderAge').textContent = `${patient.gender} / ${patient.age}岁`;
+            document.getElementById('patientIDCard').textContent = patient.idCard;
+            document.getElementById('patientSymptoms').textContent = patient.symptoms || '无';
+
+            document.getElementById('waitingPanel').classList.add('hidden');
+            document.getElementById('prescriptionPanel').classList.remove('hidden');
+
+            console.log('已加载患者信息:', patient);
+        }
+
+        // 选择症状分类
+        function selectCategory(category) {
+            selectedCategory = category;
+
+            // 更新按钮样式
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            event.target.closest('.category-btn').classList.add('selected');
+
+            // 显示组方面板
+            showFormulaPanel(category);
+        }
+
+        // 显示组方面板
+        function showFormulaPanel(category) {
+            const categoryNames = {
+                gynecology: '妇科症状',
+                male: '男科症状',
+                digestive: '消化系统',
+                respiratory: '呼吸系统',
+                cardiovascular: '心血管',
+                pain: '疼痛症状',
+                mental: '精神神经',
+                other: '其他'
+            };
+
+            document.getElementById('currentCategory').textContent = categoryNames[category];
+            document.getElementById('formulaPanel').classList.remove('hidden');
+
+            const formulas = formulaDatabase[category] || [];
+            const container = document.getElementById('formulaList');
+
+            container.innerHTML = formulas.map(formula => `
+                <div class="formula-card p-4 bg-gradient-to-br from-green-50 to-teal-50 border-2 border-green-300 rounded-lg cursor-pointer hover:shadow-lg" onclick="selectFormula('${formula.id}')">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <div class="text-xl font-bold text-red-700 mb-1">${formula.id}</div>
+                            <div class="font-bold text-gray-800">${formula.name}</div>
+                        </div>
+                        <span class="px-2 py-1 bg-${formula.type === 'tcm' ? 'amber' : 'blue'}-200 text-${formula.type === 'tcm' ? 'amber' : 'blue'}-700 rounded text-xs">
+                            ${formula.type === 'tcm' ? '中药' : '西药'}
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-600">${formula.description}</p>
+                    <button class="mt-3 w-full bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 text-sm font-bold">
+                        选择此方
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // 选择组方
+        function selectFormula(formulaId) {
+            const allFormulas = Object.values(formulaDatabase).flat();
+            selectedFormula = allFormulas.find(f => f.id === formulaId);
+
+            if (!selectedFormula) return;
+
+            // 更新卡片样式
+            document.querySelectorAll('.formula-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.target.closest('.formula-card').classList.add('selected');
+
+            // 显示药房选择
+            document.getElementById('pharmacyPanel').classList.remove('hidden');
+        }
+
+        // 选择药房
+        function selectPharmacy(pharmacy) {
+            selectedPharmacy = pharmacy;
+
+            // 更新按钮样式
+            document.querySelectorAll('.pharmacy-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            event.target.closest('.pharmacy-btn').classList.add('selected');
+
+            // 显示确认面板
+            showConfirmPanel();
+        }
+
+        // 显示确认面板
+        function showConfirmPanel() {
+            if (!currentPatient || !selectedFormula || !selectedPharmacy) return;
+
+            const pharmacyNames = {
+                tcm: '中药房',
+                western: '西药房'
+            };
+
+            document.getElementById('confirmName').textContent = currentPatient.name;
+            document.getElementById('confirmQueueNo').textContent = currentPatient.queueNumber || currentPatient.regNo;
+            document.getElementById('confirmFormulaNo').textContent = selectedFormula.id;
+            document.getElementById('confirmFormulaName').textContent = selectedFormula.name;
+            document.getElementById('confirmPharmacy').textContent = pharmacyNames[selectedPharmacy];
+            document.getElementById('stampText').textContent = `${selectedFormula.id}-${selectedPharmacy === 'tcm' ? '中' : '西'}`;
+
+            document.getElementById('confirmPanel').classList.remove('hidden');
+        }
+
+        // 取消处方
+        function cancelPrescription() {
+            selectedCategory = null;
+            selectedFormula = null;
+            selectedPharmacy = null;
+
+            document.getElementById('formulaPanel').classList.add('hidden');
+            document.getElementById('pharmacyPanel').classList.add('hidden');
+            document.getElementById('confirmPanel').classList.add('hidden');
+
+            document.querySelectorAll('.category-btn, .formula-card, .pharmacy-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+        }
+
+        // 确认处方并盖章
+        function confirmPrescription() {
+            if (!currentPatient || !selectedFormula || !selectedPharmacy) return;
+
+            const stamp = `${selectedFormula.id}-${selectedPharmacy === 'tcm' ? '中药房' : '西药房'}`;
+
+            // 更新患者记录
+            currentPatient.prescription = {
+                formulaId: selectedFormula.id,
+                formulaName: selectedFormula.name,
+                pharmacy: selectedPharmacy,
+                stamp: stamp,
+                doctor: document.getElementById('doctorName').textContent,
+                prescriptionTime: new Date().toLocaleString('zh-CN')
+            };
+
+            // 保存处方记录
+            savePrescriptionRecord(currentPatient);
+
+            alert(`处方已确认！\n\n患者：${currentPatient.name}\n组方：${selectedFormula.id}\n药房：${selectedPharmacy === 'tcm' ? '中药房' : '西药房'}\n\n请患者持盖章二维码前往药房拿药`);
+
+            // 重置，准备下一位
+            resetConsultation();
+        }
+
+        // 保存处方记录
+        function savePrescriptionRecord(patient) {
+            let records = JSON.parse(localStorage.getItem('prescriptionRecords') || '[]');
+            records.push({
+                ...patient,
+                id: Date.now()
+            });
+            localStorage.setItem('prescriptionRecords', JSON.stringify(records));
+
+            // 更新今日统计
+            updateTodayCount();
+        }
+
+        // 重置诊疗
+        function resetConsultation() {
+            currentPatient = null;
+            selectedCategory = null;
+            selectedFormula = null;
+            selectedPharmacy = null;
+
+            document.getElementById('patientInfoCard').classList.add('hidden');
+            document.getElementById('prescriptionPanel').classList.add('hidden');
+            document.getElementById('waitingPanel').classList.remove('hidden');
+            document.getElementById('manualQueueNo').value = '';
+
+            document.querySelectorAll('.category-btn, .formula-card, .pharmacy-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+        }
+
+        // 更新今日统计
+        function updateTodayCount() {
+            const records = JSON.parse(localStorage.getItem('prescriptionRecords') || '[]');
+            const today = new Date().toLocaleDateString('zh-CN');
+            const todayRecords = records.filter(r => r.prescription && r.prescription.prescriptionTime.startsWith(today));
+            document.getElementById('todayCount').textContent = todayRecords.length;
+        }
+    </script>
+</body>
+</html>

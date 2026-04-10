@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>治病次第学 - 视频学习 - 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #000; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+        /* 顶部导航 */
+        .header { background: #1a1a1a; box-shadow: 0 2px 8px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 16px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 24px; }
+        .header-nav a { color: #ccc; font-size: 14px; padding: 8px 0; border-bottom: 2px solid transparent; text-decoration: none; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 200px; margin: 0 20px; position: relative; }
+        .header-search input { width: 100%; padding: 6px 32px 6px 12px; border: 1px solid #444; border-radius: 16px; font-size: 13px; background: #333; color: #fff; }
+        .header-search input::placeholder { color: #888; }
+        .header-search-icon { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #888; font-size: 14px; }
+        .header-actions { display: flex; align-items: center; gap: 12px; }
+        .btn { padding: 6px 16px; border-radius: 16px; font-size: 13px; cursor: pointer; border: none; display: inline-block; text-decoration: none; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .icon-btn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; text-decoration: none; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; min-width: 16px; text-align: center; }
+        .user-avatar { width: 32px; height: 32px; border-radius: 50%; background: #40A9FF; display: block; }
+        .main-content { display: flex; height: calc(100vh - 56px); }
+        .left-toolbar { width: 50px; background: #1a1a1a; display: flex; flex-direction: column; align-items: center; padding-top: 20px; gap: 8px; }
+        .toolbar-item { width: 40px; height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; color: #999; font-size: 12px; transition: all 0.3s; }
+        .toolbar-item:hover, .toolbar-item.active { color: #00BCD4; }
+        .toolbar-item .icon { font-size: 20px; margin-bottom: 4px; }
+        .video-container { flex: 1; display: flex; flex-direction: column; background: #000; }
+        .video-player { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; }
+        .video-content { width: 100%; height: 100%; background: linear-gradient(135deg, #00BCD4 0%, #0097A7 50%, #00838F 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+        .ai-badge { position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.2); color: #fff; padding: 4px 12px; border-radius: 12px; font-size: 12px; }
+        .chapter-info { text-align: center; color: #fff; z-index: 1; }
+        .chapter-number { font-size: 48px; font-weight: bold; margin-bottom: 8px; }
+        .chapter-title { font-size: 32px; margin-bottom: 24px; }
+        .school-badge { display: inline-block; background: rgba(255,255,255,0.9); color: #333; padding: 12px 32px; border-radius: 8px; font-size: 16px; margin-bottom: 20px; }
+        .subtitle { color: #FFD700; font-size: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .teacher-video { position: absolute; right: 20px; bottom: 80px; width: 180px; height: 240px; border-radius: 8px; overflow: hidden; background: #333; }
+        .video-controls { height: 48px; background: rgba(0,0,0,0.8); display: flex; align-items: center; padding: 0 16px; gap: 16px; }
+        .control-btn { color: #fff; font-size: 20px; cursor: pointer; background: none; border: none; }
+        .time-display { color: #fff; font-size: 13px; }
+        .progress-bar { flex: 1; height: 4px; background: #444; border-radius: 2px; cursor: pointer; }
+        .progress-fill { width: 18%; height: 100%; background: #00BCD4; border-radius: 2px; }
+        .control-right { display: flex; align-items: center; gap: 16px; }
+        .quality-btn, .speed-btn { color: #fff; font-size: 12px; cursor: pointer; padding: 4px 8px; border: 1px solid #666; border-radius: 4px; background: none; }
+        .danmaku-bar { height: 44px; background: #1a1a1a; display: flex; align-items: center; padding: 0 16px; gap: 12px; border-top: 1px solid #333; }
+        .danmaku-toggle { color: #999; cursor: pointer; font-size: 14px; }
+        .danmaku-input { flex: 1; background: #333; border: none; border-radius: 20px; padding: 8px 16px; color: #fff; font-size: 13px; }
+        .danmaku-input::placeholder { color: #666; }
+        .send-btn { background: none; border: none; color: #00BCD4; cursor: pointer; font-size: 14px; }
+        .ai-float { position: fixed; right: 340px; top: 50%; transform: translateY(-50%); z-index: 100; }
+        .ai-float-btn { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); text-decoration: none; }
+        .right-panel { width: 320px; background: #1a1a1a; overflow-y: auto; }
+        .panel-header { padding: 16px; border-bottom: 1px solid #333; color: #fff; font-size: 16px; }
+        .chapter-list { padding: 8px 0; }
+        .chapter-item { padding: 12px 16px; cursor: pointer; border-left: 3px solid transparent; }
+        .chapter-item:hover { background: #2a2a2a; }
+        .chapter-item.active { background: #333; border-left-color: #00BCD4; }
+        .chapter-item-title { color: #fff; font-size: 14px; margin-bottom: 4px; }
+        .chapter-item-meta { color: #666; font-size: 12px; }
+        .chapter-status { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; margin-left: 8px; }
+        .status-playing { background: #00BCD4; color: #fff; }
+        .status-done { background: #52C41A; color: #fff; }
+        .step-tag { background: #E91E63; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 10px; margin-left: 6px; }
+    </style>
+</head>
+<body>
+        <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="premium.html" class="active">理论课程</a>
+                <a href="resource.html">资源库</a>
+                <a href="mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <aside class="left-toolbar">
+            <div class="toolbar-item active"><span class="icon">📋</span><span>目录</span></div>
+            <div class="toolbar-item"><span class="icon">✏️</span><span>笔记</span></div>
+            <div class="toolbar-item"><span class="icon">📁</span><span>资源</span></div>
+        </aside>
+
+        <main class="video-container">
+            <div class="video-player">
+                <div class="video-content">
+                    <div class="ai-badge">方法学</div>
+                    <div class="chapter-info">
+                        <div class="chapter-number">第1章</div>
+                        <div class="chapter-title">治病次第学基础</div>
+                        <div class="school-badge">中原火神扶阳传承平台《治病次第学》精品课堂</div>
+                    </div>
+                    <div class="subtitle">祛邪、建中、填精，三步治病次第</div>
+                    <div class="teacher-video">
+                        <div style="width:100%;height:100%;background:linear-gradient(135deg,#B2EBF2 0%,#4DD0E1 100%);display:flex;align-items:center;justify-content:center;color:#333;">
+                            <span style="font-size:48px;">👨‍🔬</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-controls">
+                <button class="control-btn">⏸</button>
+                <span class="time-display">10:45 / 58:20</span>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <div class="control-right">
+                    <button class="control-btn">🖼</button>
+                    <button class="control-btn">🔊</button>
+                    <button class="quality-btn">高清</button>
+                    <button class="speed-btn">1x</button>
+                    <button class="control-btn">⚙️</button>
+                    <button class="control-btn">⛶</button>
+                </div>
+            </div>
+
+            <div class="danmaku-bar">
+                <span class="danmaku-toggle">💬</span>
+                <span class="danmaku-toggle">📺</span>
+                <input type="text" class="danmaku-input" placeholder="发送弹幕讨论...">
+                <button class="send-btn">发送</button>
+            </div>
+        </main>
+
+        <aside class="right-panel">
+            <div class="panel-header">📋 课程目录 · 治病次第学</div>
+            <div class="chapter-list">
+                <div class="chapter-item active">
+                    <div class="chapter-item-title">1.1 治病次第学基础<span class="chapter-status status-playing">播放中</span><span class="step-tag">入门</span></div>
+                    <div class="chapter-item-meta">58:20 · 仲景病脉证并治思想</div>
+                </div>
+                <div class="chapter-item">
+                    <div class="chapter-item-title">1.2 虚脉切入点<span class="step-tag">诊法</span></div>
+                    <div class="chapter-item-meta">52:15 · 以脉定法定方</div>
+                </div>
+                <div class="chapter-item">
+                    <div class="chapter-item-title">1.3 全息舌诊变化规律<span class="chapter-status status-done">已学</span></div>
+                    <div class="chapter-item-meta">48:40 · 舌诊与脉诊结合</div>
+                </div>
+                <div class="chapter-item">
+                    <div class="chapter-item-title">2.1 第一步：祛邪<span class="step-tag">祛邪</span></div>
+                    <div class="chapter-item-meta">62:30 · 有邪先去邪</div>
+                </div>
+                <div class="chapter-item">
+                    <div class="chapter-item-title">2.2 第二步：建中<span class="step-tag">建中</span></div>
+                    <div class="chapter-item-meta">55:45 · 中宫为枢纽</div>
+                </div>
+                <div class="chapter-item">
+                    <div class="chapter-item-title">2.3 第三步：填精<span class="step-tag">填精</span></div>
+                    <div class="chapter-item-meta">58:20 · 益肾填精收功</div>
+                </div>
+                <div class="chapter-item">
+                    <div class="chapter-item-title">3.1 系列处方规律</div>
+                    <div class="chapter-item-meta">65:15 · 一周、二周、三周处方</div>
+                </div>
+                <div class="chapter-item">
+                    <div class="chapter-item-title">3.2 疗程设计方法</div>
+                    <div class="chapter-item-meta">52:40 · 短则一周，长至半年</div>
+                </div>
+                <div class="chapter-item">
+                    <div class="chapter-item-title">3.3 治疗目标设定</div>
+                    <div class="chapter-item-meta">48:30 · 达标收功之法</div>
+                </div>
+                <div class="chapter-item">
+                    <div class="chapter-item-title">3.4 临床案例分析</div>
+                    <div class="chapter-item-meta">72:15 · 次第治疗实例</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">
+            <span style="font-size:24px;">🤖</span>
+        </a>
+    </div>
+
+    <script>
+        document.querySelectorAll('.toolbar-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.toolbar-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        document.querySelectorAll('.chapter-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.chapter-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

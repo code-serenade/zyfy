@@ -1,0 +1,39 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+.serena/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Frontend
+**/node_modules/
+**/dist/
+**/build/
+**/.turbo/
+frontend/.env
+frontend/.env.*
+
+# Backend
+backend/target/
+backend/logs/
+backend/tmp/
+backend/.env
+backend/sh_test/
+
+# Logs / temp
+*.log
+output/
+tmp/
+
+# Local machine profile
+local.machine.toml

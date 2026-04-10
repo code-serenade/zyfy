@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人档案 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button onclick="location.href='index.html'" class="text-gray-600 hover:text-fuyang-gold" title="返回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red">
+                        <i class="fa fa-user text-fuyang-gold mr-2"></i>个人档案
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- 个人信息卡片 -->
+        <div class="glass-effect rounded-2xl p-8 shadow-lg mb-8">
+            <div class="flex items-start justify-between mb-6">
+                <div class="flex items-start space-x-6">
+                    <!-- 头像 -->
+                    <div class="w-32 h-32 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white text-5xl font-bold shadow-xl">
+                        <span id="patientInitial">郑</span>
+                    </div>
+
+                    <!-- 基本信息 -->
+                    <div>
+                        <div class="flex items-center mb-3">
+                            <h2 class="text-3xl font-bold text-gray-800" id="patientName">郑某某</h2>
+                            <span class="ml-3 px-4 py-2 bg-pink-100 text-pink-700 text-sm rounded-full font-bold" id="patientGender">女</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
+                            <div class="flex items-center">
+                                <i class="fa fa-birthday-cake text-fuyang-gold mr-2 w-5"></i>
+                                <span class="text-gray-600 mr-2">年龄：</span>
+                                <span class="font-semibold text-gray-800" id="patientAge">48岁</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-phone text-fuyang-gold mr-2 w-5"></i>
+                                <span class="text-gray-600 mr-2">电话：</span>
+                                <span class="font-semibold text-gray-800" id="patientPhone">138****2001</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-id-card text-fuyang-gold mr-2 w-5"></i>
+                                <span class="text-gray-600 mr-2">身份证：</span>
+                                <span class="font-semibold text-gray-800" id="patientIdCard">410***********2234</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-calendar text-fuyang-gold mr-2 w-5"></i>
+                                <span class="text-gray-600 mr-2">首诊日期：</span>
+                                <span class="font-semibold text-gray-800" id="registrationDate">2007-01-18</span>
+                            </div>
+                            <div class="flex items-center col-span-2">
+                                <i class="fa fa-map-marker text-fuyang-gold mr-2 w-5"></i>
+                                <span class="text-gray-600 mr-2">地址：</span>
+                                <span class="font-semibold text-gray-800" id="patientAddress">河南省郑州市金水区</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 快捷操作 -->
+                <div class="flex flex-col space-y-2">
+                    <button onclick="location.href='patient-chat.html'" class="px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg hover:shadow-lg transition-all">
+                        <i class="fa fa-comments mr-2"></i>医患沟通
+                    </button>
+                    <button onclick="location.href='doctors-list.html?mode=online'" class="px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg hover:shadow-lg transition-all">
+                        <i class="fa fa-video-camera mr-2"></i>在线问诊
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 健康统计 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="glass-effect rounded-2xl p-6 shadow-lg stat-card">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="fa fa-heartbeat text-2xl"></i>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 mb-1">累计病程</p>
+                <p class="text-4xl font-bold text-gray-800 mb-1" id="totalCourses">0</p>
+                <p class="text-xs text-gray-500">历史治疗记录</p>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 shadow-lg stat-card">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="fa fa-stethoscope text-2xl"></i>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 mb-1">诊疗次数</p>
+                <p class="text-4xl font-bold text-gray-800 mb-1" id="totalConsultations">0</p>
+                <p class="text-xs text-gray-500">医生面诊记录</p>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 shadow-lg stat-card">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="fa fa-leaf text-2xl"></i>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 mb-1">处方总数</p>
+                <p class="text-4xl font-bold text-gray-800 mb-1" id="totalPrescriptions">0</p>
+                <p class="text-xs text-gray-500">中药处方记录</p>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 shadow-lg stat-card">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white shadow-lg">
+                        <i class="fa fa-comments text-2xl"></i>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 mb-1">沟通次数</p>
+                <p class="text-4xl font-bold text-gray-800 mb-1" id="totalCommunications">0</p>
+                <p class="text-xs text-gray-500">医患交流记录</p>
+            </div>
+        </div>
+
+        <!-- 就诊历史概览 -->
+        <div class="glass-effect rounded-2xl p-8 shadow-lg mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fa fa-history text-fuyang-gold mr-2"></i>
+                就诊历史概览
+            </h3>
+            <div id="coursesSummary" class="space-y-4">
+                <!-- 动态加载 -->
+            </div>
+        </div>
+
+        <!-- 快捷功能 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <button onclick="location.href='my-courses.html'" class="glass-effect rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all text-left">
+                <div class="flex items-center mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white mr-4">
+                        <i class="fa fa-heartbeat text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 text-lg">我的病程</h4>
+                </div>
+                <p class="text-sm text-gray-600">查看所有治疗病程和诊疗记录</p>
+            </button>
+
+            <button onclick="location.href='my-prescriptions-by-course.html'" class="glass-effect rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all text-left">
+                <div class="flex items-center mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white mr-4">
+                        <i class="fa fa-archive text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 text-lg">处方归档</h4>
+                </div>
+                <p class="text-sm text-gray-600">按病程查看所有处方记录</p>
+            </button>
+
+            <button onclick="location.href='personal-timeline.html'" class="glass-effect rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all text-left">
+                <div class="flex items-center mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white mr-4">
+                        <i class="fa fa-line-chart text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 text-lg">健康数据流</h4>
+                </div>
+                <p class="text-sm text-gray-600">查看完整的健康数据时间线</p>
+            </button>
+        </div>
+    </div>
+
+    <!-- 加载患者数据 -->
+    <script src="patient-data.js"></script>
+
+    <script>
+        window.onload = function() {
+            loadProfile();
+        };
+
+        function loadProfile() {
+            const patient = getCurrentPatient();
+
+            // 基本信息
+            document.getElementById('patientInitial').textContent = patient.name.charAt(0);
+            document.getElementById('patientName').textContent = patient.name;
+            document.getElementById('patientGender').textContent = patient.gender === 'male' ? '男' : '女';
+            document.getElementById('patientAge').textContent = patient.age + '岁';
+            document.getElementById('patientPhone').textContent = patient.phone;
+            document.getElementById('patientIdCard').textContent = patient.idCard;
+            document.getElementById('registrationDate').textContent = patient.registrationDate;
+            document.getElementById('patientAddress').textContent = patient.address;
+
+            // 统计数据
+            document.getElementById('totalCourses').textContent = patient.totalCourses;
+            document.getElementById('totalConsultations').textContent = patient.totalConsultations;
+
+            // 计算处方总数
+            let totalPrescriptions = 0;
+            let totalCommunications = 0;
+            patient.courses.forEach(course => {
+                totalPrescriptions += course.consultations.length;
+                totalCommunications += course.communications ? course.communications.length : 0;
+            });
+            document.getElementById('totalPrescriptions').textContent = totalPrescriptions;
+            document.getElementById('totalCommunications').textContent = totalCommunications;
+
+            // 渲染病程概览
+            renderCoursesSummary(patient.courses);
+        }
+
+        function renderCoursesSummary(courses) {
+            const container = document.getElementById('coursesSummary');
+
+            if (courses.length === 0) {
+                container.innerHTML = `
+                    <p class="text-center text-gray-500 py-8">暂无就诊记录</p>
+                `;
+                return;
+            }
+
+            container.innerHTML = courses.map(course => {
+                const statusConfig = getStatusConfig(course.status);
+                return `
+                    <div class="flex items-center justify-between p-5 bg-gradient-to-r from-gray-50 to-white rounded-xl border-l-4 ${statusConfig.borderClass} hover:shadow-md transition-all">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <h4 class="font-bold text-gray-800 text-lg mr-3">${course.disease}</h4>
+                                <span class="px-3 py-1 ${statusConfig.bgClass} ${statusConfig.textClass} text-xs font-bold rounded-full">
+                                    ${statusConfig.label}
+                                </span>
+                            </div>
+                            <div class="flex items-center space-x-4 text-sm text-gray-600">
+                                <span><i class="fa fa-user-md text-fuyang-gold mr-1"></i>${course.doctorName}</span>
+                                <span><i class="fa fa-calendar text-fuyang-gold mr-1"></i>${course.startDate}</span>
+                                <span><i class="fa fa-stethoscope text-fuyang-gold mr-1"></i>${course.consultations.length}次诊疗</span>
+                            </div>
+                        </div>
+                        <button onclick="location.href='my-courses.html'" class="px-4 py-2 bg-fuyang-gold text-white rounded-lg font-semibold hover:bg-amber-600 transition-all">
+                            查看详情
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getStatusConfig(status) {
+            const configs = {
+                ongoing: {
+                    label: '进行中',
+                    bgClass: 'bg-orange-100',
+                    textClass: 'text-orange-700',
+                    borderClass: 'border-orange-500'
+                },
+                healed: {
+                    label: '已治愈',
+                    bgClass: 'bg-green-100',
+                    textClass: 'text-green-700',
+                    borderClass: 'border-green-500'
+                },
+                paused: {
+                    label: '已暂停',
+                    bgClass: 'bg-gray-100',
+                    textClass: 'text-gray-700',
+                    borderClass: 'border-gray-500'
+                }
+            };
+            return configs[status] || configs.ongoing;
+        }
+    </script>
+</body>
+</html>

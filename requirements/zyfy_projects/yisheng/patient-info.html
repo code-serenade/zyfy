@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者信息录入 - 扶阳诊疗系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        .checkbox-group label {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .checkbox-group input[type="checkbox"]:checked + span {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-orange-50 min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="bg-white shadow-lg mb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <button onclick="goHome()" class="text-gray-600 hover:text-amber-600" title="回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <h1 class="text-xl font-bold text-gray-800">问诊单 - 患者信息录入</h1>
+                </div>
+                <div class="text-gray-600">
+                    <i class="fa fa-user-md text-amber-600 mr-2"></i>张医生
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <!-- 流程指示器 -->
+        <div class="bg-white rounded-xl p-4 mb-6 shadow-lg">
+            <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                    <span class="ml-2 text-amber-600 font-medium">患者信息</span>
+                </div>
+                <div class="w-8 h-1 bg-gray-200"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">2</div>
+                    <span id="step2Label" class="ml-2 text-gray-400">问诊</span>
+                </div>
+                <div class="w-8 h-1 bg-gray-200"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">3</div>
+                    <span class="ml-2 text-gray-400">舌诊</span>
+                </div>
+                <div class="w-8 h-1 bg-gray-200"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">4</div>
+                    <span id="step4Label" class="ml-2 text-gray-400">井穴/脉诊</span>
+                </div>
+                <div class="w-8 h-1 bg-gray-200"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">5</div>
+                    <span class="ml-2 text-gray-400">诊断处方</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 问诊单表单 -->
+        <form id="patientForm" class="bg-white rounded-xl p-8 shadow-lg">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">问 诊 单</h2>
+                <p class="text-sm text-gray-500 mt-2">请根据患者身体状况，在选项后勾选，横线上填写数字或文字</p>
+            </div>
+
+            <!-- 基本信息 -->
+            <div class="border-2 border-amber-200 rounded-lg p-6 mb-6 bg-amber-50">
+                <h3 class="text-xl font-bold text-amber-800 mb-4 flex items-center">
+                    <i class="fa fa-user-circle mr-2"></i>基本信息
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">姓名</label>
+                        <input type="text" id="name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">性别</label>
+                        <select id="gender" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none">
+                            <option value="">请选择</option>
+                            <option value="male">男</option>
+                            <option value="female">女</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">年龄（岁）</label>
+                        <input type="number" id="age" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">就诊时间</label>
+                        <input type="date" id="consultDate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">出生年月日时</label>
+                        <div class="flex gap-2">
+                            <input type="date" id="birthDate" class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none">
+                            <select id="birthHour" class="w-32 px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none">
+                                <option value="">时辰</option>
+                                <option value="子时">子时(23-01)</option>
+                                <option value="丑时">丑时(01-03)</option>
+                                <option value="寅时">寅时(03-05)</option>
+                                <option value="卯时">卯时(05-07)</option>
+                                <option value="辰时">辰时(07-09)</option>
+                                <option value="巳时">巳时(09-11)</option>
+                                <option value="午时">午时(11-13)</option>
+                                <option value="未时">未时(13-15)</option>
+                                <option value="申时">申时(15-17)</option>
+                                <option value="酉时">酉时(17-19)</option>
+                                <option value="戌时">戌时(19-21)</option>
+                                <option value="亥时">亥时(21-23)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">联系电话</label>
+                        <input type="tel" id="phone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">地址（省/市/县/村委）</label>
+                    <input type="text" id="address" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none" placeholder="请输入详细地址">
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">身高 (cm)</label>
+                        <input type="number" id="height" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">体重 (kg)</label>
+                        <input type="number" id="weight" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">血压 (mmHg)</label>
+                        <div class="flex space-x-1">
+                            <input type="number" id="bpHigh" class="w-1/2 px-2 py-2 border border-gray-300 rounded-lg text-sm" placeholder="收缩压">
+                            <input type="number" id="bpLow" class="w-1/2 px-2 py-2 border border-gray-300 rounded-lg text-sm" placeholder="舒张压">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">心率 (次/分)</label>
+                        <input type="number" id="heartRate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 主要想解决的问题 -->
+            <div class="mb-6">
+                <label class="block text-gray-700 font-bold mb-2 text-lg">
+                    <i class="fa fa-heartbeat mr-2 text-red-600"></i>主要想解决的问题
+                </label>
+                <textarea id="mainProblem" rows="2" class="w-full px-4 py-3 border-2 border-amber-300 rounded-lg focus:border-amber-500 outline-none" placeholder="请描述患者最希望解决的主要健康问题"></textarea>
+            </div>
+
+            <hr class="my-6 border-amber-200">
+
+            <p class="text-sm text-gray-600 mb-4 italic">请根据患者的身体状况，在以下选项后打✔，横线上填写数字</p>
+
+            <!-- 10大问诊项 -->
+            <div class="space-y-6">
+                <!-- 1. 睡眠状况 -->
+                <div class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-4">
+                    <h4 class="font-bold text-gray-800 mb-3">1. 睡眠状况：</h4>
+                    <div class="checkbox-group flex flex-wrap gap-4 mb-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="sleep" value="normal" class="mr-2">
+                            <span>正常</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="sleep" value="hard" class="mr-2">
+                            <span>入睡困难</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="sleep" value="wakeEasily" class="mr-2">
+                            <span>易醒</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="sleep" value="dream" class="mr-2">
+                            <span>多梦</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="sleep" value="other" class="mr-2">
+                            <span>其他</span>
+                        </label>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-gray-700 font-medium">易醒时间：</span>
+                        <label class="inline-flex items-center ml-3">
+                            <input type="checkbox" name="wakeTime" value="23-1" class="mr-1">
+                            <span class="text-sm">23~1点</span>
+                        </label>
+                        <label class="inline-flex items-center ml-3">
+                            <input type="checkbox" name="wakeTime" value="1-3" class="mr-1">
+                            <span class="text-sm">1~3点</span>
+                        </label>
+                        <label class="inline-flex items-center ml-3">
+                            <input type="checkbox" name="wakeTime" value="3-5" class="mr-1">
+                            <span class="text-sm">3~5点</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 2. 食欲情况 -->
+                <div class="bg-green-50 border-l-4 border-green-500 rounded-lg p-4">
+                    <h4 class="font-bold text-gray-800 mb-3">2. 食欲情况：</h4>
+                    <div class="checkbox-group flex flex-wrap gap-4">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="appetite" value="normal" class="mr-2">
+                            <span>正常</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="appetite" value="bloating" class="mr-2">
+                            <span>胃胀</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="appetite" value="acid" class="mr-2">
+                            <span>胃酸</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="appetite" value="pain" class="mr-2">
+                            <span>胃痛</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="appetite" value="vomit" class="mr-2">
+                            <span>呕吐或其他</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="appetite" value="noappetite" class="mr-2">
+                            <span>不想吃</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 3. 大便情况 -->
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 rounded-lg p-4">
+                    <h4 class="font-bold text-gray-800 mb-3">3. 大便情况：</h4>
+                    <div class="checkbox-group flex flex-wrap gap-4 items-center">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="stool" value="normal" class="mr-2">
+                            <span>正常每天1次</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="stool" value="constipation" class="mr-2">
+                            <span>便秘</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="stool" value="loose" class="mr-2">
+                            <span>便溏</span>
+                        </label>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm text-gray-600">便秘</span>
+                            <input type="number" id="constipationDays" class="w-16 px-2 py-1 border border-gray-300 rounded text-sm" placeholder="天数">
+                            <span class="text-sm text-gray-600">天/次</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. 小便情况 -->
+                <div class="bg-purple-50 border-l-4 border-purple-500 rounded-lg p-4">
+                    <h4 class="font-bold text-gray-800 mb-3">4. 小便情况：</h4>
+                    <div class="checkbox-group flex flex-wrap gap-4">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="urine" value="normal" class="mr-2">
+                            <span>正常每天5~7次</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="urine" value="dayMany" class="mr-2">
+                            <span>白天多</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="urine" value="nightMany" class="mr-2">
+                            <span>夜尿多</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="urine" value="pale" class="mr-2">
+                            <span>色淡</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="urine" value="yellow" class="mr-2">
+                            <span>色黄</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="urine" value="white" class="mr-2">
+                            <span>色白</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="urine" value="red" class="mr-2">
+                            <span>色红</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 5. 手脚温热 -->
+                <div class="bg-pink-50 border-l-4 border-pink-500 rounded-lg p-4">
+                    <h4 class="font-bold text-gray-800 mb-3">5. 手脚温热：</h4>
+                    <div class="checkbox-group flex flex-wrap gap-4">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="limbs" value="normal" class="mr-2">
+                            <span>正常</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="limbs" value="cold" class="mr-2">
+                            <span>冬天手脚凉</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="limbs" value="hot" class="mr-2">
+                            <span>手脚发热</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="limbs" value="coldLimbs" class="mr-2">
+                            <span>手脚冷凉</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 6. 出汗情况 -->
+                <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-lg p-4">
+                    <h4 class="font-bold text-gray-800 mb-3">6. 出汗情况：</h4>
+                    <div class="checkbox-group flex flex-wrap gap-4">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="sweat" value="normal" class="mr-2">
+                            <span>与正常人一样</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="sweat" value="much" class="mr-2">
+                            <span>汗多</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="sweat" value="none" class="mr-2">
+                            <span>无汗</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 7. 精气神情况 -->
+                <div class="bg-orange-50 border-l-4 border-orange-500 rounded-lg p-4">
+                    <h4 class="font-bold text-gray-800 mb-3">7. 精气神情况：</h4>
+                    <div class="checkbox-group flex flex-wrap gap-4">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="spirit" value="normal" class="mr-2">
+                            <span>正常</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="spirit" value="tired" class="mr-2">
+                            <span>疲乏</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="spirit" value="sleepy" class="mr-2">
+                            <span>犯困</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 8. 月经情况（女性） -->
+                <div id="menstruationSection" class="bg-red-50 border-l-4 border-red-500 rounded-lg p-4" style="display:none;">
+                    <h4 class="font-bold text-gray-800 mb-4">8. 月经情况（女性）：</h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <!-- 月经周期 -->
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-700 font-medium">月经周期：</span>
+                            <input type="number" id="mensCycle" class="w-20 px-2 py-1 border border-gray-300 rounded text-sm" placeholder="28">
+                            <span class="text-sm">天</span>
+                        </div>
+
+                        <!-- 月经天数 -->
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-700 font-medium">月经天数：</span>
+                            <input type="number" id="mensDays" class="w-20 px-2 py-1 border border-gray-300 rounded text-sm" placeholder="5">
+                            <span class="text-sm">天</span>
+                        </div>
+
+                        <!-- 断经年数 -->
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-700 font-medium">断经：</span>
+                            <input type="number" id="mensStopYears" class="w-20 px-2 py-1 border border-gray-300 rounded text-sm">
+                            <span class="text-sm">年</span>
+                        </div>
+                    </div>
+
+                    <!-- 月经量 -->
+                    <div class="mb-3">
+                        <span class="text-gray-700 font-medium block mb-2">月经量：</span>
+                        <div class="checkbox-group flex flex-wrap gap-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="mensAmount" value="normal" class="mr-2">
+                                <span>正常</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mensAmount" value="more" class="mr-2">
+                                <span>偏多</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mensAmount" value="less" class="mr-2">
+                                <span>偏少</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 月经颜色 -->
+                    <div class="mb-3">
+                        <span class="text-gray-700 font-medium block mb-2">月经颜色：</span>
+                        <div class="checkbox-group flex flex-wrap gap-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="mensColor" value="brightRed" class="mr-2">
+                                <span>鲜红</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mensColor" value="darkRed" class="mr-2">
+                                <span>暗红</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mensColor" value="purpleBlack" class="mr-2">
+                                <span>紫黑</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 痛经 -->
+                    <div class="mb-3">
+                        <span class="text-gray-700 font-medium block mb-2">痛经：</span>
+                        <div class="checkbox-group flex flex-wrap gap-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="mensPain" value="none" class="mr-2">
+                                <span>无</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mensPain" value="mild" class="mr-2">
+                                <span>轻度</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mensPain" value="moderate" class="mr-2">
+                                <span>中度</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mensPain" value="severe" class="mr-2">
+                                <span>重度</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 血块 -->
+                    <div class="mb-3">
+                        <span class="text-gray-700 font-medium block mb-2">血块：</span>
+                        <div class="checkbox-group flex flex-wrap gap-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="mensClot" value="none" class="mr-2">
+                                <span>无</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mensClot" value="few" class="mr-2">
+                                <span>少量</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mensClot" value="much" class="mr-2">
+                                <span>较多</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 白带 -->
+                    <div class="mb-3">
+                        <span class="text-gray-700 font-medium block mb-2">白带：</span>
+                        <div class="checkbox-group flex flex-wrap gap-4">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="discharge" value="normal" class="mr-2">
+                                <span>正常</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="discharge" value="more" class="mr-2">
+                                <span>偏多</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="discharge" value="less" class="mr-2">
+                                <span>偏少</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="discharge" value="smell" class="mr-2">
+                                <span>异味</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="discharge" value="colorAbnormal" class="mr-2">
+                                <span>颜色异常</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 其他异常现象 -->
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">其他异常现象：</label>
+                        <textarea id="mensOther" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none" placeholder="请描述其他月经相关的异常现象"></textarea>
+                    </div>
+                </div>
+
+                <!-- 9. 上火表现 -->
+                <div class="bg-teal-50 border-l-4 border-teal-500 rounded-lg p-4">
+                    <h4 class="font-bold text-gray-800 mb-3">9. 上火表现：</h4>
+                    <div class="checkbox-group flex flex-wrap gap-4">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="fire" value="acne" class="mr-2">
+                            <span>长包外火</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="fire" value="throat" class="mr-2">
+                            <span>咽喉痛内火</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="fire" value="hemorrhoid" class="mr-2">
+                            <span>痔疮</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" name="fire" value="coating" class="mr-2">
+                            <span>苔</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 10. 其它情况 -->
+                <div class="bg-gray-50 border-l-4 border-gray-500 rounded-lg p-4">
+                    <h4 class="font-bold text-gray-800 mb-3">10. 其它情况：</h4>
+
+                    <div class="mb-3">
+                        <span class="text-gray-700 font-medium block mb-2">慢性病情况：</span>
+                        <div class="checkbox-group flex flex-wrap gap-4 mb-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="chronic" value="hypertension" class="mr-2">
+                                <span>血压高</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="chronic" value="diabetes" class="mr-2">
+                                <span>血糖高</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="chronic" value="hyperlipidemia" class="mr-2">
+                                <span>血脂高</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="chronic" value="heart" class="mr-2">
+                                <span>心脏病</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="chronic" value="other" class="mr-2">
+                                <span>其它</span>
+                            </label>
+                        </div>
+                        <textarea id="chronicDetail" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none" placeholder="请详细描述慢性病情况"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="text-gray-700 font-medium block mb-2">正服用药物：</span>
+                        <div class="checkbox-group flex flex-wrap gap-4">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="medication" value="tcm" class="mr-2">
+                                <span>中药</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="medication" value="western" class="mr-2">
+                                <span>其他药物</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="medication" value="supplement" class="mr-2">
+                                <span>保健品</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="block text-gray-700 font-medium mb-2">患者自述检查情况（仅供参考）：</label>
+                        <input type="text" id="westernExam" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none" placeholder="如有其他检查结果可在此填写">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">既往病史：</label>
+                        <textarea id="medicalHistory" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none" placeholder="请描述既往病史"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 提交按钮 -->
+            <div class="flex justify-end space-x-4 mt-8">
+                <button type="button" onclick="location.href='home.html'" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i class="fa fa-times mr-2"></i>取消
+                </button>
+                <button type="submit" class="px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg hover:from-amber-600 hover:to-orange-700 transition-all shadow-lg">
+                    <i class="fa fa-arrow-right mr-2"></i>下一步：问诊
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // 回首页函数
+        function goHome() {
+            const mode = localStorage.getItem('consultationMode') || 'online';
+            if (mode === 'online') {
+                location.href = 'home.html';
+            } else {
+                location.href = 'home-offline.html';
+            }
+        }
+
+        // 根据模式更新流程指示器标签
+        const consultationMode = localStorage.getItem('consultationMode') || 'online';
+        const isOnline = consultationMode === 'online';
+
+        if (isOnline) {
+            document.getElementById('step2Label').textContent = '问诊';
+            document.getElementById('step4Label').textContent = '井穴/脉诊';
+        } else {
+            document.getElementById('step2Label').textContent = '问诊';
+            document.getElementById('step4Label').textContent = '井穴/脉诊';
+        }
+
+        // 设置默认就诊时间为今天
+        document.getElementById('consultDate').valueAsDate = new Date();
+
+        // 性别选择监听，显示/隐藏月经信息模块
+        document.getElementById('gender').addEventListener('change', function() {
+            const menstruationSection = document.getElementById('menstruationSection');
+            if (this.value === 'female') {
+                menstruationSection.style.display = 'block';
+            } else {
+                menstruationSection.style.display = 'none';
+            }
+        });
+
+        // 收集多选框数据的辅助函数
+        function getCheckboxValues(name) {
+            const checkboxes = document.querySelectorAll(`input[name="${name}"]:checked`);
+            return Array.from(checkboxes).map(cb => cb.value);
+        }
+
+        // 收集单选框数据的辅助函数
+        function getRadioValue(name) {
+            const radio = document.querySelector(`input[name="${name}"]:checked`);
+            return radio ? radio.value : '';
+        }
+
+        // 表单提交
+        document.getElementById('patientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 收集所有表单数据
+            const patientData = {
+                // 基本信息
+                name: document.getElementById('name').value || '',
+                gender: document.getElementById('gender').value || '',
+                age: document.getElementById('age').value || '',
+                consultDate: document.getElementById('consultDate').value || '',
+                birthDate: document.getElementById('birthDate').value || '',
+                birthHour: document.getElementById('birthHour').value || '',
+                phone: document.getElementById('phone').value || '',
+                address: document.getElementById('address').value || '',
+                height: document.getElementById('height').value || '',
+                weight: document.getElementById('weight').value || '',
+                bloodPressure: {
+                    high: document.getElementById('bpHigh').value || '',
+                    low: document.getElementById('bpLow').value || ''
+                },
+                heartRate: document.getElementById('heartRate').value || '',
+
+                // 主要问题
+                mainProblem: document.getElementById('mainProblem').value || '',
+
+                // 10大问诊项
+                sleep: getCheckboxValues('sleep'),
+                wakeTime: getCheckboxValues('wakeTime'),
+                appetite: getCheckboxValues('appetite'),
+                stool: getCheckboxValues('stool'),
+                constipationDays: document.getElementById('constipationDays').value || '',
+                urine: getCheckboxValues('urine'),
+                limbs: getCheckboxValues('limbs'),
+                sweat: getCheckboxValues('sweat'),
+                spirit: getCheckboxValues('spirit'),
+
+                // 月经信息（女性）
+                mensCycle: document.getElementById('mensCycle').value || '',
+                mensDays: document.getElementById('mensDays').value || '',
+                mensStopYears: document.getElementById('mensStopYears').value || '',
+                mensAmount: getRadioValue('mensAmount'),
+                mensColor: getRadioValue('mensColor'),
+                mensPain: getRadioValue('mensPain'),
+                mensClot: getRadioValue('mensClot'),
+                discharge: getCheckboxValues('discharge'),
+                mensOther: document.getElementById('mensOther').value || '',
+
+                // 上火表现
+                fire: getCheckboxValues('fire'),
+
+                // 其他情况
+                chronic: getCheckboxValues('chronic'),
+                chronicDetail: document.getElementById('chronicDetail').value || '',
+                medication: getCheckboxValues('medication'),
+                westernExam: document.getElementById('westernExam').value || '',
+                medicalHistory: document.getElementById('medicalHistory').value || ''
+            };
+
+            // 保存到本地存储
+            localStorage.setItem('currentPatient', JSON.stringify(patientData));
+
+            // 跳转到下一步
+            window.location.href = 'video-consultation.html';
+        });
+    </script>
+    <!-- 建议收集浮动按钮 -->
+    <!-- 设备数据管理 -->
+    <script src="js/device-data-manager.js"></script>
+
+    <script src="js/feedback-float-button.js"></script>
+</body>
+</html>

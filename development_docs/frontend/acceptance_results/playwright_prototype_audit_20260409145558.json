@@ -1,0 +1,2695 @@
+{
+  "time": "2026-04-09T14:51:09.914Z",
+  "base": "http://127.0.0.1:43127",
+  "checkedRoutes": 191,
+  "routePass": 196,
+  "routeFail": 0,
+  "redirectFail": 0,
+  "expectedRedirects": 4,
+  "clickPass": 188,
+  "clickFail": 0,
+  "routeDetails": [
+    {
+      "route": "/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/login"
+    },
+    {
+      "route": "/huanzhe/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/login"
+    },
+    {
+      "route": "/yisheng/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/login"
+    },
+    {
+      "route": "/guanli/admin-login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-login"
+    },
+    {
+      "route": "/chuancheng/pages/auth/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/auth/login"
+    },
+    {
+      "route": "/login",
+      "pass": true,
+      "redirected": true,
+      "note": "status=200, current=/huanzhe/index, expectedAuthedRedirect=true"
+    },
+    {
+      "route": "/about",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/about, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/dashboard",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/dashboard, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/doctors",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/doctors, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/patients",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/patients, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/records",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/records, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/clinics",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/clinics, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/subscriptions",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/subscriptions, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/import-jobs",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/import-jobs, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/pharmacy-orders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/pharmacy-orders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/drugstore-orders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/admin/drugstore-orders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-home",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-home, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-doctors",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-doctors, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-doctor-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-doctor-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-patients",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-patients, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-patient-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-patient-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-records",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-records, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-record-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-record-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-clinics",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-clinics, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-subscriptions",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-subscriptions, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-batch-import",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-batch-import, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-pharmacy-orders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-drugstore-orders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-drugstore-orders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/hub",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/learning/hub, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/courses",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/learning/courses, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/activities",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/learning/activities, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/favorites",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/learning/favorites, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/engagement/hub",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/engagement/hub, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/engagement/mall",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/engagement/mall, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/engagement/messages-feedback",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/engagement/messages-feedback, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/open",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/open, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/premium, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/resource, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-study",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-study, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-yixue",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-yixue, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-zhibing",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-zhibing, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-linzheng",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/article-linzheng, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skills",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/skills, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fuyang",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/skill-fuyang, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-jingluo",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/skill-jingluo, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-maizhen",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/skill-maizhen, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fangji",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/skill-fangji, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/aigc",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/activity/aigc, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/favorites",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/favorites, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/message/list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/message/list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/mall/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/mall/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/order/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/order/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/my-courses",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/my-courses, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/center, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/settings",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/settings, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/subscription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/subscription, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/ai/botrix",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/ai/botrix, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-guizhi",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/article-guizhi, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-shezhen",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/article-shezhen, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-yangzhuyin",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/article-yangzhuyin, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-guizhi",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/detail-guizhi, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-linzheng",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/detail-linzheng, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-shezhen",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/detail-shezhen, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-yangzhuyin",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/detail-yangzhuyin, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-fangji-cdutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangjixue",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-fangjixue, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichulilun-bucm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichulilun-gzzy, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichulilun-hactcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichulilun-jnu, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichulilun-sdutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-jichuliun-bucm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neijing-hactcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-neijing-hactcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-neike-ccucm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-njutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-neike-njutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-rumen-bucm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-rumen-bucm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhenduan-bucm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhenduan-jnu, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhenduan-njutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhongyao-cdutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhongyao-hactcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhongyao-njutcm, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyaoxue",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc-zhongyaoxue, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-guizhi",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-guizhi, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-linzheng",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-linzheng, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-maifa",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-maifa, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-shezhen",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-shezhen, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-yangzhuyin",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-yangzhuyin, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/certificates",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/certificates, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/class",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/class, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/earnings",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/earnings, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/errors",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/errors, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/practice",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/practice, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/role-select",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/role-select, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/todo",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/todo, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/hub",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/hub, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/assets-reports",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/assets-reports, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/appointments",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/appointments, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/courses-consultations",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/courses-consultations, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/prescription-delivery",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/prescription-delivery, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/chat",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/medical/chat, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/hub",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/hub, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/hub",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/hub, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/appointments",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/appointments, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/prescriptions",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/prescriptions, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/chat",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/chat, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/courses-reports",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/courses-reports, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-profile",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/my-profile, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-appointments",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/my-appointments, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-consultation-status",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/my-consultation-status, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-checkin-status",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/my-checkin-status, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-courses",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/my-courses, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/medication-reminders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/medication-reminders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/tongue-upload",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/tongue-upload, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/well-points-self-test",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/patient/well-points-self-test, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/doctors-list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/doctors-list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/appointment-offline",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/appointment-offline, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/consultation-apply",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/consultation-apply, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/waiting-queue",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/waiting-queue, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-prescriptions",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-prescriptions, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-prescriptions-by-course",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-prescriptions-by-course, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-prescription-status",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-prescription-status, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/medication-reminders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/medication-reminders, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/medication-delivery, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/patient-chat",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/patient-chat, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-courses",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-courses, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-profile",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-profile, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/tongue-upload",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/tongue-upload, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/well-points-self-test",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/well-points-self-test, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/feedback",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/feedback, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/appointments",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/appointments, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/courses",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/courses, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/consultations",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/consultations, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/patients-list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/patients-list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/patient-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/patient-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/diagnosis, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/follow-up",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/follow-up, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/prescription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/prescription, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/pharmacy-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/pharmacy-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/drugstore-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/doctor/drugstore-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patients-list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patients-list, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/diagnosis, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/follow-up",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/follow-up, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/prescription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/prescription, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pharmacy-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/pharmacy-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/drugstore-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/drugstore-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-chat",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-chat, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/customer-service",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/customer-service, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-appointments",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-appointments, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-checkin-status",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-checkin-status, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-consultation-status",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/my-consultation-status, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/patient-chat-old",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/patient-chat-old, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/personal-timeline",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/personal-timeline, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/registration-payment",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/registration-payment, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/registration",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/registration, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/video-consultation-patient",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/video-consultation-patient, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/view-prescription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/view-prescription, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/complete-diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/complete-diagnosis, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/course-detail",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/course-detail, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/feedback",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/feedback, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/home-offline",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/home-offline, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/home",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/home, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/import-data",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/import-data, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/medical-record",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/medical-record, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/mode-select",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/mode-select, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-info, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-requests",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-requests, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-timeline",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-timeline, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pharmacy-dispense",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/pharmacy-dispense, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis-template",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/pulse-diagnosis-template, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/pulse-diagnosis, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/registration-payment",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/registration-payment, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/subscription-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/subscription-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/tongue-diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/tongue-diagnosis, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/triage-station",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/triage-station, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/video-consultation, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/well-points",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/well-points, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/clinic-management",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/clinic-management, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/clinic-registration",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/clinic-registration, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/data-import",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/data-import, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/doctor-subscription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/doctor-subscription, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/index, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/login",
+      "pass": true,
+      "redirected": true,
+      "note": "status=200, current=/yisheng/index, expectedAuthedRedirect=true"
+    },
+    {
+      "route": "/huanzhe/login",
+      "pass": true,
+      "redirected": true,
+      "note": "status=200, current=/huanzhe/index, expectedAuthedRedirect=true"
+    },
+    {
+      "route": "/guanli/admin-login",
+      "pass": true,
+      "redirected": true,
+      "note": "status=200, current=/guanli/index, expectedAuthedRedirect=true"
+    },
+    {
+      "route": "/chuancheng/pages/auth/login",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/auth/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/auth/register",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/auth/register, expectedAuthedRedirect=false"
+    }
+  ],
+  "clickDetails": [
+    {
+      "route": "/login",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/about",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/about",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/admin/dashboard",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/admin/dashboard",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/admin/doctors",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/admin/doctors",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/admin/patients",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/admin/patients",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/admin/records",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/admin/records",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/admin/clinics",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/admin/clinics",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/admin/subscriptions",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/admin/subscriptions",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/admin/import-jobs",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/admin/import-jobs",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/admin/pharmacy-orders",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/admin/pharmacy-orders",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/admin/drugstore-orders",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/admin/drugstore-orders",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-home",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-home",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-doctors",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-doctors",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-doctor-detail",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-doctor-detail",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-patients",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-patients",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-patient-detail",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-patient-detail",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-records",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-records",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-record-detail",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-record-detail",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-clinics",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-clinics",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-subscriptions",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-subscriptions",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-batch-import",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-batch-import",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-pharmacy-orders",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-drugstore-orders",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/admin-drugstore-orders",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/learning/hub",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/learning/hub",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/learning/courses",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/learning/courses",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/learning/activities",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/learning/activities",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/learning/favorites",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/learning/favorites",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/engagement/hub",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/engagement/hub",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/engagement/mall",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/engagement/mall",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/engagement/messages-feedback",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/engagement/messages-feedback",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/index",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/index",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/list",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/list",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/detail",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/detail",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/open",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/open",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/premium",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/resource",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-detail",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-detail",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-study",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-study",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-yixue",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-yixue",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-zhibing",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-zhibing",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/article-linzheng",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/article-linzheng",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/list",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/list",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skills",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skills",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fuyang",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fuyang",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-jingluo",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-jingluo",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-maizhen",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-maizhen",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fangji",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/skill-fangji",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/activity/aigc",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/activity/aigc",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/favorites",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/favorites",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/message/list",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/message/list",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/mall/index",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/mall/index",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/order/index",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/order/index",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/my-courses",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/my-courses",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/center",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/settings",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/settings",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/subscription",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/subscription",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/ai/botrix",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/ai/botrix",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/article-guizhi",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/article-guizhi",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/article-shezhen",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/article-shezhen",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/article-yangzhuyin",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/article-yangzhuyin",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-guizhi",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/detail-guizhi",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-linzheng",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/detail-linzheng",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-shezhen",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/detail-shezhen",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-yangzhuyin",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/detail-yangzhuyin",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangjixue",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-fangjixue",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neijing-hactcm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neijing-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-ccucm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-njutcm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-neike-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-rumen-bucm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-rumen-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyaoxue",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/mooc-zhongyaoxue",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-guizhi",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-guizhi",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-linzheng",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-linzheng",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-maifa",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-maifa",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-shezhen",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-shezhen",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-yangzhuyin",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/course/video-yangzhuyin",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/certificates",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/certificates",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/class",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/class",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/earnings",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/earnings",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/errors",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/errors",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/practice",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/practice",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/role-select",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/role-select",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/todo",
+      "text": "中原火神扶阳传承平台",
+      "href": "/chuancheng/index",
+      "before": "http://127.0.0.1:43127/chuancheng/pages/user/todo",
+      "after": "http://127.0.0.1:43127/chuancheng/index",
+      "pass": true
+    },
+    {
+      "route": "/medical/hub",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/medical/hub",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/medical/assets-reports",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/medical/assets-reports",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/medical/appointments",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/medical/appointments",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/medical/courses-consultations",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/medical/courses-consultations",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/medical/prescription-delivery",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/medical/prescription-delivery",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/medical/chat",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/medical/chat",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/hub",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/hub",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/doctor/hub",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/doctor/hub",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/appointments",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/appointments",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/prescriptions",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/prescriptions",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/chat",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/chat",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/courses-reports",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/courses-reports",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/my-profile",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/my-profile",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/my-appointments",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/my-appointments",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/my-consultation-status",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/my-consultation-status",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/my-checkin-status",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/my-checkin-status",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/my-courses",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/my-courses",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/medication-reminders",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/medication-reminders",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/tongue-upload",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/tongue-upload",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/patient/well-points-self-test",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/patient/well-points-self-test",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/doctors-list",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/doctors-list",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/appointment-offline",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/appointment-offline",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/consultation-apply",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/consultation-apply",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/waiting-queue",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/waiting-queue",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/my-prescriptions",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/my-prescriptions",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/my-prescriptions-by-course",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/my-prescriptions-by-course",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/my-prescription-status",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/my-prescription-status",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/medication-reminders",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/medication-reminders",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/medication-delivery",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/patient-chat",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/patient-chat",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/my-courses",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/my-courses",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/my-profile",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/my-profile",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/well-points-self-test",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/well-points-self-test",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/feedback",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/feedback",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/doctor/appointments",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/doctor/appointments",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/doctor/courses",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/doctor/courses",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/doctor/consultations",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/doctor/consultations",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/doctor/patients-list",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/doctor/patients-list",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/doctor/patient-detail",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/doctor/patient-detail",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/doctor/diagnosis",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/doctor/diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/doctor/follow-up",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/doctor/follow-up",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/doctor/prescription",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/doctor/prescription",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/doctor/pharmacy-management",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/doctor/pharmacy-management",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/doctor/drugstore-management",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/doctor/drugstore-management",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patients-list",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/patients-list",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patient-detail",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/patient-detail",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/diagnosis",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/follow-up",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/follow-up",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/prescription",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/prescription",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pharmacy-management",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/pharmacy-management",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/drugstore-management",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/drugstore-management",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patient-chat",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/patient-chat",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/customer-service",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/customer-service",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/index",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/my-appointments",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/my-appointments",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/my-checkin-status",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/my-checkin-status",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/my-consultation-status",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/my-consultation-status",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/patient-chat-old",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/patient-chat-old",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/personal-timeline",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/personal-timeline",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/registration-payment",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/registration-payment",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/registration",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/registration",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/video-consultation-patient",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/video-consultation-patient",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/view-prescription",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/view-prescription",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/complete-diagnosis",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/complete-diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/course-detail",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/course-detail",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/feedback",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/feedback",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home-offline",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/home-offline",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/home",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/home",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/import-data",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/import-data",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/index",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/medical-record",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/medical-record",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/mode-select",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/mode-select",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/patient-info",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patient-requests",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/patient-requests",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patient-timeline",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/patient-timeline",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pharmacy-dispense",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/pharmacy-dispense",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis-template",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis-template",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/pulse-diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/registration-payment",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/registration-payment",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/subscription-management",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/subscription-management",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/tongue-diagnosis",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/tongue-diagnosis",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/triage-station",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/triage-station",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/video-consultation",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/well-points",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/well-points",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/clinic-management",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/clinic-management",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/clinic-registration",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/clinic-registration",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/data-import",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/data-import",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/doctor-subscription",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/doctor-subscription",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/index",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/login",
+      "text": "中原火神扶阳诊疗系统 · 医生端",
+      "href": "/yisheng/index",
+      "before": "http://127.0.0.1:43127/yisheng/index",
+      "after": "http://127.0.0.1:43127/yisheng/index",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/login",
+      "text": "中原火神扶阳诊疗系统 · 患者端",
+      "href": "/huanzhe/index",
+      "before": "http://127.0.0.1:43127/huanzhe/index",
+      "after": "http://127.0.0.1:43127/huanzhe/index",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-login",
+      "text": "中原火神扶阳管理平台",
+      "href": "/guanli/index",
+      "before": "http://127.0.0.1:43127/guanli/index",
+      "after": "http://127.0.0.1:43127/guanli/index",
+      "pass": true
+    }
+  ]
+}

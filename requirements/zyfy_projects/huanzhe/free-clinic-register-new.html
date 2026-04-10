@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊签到登记 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 100%);
+            font-family: 'SimSun', serif;
+        }
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #qrCodePrintArea, #qrCodePrintArea * {
+                visibility: visible;
+            }
+            #qrCodePrintArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-4xl">
+
+        <!-- 义诊活动信息 -->
+        <div class="bg-gradient-to-r from-red-700 to-red-900 text-white rounded-xl p-6 mb-6 shadow-lg">
+            <div class="text-center">
+                <h1 class="text-3xl font-bold mb-2">
+                    <i class="fas fa-heart mr-2"></i>
+                    中原火神门义诊活动
+                </h1>
+                <p class="text-lg opacity-90" id="eventTitle">甘孜阿坝地区大型义诊</p>
+                <div class="mt-4 flex justify-center space-x-6 text-sm">
+                    <div>
+                        <i class="fas fa-calendar mr-1"></i>
+                        <span id="eventDate">2026年1月15日 - 1月20日</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-map-marker-alt mr-1"></i>
+                        <span id="eventLocation">甘孜州人民医院广场</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主界面：身份证扫描或手动录入 -->
+        <div id="registrationPanel" class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center border-b-2 border-red-700 pb-4">
+                <i class="fas fa-id-card text-red-700 mr-2"></i>
+                患者签到登记
+            </h2>
+
+            <!-- 模式选择 -->
+            <div class="mb-8 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-300 rounded-lg p-5">
+                <h3 class="font-bold text-blue-900 mb-3 flex items-center">
+                    <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                    登记方式说明
+                </h3>
+                <div class="space-y-2 text-sm text-gray-700">
+                    <p><strong class="text-blue-700">标准流程：</strong>工作人员使用身份证读卡器扫描患者身份证</p>
+                    <p><strong class="text-orange-700">应急流程：</strong>网络不佳或设备故障时，工作人员手动录入身份证信息</p>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <button onclick="scanIDCard()" class="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-8 py-6 rounded-xl hover:from-blue-700 hover:to-blue-800 transition shadow-lg">
+                    <i class="fas fa-id-card text-4xl mb-3"></i>
+                    <div class="text-xl font-bold">扫描身份证</div>
+                    <div class="text-sm opacity-90 mt-1">使用读卡器自动读取</div>
+                </button>
+                <button onclick="showManualEntry()" class="bg-gradient-to-r from-orange-600 to-orange-700 text-white px-8 py-6 rounded-xl hover:from-orange-700 hover:to-orange-800 transition shadow-lg">
+                    <i class="fas fa-keyboard text-4xl mb-3"></i>
+                    <div class="text-xl font-bold">手动录入</div>
+                    <div class="text-sm opacity-90 mt-1">应急情况人工输入</div>
+                </button>
+            </div>
+
+            <!-- 手动录入表单（默认隐藏） -->
+            <div id="manualEntryForm" class="hidden">
+                <div class="bg-orange-50 border-2 border-orange-300 rounded-lg p-6 mb-6">
+                    <h3 class="text-lg font-bold text-orange-900 mb-4">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>
+                        应急手动录入
+                    </h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">姓名 *</label>
+                            <input type="text" id="manualName" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 outline-none" placeholder="请输入真实姓名" required>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">性别 *</label>
+                                <select id="manualGender" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 outline-none" required>
+                                    <option value="">请选择</option>
+                                    <option value="男">男</option>
+                                    <option value="女">女</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">年龄 *</label>
+                                <input type="number" id="manualAge" min="1" max="120" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 outline-none" placeholder="岁" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">身份证号 *</label>
+                            <input type="text" id="manualIDCard" maxlength="18" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 outline-none" placeholder="18位身份证号" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">主要症状描述</label>
+                            <textarea id="manualSymptoms" rows="3" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 outline-none" placeholder="请简述患者主要不适症状（用于分诊）"></textarea>
+                        </div>
+
+                        <button onclick="submitManualEntry()" class="w-full bg-orange-600 text-white px-6 py-4 rounded-lg hover:bg-orange-700 transition text-lg font-bold">
+                            <i class="fas fa-check mr-2"></i>
+                            确认登记并生成二维码
+                        </button>
+
+                        <button onclick="hideManualEntry()" class="w-full bg-gray-400 text-white px-6 py-3 rounded-lg hover:bg-gray-500 transition">
+                            <i class="fas fa-times mr-2"></i>
+                            取消
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 扫描状态提示 -->
+            <div id="scanningStatus" class="hidden text-center py-12">
+                <div class="inline-block">
+                    <i class="fas fa-spinner fa-spin text-6xl text-blue-600 mb-4"></i>
+                    <p class="text-xl text-gray-700">正在读取身份证信息...</p>
+                    <p class="text-sm text-gray-500 mt-2">请保持身份证在读卡器上</p>
+                    <button onclick="cancelScanning()" class="mt-6 px-6 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 transition">
+                        取消
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 二维码显示区域（默认隐藏） -->
+        <div id="qrCodePanel" class="hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-green-700 mb-2">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        登记成功！
+                    </h2>
+                    <p class="text-gray-600">请保存或打印下方二维码</p>
+                </div>
+
+                <!-- 打印区域 -->
+                <div id="qrCodePrintArea" class="bg-gray-50 border-4 border-green-500 rounded-xl p-8">
+                    <!-- 患者信息 -->
+                    <div class="text-center mb-6">
+                        <h3 class="text-3xl font-bold text-gray-800 mb-4">中原火神门义诊凭证</h3>
+                        <div class="grid grid-cols-2 gap-4 text-left max-w-md mx-auto bg-white rounded-lg p-6 border-2 border-gray-300">
+                            <div class="text-sm">
+                                <span class="text-gray-600">登记号：</span>
+                                <strong id="displayRegNo" class="text-red-700 text-lg"></strong>
+                            </div>
+                            <div class="text-sm">
+                                <span class="text-gray-600">姓名：</span>
+                                <strong id="displayName" class="text-gray-800 text-lg"></strong>
+                            </div>
+                            <div class="text-sm">
+                                <span class="text-gray-600">性别：</span>
+                                <strong id="displayGender" class="text-gray-800"></strong>
+                            </div>
+                            <div class="text-sm">
+                                <span class="text-gray-600">年龄：</span>
+                                <strong id="displayAge" class="text-gray-800"></strong>
+                            </div>
+                            <div class="text-sm col-span-2">
+                                <span class="text-gray-600">身份证号：</span>
+                                <strong id="displayIDCard" class="text-gray-800 font-mono"></strong>
+                            </div>
+                            <div class="text-sm col-span-2">
+                                <span class="text-gray-600">登记时间：</span>
+                                <strong id="displayTime" class="text-gray-800"></strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 二维码 -->
+                    <div class="flex justify-center mb-6">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-4 border-gray-300">
+                            <canvas id="qrCodeCanvas"></canvas>
+                            <p class="text-center text-sm text-gray-600 mt-3">请持此码就诊和拿药</p>
+                        </div>
+                    </div>
+
+                    <!-- 分诊信息（由签到台填写） -->
+                    <div class="bg-yellow-50 border-2 border-yellow-400 rounded-lg p-6 max-w-md mx-auto">
+                        <h4 class="font-bold text-yellow-900 mb-3 text-center">
+                            <i class="fas fa-clipboard-check mr-2"></i>
+                            分诊信息（签到台填写）
+                        </h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between border-b border-yellow-300 pb-2">
+                                <span class="text-gray-700">分配诊室：</span>
+                                <strong id="assignedRoom" class="text-red-700 text-lg">待分配</strong>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">排队号：</span>
+                                <strong id="queueNumber" class="text-blue-700 text-lg">-</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 使用说明 -->
+                    <div class="mt-6 bg-blue-50 border-2 border-blue-300 rounded-lg p-4 max-w-md mx-auto">
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            使用说明
+                        </h4>
+                        <ol class="text-xs text-gray-700 space-y-1 list-decimal list-inside">
+                            <li>打印或保存此二维码</li>
+                            <li>前往签到台进行分诊</li>
+                            <li>等待叫号，前往指定诊室</li>
+                            <li>医生诊疗后在二维码上盖处方章</li>
+                            <li>持盖章二维码前往药房拿药</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <button onclick="printQRCode()" class="bg-blue-600 text-white px-6 py-4 rounded-lg hover:bg-blue-700 transition text-lg font-bold">
+                        <i class="fas fa-print mr-2"></i>
+                        打印凭证
+                    </button>
+                    <button onclick="saveQRCode()" class="bg-green-600 text-white px-6 py-4 rounded-lg hover:bg-green-700 transition text-lg font-bold">
+                        <i class="fas fa-download mr-2"></i>
+                        保存图片
+                    </button>
+                    <button onclick="registerNext()" class="bg-orange-600 text-white px-6 py-4 rounded-lg hover:bg-orange-700 transition text-lg font-bold">
+                        <i class="fas fa-plus mr-2"></i>
+                        登记下一位
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 当前患者数据
+        let currentPatient = null;
+
+        // 生成唯一登记号（时间戳+随机数）
+        function generateRegNo() {
+            const date = new Date();
+            const dateStr = date.getFullYear().toString().substr(2) +
+                          (date.getMonth() + 1).toString().padStart(2, '0') +
+                          date.getDate().toString().padStart(2, '0');
+            const timeStr = date.getHours().toString().padStart(2, '0') +
+                          date.getMinutes().toString().padStart(2, '0') +
+                          date.getSeconds().toString().padStart(2, '0');
+            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            return `YZ${dateStr}${timeStr}${random}`;
+        }
+
+        // 模拟身份证扫描
+        function scanIDCard() {
+            document.getElementById('registrationPanel').classList.add('hidden');
+            document.getElementById('scanningStatus').classList.remove('hidden');
+
+            // 模拟扫描延迟（实际应调用读卡器API）
+            setTimeout(() => {
+                // 模拟读取到的身份证信息
+                const mockIDData = {
+                    name: '张三',
+                    gender: '男',
+                    age: 45,
+                    idCard: '51012419790101****'  // 部分隐藏
+                };
+
+                processIDCardData(mockIDData);
+            }, 2000);
+        }
+
+        // 处理身份证数据
+        function processIDCardData(idData) {
+            const regNo = generateRegNo();
+            const regTime = new Date().toLocaleString('zh-CN');
+
+            currentPatient = {
+                regNo: regNo,
+                name: idData.name,
+                gender: idData.gender,
+                age: idData.age,
+                idCard: idData.idCard,
+                regTime: regTime,
+                assignedRoom: '',
+                queueNumber: '',
+                symptoms: ''
+            };
+
+            // 保存到localStorage（离线模式）
+            savePatientRecord(currentPatient);
+
+            // 显示二维码
+            showQRCode(currentPatient);
+        }
+
+        // 显示手动录入表单
+        function showManualEntry() {
+            document.getElementById('manualEntryForm').classList.remove('hidden');
+        }
+
+        // 隐藏手动录入表单
+        function hideManualEntry() {
+            document.getElementById('manualEntryForm').classList.add('hidden');
+            clearManualForm();
+        }
+
+        // 清空手动录入表单
+        function clearManualForm() {
+            document.getElementById('manualName').value = '';
+            document.getElementById('manualGender').value = '';
+            document.getElementById('manualAge').value = '';
+            document.getElementById('manualIDCard').value = '';
+            document.getElementById('manualSymptoms').value = '';
+        }
+
+        // 提交手动录入
+        function submitManualEntry() {
+            const name = document.getElementById('manualName').value.trim();
+            const gender = document.getElementById('manualGender').value;
+            const age = document.getElementById('manualAge').value;
+            const idCard = document.getElementById('manualIDCard').value.trim();
+            const symptoms = document.getElementById('manualSymptoms').value.trim();
+
+            // 验证必填项
+            if (!name || !gender || !age || !idCard) {
+                alert('请填写所有必填项（姓名、性别、年龄、身份证号）');
+                return;
+            }
+
+            // 简单验证身份证号格式
+            if (idCard.length !== 18) {
+                alert('身份证号必须为18位');
+                return;
+            }
+
+            const regNo = generateRegNo();
+            const regTime = new Date().toLocaleString('zh-CN');
+
+            currentPatient = {
+                regNo: regNo,
+                name: name,
+                gender: gender,
+                age: parseInt(age),
+                idCard: idCard,
+                regTime: regTime,
+                assignedRoom: '',
+                queueNumber: '',
+                symptoms: symptoms,
+                entryMode: 'manual'  // 标记为手动录入
+            };
+
+            // 保存到localStorage
+            savePatientRecord(currentPatient);
+
+            // 隐藏表单，显示二维码
+            hideManualEntry();
+            showQRCode(currentPatient);
+        }
+
+        // 取消扫描
+        function cancelScanning() {
+            document.getElementById('scanningStatus').classList.add('hidden');
+            document.getElementById('registrationPanel').classList.remove('hidden');
+        }
+
+        // 显示二维码
+        function showQRCode(patient) {
+            // 隐藏登记面板和扫描状态
+            document.getElementById('registrationPanel').classList.add('hidden');
+            document.getElementById('scanningStatus').classList.add('hidden');
+
+            // 显示二维码面板
+            document.getElementById('qrCodePanel').classList.remove('hidden');
+
+            // 填充患者信息
+            document.getElementById('displayRegNo').textContent = patient.regNo;
+            document.getElementById('displayName').textContent = patient.name;
+            document.getElementById('displayGender').textContent = patient.gender;
+            document.getElementById('displayAge').textContent = patient.age + '岁';
+            document.getElementById('displayIDCard').textContent = patient.idCard;
+            document.getElementById('displayTime').textContent = patient.regTime;
+            document.getElementById('assignedRoom').textContent = patient.assignedRoom || '待分配';
+            document.getElementById('queueNumber').textContent = patient.queueNumber || '-';
+
+            // 生成二维码（包含登记号和基本信息）
+            const qrData = JSON.stringify({
+                regNo: patient.regNo,
+                name: patient.name,
+                gender: patient.gender,
+                age: patient.age,
+                idCard: patient.idCard,
+                regTime: patient.regTime
+            });
+
+            const canvas = document.getElementById('qrCodeCanvas');
+            QRCode.toCanvas(canvas, qrData, {
+                width: 300,
+                margin: 2,
+                color: {
+                    dark: '#000000',
+                    light: '#FFFFFF'
+                }
+            }, function (error) {
+                if (error) console.error('二维码生成失败:', error);
+            });
+        }
+
+        // 保存患者记录到localStorage
+        function savePatientRecord(patient) {
+            // 获取现有记录
+            let records = JSON.parse(localStorage.getItem('freeClinicRecords') || '[]');
+
+            // 添加新记录
+            records.push(patient);
+
+            // 保存回localStorage
+            localStorage.setItem('freeClinicRecords', JSON.stringify(records));
+
+            console.log('患者记录已保存:', patient);
+        }
+
+        // 打印二维码
+        function printQRCode() {
+            window.print();
+        }
+
+        // 保存二维码为图片
+        function saveQRCode() {
+            const canvas = document.getElementById('qrCodeCanvas');
+            const url = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = `义诊凭证_${currentPatient.regNo}.png`;
+            link.href = url;
+            link.click();
+        }
+
+        // 登记下一位患者
+        function registerNext() {
+            // 重置界面
+            document.getElementById('qrCodePanel').classList.add('hidden');
+            document.getElementById('registrationPanel').classList.remove('hidden');
+
+            // 清空当前患者
+            currentPatient = null;
+
+            // 清空手动录入表单
+            clearManualForm();
+        }
+
+        // 页面加载时初始化
+        window.onload = function() {
+            console.log('义诊登记系统已加载');
+
+            // 检查是否有离线记录需要同步
+            checkOfflineRecords();
+        };
+
+        // 检查离线记录
+        function checkOfflineRecords() {
+            const records = JSON.parse(localStorage.getItem('freeClinicRecords') || '[]');
+            if (records.length > 0) {
+                console.log(`发现${records.length}条离线记录待同步`);
+                // TODO: 实现网络恢复后的数据同步逻辑
+            }
+        }
+    </script>
+</body>
+</html>

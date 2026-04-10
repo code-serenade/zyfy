@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中原火神扶阳传承导论 - 课程详情 | 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+
+        /* 顶部导航 */
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid #ddd; color: #666; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+
+        /* 主内容 */
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        /* 面包屑 */
+        .breadcrumb { padding: 16px 0; font-size: 14px; color: #999; }
+        .breadcrumb a { color: #666; }
+        .breadcrumb a:hover { color: #FF6633; }
+        .breadcrumb span { margin: 0 8px; }
+
+        /* 课程头部 */
+        .course-header { display: flex; gap: 30px; margin-bottom: 30px; }
+        .course-cover { width: 420px; height: 280px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+        .course-cover img { width: 100%; height: 100%; object-fit: cover; }
+        .course-info { flex: 1; }
+        .course-title-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+        .course-title { font-size: 26px; font-weight: bold; color: #333; }
+        .course-actions { display: flex; align-items: center; gap: 20px; color: #999; font-size: 14px; }
+        .course-actions span { cursor: pointer; }
+        .course-actions span:hover { color: #FF6633; }
+        .course-meta { display: flex; gap: 24px; color: #666; font-size: 14px; margin-bottom: 24px; }
+        .course-price { font-size: 24px; color: #FF6633; font-weight: 500; margin-bottom: 30px; }
+
+        /* 课程详情区 */
+        .course-detail { display: flex; gap: 30px; }
+        .course-main { flex: 1; background: #fff; border-radius: 8px; overflow: hidden; }
+        .course-sidebar { width: 300px; flex-shrink: 0; }
+
+        /* 标签页 */
+        .tabs { display: flex; border-bottom: 1px solid #eee; background: #fff; }
+        .tab { padding: 16px 24px; font-size: 15px; color: #666; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+        .tab:hover { color: #FF6633; }
+        .tab.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .tab-content { padding: 24px; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        /* 侧边栏卡片 */
+        .sidebar-card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .sidebar-title { font-size: 16px; font-weight: 500; color: #333; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .sidebar-title::before { content: ''; width: 3px; height: 16px; background: #FF6633; border-radius: 2px; }
+
+        /* 课程团队 */
+        .teacher-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f5f5f5; }
+        .teacher-item:last-child { border-bottom: none; }
+        .teacher-avatar { width: 48px; height: 48px; border-radius: 50%; background: #e0f0ff; overflow: hidden; }
+        .teacher-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .teacher-info h4 { font-size: 14px; color: #333; margin-bottom: 4px; }
+        .teacher-info p { font-size: 12px; color: #999; }
+
+        /* 相关课程 */
+        .related-course { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f5f5f5; cursor: pointer; }
+        .related-course:last-child { border-bottom: none; }
+        .related-course:hover .related-title { color: #FF6633; }
+        .related-cover { width: 80px; height: 50px; border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+        .related-cover img { width: 100%; height: 100%; object-fit: cover; }
+        .related-info { flex: 1; }
+        .related-title { font-size: 13px; color: #333; margin-bottom: 8px; line-height: 1.4; }
+        .related-students { font-size: 12px; color: #999; }
+
+        /* AI助手浮窗 */
+        .ai-float { position: fixed; right: 20px; bottom: 100px; z-index: 100; }
+        .ai-float-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 28px; }
+
+        /* 页脚 */
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; }
+        .footer-links { display: flex; gap: 60px; }
+        .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+        .footer-col a { display: block; color: #999; font-size: 13px; margin-bottom: 10px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="premium.html" class="active">理论课程</a>
+                <a href="resource.html">资源库</a>
+                <a href="mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 面包屑 -->
+        <nav class="breadcrumb">
+            <a href="../../index.html">首页</a>
+            <span>></span>
+            <a href="premium.html">理论课程</a>
+            <span>></span>
+            <span style="color:#333;">中原火神扶阳传承导论</span>
+        </nav>
+
+        <!-- 课程头部 -->
+        <div class="course-header">
+            <div class="course-cover">
+                <img src="../../images/course-fire.jpg" alt="中原火神扶阳传承导论" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22280%22%3E%3Crect fill=%22%23FF8C00%22 width=%22420%22 height=%22280%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2228%22 fill=%22%23FFF%22%3E中原火神扶阳传承导论%3C/text%3E%3C/svg%3E'">
+            </div>
+            <div class="course-info">
+                <div class="course-title-row">
+                    <h1 class="course-title">中原火神扶阳传承导论</h1>
+                    <div class="course-actions">
+                        <span>☆ 收藏</span>
+                        <span>分享到: 💬 👤 🔄</span>
+                    </div>
+                </div>
+                <div class="course-meta">
+                    <span>共8节</span>
+                    <span>·</span>
+                    <span>学习人数：1280</span>
+                    <span>·</span>
+                    <span>综合评分：4.98</span>
+                </div>
+                <div class="course-price">免费</div>
+                <a href="video-study.html" class="btn btn-primary btn-lg">继续学习</a>
+            </div>
+        </div>
+
+        <!-- 课程详情区 -->
+        <div class="course-detail">
+            <!-- 左侧主内容 -->
+            <div class="course-main">
+                <div class="tabs">
+                    <div class="tab active" data-tab="intro">课程介绍</div>
+                    <div class="tab" data-tab="outline">学习大纲</div>
+                    <div class="tab" data-tab="review">课程评价</div>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="intro">
+                        <h3 style="font-size:16px;margin-bottom:16px;color:#333;">课程简介</h3>
+                        <p style="color:#666;line-height:1.8;font-size:14px;">中原火神扶阳传承是由清代名医创立，其弟子发扬光大的中医学派。本课程系统讲解中原火神扶阳传承的核心理论——阳主阴从论，以及脉、法、药三位一体的诊治体系。学习者将掌握中原火神扶阳派独特的阴阳辨证方法和临床治疗思路。</p>
+                    </div>
+                    <div class="tab-pane" id="outline">
+                        <div style="padding:20px 0;">
+                            <!-- 第1章 -->
+                            <div style="margin-bottom:24px;">
+                                <h3 style="font-size:16px;font-weight:bold;color:#333;margin-bottom:8px;">第1章 中原火神扶阳传承概论</h3>
+                                <p style="font-size:13px;color:#999;margin-bottom:16px;line-height:1.6;">本章介绍中原火神扶阳传承的历史渊源、与的学术传承，以及中原火神扶阳派的核心思想和学术特点。</p>
+                                <div style="padding-left:16px;">
+                                    <a href="video-study.html" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer;text-decoration:none;">
+                                        <span style="font-size:14px;color:#333;">1-1 与中原火神扶阳传承 <span style="background:#fff5f0;color:#FF6633;padding:2px 8px;border-radius:4px;font-size:12px;margin-left:8px;">试看</span></span>
+                                        <span style="width:16px;height:16px;border:1px solid #ddd;border-radius:50%;"></span>
+                                    </a>
+                                    <a href="video-study.html" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer;text-decoration:none;">
+                                        <span style="font-size:14px;color:#333;">1-2 学术传承 <span style="background:#fff5f0;color:#FF6633;padding:2px 8px;border-radius:4px;font-size:12px;margin-left:8px;">试看</span></span>
+                                        <span style="width:16px;height:16px;border:1px solid #ddd;border-radius:50%;"></span>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- 第2章 -->
+                            <div style="margin-bottom:24px;">
+                                <h3 style="font-size:16px;font-weight:bold;color:#333;margin-bottom:8px;">第2章 阳主阴从论</h3>
+                                <p style="font-size:13px;color:#999;margin-bottom:16px;line-height:1.6;">本章深入讲解中原火神扶阳传承的核心理论——阳主阴从论，包括阴阳关系、阳气在人体中的作用及其临床意义。</p>
+                                <div style="padding-left:16px;">
+                                    <a href="video-study.html" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer;text-decoration:none;">
+                                        <span style="font-size:14px;color:#333;">2-1 阳主阴从理论基础 <span style="background:#fff5f0;color:#FF6633;padding:2px 8px;border-radius:4px;font-size:12px;margin-left:8px;">试看</span></span>
+                                        <span style="width:16px;height:16px;border:1px solid #ddd;border-radius:50%;"></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="review">
+                        <div style="text-align:center;padding:60px 0;color:#999;">
+                            <div style="font-size:48px;margin-bottom:16px;">📝</div>
+                            <p>暂无评价</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧边栏 -->
+            <aside class="course-sidebar">
+                <!-- 课程团队 -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">传承师资</h3>
+                    <div class="teacher-item">
+                        <div class="teacher-avatar" style="background:#fff3e0;">
+                            <img src="../../images/teacher1.jpg" alt="" onerror="this.style.display='none'">
+                        </div>
+                        <div class="teacher-info">
+                            <h4></h4>
+                            <p>中原火神扶阳派创始人</p>
+                        </div>
+                    </div>
+                    <div class="teacher-item">
+                        <div class="teacher-avatar" style="background:#e0f7fa;">
+                            <img src="../../images/teacher2.jpg" alt="" onerror="this.style.display='none'">
+                        </div>
+                        <div class="teacher-info">
+                            <h4></h4>
+                            <p>中原火神扶阳派传承人</p>
+                        </div>
+                    </div>
+                    <div class="teacher-item">
+                        <div class="teacher-avatar" style="background:#fce4ec;">
+                            <img src="../../images/teacher3.jpg" alt="传承导师" onerror="this.style.display='none'">
+                        </div>
+                        <div class="teacher-info">
+                            <h4>传承导师</h4>
+                            <p>中原火神扶阳传承培训讲师</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 相关课程 -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">相关课程</h3>
+                    <a href="detail-yangzhuyin.html" class="related-course">
+                        <div class="related-cover">
+                            <img src="../../images/related1.jpg" alt="阳主阴从论" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2250%22%3E%3Crect fill=%22%234CAF50%22 width=%2280%22 height=%2250%22/%3E%3C/svg%3E'">
+                        </div>
+                        <div class="related-info">
+                            <div class="related-title">阳主阴从论</div>
+                            <div class="related-students">👥 956人学习</div>
+                        </div>
+                    </a>
+                    <a href="detail-guizhi.html" class="related-course">
+                        <div class="related-cover">
+                            <img src="../../images/related2.jpg" alt="桂枝法与附子法" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2250%22%3E%3Crect fill=%22%239B59B6%22 width=%2280%22 height=%2250%22/%3E%3C/svg%3E'">
+                        </div>
+                        <div class="related-info">
+                            <div class="related-title">桂枝法与附子法</div>
+                            <div class="related-students">👥 1567人学习</div>
+                        </div>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- AI助手浮窗 -->
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a></div>
+                <div class="footer-col"><h4>传承</h4><a href="#"></a><a href="#"></a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a></div>
+                <div class="footer-col"><h4>联系方式</h4><a href="#">客服热线</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+
+    <script>
+        // 标签页切换
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>签到台分诊系统 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+        }
+        .room-card {
+            transition: all 0.3s ease;
+        }
+        .room-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen py-6">
+    <div class="container mx-auto px-4 max-w-7xl">
+
+        <!-- 顶部标题栏 -->
+        <div class="bg-gradient-to-r from-green-700 to-green-900 text-white rounded-xl p-6 mb-6 shadow-lg">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold">
+                        <i class="fas fa-clipboard-check mr-2"></i>
+                        签到台分诊系统
+                    </h1>
+                    <p class="text-sm opacity-90 mt-2">工作人员：<span id="staffName">李秀英</span></p>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm opacity-90">甘孜州人民医院广场</div>
+                    <div class="text-2xl font-bold" id="currentTime"></div>
+                    <div class="text-sm">今日已分诊：<span id="todayCount" class="text-yellow-300 font-bold text-lg">0</span> 人</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- 左侧：扫码区域 -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-green-600 pb-2">
+                        <i class="fas fa-qrcode text-green-600 mr-2"></i>
+                        扫描患者二维码
+                    </h2>
+
+                    <!-- 摄像头扫码 -->
+                    <div class="mb-4">
+                        <button onclick="startCamera()" id="startCameraBtn" class="w-full bg-green-600 text-white px-6 py-4 rounded-lg hover:bg-green-700 transition text-lg font-bold">
+                            <i class="fas fa-camera mr-2"></i>
+                            启动摄像头扫码
+                        </button>
+                        <button onclick="stopCamera()" id="stopCameraBtn" class="hidden w-full bg-red-600 text-white px-6 py-4 rounded-lg hover:bg-red-700 transition">
+                            <i class="fas fa-stop mr-2"></i>
+                            停止扫码
+                        </button>
+                    </div>
+
+                    <!-- 视频预览 -->
+                    <div id="cameraPreview" class="hidden mb-4">
+                        <video id="qrVideo" class="w-full rounded-lg border-4 border-green-500"></video>
+                        <canvas id="qrCanvas" class="hidden"></canvas>
+                        <p class="text-sm text-center text-gray-600 mt-2">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            请将患者二维码对准摄像头
+                        </p>
+                    </div>
+
+                    <!-- 或者手动输入登记号 -->
+                    <div class="mt-4 pt-4 border-t-2 border-gray-200">
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">或手动输入登记号</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="manualRegNo" class="flex-1 px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-green-500 outline-none" placeholder="YZ260115...">
+                            <button onclick="searchByRegNo()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 当前患者信息 -->
+                <div id="patientInfoCard" class="hidden bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 border-b-2 border-blue-600 pb-2">
+                        <i class="fas fa-user text-blue-600 mr-2"></i>
+                        当前患者信息
+                    </h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">登记号：</span>
+                            <strong id="patientRegNo" class="text-red-600"></strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">姓名：</span>
+                            <strong id="patientName"></strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">性别：</span>
+                            <span id="patientGender"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">年龄：</span>
+                            <span id="patientAge"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">登记时间：</span>
+                            <span id="patientRegTime" class="text-xs"></span>
+                        </div>
+                    </div>
+
+                    <!-- 询问症状 -->
+                    <div class="mt-4 pt-4 border-t-2 border-gray-200">
+                        <label class="block text-gray-700 font-medium mb-2">询问主要症状</label>
+                        <textarea id="symptomsInput" rows="3" class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-green-500 outline-none text-sm" placeholder="请记录患者主诉症状，用于分诊..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：诊室列表和分配 -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-bold text-gray-800 border-b-2 border-green-600 pb-2">
+                            <i class="fas fa-hospital text-green-600 mr-2"></i>
+                            科室诊室分配
+                        </h2>
+                        <button onclick="refreshRooms()" class="text-blue-600 hover:text-blue-800">
+                            <i class="fas fa-sync-alt mr-1"></i>刷新
+                        </button>
+                    </div>
+
+                    <!-- 科室分类 -->
+                    <div class="mb-6">
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="filterDepartment('all')" class="dept-filter active px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-semibold">
+                                全部
+                            </button>
+                            <button onclick="filterDepartment('internal')" class="dept-filter px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm hover:bg-gray-300">
+                                内科
+                            </button>
+                            <button onclick="filterDepartment('surgery')" class="dept-filter px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm hover:bg-gray-300">
+                                外科
+                            </button>
+                            <button onclick="filterDepartment('gynecology')" class="dept-filter px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm hover:bg-gray-300">
+                                妇科
+                            </button>
+                            <button onclick="filterDepartment('pediatrics')" class="dept-filter px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm hover:bg-gray-300">
+                                儿科
+                            </button>
+                            <button onclick="filterDepartment('tcm')" class="dept-filter px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm hover:bg-gray-300">
+                                中医科
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 诊室列表 -->
+                    <div id="roomsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- 诊室卡片将动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 分诊历史记录 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mt-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 border-b-2 border-purple-600 pb-2">
+                        <i class="fas fa-history text-purple-600 mr-2"></i>
+                        最近分诊记录
+                    </h3>
+                    <div id="triageHistory" class="space-y-2 max-h-64 overflow-y-auto">
+                        <!-- 历史记录将动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 分诊确认对话框 -->
+    <div id="confirmDialog" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md mx-4">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+                <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                确认分诊
+            </h3>
+            <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                    <div>
+                        <span class="text-gray-600">患者：</span>
+                        <strong id="confirmName"></strong>
+                    </div>
+                    <div>
+                        <span class="text-gray-600">性别/年龄：</span>
+                        <strong id="confirmGenderAge"></strong>
+                    </div>
+                    <div class="col-span-2">
+                        <span class="text-gray-600">分配到：</span>
+                        <strong id="confirmRoom" class="text-green-700 text-lg"></strong>
+                    </div>
+                    <div class="col-span-2">
+                        <span class="text-gray-600">排队号：</span>
+                        <strong id="confirmQueueNo" class="text-blue-700 text-xl"></strong>
+                    </div>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="cancelTriage()" class="flex-1 bg-gray-400 text-white px-6 py-3 rounded-lg hover:bg-gray-500 transition font-bold">
+                    取消
+                </button>
+                <button onclick="confirmTriage()" class="flex-1 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-bold">
+                    确认分诊
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentPatient = null;
+        let selectedRoom = null;
+        let triageRecords = [];
+        let qrStream = null;
+
+        // 诊室数据（实际应从服务器获取）
+        const rooms = [
+            { id: 'R01', name: '内科1诊室', department: 'internal', doctor: '王主任', queue: 3, status: 'available' },
+            { id: 'R02', name: '内科2诊室', department: 'internal', doctor: '李主任', queue: 5, status: 'available' },
+            { id: 'R03', name: '外科1诊室', department: 'surgery', doctor: '张主任', queue: 2, status: 'available' },
+            { id: 'R04', name: '妇科诊室', department: 'gynecology', doctor: '陈医生', queue: 4, status: 'available' },
+            { id: 'R05', name: '儿科诊室', department: 'pediatrics', doctor: '刘医生', queue: 1, status: 'available' },
+            { id: 'R06', name: '中医科诊室', department: 'tcm', doctor: '郑医生', queue: 6, status: 'available' },
+            { id: 'R07', name: '火神派诊室', department: 'tcm', doctor: '吴医生', queue: 8, status: 'busy' }
+        ];
+
+        // 页面加载初始化
+        window.onload = function() {
+            renderRooms('all');
+            updateTime();
+            setInterval(updateTime, 1000);
+            loadTriageHistory();
+            updateTodayCount();
+        };
+
+        // 更新时间显示
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString('zh-CN');
+        }
+
+        // 渲染诊室列表
+        function renderRooms(department) {
+            const container = document.getElementById('roomsList');
+            container.innerHTML = '';
+
+            const filteredRooms = department === 'all'
+                ? rooms
+                : rooms.filter(r => r.department === department);
+
+            filteredRooms.forEach(room => {
+                const statusColor = room.status === 'available' ? 'green' : 'orange';
+                const statusText = room.status === 'available' ? '可分诊' : '繁忙';
+
+                const card = document.createElement('div');
+                card.className = 'room-card bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-green-500';
+                card.onclick = () => selectRoom(room);
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h4 class="font-bold text-lg text-gray-800">${room.name}</h4>
+                            <p class="text-sm text-gray-600">医生：${room.doctor}</p>
+                        </div>
+                        <span class="px-3 py-1 bg-${statusColor}-100 text-${statusColor}-700 rounded-full text-xs font-semibold">
+                            ${statusText}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <div class="text-gray-600">
+                            <i class="fas fa-users mr-1"></i>
+                            排队：<strong class="text-blue-700">${room.queue}</strong> 人
+                        </div>
+                        <button class="bg-green-600 text-white px-4 py-1 rounded text-xs hover:bg-green-700">
+                            分配
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 筛选科室
+        function filterDepartment(dept) {
+            // 更新按钮样式
+            document.querySelectorAll('.dept-filter').forEach(btn => {
+                btn.classList.remove('active', 'bg-green-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('active', 'bg-green-600', 'text-white');
+
+            renderRooms(dept);
+        }
+
+        // 启动摄像头扫码
+        async function startCamera() {
+            try {
+                const video = document.getElementById('qrVideo');
+                qrStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'environment' }
+                });
+                video.srcObject = qrStream;
+                video.play();
+
+                document.getElementById('startCameraBtn').classList.add('hidden');
+                document.getElementById('stopCameraBtn').classList.remove('hidden');
+                document.getElementById('cameraPreview').classList.remove('hidden');
+
+                // 开始扫描
+                scanQRCode();
+            } catch (err) {
+                console.error('摄像头启动失败:', err);
+                alert('无法启动摄像头，请检查权限设置');
+            }
+        }
+
+        // 停止摄像头
+        function stopCamera() {
+            if (qrStream) {
+                qrStream.getTracks().forEach(track => track.stop());
+                qrStream = null;
+            }
+            document.getElementById('startCameraBtn').classList.remove('hidden');
+            document.getElementById('stopCameraBtn').classList.add('hidden');
+            document.getElementById('cameraPreview').classList.add('hidden');
+        }
+
+        // 扫描二维码
+        function scanQRCode() {
+            const video = document.getElementById('qrVideo');
+            const canvas = document.getElementById('qrCanvas');
+            const ctx = canvas.getContext('2d');
+
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const code = jsQR(imageData.data, imageData.width, imageData.height);
+
+                if (code) {
+                    console.log('扫描到二维码:', code.data);
+                    handleQRData(code.data);
+                    stopCamera();
+                    return;
+                }
+            }
+
+            if (qrStream) {
+                requestAnimationFrame(scanQRCode);
+            }
+        }
+
+        // 处理二维码数据
+        function handleQRData(qrData) {
+            try {
+                const patient = JSON.parse(qrData);
+                loadPatientInfo(patient);
+            } catch (err) {
+                console.error('二维码数据解析失败:', err);
+                alert('无效的二维码');
+            }
+        }
+
+        // 手动搜索登记号
+        function searchByRegNo() {
+            const regNo = document.getElementById('manualRegNo').value.trim();
+            if (!regNo) {
+                alert('请输入登记号');
+                return;
+            }
+
+            // 从localStorage查找
+            const records = JSON.parse(localStorage.getItem('freeClinicRecords') || '[]');
+            const patient = records.find(r => r.regNo === regNo);
+
+            if (patient) {
+                loadPatientInfo(patient);
+            } else {
+                alert('未找到该登记号的患者记录');
+            }
+        }
+
+        // 加载患者信息
+        function loadPatientInfo(patient) {
+            currentPatient = patient;
+
+            document.getElementById('patientInfoCard').classList.remove('hidden');
+            document.getElementById('patientRegNo').textContent = patient.regNo;
+            document.getElementById('patientName').textContent = patient.name;
+            document.getElementById('patientGender').textContent = patient.gender;
+            document.getElementById('patientAge').textContent = patient.age + '岁';
+            document.getElementById('patientRegTime').textContent = patient.regTime;
+            document.getElementById('symptomsInput').value = patient.symptoms || '';
+
+            console.log('已加载患者信息:', patient);
+        }
+
+        // 选择诊室
+        function selectRoom(room) {
+            if (!currentPatient) {
+                alert('请先扫描患者二维码或输入登记号');
+                return;
+            }
+
+            selectedRoom = room;
+
+            // 显示确认对话框
+            document.getElementById('confirmName').textContent = currentPatient.name;
+            document.getElementById('confirmGenderAge').textContent = `${currentPatient.gender} / ${currentPatient.age}岁`;
+            document.getElementById('confirmRoom').textContent = room.name;
+            document.getElementById('confirmQueueNo').textContent = `${room.id}-${String(room.queue + 1).padStart(3, '0')}`;
+            document.getElementById('confirmDialog').classList.remove('hidden');
+        }
+
+        // 取消分诊
+        function cancelTriage() {
+            document.getElementById('confirmDialog').classList.add('hidden');
+            selectedRoom = null;
+        }
+
+        // 确认分诊
+        function confirmTriage() {
+            if (!currentPatient || !selectedRoom) return;
+
+            const queueNo = `${selectedRoom.id}-${String(selectedRoom.queue + 1).padStart(3, '0')}`;
+            const symptoms = document.getElementById('symptomsInput').value.trim();
+
+            // 更新患者记录
+            currentPatient.assignedRoom = selectedRoom.name;
+            currentPatient.roomId = selectedRoom.id;
+            currentPatient.queueNumber = queueNo;
+            currentPatient.symptoms = symptoms;
+            currentPatient.triageTime = new Date().toLocaleString('zh-CN');
+            currentPatient.triageStaff = document.getElementById('staffName').textContent;
+
+            // 保存到localStorage
+            updatePatientRecord(currentPatient);
+
+            // 添加到分诊历史
+            addTriageRecord(currentPatient);
+
+            // 更新诊室排队人数
+            selectedRoom.queue++;
+
+            // 隐藏对话框
+            document.getElementById('confirmDialog').classList.add('hidden');
+
+            // 重置
+            resetTriage();
+
+            // 刷新显示
+            renderRooms('all');
+            loadTriageHistory();
+            updateTodayCount();
+
+            alert(`分诊成功！\n患者：${currentPatient.name}\n诊室：${selectedRoom.name}\n排队号：${queueNo}`);
+        }
+
+        // 更新患者记录
+        function updatePatientRecord(patient) {
+            let records = JSON.parse(localStorage.getItem('freeClinicRecords') || '[]');
+            const index = records.findIndex(r => r.regNo === patient.regNo);
+            if (index >= 0) {
+                records[index] = patient;
+            }
+            localStorage.setItem('freeClinicRecords', JSON.stringify(records));
+        }
+
+        // 添加分诊记录
+        function addTriageRecord(record) {
+            let history = JSON.parse(localStorage.getItem('triageHistory') || '[]');
+            history.unshift({
+                ...record,
+                id: Date.now()
+            });
+            // 只保留最近100条
+            if (history.length > 100) {
+                history = history.slice(0, 100);
+            }
+            localStorage.setItem('triageHistory', JSON.stringify(history));
+        }
+
+        // 加载分诊历史
+        function loadTriageHistory() {
+            const history = JSON.parse(localStorage.getItem('triageHistory') || '[]');
+            const container = document.getElementById('triageHistory');
+
+            if (history.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-sm text-center py-4">暂无分诊记录</p>';
+                return;
+            }
+
+            container.innerHTML = history.slice(0, 10).map(record => `
+                <div class="bg-gray-50 rounded-lg p-3 border border-gray-200">
+                    <div class="flex justify-between items-start text-sm">
+                        <div>
+                            <strong class="text-gray-800">${record.name}</strong>
+                            <span class="text-gray-600 ml-2">${record.gender} ${record.age}岁</span>
+                        </div>
+                        <span class="text-blue-700 font-semibold">${record.queueNumber}</span>
+                    </div>
+                    <div class="text-xs text-gray-600 mt-1">
+                        ${record.assignedRoom} · ${record.triageTime}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 更新今日统计
+        function updateTodayCount() {
+            const history = JSON.parse(localStorage.getItem('triageHistory') || '[]');
+            const today = new Date().toLocaleDateString('zh-CN');
+            const todayRecords = history.filter(r => r.triageTime && r.triageTime.startsWith(today));
+            document.getElementById('todayCount').textContent = todayRecords.length;
+        }
+
+        // 重置分诊
+        function resetTriage() {
+            currentPatient = null;
+            selectedRoom = null;
+            document.getElementById('patientInfoCard').classList.add('hidden');
+            document.getElementById('manualRegNo').value = '';
+            document.getElementById('symptomsInput').value = '';
+        }
+
+        // 刷新诊室
+        function refreshRooms() {
+            renderRooms('all');
+            alert('诊室信息已刷新');
+        }
+    </script>
+</body>
+</html>

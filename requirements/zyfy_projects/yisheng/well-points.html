@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12井穴阴阳数字测量 - 扶阳诊疗系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <style>
+        .value-input {
+            width: 80px;
+            padding: 8px;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .value-input:focus {
+            outline: none;
+            border-color: #f59e0b;
+        }
+        .value-high {
+            background-color: #dbeafe;
+            border-color: #3b82f6;
+            color: #1e40af;
+        }
+        .value-normal {
+            background-color: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+        .value-low {
+            background-color: #fed7aa;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+        .diff-high {
+            background-color: #fecaca;
+            color: #991b1b;
+            font-weight: bold;
+        }
+        .diff-medium-high {
+            background-color: #fed7aa;
+            color: #92400e;
+        }
+        .diff-medium {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .diff-low {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-orange-50 min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="bg-white shadow-lg mb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <button onclick="goHome()" class="text-gray-600 hover:text-amber-600" title="回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <button onclick="goBack()" class="text-gray-600 hover:text-amber-600" title="返回上一步">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <h1 class="text-xl font-bold text-gray-800">12井穴阴阳数字测量</h1>
+                    <span id="patientName" class="ml-4 text-gray-600"></span>
+                </div>
+                <div class="text-gray-600">
+                    <i class="fa fa-user-md text-amber-600 mr-2"></i>张医生
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <!-- 流程指示器 (5步) -->
+        <div class="bg-white rounded-xl p-4 mb-6 shadow-lg">
+            <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span class="ml-2 text-green-600 font-medium">患者信息</span>
+                </div>
+                <div class="w-8 h-1 bg-green-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span id="step2Label" class="ml-2 text-green-600 font-medium">视频问诊</span>
+                </div>
+                <div class="w-8 h-1 bg-green-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span class="ml-2 text-green-600 font-medium">舌诊</span>
+                </div>
+                <div class="w-8 h-1 bg-amber-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                    <span id="step4Label" class="ml-2 text-amber-600 font-medium">12井穴</span>
+                </div>
+                <div class="w-8 h-1 bg-gray-200"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">5</div>
+                    <span class="ml-2 text-gray-400">诊断处方</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 理论说明区域 -->
+        <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl p-6 mb-6 text-white shadow-xl">
+            <h2 class="text-2xl font-bold mb-3 flex items-center">
+                <i class="fa fa-info-circle mr-3"></i>
+                阴阳数字测量法（赤羽幸兵卫氏知热感度测定法）
+            </h2>
+            <p class="mb-4 text-blue-50">
+                基于《阴阳数字辩证法》热感辨阴阳实据与临床应用，通过测定手足末端十二经井穴对热感的灵敏度，
+                记录从开始烘烤到感觉烫的时间（秒数），比较左右差别，分析各经的虚实。
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white/10 rounded-lg p-3">
+                    <p class="font-bold mb-1">数值越高（>8秒）</p>
+                    <p class="text-sm text-blue-100">该经阳气越虚（阴证、寒证）</p>
+                </div>
+                <div class="bg-white/10 rounded-lg p-3">
+                    <p class="font-bold mb-1">数值正常（3-8秒）</p>
+                    <p class="text-sm text-blue-100">阴阳相对平衡</p>
+                </div>
+                <div class="bg-white/10 rounded-lg p-3">
+                    <p class="font-bold mb-1">数值越低（<3秒）</p>
+                    <p class="text-sm text-blue-100">该经阳气郁滞（阳郁）</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 测量工具与方法 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-wrench text-amber-600 mr-2"></i>
+                测量工具与方法
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 必备工具 -->
+                <div>
+                    <h4 class="font-bold text-gray-700 mb-3 flex items-center">
+                        <i class="fa fa-cube text-blue-600 mr-2"></i>必备工具
+                    </h4>
+                    <div class="space-y-2">
+                        <div class="flex items-start">
+                            <span class="inline-block w-6 h-6 bg-blue-500 text-white rounded-full text-center text-sm mr-2">1</span>
+                            <p class="text-gray-700"><strong>线香</strong>：无夹芯线香，直径3mm</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="inline-block w-6 h-6 bg-blue-500 text-white rounded-full text-center text-sm mr-2">2</span>
+                            <p class="text-gray-700"><strong>秒表或计时器</strong>：精确到秒</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="inline-block w-6 h-6 bg-blue-500 text-white rounded-full text-center text-sm mr-2">3</span>
+                            <p class="text-gray-700"><strong>打火机</strong>：点燃线香</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="inline-block w-6 h-6 bg-blue-500 text-white rounded-full text-center text-sm mr-2">4</span>
+                            <p class="text-gray-700"><strong>记录表格</strong>：系统自动记录</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 测量方法 -->
+                <div>
+                    <h4 class="font-bold text-gray-700 mb-3 flex items-center">
+                        <i class="fa fa-list-ol text-green-600 mr-2"></i>标准测量方法（四步法）
+                    </h4>
+                    <div class="space-y-2">
+                        <div class="flex items-start">
+                            <span class="inline-block w-6 h-6 bg-green-500 text-white rounded-full text-center text-sm mr-2">1</span>
+                            <p class="text-gray-700"><strong>固定距离</strong>：线香距离指甲/趾甲3mm（恒定）</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="inline-block w-6 h-6 bg-green-500 text-white rounded-full text-center text-sm mr-2">2</span>
+                            <p class="text-gray-700"><strong>测量位置</strong>：在指甲/趾甲上，而非皮肤上（重要！）</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="inline-block w-6 h-6 bg-green-500 text-white rounded-full text-center text-sm mr-2">3</span>
+                            <p class="text-gray-700"><strong>开始计时</strong>：患者平心静气，开始烘烤</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="inline-block w-6 h-6 bg-green-500 text-white rounded-full text-center text-sm mr-2">4</span>
+                            <p class="text-gray-700"><strong>及时报告</strong>：感到烫时立即报告，记录秒数</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 重要提示 -->
+            <div class="mt-4 p-4 bg-red-50 border-l-4 border-red-500 rounded">
+                <p class="font-bold text-red-800 mb-2"><i class="fa fa-exclamation-triangle mr-2"></i>重要提示</p>
+                <ul class="text-sm text-red-700 space-y-1">
+                    <li>• 测量位置：在<strong>指甲/趾甲上</strong>，不在皮肤上</li>
+                    <li>• 钢珠直径：<strong>3mm</strong>，保证可比性</li>
+                    <li>• 手法要求：稍微按压但不至按变形</li>
+                    <li>• 左右对称：<strong>倍数 = 较大值 ÷ 较小值</strong>，倍数越大临床意义越大</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 手脚测量点示意图 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-image text-amber-600 mr-2"></i>
+                手脚井穴测量点示意图
+            </h3>
+            <p class="text-sm text-gray-600 mb-4">
+                以下示意图标注了12井穴在手足上的精确位置，请参照图片进行测量
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 手部测量点 -->
+                <div class="border-2 border-amber-200 rounded-lg p-4 bg-amber-50">
+                    <h4 class="font-bold text-amber-800 mb-3 text-center">手部六井穴测量点</h4>
+                    <div class="flex justify-center items-center">
+                        <img src="../images/hand-foot-points.jpg" alt="手足井穴测量点示意图" class="max-w-full h-auto rounded-lg shadow-md" style="max-height: 400px;" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'200\'%3E%3Crect fill=\'%23f5f5f5\' width=\'300\' height=\'200\'/%3E%3Ctext fill=\'%23999\' font-size=\'14\' x=\'50%25\' y=\'50%25\' text-anchor=\'middle\'%3E图片加载中...%3C/text%3E%3C/svg%3E'">
+                    </div>
+                    <p class="text-xs text-gray-600 mt-3 text-center">
+                        从拇指到小指依次为：少商、商阳、中冲、关冲、少冲、少泽
+                    </p>
+                </div>
+
+                <!-- 足部测量点 -->
+                <div class="border-2 border-purple-200 rounded-lg p-4 bg-purple-50">
+                    <h4 class="font-bold text-purple-800 mb-3 text-center">足部六井穴测量点</h4>
+                    <p class="text-sm text-gray-600 mb-2 text-center">
+                        请参照上图下半部分（十二井穴双足测量点）
+                    </p>
+                    <p class="text-xs text-gray-600 mt-3 text-center">
+                        从大趾到小趾依次为：隐白、大敦、厉兑、足窍阴、内至阴、外至阴
+                    </p>
+                </div>
+            </div>
+            <div class="mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 rounded">
+                <p class="text-sm text-blue-800">
+                    <i class="fa fa-info-circle mr-2"></i>
+                    <strong>提示</strong>：请参照示意图确认每个井穴的准确位置，测量时线香距离趾甲/指甲3mm，测量点在趾甲/指甲上而非皮肤上。
+                </p>
+            </div>
+        </div>
+
+        <!-- 测量顺序 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-4">
+                <h4 class="font-bold text-blue-800 mb-2">① 左手六穴</h4>
+                <p class="text-sm text-blue-700">少商→商阳→中冲→关冲→少冲→少泽</p>
+            </div>
+            <div class="bg-green-50 border-l-4 border-green-500 rounded-lg p-4">
+                <h4 class="font-bold text-green-800 mb-2">② 右手六穴</h4>
+                <p class="text-sm text-green-700">少商→商阳→中冲→关冲→少冲→少泽</p>
+            </div>
+            <div class="bg-purple-50 border-l-4 border-purple-500 rounded-lg p-4">
+                <h4 class="font-bold text-purple-800 mb-2">③ 左脚六穴</h4>
+                <p class="text-sm text-purple-700">隐白→大敦→厉兑→足窍阴→内至阴→外至阴</p>
+            </div>
+            <div class="bg-orange-50 border-l-4 border-orange-500 rounded-lg p-4">
+                <h4 class="font-bold text-orange-800 mb-2">④ 右脚六穴</h4>
+                <p class="text-sm text-orange-700">隐白→大敦→厉兑→足窍阴→内至阴→外至阴</p>
+            </div>
+        </div>
+
+        <!-- 设备数据接口区域 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6" id="deviceInterfaceSection">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-usb text-purple-600 mr-2"></i>
+                智能测量设备（预留接口）
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 设备连接状态 -->
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-6">
+                    <div class="text-center">
+                        <div id="deviceStatus" class="mb-4">
+                            <i class="fa fa-plug text-gray-400 text-5xl"></i>
+                        </div>
+                        <p id="deviceStatusText" class="text-gray-600 mb-4">未连接测量设备</p>
+                        <button onclick="connectDevice()" id="connectBtn" class="px-6 py-3 bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-lg hover:from-purple-600 hover:to-indigo-700 transition-all">
+                            <i class="fa fa-bluetooth mr-2"></i>连接设备
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 设备信息 -->
+                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-lg p-5">
+                    <h4 class="font-bold text-purple-800 mb-3">
+                        <i class="fa fa-info-circle mr-2"></i>接口说明
+                    </h4>
+                    <ul class="text-sm text-purple-700 space-y-2">
+                        <li><i class="fa fa-check text-green-600 mr-2"></i>支持蓝牙/USB连接智能测量仪</li>
+                        <li><i class="fa fa-check text-green-600 mr-2"></i>自动接收并填充测量数据</li>
+                        <li><i class="fa fa-check text-green-600 mr-2"></i>支持批量数据导入</li>
+                        <li><i class="fa fa-clock-o text-amber-600 mr-2"></i>设备对接功能开发中...</li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-white rounded border border-purple-200">
+                        <p class="text-xs text-gray-600 mb-1"><strong>数据接口格式 (JSON)：</strong></p>
+                        <pre class="text-xs text-gray-700 bg-gray-50 p-2 rounded overflow-x-auto">{
+  "deviceId": "ZYFY-001",
+  "timestamp": "2026-01-17T10:30:00",
+  "measurements": [
+    {"point": "shaoshang", "left": 5.2, "right": 4.8},
+    {"point": "shangyang", "left": 6.1, "right": 5.9}
+    // ... 其他穴位数据
+  ]
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模拟设备数据导入 -->
+            <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i class="fa fa-file-text-o text-blue-600 text-2xl mr-3"></i>
+                        <div>
+                            <p class="font-bold text-blue-800">手动导入测量数据</p>
+                            <p class="text-sm text-blue-600">支持从JSON文件导入历史测量数据</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button onclick="document.getElementById('dataFileInput').click()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm">
+                            <i class="fa fa-upload mr-2"></i>导入数据
+                        </button>
+                        <button onclick="fillDemoData()" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 text-sm">
+                            <i class="fa fa-magic mr-2"></i>填充示例
+                        </button>
+                    </div>
+                    <input type="file" id="dataFileInput" accept=".json" class="hidden" onchange="importDataFile(event)">
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据记录表格 - 手部 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-hand-paper-o text-amber-600 mr-2"></i>
+                手部六井穴测量记录
+            </h3>
+
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">经络</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">穴位</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">位置</th>
+                            <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">左侧（秒）</th>
+                            <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">右侧（秒）</th>
+                            <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">倍数</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">手太阴肺经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">少商</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">拇指末节内侧，指甲角旁0.1寸</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="shaoshang-left" onchange="updateValue('shaoshang', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="shaoshang-right" onchange="updateValue('shaoshang', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="shaoshang-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">手阳明大肠经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">商阳</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">食指末节桡侧，指甲角旁0.1寸</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="shangyang-left" onchange="updateValue('shangyang', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="shangyang-right" onchange="updateValue('shangyang', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="shangyang-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">手厥阴心包经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">中冲</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">中指末节尖端中央</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="zhongchong-left" onchange="updateValue('zhongchong', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="zhongchong-right" onchange="updateValue('zhongchong', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="zhongchong-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">手少阳三焦经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">关冲</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">无名指末节尺侧，指甲角旁0.1寸</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="guanchong-left" onchange="updateValue('guanchong', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="guanchong-right" onchange="updateValue('guanchong', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="guanchong-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">手少阴心经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">少冲</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">小指末节桡侧，指甲角旁0.1寸</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="shaochong-left" onchange="updateValue('shaochong', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="shaochong-right" onchange="updateValue('shaochong', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="shaochong-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">手太阳小肠经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">少泽</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">小指末节尺侧，指甲角旁0.1寸</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="shaoze-left" onchange="updateValue('shaoze', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="shaoze-right" onchange="updateValue('shaoze', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="shaoze-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 数据记录表格 - 足部 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-male text-amber-600 mr-2"></i>
+                足部六井穴测量记录
+            </h3>
+
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">经络</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">穴位</th>
+                            <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">位置</th>
+                            <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">左侧（秒）</th>
+                            <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">右侧（秒）</th>
+                            <th class="px-4 py-3 text-center text-sm font-bold text-gray-700">倍数</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">足太阴脾经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">隐白</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">足大趾末节内侧，趾甲角旁0.1寸</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="yinbai-left" onchange="updateValue('yinbai', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="yinbai-right" onchange="updateValue('yinbai', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="yinbai-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">足厥阴肝经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">大敦</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">足大趾末节外侧，趾甲角旁0.1寸</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="dadun-left" onchange="updateValue('dadun', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="dadun-right" onchange="updateValue('dadun', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="dadun-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">足阳明胃经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">厉兑</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">足第二趾末节外侧，趾甲角旁0.1寸</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="lidui-left" onchange="updateValue('lidui', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="lidui-right" onchange="updateValue('lidui', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="lidui-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-amber-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">足少阳胆经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">足窍阴</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">足第四趾末节外侧，趾甲角旁0.1寸</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="zuqiaoyin-left" onchange="updateValue('zuqiaoyin', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="zuqiaoyin-right" onchange="updateValue('zuqiaoyin', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="zuqiaoyin-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-amber-50 bg-yellow-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">足少阴肾经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">内至阴</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">足小趾内侧，距趾甲角0.1寸（特殊替代穴）</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="neizhiyin-left" onchange="updateValue('neizhiyin', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="neizhiyin-right" onchange="updateValue('neizhiyin', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="neizhiyin-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-amber-50 bg-yellow-50">
+                            <td class="px-4 py-3 text-sm text-gray-700">足太阳膀胱经</td>
+                            <td class="px-4 py-3 text-sm font-bold text-gray-800">外至阴</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">足小趾外侧，距趾甲角0.1寸（特殊命名）</td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="zhiyin-left" onchange="updateValue('zhiyin', 'left', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <input type="number" step="0.1" class="value-input" id="zhiyin-right" onchange="updateValue('zhiyin', 'right', this.value)">
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <span id="zhiyin-diff" class="px-3 py-1 rounded text-sm">-</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-4 p-3 bg-yellow-50 border-l-4 border-yellow-500 rounded">
+                <p class="text-sm text-yellow-800">
+                    <i class="fa fa-lightbulb-o mr-2"></i>
+                    <strong>说明</strong>：足部第5、6穴位采用特殊命名。<strong>内至阴</strong>（足少阴肾经，足小趾内侧）为赤羽幸兵卫氏发现的特殊替代穴位，替代涌泉穴便于测量；<strong>外至阴</strong>（足太阳膀胱经，足小趾外侧）为与内至阴对应的特殊命名，区别于传统至阴穴。
+                </p>
+            </div>
+        </div>
+
+        <!-- 底部操作按钮 -->
+        <div class="flex justify-end space-x-4 mt-6">
+            <button onclick="goBack()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                <i class="fa fa-arrow-left mr-2"></i>上一步
+            </button>
+            <button onclick="nextStep()" class="px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg hover:from-amber-600 hover:to-orange-700 transition-all shadow-lg">
+                <i class="fa fa-arrow-right mr-2"></i>下一步：诊断分析
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 回首页函数 - 根据模式跳转到对应的首页
+        function goHome() {
+            const mode = localStorage.getItem('consultationMode') || 'online';
+            if (mode === 'online') {
+                location.href = 'home.html';
+            } else {
+                location.href = 'home-offline.html';
+            }
+        }
+
+        // 加载数据管理器
+        const dataManager = {
+            getConsultationMode() {
+                const mode = localStorage.getItem('consultationMode');
+                return mode || 'online';
+            }
+        };
+
+        // 根据模式更新流程指示器标签
+        const consultationMode = dataManager.getConsultationMode();
+        const isOnline = consultationMode === 'online';
+
+        if (isOnline) {
+            document.getElementById('step2Label').textContent = '视频问诊';
+            document.getElementById('step4Label').textContent = '12井穴';
+        } else {
+            document.getElementById('step2Label').textContent = '现场问诊';
+            document.getElementById('step4Label').textContent = '脉诊';
+        }
+
+        // 加载患者信息
+        const patientData = JSON.parse(localStorage.getItem('currentPatient') || '{}');
+        if (patientData.name) {
+            document.getElementById('patientName').textContent = `患者：${patientData.name}`;
+        }
+
+        // 12井穴数据结构（左右两侧）
+        const wellPointsData = {
+            shaoshang: {left: null, right: null},
+            shangyang: {left: null, right: null},
+            zhongchong: {left: null, right: null},
+            guanchong: {left: null, right: null},
+            shaochong: {left: null, right: null},
+            shaoze: {left: null, right: null},
+            yinbai: {left: null, right: null},
+            dadun: {left: null, right: null},
+            lidui: {left: null, right: null},
+            zuqiaoyin: {left: null, right: null},
+            zhiyin: {left: null, right: null},
+            neizhiyin: {left: null, right: null}
+        };
+
+        const pointNames = {
+            shaoshang: '少商（肺经）',
+            shangyang: '商阳（大肠经）',
+            zhongchong: '中冲（心包经）',
+            guanchong: '关冲（三焦经）',
+            shaochong: '少冲（心经）',
+            shaoze: '少泽（小肠经）',
+            yinbai: '隐白（脾经）',
+            dadun: '大敦（肝经）',
+            lidui: '厉兑（胃经）',
+            zuqiaoyin: '足窍阴（胆经）',
+            neizhiyin: '内至阴（肾经）',
+            zhiyin: '外至阴（膀胱经）'
+        };
+
+        function updateValue(pointName, side, value) {
+            const floatValue = value === '' ? null : parseFloat(value);
+            wellPointsData[pointName][side] = floatValue;
+
+            // 更新输入框颜色
+            const inputElement = document.getElementById(`${pointName}-${side}`);
+            if (floatValue !== null) {
+                if (floatValue > 8) {
+                    inputElement.className = 'value-input value-high';
+                } else if (floatValue >= 3 && floatValue <= 8) {
+                    inputElement.className = 'value-input value-normal';
+                } else if (floatValue < 3) {
+                    inputElement.className = 'value-input value-low';
+                }
+            } else {
+                inputElement.className = 'value-input';
+            }
+
+            // 更新反差
+            updateDifference(pointName);
+        }
+
+        function updateDifference(pointName) {
+            const left = wellPointsData[pointName].left;
+            const right = wellPointsData[pointName].right;
+            const diffElement = document.getElementById(`${pointName}-diff`);
+
+            if (left !== null && right !== null && left > 0 && right > 0) {
+                // 计算倍数：较大值 / 较小值
+                const maxVal = Math.max(left, right);
+                const minVal = Math.min(left, right);
+                const ratio = maxVal / minVal;
+                diffElement.textContent = ratio.toFixed(2) + '倍';
+
+                // 根据倍数设置颜色
+                // 1.00-1.20倍：绿色（正常）
+                // 1.21-1.50倍：黄色（轻度）
+                // 1.51-2.00倍：橙色（中度）
+                // >2.00倍：红色（重度）
+                if (ratio > 2.0) {
+                    diffElement.className = 'px-3 py-1 rounded text-sm diff-high';
+                } else if (ratio > 1.5) {
+                    diffElement.className = 'px-3 py-1 rounded text-sm diff-medium-high';
+                } else if (ratio > 1.2) {
+                    diffElement.className = 'px-3 py-1 rounded text-sm diff-medium';
+                } else {
+                    diffElement.className = 'px-3 py-1 rounded text-sm diff-low';
+                }
+            } else {
+                diffElement.textContent = '-';
+                diffElement.className = 'px-3 py-1 rounded text-sm';
+            }
+        }
+
+        function goBack() {
+            if (confirm('返回上一步将丢失当前井穴测量数据，确定返回吗？')) {
+                window.location.href = 'tongue-diagnosis.html';
+            }
+        }
+
+        function nextStep() {
+            // 保存井穴数据到 localStorage（允许空数据，无任何限制）
+            patientData.wellPointsData = wellPointsData;
+            patientData.wellPointsCompleted = true;
+            localStorage.setItem('currentPatient', JSON.stringify(patientData));
+
+            // 直接跳转到诊断页面（无任何限制）
+            window.location.href = 'diagnosis.html';
+        }
+
+        // =============== 设备数据接口功能 ===============
+
+        let deviceConnected = false;
+
+        // 连接设备（预留接口）
+        function connectDevice() {
+            const statusIcon = document.getElementById('deviceStatus');
+            const statusText = document.getElementById('deviceStatusText');
+            const connectBtn = document.getElementById('connectBtn');
+
+            // 模拟连接过程
+            statusIcon.innerHTML = '<i class="fa fa-spinner fa-spin text-purple-500 text-5xl"></i>';
+            statusText.textContent = '正在搜索设备...';
+            connectBtn.disabled = true;
+
+            setTimeout(() => {
+                // 模拟未找到设备（实际需要对接硬件API）
+                statusIcon.innerHTML = '<i class="fa fa-exclamation-triangle text-amber-500 text-5xl"></i>';
+                statusText.textContent = '未检测到测量设备，请确保设备已开启并在附近';
+                connectBtn.disabled = false;
+                connectBtn.innerHTML = '<i class="fa fa-refresh mr-2"></i>重新搜索';
+
+                // 提示用户
+                alert('设备对接功能开发中...\n\n目前可使用以下方式录入数据：\n1. 手动输入测量值\n2. 导入JSON数据文件\n3. 使用"填充示例"查看效果');
+            }, 2000);
+        }
+
+        // 设备数据接收接口（预留给硬件对接）
+        window.receiveDeviceData = function(data) {
+            /*
+             * 设备数据接收接口
+             * 硬件设备可调用此函数推送测量数据
+             *
+             * 数据格式示例：
+             * {
+             *   deviceId: "ZYFY-001",
+             *   timestamp: "2026-01-17T10:30:00",
+             *   measurements: [
+             *     { point: "shaoshang", left: 5.2, right: 4.8 },
+             *     { point: "shangyang", left: 6.1, right: 5.9 },
+             *     // ... 其他穴位
+             *   ]
+             * }
+             */
+            if (!data || !data.measurements) {
+                console.error('设备数据格式错误');
+                return false;
+            }
+
+            fillMeasurementData(data.measurements);
+
+            // 更新设备状态显示
+            const statusIcon = document.getElementById('deviceStatus');
+            const statusText = document.getElementById('deviceStatusText');
+            statusIcon.innerHTML = '<i class="fa fa-check-circle text-green-500 text-5xl"></i>';
+            statusText.textContent = `设备 ${data.deviceId || '未知'} 数据已接收`;
+
+            return true;
+        };
+
+        // 导入数据文件
+        function importDataFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+
+                    if (data.measurements && Array.isArray(data.measurements)) {
+                        fillMeasurementData(data.measurements);
+                        alert('数据导入成功！');
+                    } else {
+                        alert('数据格式错误：缺少 measurements 数组');
+                    }
+                } catch (error) {
+                    alert('JSON解析错误：' + error.message);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = ''; // 清空文件输入
+        }
+
+        // 填充测量数据
+        function fillMeasurementData(measurements) {
+            measurements.forEach(item => {
+                if (wellPointsData.hasOwnProperty(item.point)) {
+                    // 填充左侧值
+                    if (item.left !== undefined && item.left !== null) {
+                        const leftInput = document.getElementById(`${item.point}-left`);
+                        if (leftInput) {
+                            leftInput.value = item.left;
+                            updateValue(item.point, 'left', item.left);
+                        }
+                    }
+
+                    // 填充右侧值
+                    if (item.right !== undefined && item.right !== null) {
+                        const rightInput = document.getElementById(`${item.point}-right`);
+                        if (rightInput) {
+                            rightInput.value = item.right;
+                            updateValue(item.point, 'right', item.right);
+                        }
+                    }
+                }
+            });
+        }
+
+        // 填充示例数据
+        function fillDemoData() {
+            const demoData = [
+                { point: 'shaoshang', left: 5.2, right: 4.8 },
+                { point: 'shangyang', left: 6.1, right: 5.9 },
+                { point: 'zhongchong', left: 4.5, right: 4.3 },
+                { point: 'guanchong', left: 7.2, right: 3.1 },  // 明显差异
+                { point: 'shaochong', left: 5.8, right: 5.5 },
+                { point: 'shaoze', left: 6.0, right: 5.7 },
+                { point: 'yinbai', left: 8.5, right: 4.2 },     // 明显差异
+                { point: 'dadun', left: 7.1, right: 6.8 },
+                { point: 'lidui', left: 5.5, right: 5.2 },
+                { point: 'zuqiaoyin', left: 6.3, right: 6.0 },
+                { point: 'neizhiyin', left: 9.2, right: 4.1 },  // 明显差异（肾经）
+                { point: 'zhiyin', left: 7.8, right: 7.5 }
+            ];
+
+            fillMeasurementData(demoData);
+            alert('示例数据已填充！\n\n请注意观察：\n• 关冲穴左右倍数较大（三焦经）\n• 隐白穴左右倍数较大（脾经）\n• 内至阴左右倍数较大（肾经）');
+        }
+    </script>
+    <!-- 建议收集浮动按钮 -->
+    <!-- 设备数据管理 -->
+    <script src="js/device-data-manager.js"></script>
+
+    <script src="js/feedback-float-button.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+# Playwright 原型全路由审计（登录后真实点击）
+
+- time: 2026-04-08T10:12:07.863Z
+- checked routes: 192
+- route pass/fail: 68/129
+- redirect failures: 129
+- expected redirects(after login): 1
+- click pass/fail: 152/0
+- raw: development_docs/frontend/acceptance_results/playwright_prototype_audit_20260408101952.json
+
+## route failures
+- /chuancheng/pages/user/subscription | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/ai/botrix | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/article-guizhi | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/article-shezhen | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/article-yangzhuyin | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/detail-guizhi | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/detail-linzheng | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/detail-shezhen | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/detail-yangzhuyin | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-fangji-cdutcm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-fangjixue | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-jichulilun-bucm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-jichulilun-gzzy | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-jichulilun-hactcm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-jichulilun-jnu | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-jichulilun-sdutcm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-jichuliun-bucm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-neijing-hactcm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-neike-ccucm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-neike-njutcm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-rumen-bucm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-zhenduan-bucm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-zhenduan-jnu | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-zhenduan-njutcm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-zhongyao-cdutcm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-zhongyao-hactcm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-zhongyao-njutcm | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/mooc-zhongyaoxue | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/video-guizhi | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/video-linzheng | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/video-maifa | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/video-shezhen | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/course/video-yangzhuyin | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/user/certificates | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/user/class | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/user/earnings | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/user/errors | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/user/practice | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/user/role-select | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /chuancheng/pages/user/todo | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /medical/hub | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /medical/assets-reports | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /medical/appointments | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /medical/courses-consultations | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /medical/prescription-delivery | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /medical/chat | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/hub | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /doctor/hub | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/appointments | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/prescriptions | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/chat | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/courses-reports | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/my-profile | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/my-appointments | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/my-consultation-status | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/my-checkin-status | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/my-courses | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/medication-reminders | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/tongue-upload | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /patient/well-points-self-test | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/doctors-list | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/appointment-offline | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/consultation-apply | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/waiting-queue | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/my-prescriptions | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/my-prescriptions-by-course | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/my-prescription-status | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/medication-reminders | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/medication-delivery | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/patient-chat | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/my-courses | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/my-profile | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/tongue-upload | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/well-points-self-test | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/feedback | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /doctor/appointments | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /doctor/courses | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /doctor/consultations | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /doctor/patients-list | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /doctor/patient-detail | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /doctor/diagnosis | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /doctor/follow-up | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /doctor/prescription | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /doctor/pharmacy-management | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /doctor/drugstore-management | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/patients-list | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/patient-detail | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/diagnosis | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/follow-up | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/prescription | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/pharmacy-management | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/drugstore-management | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/patient-chat | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/customer-service | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/index | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/my-appointments | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/my-checkin-status | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/my-consultation-status | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/patient-chat-old | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/personal-timeline | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/registration-payment | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/video-consultation-patient | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /huanzhe/view-prescription | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/complete-diagnosis | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/course-detail | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/feedback | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/home-offline | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/home | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/import-data | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/index | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/medical-record | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/mode-select | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/patient-info | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/patient-requests | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/patient-timeline | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/pharmacy-dispense | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/pulse-diagnosis-template | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/pulse-diagnosis | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/registration-payment | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/subscription-management | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/tongue-diagnosis | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/triage-station | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/video-consultation | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /yisheng/well-points | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /guanli/clinic-management | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /guanli/clinic-registration | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /guanli/data-import | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /guanli/doctor-subscription | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+- /guanli/index | redirected=true | status=200, current=/login, expectedAuthedRedirect=false
+
+## click failures (top 120)

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中原火神扶阳全息舌诊 - 图文专栏 | 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+        .article-header { background: linear-gradient(135deg, #E91E63 0%, #AD1457 100%); padding: 40px 0; color: #fff; }
+        .article-header-content { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        .article-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; }
+        .article-title { font-size: 32px; font-weight: bold; margin-bottom: 16px; }
+        .article-meta { display: flex; gap: 24px; font-size: 14px; opacity: 0.9; }
+        .main-content { max-width: 900px; margin: -40px auto 0; padding: 0 20px 60px; position: relative; z-index: 10; }
+        .article-body { background: #fff; border-radius: 12px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .article-content { line-height: 2; color: #333; font-size: 16px; }
+        .article-content h2 { font-size: 22px; color: #E91E63; margin: 32px 0 16px; padding-bottom: 10px; border-bottom: 2px solid #FCE4EC; }
+        .article-content h3 { font-size: 18px; color: #333; margin: 24px 0 12px; }
+        .article-content p { margin-bottom: 16px; text-align: justify; }
+        .article-content blockquote { background: #FFF8F9; border-left: 4px solid #E91E63; padding: 16px 20px; margin: 20px 0; color: #666; font-style: italic; }
+        .tongue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0; }
+        .tongue-card { background: #FFF8F9; border: 1px solid #FCE4EC; border-radius: 12px; padding: 20px; text-align: center; }
+        .tongue-card h4 { color: #E91E63; margin-bottom: 12px; }
+        .tongue-icon { font-size: 48px; margin-bottom: 12px; }
+        .tongue-desc { font-size: 14px; color: #666; }
+        .article-content ul { margin: 16px 0; padding-left: 24px; }
+        .article-content li { margin-bottom: 8px; }
+        .article-footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid #eee; }
+        .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+        .article-tag { background: #f5f5f5; color: #666; padding: 6px 14px; border-radius: 16px; font-size: 13px; }
+        .article-actions { display: flex; gap: 16px; }
+        .article-action-btn { display: flex; align-items: center; gap: 8px; padding: 12px 24px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; color: #666; cursor: pointer; transition: all 0.3s; }
+        .article-action-btn:hover { border-color: #E91E63; color: #E91E63; }
+        .related-section { margin-top: 40px; }
+        .related-title { font-size: 20px; color: #333; margin-bottom: 20px; }
+        .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .related-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: all 0.3s; }
+        .related-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+        .related-card-cover { height: 120px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: bold; position: relative; }
+        .related-card-type { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.5); color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
+        .related-card-info { padding: 16px; }
+        .related-card-title { font-size: 14px; color: #333; margin-bottom: 8px; }
+        .related-card-desc { font-size: 12px; color: #999; }
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; }
+        .footer-links { display: flex; gap: 60px; }
+        .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+        .footer-col a { display: block; color: #999; font-size: 13px; margin-bottom: 10px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+        .ai-float { position: fixed; right: 20px; bottom: 100px; z-index: 100; }
+        .ai-float-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 28px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo"><span class="header-logo-text">中原火神扶阳传承平台</span></a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="premium.html" class="active">理论课程</a>
+                <a href="resource.html">资源库</a>
+                <a href="mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search"><input type="text" placeholder="搜索课程、医案、知识..."><span class="header-search-icon">🔍</span></div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="article-header">
+        <div class="article-header-content">
+            <span class="article-badge">📄 图文专栏</span>
+            <h1 class="article-title">中原火神扶阳全息舌诊</h1>
+            <div class="article-meta">
+                <span>作者：中原火神扶阳学派传承</span>
+                <span>分类：诊断技术</span>
+                <span>阅读：1,654人</span>
+                <span>收藏：289次</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <article class="article-body">
+            <div class="article-content">
+                <p>望而知之谓之神，舌诊是中医望诊的重要组成部分。中原火神扶阳学派在舌诊方面有其独特的见解，强调通过舌象判断人体阴阳气血的盛衰虚实。</p>
+
+                <h2>一、舌诊基本原理</h2>
+                <p>舌为心之苗，脾之外候，舌通过经络与五脏六腑相连。中原火神扶阳学派认为，舌象能够直接反映人体阳气的充足与否，是辨别阴阳的重要依据。</p>
+
+                <blockquote>
+                    "舌诊之要，在于辨阴阳。阳虚者舌淡润滑，阴虚者舌燥枯干。此为大法，不可不察。"
+                </blockquote>
+
+                <h2>二、阴阳舌象辨识</h2>
+                <div class="tongue-grid">
+                    <div class="tongue-card">
+                        <div class="tongue-icon">👅</div>
+                        <h4>阳虚舌象</h4>
+                        <p class="tongue-desc">舌淡胖嫩，边有齿痕，苔白润滑，舌体颜色淡白</p>
+                    </div>
+                    <div class="tongue-card">
+                        <div class="tongue-icon">👅</div>
+                        <h4>阴虚舌象</h4>
+                        <p class="tongue-desc">舌红少苔，舌体瘦小，质地干燥，有裂纹</p>
+                    </div>
+                    <div class="tongue-card">
+                        <div class="tongue-icon">👅</div>
+                        <h4>正常舌象</h4>
+                        <p class="tongue-desc">舌体淡红，舌苔薄白，舌体大小适中，活动灵活</p>
+                    </div>
+                </div>
+
+                <h2>三、舌象与脉象相参</h2>
+                <p>中原火神扶阳学派强调舌脉相参，舌诊与脉诊相互印证，四诊合参方能准确辨证。</p>
+                <ul>
+                    <li><strong>舌淡脉沉</strong>：多为阳虚里寒，宜用附子法温里</li>
+                    <li><strong>舌淡脉浮</strong>：多为表阳虚弱，宜用桂枝法解表</li>
+                    <li><strong>舌红脉数</strong>：需辨真假，若舌润非真热</li>
+                    <li><strong>舌胖齿痕</strong>：阳虚水泛之征，重在中原火神扶阳</li>
+                </ul>
+
+                <h2>四、临床辨舌要点</h2>
+                <h3>1. 舌色辨阴阳</h3>
+                <p>舌色淡白多为阳虚，舌色红绛多需辨真假热。中原火神扶阳学派认为，临床上真寒假热者众多，不可被表象迷惑。</p>
+
+                <h3>2. 舌苔辨虚实</h3>
+                <p>苔白润滑多为寒湿，苔厚腻多为痰湿。但需注意，久病舌苔光剥，虽似阴虚，实为阳气不能上蒸所致。</p>
+
+                <h3>3. 舌形辨气血</h3>
+                <p>舌胖大多为阳虚水泛，舌瘦小多为气血亏虚。边有齿痕者，脾阳虚弱之征。</p>
+
+                <blockquote>
+                    "临证辨舌，首辨阴阳，次辨虚实，再辨寒热。三者明了，治法自出。"
+                </blockquote>
+            </div>
+
+            <div class="article-footer">
+                <div class="article-tags">
+                    <span class="article-tag">舌诊</span>
+                    <span class="article-tag">望诊</span>
+                    <span class="article-tag">阴阳辨识</span>
+                    <span class="article-tag">诊断技术</span>
+                </div>
+                <div class="article-actions">
+                    <div class="article-action-btn">👍 点赞 (198)</div>
+                    <div class="article-action-btn">⭐ 收藏 (289)</div>
+                    <div class="article-action-btn">💬 评论 (35)</div>
+                    <div class="article-action-btn">📤 分享</div>
+                </div>
+                <div style="margin-top: 24px; padding: 20px; background: linear-gradient(135deg, #fff8f5 0%, #fff 100%); border: 1px solid #FFE0D0; border-radius: 8px;">
+                    <h4 style="color: #FF6633; margin-bottom: 12px;">📚 完整资料下载</h4>
+                    <p style="color: #666; margin-bottom: 12px;">本文节选自《扶阳全息舌诊》，包含扶阳舌诊理论、正常舌象标准、舌诊拍摄方法、舌脉相应等完整内容。</p>
+                    <a href="../../resources/扶阳全息舌诊.md" download style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #FF6633; color: #fff; border-radius: 6px; font-size: 14px;">📥 下载完整资料 (扶阳全息舌诊.md)</a>
+                </div>
+            </div>
+        </article>
+
+        <section class="related-section">
+            <h2 class="related-title">相关推荐</h2>
+            <div class="related-grid">
+                <a href="article-yangzhuyin.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #fa8c16 0%, #ffc069 100%);">
+                        <span class="related-card-type">📄 图文</span>
+                        阳主阴从论
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">阳主阴从论</h3>
+                        <p class="related-card-desc">中原火神扶阳传承核心理论</p>
+                    </div>
+                </a>
+                <a href="article-guizhi.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);">
+                        <span class="related-card-type">📄 图文</span>
+                        桂枝法与附子法
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">桂枝法与附子法</h3>
+                        <p class="related-card-desc">中原火神扶阳三法精要</p>
+                    </div>
+                </a>
+                <a href="detail-shezhen.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #E91E63 0%, #AD1457 100%);">
+                        <span class="related-card-type">📹 视频</span>
+                        舌诊视频课程
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">中原火神扶阳舌诊（视频版）</h3>
+                        <p class="related-card-desc">视频详细讲解</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a></div>
+                <div class="footer-col"><h4>传承</h4><a href="#"></a><a href="#"></a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诊所管理 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 100%);
+            font-family: 'SimSun', serif;
+            margin: 0;
+        }
+        .clinic-card {
+            transition: all 0.3s ease;
+        }
+        .clinic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 加载侧边栏 -->
+    <div id="sidebarContainer"></div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content">
+        <!-- 页面标题 -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                    <i class="fas fa-hospital text-red-700 mr-2"></i>
+                    诊所管理
+                </h1>
+                <p class="text-gray-600">管理合作诊所网络</p>
+            </div>
+            <button onclick="window.location.href='clinic-registration.html'" class="px-6 py-3 bg-red-700 text-white rounded-lg hover:bg-red-800">
+                <i class="fas fa-plus mr-2"></i>注册新诊所
+            </button>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">总诊所数</p>
+                        <p class="text-3xl font-bold text-gray-800" id="totalClinics">0</p>
+                    </div>
+                    <i class="fas fa-hospital text-4xl text-blue-500"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">已启用</p>
+                        <p class="text-3xl font-bold text-green-600" id="activeClinics">0</p>
+                    </div>
+                    <i class="fas fa-check-circle text-4xl text-green-500"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">待审核</p>
+                        <p class="text-3xl font-bold text-amber-600" id="pendingClinics">0</p>
+                    </div>
+                    <i class="fas fa-clock text-4xl text-amber-500"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">已停用</p>
+                        <p class="text-3xl font-bold text-red-600" id="inactiveClinics">0</p>
+                    </div>
+                    <i class="fas fa-ban text-4xl text-red-500"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 筛选和搜索 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <div class="flex items-center space-x-4">
+                <div class="flex-1">
+                    <input type="text" id="searchInput" onkeyup="filterClinics()" placeholder="搜索诊所名称、地址..." class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none">
+                </div>
+                <select id="statusFilter" onchange="filterClinics()" class="px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none">
+                    <option value="all">全部状态</option>
+                    <option value="pending">待审核</option>
+                    <option value="approved">已通过</option>
+                    <option value="active">已启用</option>
+                    <option value="inactive">已停用</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 诊所列表 -->
+        <div id="clinicsList" class="space-y-6">
+            <!-- 诊所卡片将由JavaScript动态生成 -->
+        </div>
+
+        <!-- 空状态 -->
+        <div id="emptyState" class="hidden text-center py-12">
+            <i class="fas fa-hospital text-8xl text-gray-300 mb-4"></i>
+            <p class="text-xl text-gray-500 mb-4">还没有注册的诊所</p>
+            <button onclick="window.location.href='clinic-registration.html'" class="px-8 py-3 bg-red-700 text-white rounded-lg hover:bg-red-800">
+                <i class="fas fa-plus mr-2"></i>注册第一家诊所
+            </button>
+        </div>
+
+    </div>
+
+    <!-- 诊所详情弹窗 -->
+    <div id="detailsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-screen overflow-y-auto">
+            <div class="sticky top-0 bg-white border-b-2 border-gray-200 p-6 flex items-center justify-between">
+                <h3 class="text-2xl font-bold text-gray-800">
+                    <i class="fas fa-hospital text-red-700 mr-2"></i>
+                    诊所详情
+                </h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div id="modalContent" class="p-6">
+                <!-- 内容将由JavaScript动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟诊所数据（实际应从localStorage或后端获取）
+        let clinics = [
+            {
+                clinicId: 'CLINIC001',
+                clinicName: '中原扶阳堂（郑州总店）',
+                ownerName: '刘建明',
+                phone: '13900000001',
+                email: 'clinic1@zyfy.com',
+                address: '河南省郑州市金水区中原路123号',
+                description: '扶阳派旗舰诊所，拥有专业中药房和煎药设备',
+                services: {
+                    decoction: true,
+                    delivery: true,
+                    consultation: true,
+                    storage: true
+                },
+                deliveryRange: '郑州市全城配送',
+                openTime: '08:00',
+                closeTime: '20:00',
+                dailyCapacity: '100',
+                businessLicense: '91410000MA3XA1B2C3',
+                medicalLicense: 'YL410000001',
+                drugLicense: 'YP410000001',
+                ownerCertificate: 'Z410000001',
+                status: 'active',
+                registrationDate: '2025-01-01',
+                approvalDate: '2025-01-03',
+                prescriptionCount: 856,
+                totalRevenue: 125000
+            },
+            {
+                clinicId: 'CLINIC002',
+                clinicName: '扶阳康复中心（洛阳店）',
+                ownerName: '张华',
+                phone: '13900000002',
+                email: 'clinic2@zyfy.com',
+                address: '河南省洛阳市西工区解放路88号',
+                description: '专注慢性病调理和康复',
+                services: {
+                    decoction: true,
+                    delivery: true,
+                    consultation: true,
+                    storage: false
+                },
+                deliveryRange: '洛阳市区及周边',
+                openTime: '08:30',
+                closeTime: '18:00',
+                dailyCapacity: '50',
+                businessLicense: '91410300MA3XB1C2D3',
+                medicalLicense: 'YL410300002',
+                drugLicense: '',
+                ownerCertificate: 'Z410300002',
+                status: 'active',
+                registrationDate: '2025-05-15',
+                approvalDate: '2025-05-18',
+                prescriptionCount: 320,
+                totalRevenue: 45000
+            },
+            {
+                clinicId: 'CLINIC003',
+                clinicName: '仁心中医诊所（开封店）',
+                ownerName: '李明',
+                phone: '13900000003',
+                email: 'clinic3@zyfy.com',
+                address: '河南省开封市龙亭区大梁路66号',
+                description: '新开业诊所，设施完善',
+                services: {
+                    decoction: true,
+                    delivery: false,
+                    consultation: true,
+                    storage: true
+                },
+                deliveryRange: '',
+                openTime: '09:00',
+                closeTime: '17:00',
+                dailyCapacity: '30',
+                businessLicense: '91410200MA3XC1D2E3',
+                medicalLicense: 'YL410200003',
+                drugLicense: 'YP410200003',
+                ownerCertificate: 'Z410200003',
+                status: 'pending',
+                registrationDate: '2026-01-10',
+                approvalDate: null,
+                prescriptionCount: 0,
+                totalRevenue: 0
+            }
+        ];
+
+        // 页面加载时初始化
+        window.onload = function() {
+            // 尝试从localStorage加载诊所数据
+            const storedClinics = localStorage.getItem('clinics');
+            if (storedClinics) {
+                const parsedClinics = JSON.parse(storedClinics);
+                // 合并示例数据和存储的数据
+                clinics = [...clinics, ...parsedClinics];
+            }
+
+            renderClinics();
+            updateStatistics();
+        };
+
+        // 渲染诊所列表
+        function renderClinics() {
+            const container = document.getElementById('clinicsList');
+            const emptyState = document.getElementById('emptyState');
+
+            if (clinics.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = '';
+
+            clinics.forEach(clinic => {
+                const card = createClinicCard(clinic);
+                container.appendChild(card);
+            });
+        }
+
+        // 创建诊所卡片
+        function createClinicCard(clinic) {
+            const card = document.createElement('div');
+            card.className = 'clinic-card bg-white rounded-xl shadow-lg p-6';
+            card.setAttribute('data-status', clinic.status);
+            card.setAttribute('data-name', clinic.clinicName.toLowerCase());
+            card.setAttribute('data-address', clinic.address.toLowerCase());
+
+            // 状态标签
+            let statusBadge = '';
+            if (clinic.status === 'pending') {
+                statusBadge = '<span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-bold"><i class="fas fa-clock mr-1"></i>待审核</span>';
+            } else if (clinic.status === 'approved' || clinic.status === 'active') {
+                statusBadge = '<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-bold"><i class="fas fa-check-circle mr-1"></i>已启用</span>';
+            } else if (clinic.status === 'inactive') {
+                statusBadge = '<span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-bold"><i class="fas fa-ban mr-1"></i>已停用</span>';
+            }
+
+            // 服务列表
+            const servicesList = [];
+            if (clinic.services.decoction) servicesList.push('煎药');
+            if (clinic.services.delivery) servicesList.push('配送');
+            if (clinic.services.consultation) servicesList.push('问诊');
+            if (clinic.services.storage) servicesList.push('储存');
+
+            card.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center flex-1">
+                        <div class="w-16 h-16 bg-red-700 rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">${clinic.clinicName}</h3>
+                            <p class="text-gray-600 text-sm">负责人：${clinic.ownerName} | ${clinic.phone}</p>
+                            <p class="text-gray-500 text-xs mt-1"><i class="fas fa-map-marker-alt mr-1"></i>${clinic.address}</p>
+                        </div>
+                    </div>
+                    ${statusBadge}
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                    <div class="bg-blue-50 rounded-lg p-3">
+                        <p class="text-xs text-blue-600 mb-1">处方数量</p>
+                        <p class="text-xl font-bold text-blue-800">${clinic.prescriptionCount}</p>
+                    </div>
+                    <div class="bg-green-50 rounded-lg p-3">
+                        <p class="text-xs text-green-600 mb-1">营业收入</p>
+                        <p class="text-xl font-bold text-green-800">¥${(clinic.totalRevenue || 0).toLocaleString()}</p>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-3">
+                        <p class="text-xs text-purple-600 mb-1">日处理能力</p>
+                        <p class="text-xl font-bold text-purple-800">${clinic.dailyCapacity}张</p>
+                    </div>
+                    <div class="bg-amber-50 rounded-lg p-3">
+                        <p class="text-xs text-amber-600 mb-1">营业时间</p>
+                        <p class="text-sm font-bold text-amber-800">${clinic.openTime}-${clinic.closeTime}</p>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <p class="text-sm text-gray-600 mb-2">
+                        <i class="fas fa-cogs text-red-700 mr-2"></i>
+                        <strong>提供服务：</strong>${servicesList.join('、')}
+                    </p>
+                    ${clinic.deliveryRange ? `
+                        <p class="text-sm text-gray-600">
+                            <i class="fas fa-truck text-red-700 mr-2"></i>
+                            <strong>配送范围：</strong>${clinic.deliveryRange}
+                        </p>
+                    ` : ''}
+                </div>
+
+                <div class="flex space-x-3">
+                    <button onclick="viewClinicDetails('${clinic.clinicId}')" class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        <i class="fas fa-info-circle mr-2"></i>查看详情
+                    </button>
+                    ${clinic.status === 'pending' ? `
+                        <button onclick="approveClinic('${clinic.clinicId}')" class="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                            <i class="fas fa-check mr-2"></i>审核通过
+                        </button>
+                        <button onclick="rejectClinic('${clinic.clinicId}')" class="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                            <i class="fas fa-times mr-2"></i>驳回
+                        </button>
+                    ` : clinic.status === 'active' ? `
+                        <button onclick="toggleClinicStatus('${clinic.clinicId}', 'inactive')" class="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                            <i class="fas fa-ban mr-2"></i>停用
+                        </button>
+                    ` : clinic.status === 'inactive' ? `
+                        <button onclick="toggleClinicStatus('${clinic.clinicId}', 'active')" class="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                            <i class="fas fa-check mr-2"></i>启用
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+
+            return card;
+        }
+
+        // 更新统计数据
+        function updateStatistics() {
+            const total = clinics.length;
+            const active = clinics.filter(c => c.status === 'active' || c.status === 'approved').length;
+            const pending = clinics.filter(c => c.status === 'pending').length;
+            const inactive = clinics.filter(c => c.status === 'inactive').length;
+
+            document.getElementById('totalClinics').textContent = total;
+            document.getElementById('activeClinics').textContent = active;
+            document.getElementById('pendingClinics').textContent = pending;
+            document.getElementById('inactiveClinics').textContent = inactive;
+        }
+
+        // 筛选诊所
+        function filterClinics() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            document.querySelectorAll('.clinic-card').forEach(card => {
+                const name = card.getAttribute('data-name');
+                const address = card.getAttribute('data-address');
+                const status = card.getAttribute('data-status');
+
+                const matchesSearch = name.includes(searchText) || address.includes(searchText);
+                const matchesStatus = statusFilter === 'all' || status === statusFilter;
+
+                if (matchesSearch && matchesStatus) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 查看详情
+        function viewClinicDetails(clinicId) {
+            const clinic = clinics.find(c => c.clinicId === clinicId);
+            if (!clinic) return;
+
+            const servicesList = [];
+            if (clinic.services.decoction) servicesList.push('中药煎制');
+            if (clinic.services.delivery) servicesList.push('配送服务');
+            if (clinic.services.consultation) servicesList.push('现场问诊');
+            if (clinic.services.storage) servicesList.push('药材储存');
+
+            const content = `
+                <div class="space-y-6">
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-bold text-gray-800 mb-3 text-lg">基本信息</h4>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div><strong>诊所编号：</strong>${clinic.clinicId}</div>
+                            <div><strong>诊所名称：</strong>${clinic.clinicName}</div>
+                            <div><strong>负责人：</strong>${clinic.ownerName}</div>
+                            <div><strong>联系电话：</strong>${clinic.phone}</div>
+                            <div class="col-span-2"><strong>电子邮箱：</strong>${clinic.email || '未提供'}</div>
+                            <div class="col-span-2"><strong>地址：</strong>${clinic.address}</div>
+                            <div class="col-span-2"><strong>简介：</strong>${clinic.description || '暂无'}</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-bold text-gray-800 mb-3 text-lg">服务信息</h4>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div><strong>提供服务：</strong>${servicesList.join('、')}</div>
+                            <div><strong>配送范围：</strong>${clinic.deliveryRange || '不提供配送'}</div>
+                            <div><strong>营业时间：</strong>${clinic.openTime} - ${clinic.closeTime}</div>
+                            <div><strong>日处理能力：</strong>${clinic.dailyCapacity}张处方</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-bold text-gray-800 mb-3 text-lg">资质信息</h4>
+                        <div class="grid grid-cols-1 gap-2 text-sm">
+                            <div><strong>营业执照：</strong>${clinic.businessLicense}</div>
+                            <div><strong>医疗机构执业许可证：</strong>${clinic.medicalLicense}</div>
+                            <div><strong>药品经营许可证：</strong>${clinic.drugLicense || '未提供'}</div>
+                            <div><strong>负责人资质：</strong>${clinic.ownerCertificate || '未提供'}</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-bold text-gray-800 mb-3 text-lg">业务数据</h4>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div><strong>累计处方：</strong>${clinic.prescriptionCount}张</div>
+                            <div><strong>营业收入：</strong>¥${(clinic.totalRevenue || 0).toLocaleString()}</div>
+                            <div><strong>注册日期：</strong>${clinic.registrationDate}</div>
+                            <div><strong>审核日期：</strong>${clinic.approvalDate || '待审核'}</div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end space-x-3">
+                        <button onclick="closeModal()" class="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+                            关闭
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('detailsModal').classList.remove('hidden');
+        }
+
+        // 审核通过
+        function approveClinic(clinicId) {
+            if (!confirm('确认审核通过该诊所？')) return;
+
+            const clinic = clinics.find(c => c.clinicId === clinicId);
+            if (clinic) {
+                clinic.status = 'active';
+                clinic.approvalDate = new Date().toISOString().split('T')[0];
+
+                // 保存到localStorage
+                localStorage.setItem('clinics', JSON.stringify(clinics));
+
+                alert(`诊所 ${clinic.clinicName} 审核通过！`);
+                renderClinics();
+                updateStatistics();
+            }
+        }
+
+        // 驳回
+        function rejectClinic(clinicId) {
+            const reason = prompt('请输入驳回原因：');
+            if (!reason) return;
+
+            const clinic = clinics.find(c => c.clinicId === clinicId);
+            if (clinic) {
+                alert(`已驳回诊所 ${clinic.clinicName}\n驳回原因：${reason}\n\n实际系统中会通知诊所负责人`);
+                // 实际系统中可以添加rejected状态或删除该诊所
+            }
+        }
+
+        // 切换状态
+        function toggleClinicStatus(clinicId, newStatus) {
+            const action = newStatus === 'active' ? '启用' : '停用';
+            if (!confirm(`确认${action}该诊所？`)) return;
+
+            const clinic = clinics.find(c => c.clinicId === clinicId);
+            if (clinic) {
+                clinic.status = newStatus;
+
+                // 保存到localStorage
+                localStorage.setItem('clinics', JSON.stringify(clinics));
+
+                alert(`诊所 ${clinic.clinicName} 已${action}！`);
+                renderClinics();
+                updateStatistics();
+            }
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            document.getElementById('detailsModal').classList.add('hidden');
+        }
+
+        // 加载侧边栏
+        fetch('components/sidebar.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('sidebarContainer').innerHTML = html;
+            });
+    </script>
+    </div> <!-- 关闭 main-content -->
+</body>
+</html>

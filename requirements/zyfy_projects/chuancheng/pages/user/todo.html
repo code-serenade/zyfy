@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待办事项 - 中原火神扶阳传承平台</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <style>
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+            background: #F5F5F5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #999;
+        }
+
+        .empty-text {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .todo-list { padding: 0; }
+        .todo-item { display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px; border-bottom: 1px solid #f0f0f0; transition: background 0.3s; }
+        .todo-item:hover { background: #fafafa; }
+        .todo-item:last-child { border-bottom: none; }
+        .todo-checkbox { width: 20px; height: 20px; border: 2px solid #ddd; border-radius: 50%; cursor: pointer; flex-shrink: 0; margin-top: 2px; }
+        .todo-checkbox.completed { background: #52C41A; border-color: #52C41A; position: relative; }
+        .todo-checkbox.completed::after { content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 12px; }
+        .todo-content { flex: 1; }
+        .todo-title { font-size: 15px; color: #333; margin-bottom: 6px; }
+        .todo-title.completed { color: #999; text-decoration: line-through; }
+        .todo-meta { font-size: 13px; color: #999; display: flex; gap: 16px; }
+        .todo-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-right: 8px; }
+        .todo-tag.course { background: #e6f7ff; color: #1890ff; }
+        .todo-tag.cert { background: #fff7e6; color: #fa8c16; }
+        .todo-tag.practice { background: #f6ffed; color: #52c41a; }
+        .todo-priority { padding: 4px 10px; border-radius: 4px; font-size: 12px; }
+        .todo-priority.high { background: #fff1f0; color: #ff4d4f; }
+        .todo-priority.medium { background: #fff7e6; color: #fa8c16; }
+        .todo-priority.low { background: #f6ffed; color: #52c41a; }
+        .todo-tabs { display: flex; gap: 24px; padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+        .todo-tab { font-size: 14px; color: #666; cursor: pointer; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .todo-tab.active { color: #FF6633; border-bottom-color: #FF6633; }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" class="btn btn-outline btn-sm" target="_blank">知识问答</a>
+                <div class="icon-btn" title="我的日程">
+                    <span>📅</span>
+                </div>
+                <div class="icon-btn" title="消息通知">
+                    <span>🔔</span>
+                </div>
+                <a href="center.html" class="user-avatar" title="个人中心">
+                    <img src="../../images/default-avatar.png" alt="用户头像" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23667EEA%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22%23FFF%22%3E用%3C/text%3E%3C/svg%3E'">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <div class="container">
+            <div style="display: flex; gap: 30px;">
+                <!-- 左侧边栏 -->
+                <aside style="width: 260px;">
+                    <!-- 用户信息卡片 -->
+                    <div class="user-card">
+                        <div class="user-card-avatar">
+                            <img src="../../images/default-avatar.png" alt="用户头像" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%2340A9FF%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22%23FFF%22%3E用%3C/text%3E%3C/svg%3E'">
+                        </div>
+                        <div class="user-card-name">学员</div>
+                        <div class="user-card-school">中原火神扶阳传承平台 · 中医学员</div>
+
+                        <div class="user-card-actions">
+                            <button class="user-card-btn">签到</button>
+                            <button class="user-card-btn">编辑资料</button>
+                        </div>
+
+                        <div class="user-card-points">
+                            <div class="user-card-point-item">
+                                <div class="user-card-point-value">10</div>
+                                <div class="user-card-point-label">学分</div>
+                            </div>
+                            <div class="user-card-point-item">
+                                <div class="user-card-point-value">1234</div>
+                                <div class="user-card-point-label">积分</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 侧边菜单 -->
+                    <div class="sidebar" style="margin-top: 20px;">
+                        <div class="sidebar-menu">
+                            <a href="center.html" class="sidebar-menu-item">
+                                📚 我的课程
+                            </a>
+                            <a href="class.html" class="sidebar-menu-item">
+                                👥 我的班级
+                            </a>
+                            <a href="certificates.html" class="sidebar-menu-item">
+                                📜 我的证书
+                            </a>
+                            <a href="favorites.html" class="sidebar-menu-item">
+                                ❤️ 我的收藏
+                            </a>
+                            <a href="settings.html" class="sidebar-menu-item">
+                                ⚙️ 个人设置
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- 右侧主内容区 -->
+                <div style="flex: 1;">
+                    <!-- 页面标题 -->
+                    <div style="margin-bottom: 30px;">
+                        <h1 style="font-size: 28px; font-weight: bold;">待办事项</h1>
+                    </div>
+
+                    <!-- 主内容卡片 -->
+                    <div style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);">
+                        <!-- 标签页 -->
+                        <div class="todo-tabs">
+                            <div class="todo-tab active">全部 (6)</div>
+                            <div class="todo-tab">进行中 (4)</div>
+                            <div class="todo-tab">已完成 (2)</div>
+                        </div>
+
+                        <!-- 待办列表 -->
+                        <div class="todo-list">
+                            <div class="todo-item">
+                                <div class="todo-checkbox"></div>
+                                <div class="todo-content">
+                                    <div class="todo-title">
+                                        <span class="todo-tag course">课程学习</span>
+                                        完成《阳主阴从论》视频课程学习
+                                    </div>
+                                    <div class="todo-meta">
+                                        <span>截止：2025-01-05</span>
+                                        <span class="todo-priority high">高优先级</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="todo-item">
+                                <div class="todo-checkbox"></div>
+                                <div class="todo-content">
+                                    <div class="todo-title">
+                                        <span class="todo-tag cert">技能认证</span>
+                                        完成脉诊技能认证考核报名
+                                    </div>
+                                    <div class="todo-meta">
+                                        <span>截止：2025-01-10</span>
+                                        <span class="todo-priority high">高优先级</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="todo-item">
+                                <div class="todo-checkbox"></div>
+                                <div class="todo-content">
+                                    <div class="todo-title">
+                                        <span class="todo-tag practice">临床实践</span>
+                                        阅读《卢氏临证实验录》痹症案5例
+                                    </div>
+                                    <div class="todo-meta">
+                                        <span>截止：2025-01-08</span>
+                                        <span class="todo-priority medium">中优先级</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="todo-item">
+                                <div class="todo-checkbox"></div>
+                                <div class="todo-content">
+                                    <div class="todo-title">
+                                        <span class="todo-tag course">课程学习</span>
+                                        学习桂枝法与附子法的配伍规律
+                                    </div>
+                                    <div class="todo-meta">
+                                        <span>截止：2025-01-15</span>
+                                        <span class="todo-priority medium">中优先级</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="todo-item">
+                                <div class="todo-checkbox completed"></div>
+                                <div class="todo-content">
+                                    <div class="todo-title completed">
+                                        <span class="todo-tag course">课程学习</span>
+                                        完成《扶阳医学导论》第一章学习
+                                    </div>
+                                    <div class="todo-meta">
+                                        <span>已完成：2024-12-20</span>
+                                        <span class="todo-priority low">已完成</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="todo-item">
+                                <div class="todo-checkbox completed"></div>
+                                <div class="todo-content">
+                                    <div class="todo-title completed">
+                                        <span class="todo-tag practice">临床实践</span>
+                                        阅读《医理真传》坎离卦解章节
+                                    </div>
+                                    <div class="todo-meta">
+                                        <span>已完成：2024-12-18</span>
+                                        <span class="todo-priority low">已完成</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于中原火神扶阳传承</h3>
+                    <div class="footer-links">
+                        <a href="#">平台介绍</a>
+                        <a href="#">联系我们</a>
+                        <a href="#">加入我们</a>
+                        <a href="#">合作伙伴</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>学习中心</h3>
+                    <div class="footer-links">
+                        <a href="#">精品课程</a>
+                        <a href="#">慕课专区</a>
+                        <a href="#">班级管理</a>
+                        <a href="#">学习社区</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>帮助支持</h3>
+                    <div class="footer-links">
+                        <a href="#">使用指南</a>
+                        <a href="#">常见问题</a>
+                        <a href="#">意见反馈</a>
+                        <a href="#">隐私政策</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="footer-links">
+                        <a href="#">官方微信</a>
+                        <a href="#">官方微博</a>
+                        <a href="#">移动应用</a>
+                        <a href="#">开放平台</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 中原火神扶阳传承平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI助手 -->
+    <div class="ai-assistant">
+        <button class="ai-assistant-btn" title="AI助手">🤖</button>
+    </div>
+
+    <script src="../../js/app.js"></script>
+</body>
+</html>

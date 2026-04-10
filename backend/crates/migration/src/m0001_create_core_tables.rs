@@ -1,0 +1,870 @@
+use sea_orm_migration::prelude::*;
+
+#[derive(DeriveMigrationName)]
+pub struct Migration;
+
+#[async_trait::async_trait]
+impl MigrationTrait for Migration {
+    async fn up(&self, manager: &SchemaManager) -> Result<(), DbErr> {
+        manager
+            .create_table(
+                Table::create()
+                    .table(Users::Table)
+                    .if_not_exists()
+                    .col(ColumnDef::new(Users::Id).uuid().not_null().primary_key())
+                    .col(
+                        ColumnDef::new(Users::AuthUserId)
+                            .string_len(64)
+                            .not_null()
+                            .unique_key(),
+                    )
+                    .col(ColumnDef::new(Users::DisplayName).string_len(64).not_null())
+                    .col(ColumnDef::new(Users::AvatarUrl).text().null())
+                    .col(ColumnDef::new(Users::Phone).string_len(32).null())
+                    .col(
+                        ColumnDef::new(Users::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("active"),
+                    )
+                    .col(
+                        ColumnDef::new(Users::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(Users::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(UserRoles::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(UserRoles::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(UserRoles::UserId).uuid().not_null())
+                    .col(
+                        ColumnDef::new(UserRoles::RoleCode)
+                            .string_len(20)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(UserRoles::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_user_roles_user_id")
+                            .from(UserRoles::Table, UserRoles::UserId)
+                            .to(Users::Table, Users::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(DoctorProfiles::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(DoctorProfiles::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorProfiles::UserId)
+                            .uuid()
+                            .not_null()
+                            .unique_key(),
+                    )
+                    .col(ColumnDef::new(DoctorProfiles::Title).string_len(64).null())
+                    .col(ColumnDef::new(DoctorProfiles::Specialty).text().null())
+                    .col(
+                        ColumnDef::new(DoctorProfiles::ExperienceYears)
+                            .integer()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorProfiles::OnlineEnabled)
+                            .boolean()
+                            .not_null()
+                            .default(true),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorProfiles::OfflineEnabled)
+                            .boolean()
+                            .not_null()
+                            .default(true),
+                    )
+                    .col(ColumnDef::new(DoctorProfiles::Intro).text().null())
+                    .col(
+                        ColumnDef::new(DoctorProfiles::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("active"),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorProfiles::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorProfiles::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_doctor_profiles_user_id")
+                            .from(DoctorProfiles::Table, DoctorProfiles::UserId)
+                            .to(Users::Table, Users::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(PatientProfiles::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(PatientProfiles::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(PatientProfiles::UserId)
+                            .uuid()
+                            .not_null()
+                            .unique_key(),
+                    )
+                    .col(
+                        ColumnDef::new(PatientProfiles::RealName)
+                            .string_len(64)
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(PatientProfiles::Gender)
+                            .string_len(16)
+                            .null(),
+                    )
+                    .col(ColumnDef::new(PatientProfiles::Birthday).date().null())
+                    .col(ColumnDef::new(PatientProfiles::Phone).string_len(32).null())
+                    .col(
+                        ColumnDef::new(PatientProfiles::IdCard)
+                            .string_len(32)
+                            .null(),
+                    )
+                    .col(ColumnDef::new(PatientProfiles::Address).text().null())
+                    .col(
+                        ColumnDef::new(PatientProfiles::MedicalAllergy)
+                            .text()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(PatientProfiles::HistorySummary)
+                            .text()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(PatientProfiles::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(PatientProfiles::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_patient_profiles_user_id")
+                            .from(PatientProfiles::Table, PatientProfiles::UserId)
+                            .to(Users::Table, Users::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(DoctorSchedules::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(DoctorSchedules::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(DoctorSchedules::DoctorId).uuid().not_null())
+                    .col(
+                        ColumnDef::new(DoctorSchedules::Mode)
+                            .string_len(20)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorSchedules::Weekday)
+                            .small_integer()
+                            .not_null(),
+                    )
+                    .col(ColumnDef::new(DoctorSchedules::SlotStart).time().not_null())
+                    .col(ColumnDef::new(DoctorSchedules::SlotEnd).time().not_null())
+                    .col(
+                        ColumnDef::new(DoctorSchedules::Capacity)
+                            .integer()
+                            .not_null()
+                            .default(1),
+                    )
+                    .col(
+                        ColumnDef::new(DoctorSchedules::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("active"),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_doctor_schedules_doctor_id")
+                            .from(DoctorSchedules::Table, DoctorSchedules::DoctorId)
+                            .to(DoctorProfiles::Table, DoctorProfiles::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(Appointments::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(Appointments::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(Appointments::PatientId).uuid().not_null())
+                    .col(ColumnDef::new(Appointments::DoctorId).uuid().not_null())
+                    .col(ColumnDef::new(Appointments::Mode).string_len(20).not_null())
+                    .col(
+                        ColumnDef::new(Appointments::AppointmentDate)
+                            .date()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(Appointments::AppointmentTime)
+                            .time()
+                            .not_null(),
+                    )
+                    .col(ColumnDef::new(Appointments::Reason).text().null())
+                    .col(
+                        ColumnDef::new(Appointments::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("pending"),
+                    )
+                    .col(
+                        ColumnDef::new(Appointments::Source)
+                            .string_len(20)
+                            .not_null()
+                            .default("patient"),
+                    )
+                    .col(
+                        ColumnDef::new(Appointments::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(Appointments::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_appointments_patient_id")
+                            .from(Appointments::Table, Appointments::PatientId)
+                            .to(PatientProfiles::Table, PatientProfiles::Id)
+                            .on_delete(ForeignKeyAction::Restrict),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_appointments_doctor_id")
+                            .from(Appointments::Table, Appointments::DoctorId)
+                            .to(DoctorProfiles::Table, DoctorProfiles::Id)
+                            .on_delete(ForeignKeyAction::Restrict),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(MedicalCourses::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(MedicalCourses::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(MedicalCourses::PatientId).uuid().not_null())
+                    .col(
+                        ColumnDef::new(MedicalCourses::PrimaryDoctorId)
+                            .uuid()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(MedicalCourses::DiseaseName)
+                            .string_len(128)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(MedicalCourses::Mode)
+                            .string_len(20)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(MedicalCourses::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("ongoing"),
+                    )
+                    .col(ColumnDef::new(MedicalCourses::StartDate).date().not_null())
+                    .col(ColumnDef::new(MedicalCourses::EndDate).date().null())
+                    .col(
+                        ColumnDef::new(MedicalCourses::InitialSymptoms)
+                            .text()
+                            .null(),
+                    )
+                    .col(ColumnDef::new(MedicalCourses::Summary).text().null())
+                    .col(
+                        ColumnDef::new(MedicalCourses::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(MedicalCourses::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_medical_courses_patient_id")
+                            .from(MedicalCourses::Table, MedicalCourses::PatientId)
+                            .to(PatientProfiles::Table, PatientProfiles::Id)
+                            .on_delete(ForeignKeyAction::Restrict),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_medical_courses_doctor_id")
+                            .from(MedicalCourses::Table, MedicalCourses::PrimaryDoctorId)
+                            .to(DoctorProfiles::Table, DoctorProfiles::Id)
+                            .on_delete(ForeignKeyAction::Restrict),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(Consultations::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(Consultations::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(ColumnDef::new(Consultations::CourseId).uuid().not_null())
+                    .col(ColumnDef::new(Consultations::AppointmentId).uuid().null())
+                    .col(ColumnDef::new(Consultations::PatientId).uuid().not_null())
+                    .col(ColumnDef::new(Consultations::DoctorId).uuid().not_null())
+                    .col(
+                        ColumnDef::new(Consultations::ConsultationType)
+                            .string_len(20)
+                            .not_null()
+                            .default("followup"),
+                    )
+                    .col(
+                        ColumnDef::new(Consultations::ConsultationTime)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(ColumnDef::new(Consultations::ChiefComplaint).text().null())
+                    .col(ColumnDef::new(Consultations::PresentIllness).text().null())
+                    .col(ColumnDef::new(Consultations::PastHistory).text().null())
+                    .col(ColumnDef::new(Consultations::TongueExamText).text().null())
+                    .col(ColumnDef::new(Consultations::PulseExamText).text().null())
+                    .col(ColumnDef::new(Consultations::TcmDiagnosis).text().null())
+                    .col(ColumnDef::new(Consultations::Syndrome).text().null())
+                    .col(
+                        ColumnDef::new(Consultations::TreatmentPrinciple)
+                            .text()
+                            .null(),
+                    )
+                    .col(ColumnDef::new(Consultations::Method).text().null())
+                    .col(ColumnDef::new(Consultations::DoctorNotes).text().null())
+                    .col(
+                        ColumnDef::new(Consultations::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(Consultations::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_consultations_course_id")
+                            .from(Consultations::Table, Consultations::CourseId)
+                            .to(MedicalCourses::Table, MedicalCourses::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_consultations_appointment_id")
+                            .from(Consultations::Table, Consultations::AppointmentId)
+                            .to(Appointments::Table, Appointments::Id)
+                            .on_delete(ForeignKeyAction::SetNull),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_consultations_patient_id")
+                            .from(Consultations::Table, Consultations::PatientId)
+                            .to(PatientProfiles::Table, PatientProfiles::Id)
+                            .on_delete(ForeignKeyAction::Restrict),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_consultations_doctor_id")
+                            .from(Consultations::Table, Consultations::DoctorId)
+                            .to(DoctorProfiles::Table, DoctorProfiles::Id)
+                            .on_delete(ForeignKeyAction::Restrict),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(Prescriptions::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(Prescriptions::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(Prescriptions::ConsultationId)
+                            .uuid()
+                            .not_null()
+                            .unique_key(),
+                    )
+                    .col(ColumnDef::new(Prescriptions::PatientId).uuid().not_null())
+                    .col(ColumnDef::new(Prescriptions::DoctorId).uuid().not_null())
+                    .col(ColumnDef::new(Prescriptions::Diagnosis).text().null())
+                    .col(ColumnDef::new(Prescriptions::Method).text().null())
+                    .col(ColumnDef::new(Prescriptions::Doses).string_len(64).null())
+                    .col(ColumnDef::new(Prescriptions::CookingMethod).text().null())
+                    .col(ColumnDef::new(Prescriptions::Precautions).text().null())
+                    .col(ColumnDef::new(Prescriptions::Advice).text().null())
+                    .col(
+                        ColumnDef::new(Prescriptions::Status)
+                            .string_len(20)
+                            .not_null()
+                            .default("draft"),
+                    )
+                    .col(
+                        ColumnDef::new(Prescriptions::IssuedAt)
+                            .timestamp_with_time_zone()
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(Prescriptions::CreatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .col(
+                        ColumnDef::new(Prescriptions::UpdatedAt)
+                            .timestamp_with_time_zone()
+                            .not_null()
+                            .default(Expr::current_timestamp()),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_prescriptions_consultation_id")
+                            .from(Prescriptions::Table, Prescriptions::ConsultationId)
+                            .to(Consultations::Table, Consultations::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_prescriptions_patient_id")
+                            .from(Prescriptions::Table, Prescriptions::PatientId)
+                            .to(PatientProfiles::Table, PatientProfiles::Id)
+                            .on_delete(ForeignKeyAction::Restrict),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_prescriptions_doctor_id")
+                            .from(Prescriptions::Table, Prescriptions::DoctorId)
+                            .to(DoctorProfiles::Table, DoctorProfiles::Id)
+                            .on_delete(ForeignKeyAction::Restrict),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        manager
+            .create_table(
+                Table::create()
+                    .table(PrescriptionItems::Table)
+                    .if_not_exists()
+                    .col(
+                        ColumnDef::new(PrescriptionItems::Id)
+                            .uuid()
+                            .not_null()
+                            .primary_key(),
+                    )
+                    .col(
+                        ColumnDef::new(PrescriptionItems::PrescriptionId)
+                            .uuid()
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(PrescriptionItems::ItemType)
+                            .string_len(20)
+                            .not_null()
+                            .default("herb"),
+                    )
+                    .col(
+                        ColumnDef::new(PrescriptionItems::MedicineName)
+                            .string_len(128)
+                            .not_null(),
+                    )
+                    .col(
+                        ColumnDef::new(PrescriptionItems::DosageText)
+                            .string_len(64)
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(PrescriptionItems::Unit)
+                            .string_len(16)
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(PrescriptionItems::UsageText)
+                            .string_len(128)
+                            .null(),
+                    )
+                    .col(
+                        ColumnDef::new(PrescriptionItems::SortOrder)
+                            .integer()
+                            .not_null()
+                            .default(0),
+                    )
+                    .foreign_key(
+                        ForeignKey::create()
+                            .name("fk_prescription_items_prescription_id")
+                            .from(PrescriptionItems::Table, PrescriptionItems::PrescriptionId)
+                            .to(Prescriptions::Table, Prescriptions::Id)
+                            .on_delete(ForeignKeyAction::Cascade),
+                    )
+                    .to_owned(),
+            )
+            .await?;
+
+        Ok(())
+    }
+
+    async fn down(&self, manager: &SchemaManager) -> Result<(), DbErr> {
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(PrescriptionItems::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(Prescriptions::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(Consultations::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(MedicalCourses::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(Appointments::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(DoctorSchedules::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(PatientProfiles::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(DoctorProfiles::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(UserRoles::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+        manager
+            .drop_table(
+                Table::drop()
+                    .table(Users::Table)
+                    .if_exists()
+                    .cascade()
+                    .to_owned(),
+            )
+            .await?;
+
+        Ok(())
+    }
+}
+
+#[derive(DeriveIden)]
+enum Users {
+    Table,
+    Id,
+    AuthUserId,
+    DisplayName,
+    AvatarUrl,
+    Phone,
+    Status,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum UserRoles {
+    Table,
+    Id,
+    UserId,
+    RoleCode,
+    CreatedAt,
+}
+
+#[derive(DeriveIden)]
+enum DoctorProfiles {
+    Table,
+    Id,
+    UserId,
+    Title,
+    Specialty,
+    ExperienceYears,
+    OnlineEnabled,
+    OfflineEnabled,
+    Intro,
+    Status,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum PatientProfiles {
+    Table,
+    Id,
+    UserId,
+    RealName,
+    Gender,
+    Birthday,
+    Phone,
+    IdCard,
+    Address,
+    MedicalAllergy,
+    HistorySummary,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum DoctorSchedules {
+    Table,
+    Id,
+    DoctorId,
+    Mode,
+    Weekday,
+    SlotStart,
+    SlotEnd,
+    Capacity,
+    Status,
+}
+
+#[derive(DeriveIden)]
+enum Appointments {
+    Table,
+    Id,
+    PatientId,
+    DoctorId,
+    Mode,
+    AppointmentDate,
+    AppointmentTime,
+    Reason,
+    Status,
+    Source,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum MedicalCourses {
+    Table,
+    Id,
+    PatientId,
+    PrimaryDoctorId,
+    DiseaseName,
+    Mode,
+    Status,
+    StartDate,
+    EndDate,
+    InitialSymptoms,
+    Summary,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum Consultations {
+    Table,
+    Id,
+    CourseId,
+    AppointmentId,
+    PatientId,
+    DoctorId,
+    ConsultationType,
+    ConsultationTime,
+    ChiefComplaint,
+    PresentIllness,
+    PastHistory,
+    TongueExamText,
+    PulseExamText,
+    TcmDiagnosis,
+    Syndrome,
+    TreatmentPrinciple,
+    Method,
+    DoctorNotes,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum Prescriptions {
+    Table,
+    Id,
+    ConsultationId,
+    PatientId,
+    DoctorId,
+    Diagnosis,
+    Method,
+    Doses,
+    CookingMethod,
+    Precautions,
+    Advice,
+    Status,
+    IssuedAt,
+    CreatedAt,
+    UpdatedAt,
+}
+
+#[derive(DeriveIden)]
+enum PrescriptionItems {
+    Table,
+    Id,
+    PrescriptionId,
+    ItemType,
+    MedicineName,
+    DosageText,
+    Unit,
+    UsageText,
+    SortOrder,
+}

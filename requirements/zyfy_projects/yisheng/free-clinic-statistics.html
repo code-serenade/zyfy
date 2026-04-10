@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊数据统计 - 中原火神派</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-red-900 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <i class="fas fa-chart-line text-2xl"></i>
+                <h1 class="text-xl font-bold">义诊数据统计</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="free-clinic-register.html" class="hover:text-red-200">
+                    <i class="fas fa-user-plus"></i> 患者登记
+                </a>
+                <a href="free-clinic-triage.html" class="hover:text-red-200">
+                    <i class="fas fa-list-ul"></i> 分诊管理
+                </a>
+                <a href="dashboard.html" class="hover:text-red-200">
+                    <i class="fas fa-home"></i> 返回首页
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-6">
+        <!-- Date Range Filter -->
+        <div class="bg-white rounded-lg shadow p-4 mb-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <label class="text-sm font-medium text-gray-700">统计范围：</label>
+                    <button onclick="setDateRange('today')" id="btnToday"
+                        class="px-4 py-2 text-sm rounded-md bg-red-900 text-white">
+                        今日
+                    </button>
+                    <button onclick="setDateRange('week')" id="btnWeek"
+                        class="px-4 py-2 text-sm rounded-md bg-gray-200 text-gray-700">
+                        本周
+                    </button>
+                    <button onclick="setDateRange('month')" id="btnMonth"
+                        class="px-4 py-2 text-sm rounded-md bg-gray-200 text-gray-700">
+                        本月
+                    </button>
+                    <button onclick="setDateRange('all')" id="btnAll"
+                        class="px-4 py-2 text-sm rounded-md bg-gray-200 text-gray-700">
+                        全部
+                    </button>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-600">统计时间：</span>
+                    <span id="dateRangeDisplay" class="text-sm font-semibold text-gray-800">-</span>
+                    <button onclick="refreshStatistics()" class="ml-4 text-red-900 hover:text-red-700">
+                        <i class="fas fa-sync-alt"></i> 刷新
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overview Statistics -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-gray-500 text-sm">总患者数</p>
+                    <i class="fas fa-users text-2xl text-blue-200"></i>
+                </div>
+                <p class="text-3xl font-bold text-blue-600" id="totalPatients">0</p>
+                <p class="text-xs text-gray-400 mt-1">已登记患者总数</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-gray-500 text-sm">已分诊</p>
+                    <i class="fas fa-clipboard-check text-2xl text-green-200"></i>
+                </div>
+                <p class="text-3xl font-bold text-green-600" id="totalTriaged">0</p>
+                <p class="text-xs text-gray-400 mt-1">完成分诊患者数</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-gray-500 text-sm">已诊断</p>
+                    <i class="fas fa-stethoscope text-2xl text-purple-200"></i>
+                </div>
+                <p class="text-3xl font-bold text-purple-600" id="totalDiagnosed">0</p>
+                <p class="text-xs text-gray-400 mt-1">完成诊断患者数</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-gray-500 text-sm">已取药</p>
+                    <i class="fas fa-pills text-2xl text-teal-200"></i>
+                </div>
+                <p class="text-3xl font-bold text-teal-600" id="totalDispensed">0</p>
+                <p class="text-xs text-gray-400 mt-1">完成取药患者数</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-gray-500 text-sm">完成率</p>
+                    <i class="fas fa-percentage text-2xl text-yellow-200"></i>
+                </div>
+                <p class="text-3xl font-bold text-yellow-600" id="completionRate">0%</p>
+                <p class="text-xs text-gray-400 mt-1">取药完成比例</p>
+            </div>
+        </div>
+
+        <!-- Charts Row 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Patient Flow Chart -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">患者流程漏斗</h3>
+                <canvas id="flowChart" height="250"></canvas>
+            </div>
+
+            <!-- Diagnosis Distribution -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">诊断分布</h3>
+                <canvas id="diagnosisChart" height="250"></canvas>
+            </div>
+        </div>
+
+        <!-- Charts Row 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Treatment Method Distribution -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">治疗方法分布</h3>
+                <canvas id="treatmentChart" height="250"></canvas>
+            </div>
+
+            <!-- Doctor Performance -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">医生工作量</h3>
+                <canvas id="doctorChart" height="250"></canvas>
+            </div>
+        </div>
+
+        <!-- Data Tables -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Top Diagnoses Table -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">常见诊断排行</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">排名</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">诊断</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">人数</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">占比</th>
+                            </tr>
+                        </thead>
+                        <tbody id="diagnosisTableBody" class="divide-y divide-gray-200">
+                            <!-- Table rows will be added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Time Statistics Table -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">时间效率统计</h3>
+                <div class="space-y-4">
+                    <div class="border-b pb-3">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-sm text-gray-600">平均分诊时间</span>
+                            <span class="font-semibold text-gray-800" id="avgTriageTime">-</span>
+                        </div>
+                        <p class="text-xs text-gray-400">从登记到分诊完成</p>
+                    </div>
+
+                    <div class="border-b pb-3">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-sm text-gray-600">平均问诊时间</span>
+                            <span class="font-semibold text-gray-800" id="avgConsultTime">-</span>
+                        </div>
+                        <p class="text-xs text-gray-400">医生诊断耗时</p>
+                    </div>
+
+                    <div class="border-b pb-3">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-sm text-gray-600">平均取药等待</span>
+                            <span class="font-semibold text-gray-800" id="avgDispenseWait">-</span>
+                        </div>
+                        <p class="text-xs text-gray-400">从诊断到取药</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-sm text-gray-600">平均总流程时间</span>
+                            <span class="font-semibold text-red-600" id="avgTotalTime">-</span>
+                        </div>
+                        <p class="text-xs text-gray-400">从登记到完成取药</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">数据导出</h3>
+            <div class="flex space-x-4">
+                <button onclick="exportData('csv')" class="px-6 py-3 bg-green-600 text-white rounded-md hover:bg-green-700 transition">
+                    <i class="fas fa-file-csv mr-2"></i>导出为 CSV
+                </button>
+                <button onclick="exportData('json')" class="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                    <i class="fas fa-file-code mr-2"></i>导出为 JSON
+                </button>
+                <button onclick="printReport()" class="px-6 py-3 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition">
+                    <i class="fas fa-print mr-2"></i>打印报告
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDateRange = 'today';
+        let filteredPatients = [];
+        let flowChart, diagnosisChart, treatmentChart, doctorChart;
+
+        const doctorNames = {
+            'doctor1': '李明远',
+            'doctor2': '王晓红',
+            'doctor3': '张伟',
+            'doctor4': '刘芳'
+        };
+
+        // Set date range
+        function setDateRange(range) {
+            currentDateRange = range;
+
+            // Update button styles
+            document.querySelectorAll('[id^="btn"]').forEach(btn => {
+                btn.className = 'px-4 py-2 text-sm rounded-md bg-gray-200 text-gray-700';
+            });
+
+            const buttonMap = {
+                'today': 'btnToday',
+                'week': 'btnWeek',
+                'month': 'btnMonth',
+                'all': 'btnAll'
+            };
+
+            document.getElementById(buttonMap[range]).className = 'px-4 py-2 text-sm rounded-md bg-red-900 text-white';
+
+            // Update display
+            const now = new Date();
+            let displayText = '';
+
+            if (range === 'today') {
+                displayText = now.toLocaleDateString('zh-CN');
+            } else if (range === 'week') {
+                const weekStart = new Date(now);
+                weekStart.setDate(now.getDate() - now.getDay());
+                displayText = `${weekStart.toLocaleDateString('zh-CN')} - ${now.toLocaleDateString('zh-CN')}`;
+            } else if (range === 'month') {
+                displayText = `${now.getFullYear()}年${now.getMonth() + 1}月`;
+            } else {
+                displayText = '全部数据';
+            }
+
+            document.getElementById('dateRangeDisplay').textContent = displayText;
+
+            refreshStatistics();
+        }
+
+        // Filter patients by date range
+        function filterPatientsByRange() {
+            const allPatients = JSON.parse(localStorage.getItem('freeClinicPatients') || '[]');
+            const now = new Date();
+
+            if (currentDateRange === 'today') {
+                const today = now.toISOString().split('T')[0];
+                return allPatients.filter(p => {
+                    const regDate = new Date(p.registrationTime).toISOString().split('T')[0];
+                    return regDate === today;
+                });
+            } else if (currentDateRange === 'week') {
+                const weekStart = new Date(now);
+                weekStart.setDate(now.getDate() - now.getDay());
+                weekStart.setHours(0, 0, 0, 0);
+                return allPatients.filter(p => {
+                    const regDate = new Date(p.registrationTime);
+                    return regDate >= weekStart;
+                });
+            } else if (currentDateRange === 'month') {
+                const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+                return allPatients.filter(p => {
+                    const regDate = new Date(p.registrationTime);
+                    return regDate >= monthStart;
+                });
+            } else {
+                return allPatients;
+            }
+        }
+
+        // Calculate overview statistics
+        function calculateOverview() {
+            filteredPatients = filterPatientsByRange();
+
+            const totalPatients = filteredPatients.length;
+            const totalTriaged = filteredPatients.filter(p => ['triaged', 'diagnosed', 'dispensed'].includes(p.status)).length;
+            const totalDiagnosed = filteredPatients.filter(p => ['diagnosed', 'dispensed'].includes(p.status)).length;
+            const totalDispensed = filteredPatients.filter(p => p.status === 'dispensed').length;
+            const completionRate = totalPatients > 0 ? Math.round((totalDispensed / totalPatients) * 100) : 0;
+
+            document.getElementById('totalPatients').textContent = totalPatients;
+            document.getElementById('totalTriaged').textContent = totalTriaged;
+            document.getElementById('totalDiagnosed').textContent = totalDiagnosed;
+            document.getElementById('totalDispensed').textContent = totalDispensed;
+            document.getElementById('completionRate').textContent = completionRate + '%';
+        }
+
+        // Update flow chart
+        function updateFlowChart() {
+            const totalPatients = filteredPatients.length;
+            const totalTriaged = filteredPatients.filter(p => ['triaged', 'diagnosed', 'dispensed'].includes(p.status)).length;
+            const totalDiagnosed = filteredPatients.filter(p => ['diagnosed', 'dispensed'].includes(p.status)).length;
+            const totalDispensed = filteredPatients.filter(p => p.status === 'dispensed').length;
+
+            const ctx = document.getElementById('flowChart').getContext('2d');
+
+            if (flowChart) {
+                flowChart.destroy();
+            }
+
+            flowChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['已登记', '已分诊', '已诊断', '已取药'],
+                    datasets: [{
+                        label: '患者数',
+                        data: [totalPatients, totalTriaged, totalDiagnosed, totalDispensed],
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(34, 197, 94, 0.8)',
+                            'rgba(168, 85, 247, 0.8)',
+                            'rgba(20, 184, 166, 0.8)'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                    }
+                }
+            });
+        }
+
+        // Update diagnosis chart
+        function updateDiagnosisChart() {
+            const diagnosisRecords = JSON.parse(localStorage.getItem('freeClinicDiagnosis') || '[]');
+            const patientIds = filteredPatients.map(p => p.id);
+            const relevantDiagnoses = diagnosisRecords.filter(d => patientIds.includes(d.patientId));
+
+            const diagnosisCounts = {};
+            relevantDiagnoses.forEach(d => {
+                const diagnosis = d.diagnosis || '未分类';
+                diagnosisCounts[diagnosis] = (diagnosisCounts[diagnosis] || 0) + 1;
+            });
+
+            const sortedDiagnoses = Object.entries(diagnosisCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5);
+
+            const ctx = document.getElementById('diagnosisChart').getContext('2d');
+
+            if (diagnosisChart) {
+                diagnosisChart.destroy();
+            }
+
+            diagnosisChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: sortedDiagnoses.map(d => d[0]),
+                    datasets: [{
+                        data: sortedDiagnoses.map(d => d[1]),
+                        backgroundColor: [
+                            'rgba(239, 68, 68, 0.8)',
+                            'rgba(249, 115, 22, 0.8)',
+                            'rgba(234, 179, 8, 0.8)',
+                            'rgba(34, 197, 94, 0.8)',
+                            'rgba(59, 130, 246, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right' }
+                    }
+                }
+            });
+
+            // Update table
+            updateDiagnosisTable(diagnosisCounts, relevantDiagnoses.length);
+        }
+
+        // Update diagnosis table
+        function updateDiagnosisTable(diagnosisCounts, total) {
+            const tbody = document.getElementById('diagnosisTableBody');
+            tbody.innerHTML = '';
+
+            const sortedDiagnoses = Object.entries(diagnosisCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);
+
+            sortedDiagnoses.forEach((entry, index) => {
+                const [diagnosis, count] = entry;
+                const percentage = ((count / total) * 100).toFixed(1);
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-4 py-3 text-sm text-gray-900">${index + 1}</td>
+                    <td class="px-4 py-3 text-sm text-gray-900">${diagnosis}</td>
+                    <td class="px-4 py-3 text-sm text-gray-900">${count}</td>
+                    <td class="px-4 py-3 text-sm text-gray-900">${percentage}%</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Update treatment chart
+        function updateTreatmentChart() {
+            const diagnosisRecords = JSON.parse(localStorage.getItem('freeClinicDiagnosis') || '[]');
+            const patientIds = filteredPatients.map(p => p.id);
+            const relevantDiagnoses = diagnosisRecords.filter(d => patientIds.includes(d.patientId));
+
+            const treatmentCounts = {
+                '桂枝法': 0,
+                '附子法': 0,
+                '非附桂法': 0
+            };
+
+            relevantDiagnoses.forEach(d => {
+                const method = d.treatmentMethod || '未分类';
+                if (treatmentCounts.hasOwnProperty(method)) {
+                    treatmentCounts[method]++;
+                }
+            });
+
+            const ctx = document.getElementById('treatmentChart').getContext('2d');
+
+            if (treatmentChart) {
+                treatmentChart.destroy();
+            }
+
+            treatmentChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(treatmentCounts),
+                    datasets: [{
+                        data: Object.values(treatmentCounts),
+                        backgroundColor: [
+                            'rgba(239, 68, 68, 0.8)',
+                            'rgba(245, 158, 11, 0.8)',
+                            'rgba(59, 130, 246, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right' }
+                    }
+                }
+            });
+        }
+
+        // Update doctor chart
+        function updateDoctorChart() {
+            const doctorCounts = {};
+            Object.keys(doctorNames).forEach(id => {
+                doctorCounts[id] = 0;
+            });
+
+            filteredPatients.forEach(p => {
+                if (p.assignedDoctor && doctorCounts.hasOwnProperty(p.assignedDoctor)) {
+                    doctorCounts[p.assignedDoctor]++;
+                }
+            });
+
+            const ctx = document.getElementById('doctorChart').getContext('2d');
+
+            if (doctorChart) {
+                doctorChart.destroy();
+            }
+
+            doctorChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(doctorCounts).map(id => doctorNames[id]),
+                    datasets: [{
+                        label: '接诊人数',
+                        data: Object.values(doctorCounts),
+                        backgroundColor: 'rgba(139, 0, 0, 0.8)',
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                    }
+                }
+            });
+        }
+
+        // Update time statistics
+        function updateTimeStatistics() {
+            const diagnosisRecords = JSON.parse(localStorage.getItem('freeClinicDiagnosis') || '[]');
+
+            // Average triage time
+            const triagedPatients = filteredPatients.filter(p => p.triageTime);
+            if (triagedPatients.length > 0) {
+                const totalTriageTime = triagedPatients.reduce((sum, p) => {
+                    const regTime = new Date(p.registrationTime);
+                    const triageTime = new Date(p.triageTime);
+                    return sum + (triageTime - regTime);
+                }, 0);
+                const avgTriageMinutes = Math.round(totalTriageTime / triagedPatients.length / 60000);
+                document.getElementById('avgTriageTime').textContent = avgTriageMinutes + '分钟';
+            } else {
+                document.getElementById('avgTriageTime').textContent = '-';
+            }
+
+            // Average consultation time
+            const patientIds = filteredPatients.map(p => p.id);
+            const relevantDiagnoses = diagnosisRecords.filter(d => patientIds.includes(d.patientId) && d.durationMinutes);
+            if (relevantDiagnoses.length > 0) {
+                const avgConsult = Math.round(
+                    relevantDiagnoses.reduce((sum, d) => sum + d.durationMinutes, 0) / relevantDiagnoses.length
+                );
+                document.getElementById('avgConsultTime').textContent = avgConsult + '分钟';
+            } else {
+                document.getElementById('avgConsultTime').textContent = '-';
+            }
+
+            // Average dispense wait time
+            const dispensedPatients = filteredPatients.filter(p => p.dispenseTime && p.diagnosisTime);
+            if (dispensedPatients.length > 0) {
+                const totalDispenseWait = dispensedPatients.reduce((sum, p) => {
+                    const diagTime = new Date(p.diagnosisTime);
+                    const dispenseTime = new Date(p.dispenseTime);
+                    return sum + (dispenseTime - diagTime);
+                }, 0);
+                const avgDispenseMinutes = Math.round(totalDispenseWait / dispensedPatients.length / 60000);
+                document.getElementById('avgDispenseWait').textContent = avgDispenseMinutes + '分钟';
+            } else {
+                document.getElementById('avgDispenseWait').textContent = '-';
+            }
+
+            // Average total time
+            const completedPatients = filteredPatients.filter(p => p.dispenseTime);
+            if (completedPatients.length > 0) {
+                const totalTime = completedPatients.reduce((sum, p) => {
+                    const regTime = new Date(p.registrationTime);
+                    const dispenseTime = new Date(p.dispenseTime);
+                    return sum + (dispenseTime - regTime);
+                }, 0);
+                const avgTotalMinutes = Math.round(totalTime / completedPatients.length / 60000);
+                document.getElementById('avgTotalTime').textContent = avgTotalMinutes + '分钟';
+            } else {
+                document.getElementById('avgTotalTime').textContent = '-';
+            }
+        }
+
+        // Export data
+        function exportData(format) {
+            if (format === 'csv') {
+                exportCSV();
+            } else if (format === 'json') {
+                exportJSON();
+            }
+        }
+
+        // Export CSV
+        function exportCSV() {
+            let csv = '患者编号,姓名,性别,年龄,登记时间,分诊时间,诊断时间,取药时间,状态,诊断,治疗方法,医生\n';
+
+            filteredPatients.forEach(p => {
+                const diagnosisRecords = JSON.parse(localStorage.getItem('freeClinicDiagnosis') || '[]');
+                const diagnosis = diagnosisRecords.find(d => d.id === p.diagnosisId);
+
+                csv += `${p.id},${p.name},${p.gender},${p.age},`;
+                csv += `${new Date(p.registrationTime).toLocaleString('zh-CN')},`;
+                csv += `${p.triageTime ? new Date(p.triageTime).toLocaleString('zh-CN') : '-'},`;
+                csv += `${p.diagnosisTime ? new Date(p.diagnosisTime).toLocaleString('zh-CN') : '-'},`;
+                csv += `${p.dispenseTime ? new Date(p.dispenseTime).toLocaleString('zh-CN') : '-'},`;
+                csv += `${p.status},`;
+                csv += `${diagnosis ? diagnosis.diagnosis : '-'},`;
+                csv += `${diagnosis ? diagnosis.treatmentMethod : '-'},`;
+                csv += `${doctorNames[p.assignedDoctor] || '-'}\n`;
+            });
+
+            downloadFile(csv, 'free-clinic-data.csv', 'text/csv');
+        }
+
+        // Export JSON
+        function exportJSON() {
+            const data = JSON.stringify(filteredPatients, null, 2);
+            downloadFile(data, 'free-clinic-data.json', 'application/json');
+        }
+
+        // Download file helper
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Print report
+        function printReport() {
+            window.print();
+        }
+
+        // Refresh all statistics
+        function refreshStatistics() {
+            calculateOverview();
+            updateFlowChart();
+            updateDiagnosisChart();
+            updateTreatmentChart();
+            updateDoctorChart();
+            updateTimeStatistics();
+        }
+
+        // Initialize
+        setDateRange('today');
+    </script>
+
+    <style>
+        @media print {
+            nav, button, .export-section {
+                display: none;
+            }
+        }
+    </style>
+</body>
+</html>

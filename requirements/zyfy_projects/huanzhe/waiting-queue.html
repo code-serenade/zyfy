@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>等待叫号 - 中原扶阳平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .bounce-animation {
+            animation: bounce 1s infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 min-h-screen">
+    <!-- 顶部导航 -->
+    <div class="bg-gradient-to-r from-fuyang-red to-red-700 text-white py-4 px-4 shadow-lg">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <button onclick="goBack()" class="flex items-center space-x-2 hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded-lg transition">
+                <i class="fas fa-arrow-left"></i>
+                <span>返回</span>
+            </button>
+            <h1 class="text-xl font-bold">等待叫号</h1>
+            <button onclick="location.reload()" class="flex items-center space-x-2 hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded-lg transition">
+                <i class="fas fa-sync-alt"></i>
+                <span>刷新</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto p-4 mt-6">
+        <!-- 无预约信息 -->
+        <div id="noQueueInfo" class="bg-white rounded-2xl shadow-xl p-8 text-center hidden animate-fadeIn">
+            <div class="w-32 h-32 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-calendar-times text-6xl text-gray-400"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-3">暂无排队信息</h2>
+            <p class="text-gray-600 mb-6">您还没有进行线下预约挂号</p>
+            <button onclick="location.href='doctors-list.html?mode=offline'" class="px-8 py-3 bg-gradient-to-r from-fuyang-red to-red-700 text-white font-bold rounded-lg hover:from-red-700 hover:to-red-800 transition-all shadow-md">
+                <i class="fas fa-hospital-o mr-2"></i>线下预约挂号
+            </button>
+        </div>
+
+        <!-- 排队信息主体 -->
+        <div id="queueInfo" class="hidden animate-fadeIn">
+            <!-- 当前排队号 -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
+                <div class="text-center mb-6">
+                    <div class="text-sm text-gray-600 mb-2">您的排队号</div>
+                    <div class="inline-block bg-gradient-to-r from-fuyang-red to-red-700 text-white px-12 py-6 rounded-2xl shadow-lg">
+                        <div class="text-6xl font-bold" id="myQueueNumber">-</div>
+                    </div>
+                </div>
+
+                <!-- 排队状态 -->
+                <div id="waitingStatus" class="hidden">
+                    <div class="bg-blue-50 rounded-xl p-6 mb-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-blue-500 rounded-full pulse-animation mr-3"></div>
+                                <span class="text-lg font-bold text-gray-800">排队中</span>
+                            </div>
+                            <span class="text-sm text-gray-600">请耐心等待</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-sm text-gray-600 mb-1">当前就诊号</div>
+                                <div class="text-3xl font-bold text-fuyang-red" id="currentNumber">-</div>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-sm text-gray-600 mb-1">前方等待</div>
+                                <div class="text-3xl font-bold text-orange-600" id="waitingCount">-</div>
+                                <div class="text-xs text-gray-500">人</div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-blue-200">
+                            <div class="flex items-center justify-center text-sm text-gray-600">
+                                <i class="fas fa-clock mr-2"></i>
+                                <span>预计等待时间：<span id="estimatedWaitTime" class="font-bold text-gray-800">-</span> 分钟</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 即将叫号状态 -->
+                <div id="almostReadyStatus" class="hidden">
+                    <div class="bg-gradient-to-r from-orange-100 to-yellow-100 border-2 border-orange-400 rounded-xl p-6 mb-4">
+                        <div class="flex items-center justify-center mb-4">
+                            <div class="w-4 h-4 bg-orange-500 rounded-full pulse-animation mr-3"></div>
+                            <span class="text-xl font-bold text-orange-800">即将叫号，请做好准备</span>
+                            <div class="w-4 h-4 bg-orange-500 rounded-full pulse-animation ml-3"></div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-sm text-gray-700 mb-2">当前就诊号</div>
+                            <div class="text-4xl font-bold text-fuyang-red mb-3" id="currentNumberAlmost">-</div>
+                            <p class="text-sm text-gray-700">
+                                <i class="fas fa-exclamation-circle text-orange-600 mr-1"></i>
+                                您的号码即将被叫到，请提前做好准备并在诊室附近等候
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 正在叫号状态 -->
+                <div id="callingStatus" class="hidden">
+                    <div class="bg-gradient-to-r from-green-100 to-emerald-100 border-4 border-green-500 rounded-xl p-8 mb-4 bounce-animation">
+                        <div class="text-center">
+                            <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-bell text-white text-5xl"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold text-green-800 mb-3">请您就诊！</h3>
+                            <p class="text-lg text-gray-700 mb-4">
+                                您的号码<span class="text-2xl font-bold text-fuyang-red mx-2" id="calledNumber">-</span>已被叫到
+                            </p>
+                            <div class="bg-white rounded-lg p-4 mb-4">
+                                <div class="text-sm text-gray-600 mb-1">就诊诊室</div>
+                                <div class="text-2xl font-bold text-gray-800" id="consultationRoom">-</div>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                <i class="fas fa-info-circle text-blue-600 mr-1"></i>
+                                请立即前往诊室就诊，如超时未到将顺延至队尾
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 已完成状态 -->
+                <div id="completedStatus" class="hidden">
+                    <div class="bg-gray-50 rounded-xl p-6 mb-4">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-check-circle text-gray-500 text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-700 mb-2">就诊已完成</h3>
+                            <p class="text-sm text-gray-600">感谢您的耐心等待</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 预约信息卡片 -->
+            <div class="bg-white rounded-2xl shadow-xl p-6 mb-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-info-circle text-fuyang-red mr-2"></i>预约信息
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex items-start">
+                        <div class="text-sm text-gray-600 w-24">医生：</div>
+                        <div class="flex-1 font-semibold text-gray-800" id="doctorName">-</div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="text-sm text-gray-600 w-24">预约时间：</div>
+                        <div class="flex-1 font-semibold text-gray-800" id="appointmentTime">-</div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="text-sm text-gray-600 w-24">预约方式：</div>
+                        <div class="flex-1">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">
+                                <i class="fas fa-hospital-o mr-1"></i>线下问诊
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="text-sm text-gray-600 w-24">主诉：</div>
+                        <div class="flex-1 text-gray-700" id="symptoms">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 温馨提示 -->
+            <div class="bg-yellow-50 border-l-4 border-yellow-500 rounded-lg p-4">
+                <h4 class="font-bold text-gray-800 mb-2 flex items-center">
+                    <i class="fas fa-lightbulb text-yellow-600 mr-2"></i>温馨提示
+                </h4>
+                <ul class="text-sm text-gray-700 space-y-1">
+                    <li><i class="fas fa-check text-green-600 mr-2"></i>请在诊室附近等候，注意收听叫号广播</li>
+                    <li><i class="fas fa-check text-green-600 mr-2"></i>每位患者问诊时间约10-15分钟</li>
+                    <li><i class="fas fa-check text-green-600 mr-2"></i>叫号后请及时就诊，超时将顺延至队尾</li>
+                    <li><i class="fas fa-check text-green-600 mr-2"></i>页面会自动刷新，也可手动点击刷新按钮</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentAppointment = null;
+        let autoRefreshInterval = null;
+
+        // 获取当前患者信息
+        function getCurrentPatient() {
+            const currentPatient = JSON.parse(localStorage.getItem('currentPatient'));
+            if (!currentPatient) {
+                alert('请先登录');
+                window.location.href = 'login.html';
+                return null;
+            }
+            return currentPatient;
+        }
+
+        // 获取患者预约信息
+        function getPatientAppointments() {
+            return JSON.parse(localStorage.getItem('patientAppointments') || '[]');
+        }
+
+        // 页面加载时执行
+        window.addEventListener('DOMContentLoaded', function() {
+            const patient = getCurrentPatient();
+            if (!patient) return;
+
+            // 获取所有预约
+            const appointments = getPatientAppointments();
+
+            // 筛选今天的线下预约（状态为confirmed或waiting）
+            const today = new Date().toISOString().split('T')[0];
+            const todayOfflineAppointments = appointments.filter(apt => {
+                const aptDate = new Date(apt.date).toISOString().split('T')[0];
+                return aptDate === today &&
+                       apt.mode === 'offline' &&
+                       (apt.status === 'confirmed' || apt.status === 'waiting' || apt.status === 'calling' || apt.status === 'completed');
+            });
+
+            if (todayOfflineAppointments.length === 0) {
+                // 没有今天的线下预约
+                document.getElementById('noQueueInfo').classList.remove('hidden');
+            } else {
+                // 显示第一个预约的排队信息
+                currentAppointment = todayOfflineAppointments[0];
+                displayQueueInfo();
+
+                // 启动自动刷新（每30秒）
+                autoRefreshInterval = setInterval(updateQueueStatus, 30000);
+            }
+        });
+
+        // 显示排队信息
+        function displayQueueInfo() {
+            document.getElementById('queueInfo').classList.remove('hidden');
+            document.getElementById('noQueueInfo').classList.add('hidden');
+
+            // 填充基本信息
+            document.getElementById('myQueueNumber').textContent = currentAppointment.queueNumber || 'A001';
+            document.getElementById('doctorName').textContent = currentAppointment.doctor;
+            document.getElementById('appointmentTime').textContent = new Date(currentAppointment.date).toLocaleString('zh-CN');
+            document.getElementById('symptoms').textContent = currentAppointment.symptoms || '无';
+
+            // 更新排队状态
+            updateQueueStatus();
+        }
+
+        // 更新排队状态
+        function updateQueueStatus() {
+            if (!currentAppointment) return;
+
+            // 模拟排队数据（实际应从服务器获取）
+            const myQueueNum = parseInt(currentAppointment.queueNumber?.replace(/[A-Z]/g, '') || '1');
+            const currentNum = Math.max(1, myQueueNum - Math.floor(Math.random() * 3) - 2);
+            const waitingCount = Math.max(0, myQueueNum - currentNum);
+
+            // 根据等待人数决定状态
+            if (waitingCount === 0) {
+                // 正在叫号
+                showCallingStatus(currentAppointment.queueNumber);
+            } else if (waitingCount <= 1) {
+                // 即将叫号
+                showAlmostReadyStatus(currentNum);
+            } else if (currentAppointment.status === 'completed') {
+                // 已完成
+                showCompletedStatus();
+            } else {
+                // 等待中
+                showWaitingStatus(currentNum, waitingCount);
+            }
+        }
+
+        // 显示等待中状态
+        function showWaitingStatus(currentNum, waitingCount) {
+            hideAllStatus();
+            document.getElementById('waitingStatus').classList.remove('hidden');
+            document.getElementById('currentNumber').textContent = 'A' + String(currentNum).padStart(3, '0');
+            document.getElementById('waitingCount').textContent = waitingCount;
+            document.getElementById('estimatedWaitTime').textContent = waitingCount * 12; // 假设每人12分钟
+        }
+
+        // 显示即将叫号状态
+        function showAlmostReadyStatus(currentNum) {
+            hideAllStatus();
+            document.getElementById('almostReadyStatus').classList.remove('hidden');
+            document.getElementById('currentNumberAlmost').textContent = 'A' + String(currentNum).padStart(3, '0');
+        }
+
+        // 显示正在叫号状态
+        function showCallingStatus(queueNumber) {
+            hideAllStatus();
+            document.getElementById('callingStatus').classList.remove('hidden');
+            document.getElementById('calledNumber').textContent = queueNumber;
+            document.getElementById('consultationRoom').textContent = '1号诊室';
+
+            // 播放提示音（如果支持）
+            playNotificationSound();
+        }
+
+        // 显示已完成状态
+        function showCompletedStatus() {
+            hideAllStatus();
+            document.getElementById('completedStatus').classList.remove('hidden');
+
+            // 停止自动刷新
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+            }
+        }
+
+        // 隐藏所有状态
+        function hideAllStatus() {
+            document.getElementById('waitingStatus').classList.add('hidden');
+            document.getElementById('almostReadyStatus').classList.add('hidden');
+            document.getElementById('callingStatus').classList.add('hidden');
+            document.getElementById('completedStatus').classList.add('hidden');
+        }
+
+        // 播放提示音
+        function playNotificationSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log('无法播放提示音');
+            }
+        }
+
+        // 返回
+        function goBack() {
+            window.history.back();
+        }
+
+        // 页面卸载时清理定时器
+        window.addEventListener('beforeunload', function() {
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康数据流 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        /* 时间轴样式 */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #D4AF37, #8B1A1A);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover {
+            transform: translateX(5px);
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -46px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #D4AF37;
+        }
+        .filter-chip {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .filter-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .filter-chip.active {
+            background: linear-gradient(135deg, #D4AF37, #B8941F);
+            color: white;
+            border-color: #D4AF37;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button onclick="location.href='index.html'" class="text-gray-600 hover:text-fuyang-gold" title="返回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red">
+                        <i class="fa fa-line-chart text-fuyang-gold mr-2"></i>健康数据流
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- 量化数据对比区域 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- 舌苔图片对比 -->
+            <div class="glass-effect rounded-2xl p-6 shadow-lg">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fa fa-image text-pink-600 mr-2"></i>
+                    舌苔图片对比
+                    <span class="ml-2 text-xs text-gray-500 font-normal">（最近5次诊疗）</span>
+                </h3>
+                <div id="tongueComparisonGallery" class="flex overflow-x-auto space-x-4 pb-2">
+                    <div class="text-center text-gray-500 text-sm py-8">
+                        <i class="fa fa-spinner fa-spin text-2xl mb-2"></i>
+                        <p>加载中...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12井穴数据对比（雷达图） -->
+            <div class="glass-effect rounded-2xl p-6 shadow-lg">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fa fa-line-chart text-amber-600 mr-2"></i>
+                    12井穴经络差异对比
+                    <span class="ml-2 text-xs text-gray-500 font-normal">（最近一次vs第一次）</span>
+                </h3>
+                <div id="wellPointsChart" class="h-64 flex items-center justify-center text-gray-500">
+                    <div class="text-center">
+                        <i class="fa fa-spinner fa-spin text-2xl mb-2"></i>
+                        <p class="text-sm">加载中...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 筛选器 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg mb-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-800">
+                    <i class="fa fa-filter text-fuyang-gold mr-2"></i>事件筛选
+                </h3>
+                <div class="flex items-center space-x-3">
+                    <button onclick="selectAllFilters()" class="text-sm text-fuyang-gold hover:text-fuyang-red transition-colors">
+                        <i class="fa fa-check-square-o mr-1"></i>全选
+                    </button>
+                    <button onclick="clearAllFilters()" class="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                        <i class="fa fa-square-o mr-1"></i>清空
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3" id="filterContainer">
+                <div class="filter-chip active px-4 py-2 border-2 border-gray-300 rounded-full text-sm font-medium" data-type="consultation" onclick="toggleFilter(this)">
+                    <i class="fa fa-stethoscope mr-2"></i>诊疗记录
+                </div>
+                <div class="filter-chip active px-4 py-2 border-2 border-gray-300 rounded-full text-sm font-medium" data-type="communication" onclick="toggleFilter(this)">
+                    <i class="fa fa-comments mr-2"></i>医患沟通
+                </div>
+                <div class="filter-chip active px-4 py-2 border-2 border-gray-300 rounded-full text-sm font-medium" data-type="medication" onclick="toggleFilter(this)">
+                    <i class="fa fa-medkit mr-2"></i>用药记录
+                </div>
+                <div class="filter-chip active px-4 py-2 border-2 border-gray-300 rounded-full text-sm font-medium" data-type="appointment" onclick="toggleFilter(this)">
+                    <i class="fa fa-calendar-check-o mr-2"></i>预约记录
+                </div>
+            </div>
+        </div>
+
+        <!-- 时间轴 -->
+        <div class="glass-effect rounded-2xl p-8 shadow-lg">
+            <div class="timeline" id="timeline">
+                <div class="text-center py-12">
+                    <i class="fa fa-spinner fa-spin text-4xl text-fuyang-gold mb-4"></i>
+                    <p class="text-gray-600">加载健康数据中...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载患者数据 -->
+    <script src="patient-data.js"></script>
+
+    <script>
+        let allEvents = [];
+        let activeFilters = ['consultation', 'communication', 'medication', 'appointment'];
+
+        window.onload = function() {
+            loadTimeline();
+        };
+
+        function loadTimeline() {
+            const patient = getCurrentPatient();
+
+            // 收集所有事件
+            allEvents = [];
+
+            patient.courses.forEach(course => {
+                // 诊疗记录
+                course.consultations.forEach(consultation => {
+                    allEvents.push({
+                        type: 'consultation',
+                        date: consultation.date,
+                        time: '09:00',
+                        data: {
+                            ...consultation,
+                            disease: course.disease,
+                            doctorName: course.doctorName
+                        }
+                    });
+                });
+
+                // 医患沟通
+                if (course.communications) {
+                    course.communications.forEach(comm => {
+                        allEvents.push({
+                            type: 'communication',
+                            date: comm.date,
+                            time: comm.time,
+                            data: {
+                                ...comm,
+                                disease: course.disease,
+                                doctorName: course.doctorName
+                            }
+                        });
+                    });
+                }
+
+                // 用药记录
+                if (course.medicationRecords) {
+                    course.medicationRecords.forEach(med => {
+                        allEvents.push({
+                            type: 'medication',
+                            date: med.startDate,
+                            time: '00:00',
+                            data: {
+                                ...med,
+                                disease: course.disease
+                            }
+                        });
+                    });
+                }
+            });
+
+            // 按日期排序（最新在前）
+            allEvents.sort((a, b) => {
+                const dateA = new Date(a.date + ' ' + a.time);
+                const dateB = new Date(b.date + ' ' + b.time);
+                return dateB - dateA;
+            });
+
+            // 加载量化对比数据
+            loadTongueComparison();
+            loadWellPointsComparison();
+
+            renderTimeline();
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline');
+            const filteredEvents = allEvents.filter(event => activeFilters.includes(event.type));
+
+            if (filteredEvents.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa fa-inbox text-6xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-600 text-lg">暂无符合筛选条件的记录</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredEvents.map(event => {
+                return renderEvent(event);
+            }).join('');
+        }
+
+        function renderEvent(event) {
+            const config = getEventConfig(event.type);
+
+            switch (event.type) {
+                case 'consultation':
+                    // 构建舌诊图片展示
+                    let tongueImageHtml = '';
+                    if (event.data.tongueImage) {
+                        tongueImageHtml = `
+                            <div class="mt-4 p-3 bg-pink-50 rounded-lg border border-pink-200">
+                                <p class="font-semibold text-pink-800 mb-2"><i class="fa fa-camera mr-2"></i>舌诊图片</p>
+                                <div class="flex items-start space-x-4">
+                                    <img src="${event.data.tongueImage}" alt="舌诊图片" class="w-24 h-24 object-cover rounded-lg border-2 border-pink-300 cursor-pointer hover:opacity-80" onclick="showImageModal(this.src)">
+                                    <div class="text-sm text-gray-700 flex-1">
+                                        ${event.data.tongueColor ? `<p><span class="text-pink-700">舌色：</span>${event.data.tongueColor}</p>` : ''}
+                                        ${event.data.tongueShape ? `<p><span class="text-pink-700">舌形：</span>${event.data.tongueShape}</p>` : ''}
+                                        ${event.data.tongueCoating ? `<p><span class="text-pink-700">舌苔：</span>${event.data.tongueCoating}</p>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    } else if (event.data.tongueColor || event.data.tongueShape || event.data.tongueCoating) {
+                        tongueImageHtml = `
+                            <div class="mt-4 p-3 bg-pink-50 rounded-lg border border-pink-200">
+                                <p class="font-semibold text-pink-800 mb-2"><i class="fa fa-eye mr-2"></i>舌诊记录</p>
+                                <div class="grid grid-cols-3 gap-2 text-sm text-gray-700">
+                                    ${event.data.tongueColor ? `<p><span class="text-pink-700">舌色：</span>${event.data.tongueColor}</p>` : ''}
+                                    ${event.data.tongueShape ? `<p><span class="text-pink-700">舌形：</span>${event.data.tongueShape}</p>` : ''}
+                                    ${event.data.tongueCoating ? `<p><span class="text-pink-700">舌苔：</span>${event.data.tongueCoating}</p>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    // 构建井穴数据展示
+                    let wellPointsHtml = '';
+                    if (event.data.wellPoints && Object.keys(event.data.wellPoints).length > 0) {
+                        const abnormalPoints = getAbnormalWellPoints(event.data.wellPoints);
+                        wellPointsHtml = `
+                            <div class="mt-4 p-3 bg-amber-50 rounded-lg border border-amber-200">
+                                <p class="font-semibold text-amber-800 mb-2"><i class="fa fa-hand-paper-o mr-2"></i>12井穴测量</p>
+                                ${abnormalPoints.length > 0 ? `
+                                    <div class="mb-2">
+                                        <p class="text-sm text-amber-700 font-medium">异常穴位（倍数>1.5）：</p>
+                                        <div class="flex flex-wrap gap-2 mt-1">
+                                            ${abnormalPoints.map(p => `
+                                                <span class="px-2 py-1 bg-amber-200 text-amber-800 rounded text-xs">
+                                                    ${p.name}：左${p.left}秒/右${p.right}秒 <strong>(${p.ratio}倍)</strong>
+                                                </span>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                ` : '<p class="text-sm text-green-700">各经络左右基本平衡</p>'}
+                                <button onclick="showWellPointsDetail('${event.date}')" class="mt-2 text-sm text-amber-700 hover:text-amber-900 underline">
+                                    <i class="fa fa-expand mr-1"></i>查看完整数据
+                                </button>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="timeline-item">
+                            <div class="timeline-dot ${config.dotColor}"></div>
+                            <div class="glass-effect rounded-xl p-5 shadow-md hover:shadow-xl transition-all">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-lg ${config.bgColor} flex items-center justify-center text-white">
+                                            <i class="fa ${config.icon}"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-gray-800">${config.label}</p>
+                                            <p class="text-xs text-gray-600">${event.data.disease}</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm text-gray-600">${event.date}</span>
+                                </div>
+                                <div class="text-sm text-gray-700 space-y-1">
+                                    <p><span class="font-semibold">诊断：</span>${event.data.tcmDiagnosis}</p>
+                                    <p><span class="font-semibold">治法：</span>${event.data.method}</p>
+                                    <p><span class="font-semibold">医生：</span>${event.data.doctorName}</p>
+                                </div>
+                                ${tongueImageHtml}
+                                ${wellPointsHtml}
+                            </div>
+                        </div>
+                    `;
+
+                case 'communication':
+                    return `
+                        <div class="timeline-item">
+                            <div class="timeline-dot ${config.dotColor}"></div>
+                            <div class="glass-effect rounded-xl p-5 shadow-md hover:shadow-xl transition-all">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-lg ${config.bgColor} flex items-center justify-center text-white">
+                                            <i class="fa ${config.icon}"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-gray-800">${config.label}</p>
+                                            <p class="text-xs text-gray-600">${event.data.disease}</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm text-gray-600">${event.date} ${event.time}</span>
+                                </div>
+                                <div class="text-sm text-gray-700">
+                                    <p class="mb-2"><span class="font-semibold">${event.data.sender === 'patient' ? '我' : event.data.doctorName}：</span></p>
+                                    <p class="pl-4 border-l-2 ${event.data.sender === 'patient' ? 'border-blue-400 bg-blue-50' : 'border-green-400 bg-green-50'} p-2 rounded">${event.data.message}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                case 'medication':
+                    return `
+                        <div class="timeline-item">
+                            <div class="timeline-dot ${config.dotColor}"></div>
+                            <div class="glass-effect rounded-xl p-5 shadow-md hover:shadow-xl transition-all">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-lg ${config.bgColor} flex items-center justify-center text-white">
+                                            <i class="fa ${config.icon}"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-gray-800">${config.label}</p>
+                                            <p class="text-xs text-gray-600">${event.data.disease}</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm text-gray-600">${event.date}</span>
+                                </div>
+                                <div class="text-sm text-gray-700">
+                                    <p><span class="font-semibold">处方：</span>${event.data.prescriptionName}</p>
+                                    <p><span class="font-semibold">进度：</span>${event.data.completedDoses}/${event.data.totalDoses}剂 (${event.data.adherence}%依从性)</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                default:
+                    return '';
+            }
+        }
+
+        function getEventConfig(type) {
+            const configs = {
+                consultation: {
+                    label: '诊疗记录',
+                    icon: 'fa-stethoscope',
+                    bgColor: 'bg-gradient-to-br from-blue-500 to-blue-600',
+                    dotColor: 'bg-blue-500'
+                },
+                communication: {
+                    label: '医患沟通',
+                    icon: 'fa-comments',
+                    bgColor: 'bg-gradient-to-br from-green-500 to-green-600',
+                    dotColor: 'bg-green-500'
+                },
+                medication: {
+                    label: '用药记录',
+                    icon: 'fa-medkit',
+                    bgColor: 'bg-gradient-to-br from-purple-500 to-purple-600',
+                    dotColor: 'bg-purple-500'
+                },
+                appointment: {
+                    label: '预约记录',
+                    icon: 'fa-calendar-check-o',
+                    bgColor: 'bg-gradient-to-br from-orange-500 to-orange-600',
+                    dotColor: 'bg-orange-500'
+                }
+            };
+            return configs[type];
+        }
+
+        function toggleFilter(element) {
+            const type = element.getAttribute('data-type');
+            element.classList.toggle('active');
+
+            if (activeFilters.includes(type)) {
+                activeFilters = activeFilters.filter(f => f !== type);
+            } else {
+                activeFilters.push(type);
+            }
+
+            renderTimeline();
+        }
+
+        function selectAllFilters() {
+            activeFilters = ['consultation', 'communication', 'medication', 'appointment'];
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.add('active');
+            });
+            renderTimeline();
+        }
+
+        function clearAllFilters() {
+            activeFilters = [];
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            renderTimeline();
+        }
+
+        // 获取异常井穴数据（倍数>1.5）
+        function getAbnormalWellPoints(wellPoints) {
+            const pointNames = {
+                shaoshang: '少商（肺经）',
+                shangyang: '商阳（大肠经）',
+                zhongchong: '中冲（心包经）',
+                guanchong: '关冲（三焦经）',
+                shaochong: '少冲（心经）',
+                shaoze: '少泽（小肠经）',
+                yinbai: '隐白（脾经）',
+                dadun: '大敦（肝经）',
+                lidui: '厉兑（胃经）',
+                zuqiaoyin: '足窍阴（胆经）',
+                neizhiyin: '内至阴（肾经）',
+                zhiyin: '外至阴（膀胱经）'
+            };
+
+            const abnormal = [];
+
+            for (const [key, value] of Object.entries(wellPoints)) {
+                if (value && value.left && value.right && value.left > 0 && value.right > 0) {
+                    const maxVal = Math.max(value.left, value.right);
+                    const minVal = Math.min(value.left, value.right);
+                    const ratio = (maxVal / minVal).toFixed(2);
+
+                    if (ratio > 1.5) {
+                        abnormal.push({
+                            name: pointNames[key] || key,
+                            left: value.left,
+                            right: value.right,
+                            ratio: ratio
+                        });
+                    }
+                }
+            }
+
+            // 按倍数排序
+            abnormal.sort((a, b) => parseFloat(b.ratio) - parseFloat(a.ratio));
+
+            return abnormal;
+        }
+
+        // 显示舌诊图片模态框
+        function showImageModal(src) {
+            // 创建模态框
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50';
+            modal.onclick = () => modal.remove();
+            modal.innerHTML = `
+                <div class="relative max-w-3xl max-h-[90vh] p-4">
+                    <button class="absolute top-0 right-0 text-white text-3xl hover:text-gray-300 p-2" onclick="this.parentElement.parentElement.remove(); event.stopPropagation();">
+                        <i class="fa fa-times"></i>
+                    </button>
+                    <img src="${src}" alt="舌诊图片大图" class="max-w-full max-h-[85vh] rounded-lg shadow-2xl">
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // 显示井穴数据详情模态框
+        function showWellPointsDetail(date) {
+            const event = allEvents.find(e => e.date === date && e.type === 'consultation');
+            if (!event || !event.data.wellPoints) {
+                alert('未找到井穴数据');
+                return;
+            }
+
+            const pointNames = {
+                shaoshang: { name: '少商', meridian: '手太阴肺经' },
+                shangyang: { name: '商阳', meridian: '手阳明大肠经' },
+                zhongchong: { name: '中冲', meridian: '手厥阴心包经' },
+                guanchong: { name: '关冲', meridian: '手少阳三焦经' },
+                shaochong: { name: '少冲', meridian: '手少阴心经' },
+                shaoze: { name: '少泽', meridian: '手太阳小肠经' },
+                yinbai: { name: '隐白', meridian: '足太阴脾经' },
+                dadun: { name: '大敦', meridian: '足厥阴肝经' },
+                lidui: { name: '厉兑', meridian: '足阳明胃经' },
+                zuqiaoyin: { name: '足窍阴', meridian: '足少阳胆经' },
+                neizhiyin: { name: '内至阴', meridian: '足少阴肾经' },
+                zhiyin: { name: '外至阴', meridian: '足太阳膀胱经' }
+            };
+
+            let tableRows = '';
+            for (const [key, value] of Object.entries(event.data.wellPoints)) {
+                if (pointNames[key] && value) {
+                    const left = value.left || '-';
+                    const right = value.right || '-';
+                    let ratio = '-';
+                    let ratioClass = '';
+
+                    if (value.left && value.right && value.left > 0 && value.right > 0) {
+                        const maxVal = Math.max(value.left, value.right);
+                        const minVal = Math.min(value.left, value.right);
+                        ratio = (maxVal / minVal).toFixed(2) + '倍';
+
+                        if (maxVal / minVal > 2.0) {
+                            ratioClass = 'bg-red-100 text-red-800 font-bold';
+                        } else if (maxVal / minVal > 1.5) {
+                            ratioClass = 'bg-amber-100 text-amber-800';
+                        } else {
+                            ratioClass = 'bg-green-100 text-green-800';
+                        }
+                    }
+
+                    tableRows += `
+                        <tr class="border-b border-gray-200">
+                            <td class="py-2 px-3 text-sm">${pointNames[key].meridian}</td>
+                            <td class="py-2 px-3 text-sm font-bold">${pointNames[key].name}</td>
+                            <td class="py-2 px-3 text-sm text-center">${left}</td>
+                            <td class="py-2 px-3 text-sm text-center">${right}</td>
+                            <td class="py-2 px-3 text-sm text-center ${ratioClass}">${ratio}</td>
+                        </tr>
+                    `;
+                }
+            }
+
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+                    <div class="bg-gradient-to-r from-amber-500 to-orange-600 text-white p-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold"><i class="fa fa-hand-paper-o mr-2"></i>12井穴测量详情</h3>
+                            <button onclick="this.closest('.fixed').remove()" class="text-white hover:text-gray-200">
+                                <i class="fa fa-times text-2xl"></i>
+                            </button>
+                        </div>
+                        <p class="text-sm opacity-90 mt-1">${date}</p>
+                    </div>
+                    <div class="p-4 overflow-y-auto max-h-[60vh]">
+                        <table class="w-full">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="py-2 px-3 text-left text-sm text-gray-700">经络</th>
+                                    <th class="py-2 px-3 text-left text-sm text-gray-700">穴位</th>
+                                    <th class="py-2 px-3 text-center text-sm text-gray-700">左侧(秒)</th>
+                                    <th class="py-2 px-3 text-center text-sm text-gray-700">右侧(秒)</th>
+                                    <th class="py-2 px-3 text-center text-sm text-gray-700">倍数</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${tableRows}
+                            </tbody>
+                        </table>
+                        <div class="mt-4 p-3 bg-blue-50 rounded-lg text-sm text-blue-800">
+                            <p class="font-bold mb-1"><i class="fa fa-info-circle mr-2"></i>解读说明</p>
+                            <ul class="space-y-1 text-xs">
+                                <li>• <span class="text-green-700">倍数1.0-1.5</span>：左右基本平衡</li>
+                                <li>• <span class="text-amber-700">倍数1.5-2.0</span>：轻度失衡，需关注</li>
+                                <li>• <span class="text-red-700">倍数>2.0</span>：明显失衡，有临床意义</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-4 border-t border-gray-200">
+                        <button onclick="this.closest('.fixed').remove()" class="w-full py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg font-bold hover:from-amber-600 hover:to-orange-700">
+                            关闭
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // 加载舌苔图片对比
+        function loadTongueComparison() {
+            const container = document.getElementById('tongueComparisonGallery');
+
+            // 收集所有诊疗记录中的舌诊数据
+            const consultations = allEvents.filter(e => e.type === 'consultation');
+            const tongueRecords = [];
+
+            consultations.forEach(event => {
+                if (event.data.tongueImage || event.data.tongueColor) {
+                    tongueRecords.push({
+                        date: event.date,
+                        image: event.data.tongueImage,
+                        color: event.data.tongueColor,
+                        shape: event.data.tongueShape,
+                        coating: event.data.tongueCoating
+                    });
+                }
+            });
+
+            // 只取最近5次
+            const recentRecords = tongueRecords.slice(0, 5);
+
+            if (recentRecords.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-gray-500 text-sm py-8 w-full">
+                        <i class="fa fa-image text-4xl mb-2"></i>
+                        <p>暂无舌诊图片记录</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // 生成图片对比HTML
+            const html = recentRecords.map((record, index) => {
+                const isLatest = index === 0;
+                return `
+                    <div class="flex-shrink-0 w-48 ${isLatest ? 'ring-2 ring-pink-500' : ''}">
+                        <div class="relative">
+                            ${record.image ? `
+                                <img src="${record.image}" alt="舌诊图片"
+                                     class="w-full h-48 object-cover rounded-lg border-2 border-pink-300 cursor-pointer hover:opacity-80"
+                                     onclick="showImageModal(this.src)">
+                                ${isLatest ? '<div class="absolute top-2 right-2 bg-pink-500 text-white px-2 py-1 rounded text-xs font-bold">最新</div>' : ''}
+                            ` : `
+                                <div class="w-full h-48 bg-gradient-to-br from-pink-100 to-pink-200 rounded-lg border-2 border-pink-300 flex items-center justify-center">
+                                    <div class="text-center text-pink-600">
+                                        <i class="fa fa-image text-4xl mb-2"></i>
+                                        <p class="text-sm">无图片</p>
+                                    </div>
+                                </div>
+                            `}
+                        </div>
+                        <div class="mt-2 text-xs">
+                            <p class="font-bold text-gray-800">${record.date}</p>
+                            ${record.color ? `<p class="text-pink-700"><span class="font-medium">舌色：</span>${record.color}</p>` : ''}
+                            ${record.shape ? `<p class="text-pink-700"><span class="font-medium">舌形：</span>${record.shape}</p>` : ''}
+                            ${record.coating ? `<p class="text-pink-700"><span class="font-medium">舌苔：</span>${record.coating}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        // 加载12井穴对比（简易雷达图）
+        function loadWellPointsComparison() {
+            const container = document.getElementById('wellPointsChart');
+
+            // 收集所有诊疗记录中的井穴数据
+            const consultations = allEvents.filter(e => e.type === 'consultation' && e.data.wellPoints);
+
+            if (consultations.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-gray-500 text-sm">
+                        <i class="fa fa-hand-paper-o text-4xl mb-2"></i>
+                        <p>暂无12井穴测量记录</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // 获取最新一次和第一次的数据
+            const latest = consultations[0];
+            const first = consultations[consultations.length - 1];
+
+            // 计算各个井穴的倍数
+            const wellPointNames = ['少商', '商阳', '中冲', '关冲', '少冲', '少泽', '隐白', '大敦', '厉兑', '窍阴', '内至阴', '外至阴'];
+
+            const latestRatios = calculateWellPointsRatios(latest.data.wellPoints);
+            const firstRatios = consultations.length > 1 ? calculateWellPointsRatios(first.data.wellPoints) : null;
+
+            // 绘制对比图表（使用Canvas）
+            const canvas = document.createElement('canvas');
+            canvas.width = 400;
+            canvas.height = 256;
+            canvas.className = 'w-full h-full';
+
+            const ctx = canvas.getContext('2d');
+            drawWellPointsRadarChart(ctx, wellPointNames, latestRatios, firstRatios, latest.date, first.date);
+
+            container.innerHTML = '';
+            container.appendChild(canvas);
+
+            // 添加图例
+            const legend = document.createElement('div');
+            legend.className = 'mt-4 flex justify-center space-x-6 text-xs';
+            legend.innerHTML = `
+                <div class="flex items-center">
+                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                    <span>${latest.date} (最新)</span>
+                </div>
+                ${firstRatios ? `
+                <div class="flex items-center">
+                    <div class="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
+                    <span>${first.date} (初诊)</span>
+                </div>
+                ` : ''}
+            `;
+            container.appendChild(legend);
+        }
+
+        // 计算井穴倍数
+        function calculateWellPointsRatios(wellPoints) {
+            const ratios = [];
+            const pointNames = ['少商', '商阳', '中冲', '关冲', '少冲', '少泽', '隐白', '大敦', '厉兑', '窍阴', '内至阴', '外至阴'];
+
+            pointNames.forEach(name => {
+                const point = wellPoints[name];
+                if (point && point.left && point.right) {
+                    const ratio = Math.max(point.left, point.right) / Math.min(point.left, point.right);
+                    ratios.push(ratio);
+                } else {
+                    ratios.push(1.0); // 缺失数据默认为1.0
+                }
+            });
+
+            return ratios;
+        }
+
+        // 绘制雷达图
+        function drawWellPointsRadarChart(ctx, labels, latestData, firstData, latestDate, firstDate) {
+            const centerX = 200;
+            const centerY = 128;
+            const maxRadius = 100;
+            const numPoints = labels.length;
+
+            // 清空画布
+            ctx.clearRect(0, 0, 400, 256);
+
+            // 绘制背景圆圈
+            ctx.strokeStyle = '#e5e7eb';
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 3; i++) {
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, (maxRadius / 3) * i, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // 绘制坐标轴
+            ctx.strokeStyle = '#d1d5db';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < numPoints; i++) {
+                const angle = (Math.PI * 2 * i) / numPoints - Math.PI / 2;
+                const x = centerX + Math.cos(angle) * maxRadius;
+                const y = centerY + Math.sin(angle) * maxRadius;
+
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+
+                // 绘制标签
+                ctx.fillStyle = '#374151';
+                ctx.font = '10px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const labelX = centerX + Math.cos(angle) * (maxRadius + 15);
+                const labelY = centerY + Math.sin(angle) * (maxRadius + 15);
+                ctx.fillText(labels[i], labelX, labelY);
+            }
+
+            // 绘制第一次数据（蓝色虚线）
+            if (firstData) {
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.fillStyle = 'rgba(59, 130, 246, 0.1)';
+
+                ctx.beginPath();
+                for (let i = 0; i < numPoints; i++) {
+                    const angle = (Math.PI * 2 * i) / numPoints - Math.PI / 2;
+                    const value = Math.min(firstData[i], 3); // 限制最大值为3
+                    const radius = (value / 3) * maxRadius;
+                    const x = centerX + Math.cos(angle) * radius;
+                    const y = centerY + Math.sin(angle) * radius;
+
+                    if (i === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // 绘制最新数据（红色实线）
+            ctx.setLineDash([]);
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 2;
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.1)';
+
+            ctx.beginPath();
+            for (let i = 0; i < numPoints; i++) {
+                const angle = (Math.PI * 2 * i) / numPoints - Math.PI / 2;
+                const value = Math.min(latestData[i], 3); // 限制最大值为3
+                const radius = (value / 3) * maxRadius;
+                const x = centerX + Math.cos(angle) * radius;
+                const y = centerY + Math.sin(angle) * radius;
+
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+
+                // 绘制数据点
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(x, y, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.1)';
+            ctx.fill();
+            ctx.strokeStyle = '#ef4444';
+            ctx.stroke();
+
+            // 绘制中心标签
+            ctx.fillStyle = '#6b7280';
+            ctx.font = 'bold 10px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('1.0', centerX, centerY);
+            ctx.fillText('2.0', centerX, centerY - maxRadius / 3);
+            ctx.fillText('3.0', centerX, centerY - (maxRadius * 2) / 3);
+        }
+
+        // 显示图片模态框
+        function showImageModal(imageSrc) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4';
+            modal.onclick = function() { this.remove(); };
+
+            modal.innerHTML = `
+                <div class="relative max-w-4xl max-h-[90vh]">
+                    <img src="${imageSrc}" alt="舌诊大图" class="max-w-full max-h-[90vh] rounded-lg">
+                    <button onclick="this.closest('.fixed').remove()"
+                            class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full text-gray-800 hover:bg-gray-200 transition-colors">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+        }
+    </script>
+</body>
+</html>

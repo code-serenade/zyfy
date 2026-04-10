@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">问诊 - 扶阳诊疗系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <style>
+        .video-container {
+            position: relative;
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .video-placeholder {
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        }
+        .control-btn {
+            transition: all 0.3s ease;
+        }
+        .control-btn:hover {
+            transform: scale(1.1);
+        }
+        .three-questions-card {
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-orange-50 min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="bg-white shadow-lg mb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <button onclick="goHome()" class="text-gray-600 hover:text-amber-600" title="回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <button onclick="goBack()" class="text-gray-600 hover:text-amber-600" title="返回上一步">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <h1 id="pageHeading" class="text-xl font-bold text-gray-800">问诊</h1>
+                    <span id="modeLabel" class="ml-3 px-2 py-1 text-xs rounded-full font-semibold"></span>
+                    <span id="patientName" class="ml-4 text-gray-600"></span>
+                </div>
+                <div class="text-gray-600">
+                    <i class="fa fa-user-md text-amber-600 mr-2"></i>张医生
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <!-- 流程指示器 -->
+        <div class="bg-white rounded-xl p-4 mb-6 shadow-lg">
+            <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span class="ml-2 text-green-600 font-medium">患者信息</span>
+                </div>
+                <div class="w-8 h-1 bg-amber-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                    <span id="step2Label" class="ml-2 text-amber-600 font-medium">问诊</span>
+                </div>
+                <div class="w-8 h-1 bg-gray-200"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">3</div>
+                    <span class="ml-2 text-gray-400">舌诊</span>
+                </div>
+                <div class="w-8 h-1 bg-gray-200"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">4</div>
+                    <span id="step4Label" class="ml-2 text-gray-400">井穴/脉诊</span>
+                </div>
+                <div class="w-8 h-1 bg-gray-200"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">5</div>
+                    <span class="ml-2 text-gray-400">诊断处方</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 三句话问诊法 + 望诊要点 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- 三句话问诊法 -->
+            <div class="bg-gradient-to-r from-amber-500 to-orange-600 rounded-xl p-6 text-white shadow-xl">
+                <h2 class="text-2xl font-bold mb-4 flex items-center">
+                    <i class="fa fa-comments mr-3"></i>
+                    三句话问诊法（扶阳派核心问诊法）
+                </h2>
+                <div class="space-y-4">
+                    <div class="bg-white/10 rounded-lg p-4 three-questions-card">
+                        <p class="font-bold text-lg mb-2">第一句：你想解决什么问题？</p>
+                        <p class="text-sm text-amber-50">直击核心需求，了解患者最想解决的主要问题</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4 three-questions-card">
+                        <p class="font-bold text-lg mb-2">第二句：吃喝拉撒睡</p>
+                        <p class="text-sm text-amber-50">基础生理功能：睡眠、胃口、大小便、手脚温暖、精气神</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4 three-questions-card">
+                        <p class="font-bold text-lg mb-2">第三句:汗多与否？</p>
+                        <p class="text-sm text-amber-50">直接关联阳气固摄功能，判断阳虚程度</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 望诊要点 -->
+            <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl p-6 text-white shadow-xl">
+                <h2 class="text-2xl font-bold mb-4 flex items-center">
+                    <i class="fa fa-eye mr-3"></i>
+                    望诊要点（一入座就观察）
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-start">
+                        <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                            <i class="fa fa-lightbulb-o"></i>
+                        </span>
+                        <div>
+                            <p class="font-bold">精气神</p>
+                            <p class="text-sm text-blue-100">是否疲惫、眼神是否有神、说话有无气力</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                            <i class="fa fa-user-circle-o"></i>
+                        </span>
+                        <div>
+                            <p class="font-bold">面色</p>
+                            <p class="text-sm text-blue-100">苍白、晦暗、黄白、红润等</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                            <i class="fa fa-language"></i>
+                        </span>
+                        <div>
+                            <p class="font-bold">舌象</p>
+                            <p class="text-sm text-blue-100">舌质、舌苔的颜色、厚薄、润燥</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                            <i class="fa fa-male"></i>
+                        </span>
+                        <div>
+                            <p class="font-bold">形态</p>
+                            <p class="text-sm text-blue-100">胖瘦、体型、肌肉紧实度</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="inline-block w-8 h-8 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                            <i class="fa fa-street-view"></i>
+                        </span>
+                        <div>
+                            <p class="font-bold">步态</p>
+                            <p class="text-sm text-blue-100">走路是否有力、是否拖沓、腿脚是否灵便</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mainContentGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- 左侧：视频通话区（线上模式） -->
+            <div id="videoSection" class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa fa-video-camera text-amber-600 mr-2"></i>
+                        <span id="videoSectionTitle">视频通话</span>
+                    </h2>
+
+                    <!-- 主视频区域（患者） -->
+                    <div class="video-container mb-4">
+                        <div class="video-placeholder">
+                            <div class="text-center text-white">
+                                <i class="fa fa-user-circle text-8xl mb-4 opacity-50"></i>
+                                <p class="text-xl">等待患者接入...</p>
+                                <p class="text-sm mt-2 opacity-75">请确保患者已打开摄像头和麦克风</p>
+                            </div>
+                        </div>
+
+                        <!-- 小窗口（医生自己） -->
+                        <div class="absolute bottom-4 right-4 w-48 bg-gray-800 rounded-lg overflow-hidden shadow-xl">
+                            <div class="aspect-video flex items-center justify-center bg-gradient-to-br from-gray-700 to-gray-900">
+                                <i class="fa fa-user-md text-white text-3xl opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 视频控制按钮 -->
+                    <div class="flex justify-center space-x-4 mt-6">
+                        <button id="micBtn" class="control-btn w-14 h-14 bg-gray-600 hover:bg-gray-700 text-white rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fa fa-microphone text-xl"></i>
+                        </button>
+                        <button id="cameraBtn" class="control-btn w-14 h-14 bg-gray-600 hover:bg-gray-700 text-white rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fa fa-video-camera text-xl"></i>
+                        </button>
+                        <button id="endCallBtn" class="control-btn w-14 h-14 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fa fa-phone text-xl"></i>
+                        </button>
+                        <button class="control-btn w-14 h-14 bg-gray-600 hover:bg-gray-700 text-white rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fa fa-desktop text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- 模拟连接按钮 -->
+                    <div class="mt-6 text-center">
+                        <button id="connectBtn" class="px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-lg shadow-lg transition-colors">
+                            <i class="fa fa-phone mr-2"></i>模拟连接患者
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：问诊记录区 -->
+            <div id="recordSection" class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa fa-file-text-o text-amber-600 mr-2"></i>
+                        <span id="recordSectionTitle">问诊记录（按三句话问诊法）</span>
+                    </h3>
+
+                    <form id="consultationForm">
+                        <div class="space-y-4">
+                            <!-- 第一句：核心问题 -->
+                            <div class="p-3 bg-amber-50 rounded-lg border-l-4 border-amber-500">
+                                <label class="block text-sm font-bold text-amber-800 mb-2">
+                                    <i class="fa fa-star mr-1"></i>第一句：你想解决什么问题？
+                                </label>
+                                <textarea id="mainProblem" rows="3" class="w-full px-3 py-2 border border-amber-300 rounded-lg focus:border-amber-500 outline-none text-sm" placeholder="患者最想解决的主要问题，比如：失眠、腰痛、手脚冰凉等"></textarea>
+                            </div>
+
+                            <!-- 第二句：吃喝拉撒睡 -->
+                            <div class="p-3 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                                <p class="text-sm font-bold text-blue-800 mb-3">
+                                    <i class="fa fa-list mr-1"></i>第二句：吃喝拉撒睡（基础功能）
+                                </p>
+
+                                <!-- 睡眠 -->
+                                <div class="mb-3">
+                                    <label class="block text-xs font-medium text-gray-700 mb-1">
+                                        <i class="fa fa-bed mr-1 text-blue-600"></i>睡眠
+                                    </label>
+                                    <select id="sleep" class="w-full px-2 py-1.5 border border-gray-300 rounded text-xs focus:border-blue-500 outline-none">
+                                        <option value="">请选择</option>
+                                        <option value="insomnia">失眠难入睡</option>
+                                        <option value="light_sleep">睡眠浅、易醒</option>
+                                        <option value="dream">多梦</option>
+                                        <option value="normal">睡眠正常</option>
+                                        <option value="good">睡眠良好</option>
+                                    </select>
+                                </div>
+
+                                <!-- 胃口 -->
+                                <div class="mb-3">
+                                    <label class="block text-xs font-medium text-gray-700 mb-1">
+                                        <i class="fa fa-cutlery mr-1 text-blue-600"></i>胃口
+                                    </label>
+                                    <select id="appetite" class="w-full px-2 py-1.5 border border-gray-300 rounded text-xs focus:border-blue-500 outline-none">
+                                        <option value="">请选择</option>
+                                        <option value="poor">食欲不振</option>
+                                        <option value="normal">正常</option>
+                                        <option value="good">食欲良好</option>
+                                    </select>
+                                    <input type="text" id="foodPreference" class="mt-1 w-full px-2 py-1.5 border border-gray-300 rounded text-xs focus:border-blue-500 outline-none" placeholder="喜食冷热？喜食何物？">
+                                </div>
+
+                                <!-- 饮水 -->
+                                <div class="mb-3">
+                                    <label class="block text-xs font-medium text-gray-700 mb-1">
+                                        <i class="fa fa-tint mr-1 text-blue-600"></i>饮水
+                                    </label>
+                                    <select id="water" class="w-full px-2 py-1.5 border border-gray-300 rounded text-xs focus:border-blue-500 outline-none">
+                                        <option value="">请选择</option>
+                                        <option value="little">饮水少、不渴</option>
+                                        <option value="normal">正常</option>
+                                        <option value="much">口渴多饮</option>
+                                        <option value="warm">喜温饮</option>
+                                        <option value="cold">喜冷饮</option>
+                                    </select>
+                                </div>
+
+                                <!-- 大便 -->
+                                <div class="mb-3">
+                                    <label class="block text-xs font-medium text-gray-700 mb-1">
+                                        <i class="fa fa-check-circle mr-1 text-blue-600"></i>大便
+                                    </label>
+                                    <input type="text" id="bowel" class="w-full px-2 py-1.5 border border-gray-300 rounded text-xs focus:border-blue-500 outline-none" placeholder="次数（如1次/天）、形状（如溏泻/便秘/正常）">
+                                </div>
+
+                                <!-- 小便 -->
+                                <div class="mb-3">
+                                    <label class="block text-xs font-medium text-gray-700 mb-1">
+                                        <i class="fa fa-tint mr-1 text-blue-600"></i>小便
+                                    </label>
+                                    <input type="text" id="urine" class="w-full px-2 py-1.5 border border-gray-300 rounded text-xs focus:border-blue-500 outline-none" placeholder="颜色（如清长/黄短）、量（如多/少）">
+                                </div>
+
+                                <!-- 手脚温暖 -->
+                                <div class="mb-3">
+                                    <label class="block text-xs font-medium text-gray-700 mb-1">
+                                        <i class="fa fa-hand-paper-o mr-1 text-blue-600"></i>手脚温暖
+                                    </label>
+                                    <select id="limbs" class="w-full px-2 py-1.5 border border-gray-300 rounded text-xs focus:border-blue-500 outline-none">
+                                        <option value="">请选择</option>
+                                        <option value="cold">手脚冰冷</option>
+                                        <option value="cool">手脚偏凉</option>
+                                        <option value="normal">正常</option>
+                                        <option value="warm">温暖</option>
+                                    </select>
+                                </div>
+
+                                <!-- 精气神 -->
+                                <div class="mb-3">
+                                    <label class="block text-xs font-medium text-gray-700 mb-1">
+                                        <i class="fa fa-bolt mr-1 text-blue-600"></i>精气神
+                                    </label>
+                                    <select id="spirit" class="w-full px-2 py-1.5 border border-gray-300 rounded text-xs focus:border-blue-500 outline-none">
+                                        <option value="">请选择</option>
+                                        <option value="weak">精神萎靡、乏力</option>
+                                        <option value="normal">一般</option>
+                                        <option value="good">精神良好</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- 第三句：汗多与否 -->
+                            <div class="p-3 bg-green-50 rounded-lg border-l-4 border-green-500">
+                                <label class="block text-sm font-bold text-green-800 mb-2">
+                                    <i class="fa fa-tint mr-1"></i>第三句：汗多与否？（阳气固摄功能）
+                                </label>
+                                <select id="sweat" class="w-full px-3 py-2 border border-green-300 rounded-lg focus:border-green-500 outline-none text-sm mb-2">
+                                    <option value="">请选择</option>
+                                    <option value="none">无汗或少汗</option>
+                                    <option value="normal">正常</option>
+                                    <option value="day">日间自汗（稍动即汗）</option>
+                                    <option value="night">夜间盗汗</option>
+                                    <option value="both">自汗+盗汗</option>
+                                </select>
+                                <textarea id="sweatDetail" rows="2" class="w-full px-3 py-2 border border-green-300 rounded-lg focus:border-green-500 outline-none text-sm" placeholder="详细描述出汗情况，如：稍动即汗、汗出恶风、汗后疲惫等"></textarea>
+                            </div>
+
+                            <!-- 寒热情况 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-thermometer-half mr-1 text-amber-600"></i>寒热情况
+                                </label>
+                                <select id="temperature" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none text-sm">
+                                    <option value="">请选择</option>
+                                    <option value="cold">畏寒怕冷</option>
+                                    <option value="hot">怕热易汗</option>
+                                    <option value="normal">正常</option>
+                                    <option value="mixed">寒热往来</option>
+                                </select>
+                            </div>
+
+                            <!-- 望诊记录 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-eye mr-1 text-amber-600"></i>望诊记录
+                                </label>
+                                <textarea id="observation" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none text-sm" placeholder="记录精气神、面色、舌象、形态、步态等观察到的情况"></textarea>
+                            </div>
+
+                            <!-- 详细问诊记录 -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fa fa-comments-o mr-1 text-amber-600"></i>其他症状及详细记录
+                                </label>
+                                <textarea id="consultationNotes" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-amber-500 outline-none text-sm" placeholder="记录其他症状、病史、问诊过程等"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 快速症状按钮 -->
+                <div class="bg-amber-50 rounded-xl p-4 border border-amber-200">
+                    <p class="text-sm font-medium text-gray-700 mb-3">快速添加常见扶阳症状：</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="addSymptom('畏寒怕冷')" class="px-3 py-1 bg-white border border-amber-300 rounded-full text-xs hover:bg-amber-100 transition-colors">畏寒怕冷</button>
+                        <button onclick="addSymptom('乏力')" class="px-3 py-1 bg-white border border-amber-300 rounded-full text-xs hover:bg-amber-100 transition-colors">乏力</button>
+                        <button onclick="addSymptom('手足冰冷')" class="px-3 py-1 bg-white border border-amber-300 rounded-full text-xs hover:bg-amber-100 transition-colors">手足冰冷</button>
+                        <button onclick="addSymptom('腰膝酸软')" class="px-3 py-1 bg-white border border-amber-300 rounded-full text-xs hover:bg-amber-100 transition-colors">腰膝酸软</button>
+                        <button onclick="addSymptom('面色苍白')" class="px-3 py-1 bg-white border border-amber-300 rounded-full text-xs hover:bg-amber-100 transition-colors">面色苍白</button>
+                        <button onclick="addSymptom('夜尿频多')" class="px-3 py-1 bg-white border border-amber-300 rounded-full text-xs hover:bg-amber-100 transition-colors">夜尿频多</button>
+                        <button onclick="addSymptom('食欲不振')" class="px-3 py-1 bg-white border border-amber-300 rounded-full text-xs hover:bg-amber-100 transition-colors">食欲不振</button>
+                        <button onclick="addSymptom('大便溏泻')" class="px-3 py-1 bg-white border border-amber-300 rounded-full text-xs hover:bg-amber-100 transition-colors">大便溏泻</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部操作按钮 -->
+        <div class="flex justify-end space-x-4 mt-6">
+            <button onclick="goBack()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                <i class="fa fa-arrow-left mr-2"></i>上一步
+            </button>
+            <button onclick="nextStep()" class="px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg hover:from-amber-600 hover:to-orange-700 transition-all shadow-lg">
+                <i class="fa fa-arrow-right mr-2"></i>下一步：舌诊
+            </button>
+        </div>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script>
+        // 回首页函数 - 根据模式跳转到对应的首页
+        function goHome() {
+            const mode = localStorage.getItem('consultationMode') || 'online';
+            if (mode === 'online') {
+                location.href = 'home.html';
+            } else {
+                location.href = 'home-offline.html';
+            }
+        }
+
+        // 加载患者信息
+        const patientData = JSON.parse(localStorage.getItem('currentPatient') || '{}');
+        if (patientData.name) {
+            document.getElementById('patientName').textContent = `患者：${patientData.name}`;
+        }
+
+        // 获取诊疗模式
+        const consultationMode = dataManager.getConsultationMode();
+        const isOnline = consultationMode === 'online';
+
+        // 更新页面标题和标签
+        if (isOnline) {
+            // 线上模式：显示视频区域
+            document.getElementById('pageTitle').textContent = '线上问诊 - 扶阳诊疗系统';
+            document.getElementById('pageHeading').textContent = '视频问诊';
+            document.getElementById('modeLabel').textContent = '线上模式';
+            document.getElementById('modeLabel').className = 'ml-3 px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-semibold';
+            document.getElementById('step2Label').textContent = '视频问诊';
+            document.getElementById('step4Label').textContent = '12井穴';
+
+            // 保持默认布局（视频区占2列，记录区占1列）
+            document.getElementById('videoSection').style.display = 'block';
+            document.getElementById('recordSection').className = 'lg:col-span-1';
+        } else {
+            // 线下模式：隐藏视频区域，记录区占满全宽
+            document.getElementById('pageTitle').textContent = '线下问诊 - 扶阳诊疗系统';
+            document.getElementById('pageHeading').textContent = '现场问诊';
+            document.getElementById('modeLabel').textContent = '线下模式';
+            document.getElementById('modeLabel').className = 'ml-3 px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold';
+            document.getElementById('step2Label').textContent = '现场问诊';
+            document.getElementById('step4Label').textContent = '脉诊';
+
+            // 隐藏视频区域
+            document.getElementById('videoSection').style.display = 'none';
+
+            // 让记录区占满全宽
+            document.getElementById('recordSection').className = 'lg:col-span-3';
+
+            // 更新记录区标题
+            document.getElementById('recordSectionTitle').innerHTML = '<i class="fa fa-file-text-o text-green-600 mr-2"></i>现场问诊记录（按三句话问诊法）';
+        }
+
+        let isMicOn = true;
+        let isCameraOn = true;
+        let isConnected = false;
+
+        // 麦克风控制
+        document.getElementById('micBtn').addEventListener('click', function() {
+            isMicOn = !isMicOn;
+            this.classList.toggle('bg-red-500');
+            this.querySelector('i').classList.toggle('fa-microphone');
+            this.querySelector('i').classList.toggle('fa-microphone-slash');
+        });
+
+        // 摄像头控制
+        document.getElementById('cameraBtn').addEventListener('click', function() {
+            isCameraOn = !isCameraOn;
+            this.classList.toggle('bg-red-500');
+            this.querySelector('i').classList.toggle('fa-video-camera');
+            this.querySelector('i').classList.toggle('fa-ban');
+        });
+
+        // 模拟连接
+        document.getElementById('connectBtn').addEventListener('click', function() {
+            if (!isConnected) {
+                this.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>正在连接...';
+                setTimeout(() => {
+                    isConnected = true;
+                    document.querySelector('.video-placeholder').innerHTML = `
+                        <div class="text-center text-white">
+                            <i class="fa fa-user-circle text-8xl mb-4"></i>
+                            <p class="text-xl">${patientData.name || '患者'}</p>
+                            <p class="text-sm mt-2 opacity-75">视频通话中...</p>
+                        </div>
+                    `;
+                    this.remove();
+                }, 1500);
+            }
+        });
+
+        // 结束通话
+        document.getElementById('endCallBtn').addEventListener('click', function() {
+            if (confirm('确定要结束视频通话吗？')) {
+                isConnected = false;
+                location.reload();
+            }
+        });
+
+        // 快速添加症状
+        function addSymptom(symptom) {
+            const notesTextarea = document.getElementById('consultationNotes');
+            const currentText = notesTextarea.value;
+            notesTextarea.value = currentText ? `${currentText}、${symptom}` : symptom;
+        }
+
+        function goBack() {
+            if (confirm('返回上一步将丢失当前问诊记录，确定返回吗？')) {
+                window.location.href = 'patient-info.html';
+            }
+        }
+
+        function nextStep() {
+            // 收集所有问诊数据（允许空值，无任何验证）
+            const consultationData = {
+                mainProblem: document.getElementById('mainProblem').value || '',
+                sleep: document.getElementById('sleep').value || '',
+                appetite: document.getElementById('appetite').value || '',
+                foodPreference: document.getElementById('foodPreference').value || '',
+                water: document.getElementById('water').value || '',
+                bowel: document.getElementById('bowel').value || '',
+                urine: document.getElementById('urine').value || '',
+                limbs: document.getElementById('limbs').value || '',
+                spirit: document.getElementById('spirit').value || '',
+                sweat: document.getElementById('sweat').value || '',
+                sweatDetail: document.getElementById('sweatDetail').value || '',
+                temperature: document.getElementById('temperature').value || '',
+                observation: document.getElementById('observation').value || '',
+                consultationNotes: document.getElementById('consultationNotes').value || ''
+            };
+
+            // 保存问诊记录
+            patientData.consultationData = consultationData;
+            localStorage.setItem('currentPatient', JSON.stringify(patientData));
+
+            // 直接跳转到舌诊页面（无任何限制）
+            window.location.href = 'tongue-diagnosis.html';
+        }
+    </script>
+</body>
+</html>

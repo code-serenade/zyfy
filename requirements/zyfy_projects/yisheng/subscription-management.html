@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平台收费与订阅管理 - 中原火神派</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-red-900 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <i class="fas fa-credit-card text-2xl"></i>
+                <h1 class="text-xl font-bold">平台收费与订阅管理</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-sm bg-red-800 px-3 py-1 rounded-full">李明远 主任医师</span>
+                <a href="dashboard.html" class="hover:text-red-200">
+                    <i class="fas fa-home"></i> 返回首页
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-6">
+        <!-- Current Subscription Status -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">我的订阅状态</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Subscription Type -->
+                <div class="border-l-4 border-red-900 pl-4">
+                    <p class="text-sm text-gray-500">当前套餐</p>
+                    <p class="text-lg font-bold text-gray-800" id="currentPlan">医生+教学平台套餐</p>
+                    <p class="text-sm text-gray-600 mt-1">¥199/年</p>
+                </div>
+
+                <!-- Expiry Date -->
+                <div class="border-l-4 border-blue-500 pl-4">
+                    <p class="text-sm text-gray-500">到期时间</p>
+                    <p class="text-lg font-bold text-gray-800" id="expiryDate">2027年1月19日</p>
+                    <p class="text-sm text-green-600 mt-1">
+                        <i class="fas fa-check-circle"></i> 已激活
+                    </p>
+                </div>
+
+                <!-- Refund Progress -->
+                <div class="border-l-4 border-green-500 pl-4">
+                    <p class="text-sm text-gray-500">退费进度</p>
+                    <p class="text-lg font-bold text-gray-800">
+                        <span id="prescriptionTotal">¥8,500</span> / ¥20,000
+                    </p>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div id="refundProgress" class="bg-green-500 h-2 rounded-full" style="width: 42.5%"></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">处方累计达到¥20,000可退还¥199</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing Plans -->
+        <div class="mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">订阅套餐</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Free Plan -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="bg-gray-100 p-6 text-center">
+                        <i class="fas fa-user text-4xl text-gray-400 mb-3"></i>
+                        <h3 class="text-xl font-bold text-gray-800">患者套餐</h3>
+                        <p class="text-3xl font-bold text-gray-800 mt-4">免费</p>
+                        <p class="text-sm text-gray-500">永久免费</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">完整患者功能</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">在线预约挂号</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">查看处方记录</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">健康数据追踪</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">在线客服咨询</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">义诊活动参与</span>
+                            </li>
+                        </ul>
+                        <button disabled class="w-full mt-6 px-6 py-3 bg-gray-300 text-gray-600 rounded-md cursor-not-allowed">
+                            当前方案
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Doctor + Teaching Plan (Most Popular) -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden border-2 border-red-900 relative">
+                    <div class="absolute top-0 right-0 bg-red-900 text-white text-xs px-3 py-1 rounded-bl-lg">
+                        最受欢迎
+                    </div>
+                    <div class="bg-red-50 p-6 text-center">
+                        <i class="fas fa-user-md text-4xl text-red-900 mb-3"></i>
+                        <h3 class="text-xl font-bold text-gray-800">医生+教学平台</h3>
+                        <p class="text-3xl font-bold text-red-900 mt-4">¥199<span class="text-base text-gray-600">/年</span></p>
+                        <p class="text-sm text-green-600 font-semibold mt-2">
+                            <i class="fas fa-gift"></i> 处方满¥20,000退还全额
+                        </p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">完整医生诊疗功能</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">患者管理系统</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">处方开具与管理</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">义诊活动管理</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700 font-semibold">教学平台访问权限</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700 font-semibold">基础课程学习</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700 font-semibold">数据统计分析</span>
+                            </li>
+                        </ul>
+                        <button onclick="selectPlan('doctor-teaching', 199)"
+                            class="w-full mt-6 px-6 py-3 bg-red-900 text-white rounded-md hover:bg-red-800 transition font-semibold">
+                            <i class="fas fa-check-circle mr-2"></i>当前套餐
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Teaching Only Plan -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="bg-blue-50 p-6 text-center">
+                        <i class="fas fa-graduation-cap text-4xl text-blue-600 mb-3"></i>
+                        <h3 class="text-xl font-bold text-gray-800">仅教学平台</h3>
+                        <p class="text-3xl font-bold text-blue-600 mt-4">¥99<span class="text-base text-gray-600">/年</span></p>
+                        <p class="text-sm text-gray-500">适合学习者</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">教学平台完整访问</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">基础课程学习</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">名医讲座回放</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-700">学习资料下载</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-gray-300 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-400">不含医生功能</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-gray-300 mt-1 mr-2"></i>
+                                <span class="text-sm text-gray-400">不含患者管理</span>
+                            </li>
+                        </ul>
+                        <button onclick="selectPlan('teaching-only', 99)"
+                            class="w-full mt-6 px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition font-semibold">
+                            订阅套餐
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 收费路径说明 -->
+        <div class="bg-blue-50 rounded-lg shadow-lg p-6 mb-6 border border-blue-200">
+            <h3 class="text-lg font-bold text-blue-900 mb-3">
+                <i class="fa fa-bank mr-2"></i>收费路径说明
+            </h3>
+            <div class="bg-white rounded-lg p-4 space-y-3">
+                <div class="flex items-start">
+                    <span class="text-blue-600 mr-3 text-xl">✓</span>
+                    <div>
+                        <p class="font-semibold text-gray-800">
+                            <strong class="text-blue-900">平台年费、AI问答费、线上培训课程费</strong>
+                        </p>
+                        <p class="text-sm text-gray-700 mt-1">
+                            支付给：<strong class="text-blue-900">成都中天奕嘉信息技术有限公司</strong>
+                        </p>
+                        <p class="text-xs text-gray-600 mt-2">
+                            <i class="fa fa-info-circle mr-1"></i>包括：医生+教学平台套餐（¥199/年）、AI智能问答服务（¥99/年）、高级培训课程等
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start border-t pt-3 mt-3">
+                    <span class="text-purple-600 mr-3 text-xl">✓</span>
+                    <div>
+                        <p class="font-semibold text-gray-800">
+                            <strong class="text-purple-900">挂号费、医药费</strong>
+                        </p>
+                        <p class="text-sm text-gray-700 mt-1">
+                            支付给：<strong class="text-purple-900">成都佟小济互联网医院</strong>
+                        </p>
+                        <p class="text-xs text-gray-600 mt-2">
+                            <i class="fa fa-info-circle mr-1"></i>包括：在线挂号服务费、药品费用、配送费等医疗相关费用
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Courses with Revenue Sharing -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-gray-800">高级课程（按次付费）</h2>
+                <span class="text-sm text-gray-500">课程讲师与平台分成</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Course 1 -->
+                <div class="border rounded-lg overflow-hidden hover:shadow-lg transition">
+                    <div class="h-40 bg-gradient-to-br from-red-900 to-red-700 flex items-center justify-center">
+                        <i class="fas fa-chalkboard-teacher text-6xl text-white opacity-50"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-800 mb-2">火神派经典病例解析</h3>
+                        <p class="text-sm text-gray-600 mb-3">郑钦安医案精讲30讲</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl font-bold text-red-900">¥299</span>
+                            <span class="text-xs text-gray-500">讲师收入70%</span>
+                        </div>
+                        <button onclick="purchaseCourse('course1', 299)"
+                            class="w-full px-4 py-2 bg-red-900 text-white rounded-md hover:bg-red-800 transition text-sm">
+                            立即购买
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="border rounded-lg overflow-hidden hover:shadow-lg transition">
+                    <div class="h-40 bg-gradient-to-br from-orange-600 to-orange-400 flex items-center justify-center">
+                        <i class="fas fa-fire text-6xl text-white opacity-50"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-800 mb-2">附子临床应用精讲</h3>
+                        <p class="text-sm text-gray-600 mb-3">从理论到实践20讲</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl font-bold text-red-900">¥199</span>
+                            <span class="text-xs text-gray-500">讲师收入70%</span>
+                        </div>
+                        <button onclick="purchaseCourse('course2', 199)"
+                            class="w-full px-4 py-2 bg-red-900 text-white rounded-md hover:bg-red-800 transition text-sm">
+                            立即购买
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="border rounded-lg overflow-hidden hover:shadow-lg transition">
+                    <div class="h-40 bg-gradient-to-br from-blue-600 to-blue-400 flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-6xl text-white opacity-50"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-800 mb-2">扶阳派诊脉技巧</h3>
+                        <p class="text-sm text-gray-600 mb-3">脉诊从入门到精通15讲</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl font-bold text-red-900">¥159</span>
+                            <span class="text-xs text-gray-500">讲师收入70%</span>
+                        </div>
+                        <button onclick="purchaseCourse('course3', 159)"
+                            class="w-full px-4 py-2 bg-red-900 text-white rounded-md hover:bg-red-800 transition text-sm">
+                            立即购买
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <p class="text-sm text-blue-800 flex items-start">
+                    <i class="fas fa-info-circle mt-1 mr-2"></i>
+                    <span>
+                        <strong>收益分成说明：</strong>高级课程采用讲师与平台70:30分成模式。讲师获得70%课程收入，平台收取30%作为技术服务费和运营成本。
+                        所有年度订阅用户均可以优惠价购买高级课程。
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Payment History -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">支付记录</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead>
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">日期</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">类型</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">描述</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">金额</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">状态</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentHistoryBody" class="divide-y divide-gray-200">
+                        <!-- Sample data -->
+                        <tr>
+                            <td class="px-4 py-3 text-sm text-gray-900">2026-01-19</td>
+                            <td class="px-4 py-3 text-sm text-gray-900">年度订阅</td>
+                            <td class="px-4 py-3 text-sm text-gray-900">医生+教学平台套餐</td>
+                            <td class="px-4 py-3 text-sm font-semibold text-red-900">¥199.00</td>
+                            <td class="px-4 py-3">
+                                <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">已支付</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 text-sm text-gray-900">2025-12-15</td>
+                            <td class="px-4 py-3 text-sm text-gray-900">高级课程</td>
+                            <td class="px-4 py-3 text-sm text-gray-900">火神派经典病例解析</td>
+                            <td class="px-4 py-3 text-sm font-semibold text-red-900">¥299.00</td>
+                            <td class="px-4 py-3">
+                                <span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">已支付</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Refund Qualification Info -->
+        <div class="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-lg shadow-lg p-6">
+            <div class="flex items-start">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-gift text-4xl text-green-600"></i>
+                </div>
+                <div class="ml-4 flex-1">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">
+                        <i class="fas fa-sparkles text-yellow-500 mr-1"></i>
+                        订阅费退还计划
+                    </h3>
+                    <p class="text-gray-700 mb-4">
+                        选择"医生+教学平台"年度套餐（¥199/年）的医生用户，当您开具的处方金额累计达到<strong class="text-red-900">¥20,000</strong>时，
+                        平台将全额退还您的年度订阅费用！这是我们对活跃医生的感谢与支持。
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-lg p-4">
+                            <p class="text-sm font-semibold text-gray-700 mb-2">当前进度</p>
+                            <div class="flex items-end space-x-2">
+                                <span class="text-3xl font-bold text-green-600" id="currentPrescriptionTotal">¥8,500</span>
+                                <span class="text-gray-500 mb-1">/ ¥20,000</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3 mt-3">
+                                <div id="refundProgressBar" class="bg-green-500 h-3 rounded-full transition-all duration-500" style="width: 42.5%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">
+                                还需 <strong class="text-red-900">¥11,500</strong> 即可获得退费
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4">
+                            <p class="text-sm font-semibold text-gray-700 mb-2">预计达成时间</p>
+                            <p class="text-lg text-gray-600">
+                                按当前开方频率，预计<strong class="text-red-900">3-4个月</strong>即可达成退费条件
+                            </p>
+                            <p class="text-xs text-gray-500 mt-3">
+                                <i class="fas fa-lightbulb text-yellow-500 mr-1"></i>
+                                提示：退费资格达成后，系统将自动发起退款流程，3-5个工作日到账。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-md mx-4 w-full">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">确认支付</h3>
+            <div class="space-y-3 mb-6">
+                <div class="flex justify-between">
+                    <span class="text-gray-600">订阅类型：</span>
+                    <span class="font-semibold" id="paymentPlanName">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">订阅周期：</span>
+                    <span class="font-semibold">1年</span>
+                </div>
+                <div class="flex justify-between text-lg">
+                    <span class="text-gray-800 font-semibold">支付金额：</span>
+                    <span class="font-bold text-red-900" id="paymentAmount">¥0</span>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-3">支付方式</label>
+                <div class="space-y-2">
+                    <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                        <input type="radio" name="paymentMethod" value="wechat" checked class="mr-3">
+                        <i class="fab fa-weixin text-2xl text-green-500 mr-2"></i>
+                        <span>微信支付</span>
+                    </label>
+                    <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                        <input type="radio" name="paymentMethod" value="alipay" class="mr-3">
+                        <i class="fab fa-alipay text-2xl text-blue-500 mr-2"></i>
+                        <span>支付宝</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex space-x-3">
+                <button onclick="confirmPayment()"
+                    class="flex-1 px-6 py-3 bg-red-900 text-white rounded-md hover:bg-red-800 transition font-semibold">
+                    确认支付
+                </button>
+                <button onclick="closePaymentModal()"
+                    class="px-6 py-3 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition">
+                    取消
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPlanSelection = null;
+        let currentAmount = 0;
+
+        // Initialize subscription data
+        function initializeSubscription() {
+            // Calculate refund progress
+            const prescriptionTotal = 8500; // Example value
+            const refundThreshold = 20000;
+            const progressPercentage = (prescriptionTotal / refundThreshold * 100).toFixed(1);
+
+            document.getElementById('prescriptionTotal').textContent = `¥${prescriptionTotal.toLocaleString()}`;
+            document.getElementById('currentPrescriptionTotal').textContent = `¥${prescriptionTotal.toLocaleString()}`;
+            document.getElementById('refundProgress').style.width = progressPercentage + '%';
+            document.getElementById('refundProgressBar').style.width = progressPercentage + '%';
+
+            const remaining = refundThreshold - prescriptionTotal;
+            document.querySelectorAll('strong.text-red-900').forEach(el => {
+                if (el.textContent.includes('¥11,500')) {
+                    el.textContent = `¥${remaining.toLocaleString()}`;
+                }
+            });
+        }
+
+        // Select plan
+        function selectPlan(planType, amount) {
+            currentPlanSelection = planType;
+            currentAmount = amount;
+
+            let planName = '';
+            if (planType === 'doctor-teaching') {
+                planName = '医生+教学平台套餐';
+            } else if (planType === 'teaching-only') {
+                planName = '仅教学平台套餐';
+            }
+
+            document.getElementById('paymentPlanName').textContent = planName;
+            document.getElementById('paymentAmount').textContent = '¥' + amount;
+
+            document.getElementById('paymentModal').classList.remove('hidden');
+            document.getElementById('paymentModal').classList.add('flex');
+        }
+
+        // Purchase course
+        function purchaseCourse(courseId, amount) {
+            alert(`正在跳转到课程支付页面...\n课程ID: ${courseId}\n金额: ¥${amount}\n\n注：此为演示功能`);
+        }
+
+        // Confirm payment
+        function confirmPayment() {
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            alert(`支付成功！\n订阅类型: ${document.getElementById('paymentPlanName').textContent}\n金额: ${document.getElementById('paymentAmount').textContent}\n支付方式: ${paymentMethod === 'wechat' ? '微信支付' : '支付宝'}\n\n注：此为演示功能`);
+
+            closePaymentModal();
+
+            // Update UI
+            document.getElementById('currentPlan').textContent = document.getElementById('paymentPlanName').textContent;
+
+            const expiryDate = new Date();
+            expiryDate.setFullYear(expiryDate.getFullYear() + 1);
+            document.getElementById('expiryDate').textContent = expiryDate.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // Close payment modal
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+            document.getElementById('paymentModal').classList.remove('flex');
+        }
+
+        // Initialize
+        initializeSubscription();
+    </script>
+</body>
+</html>

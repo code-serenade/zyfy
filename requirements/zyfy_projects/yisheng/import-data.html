@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>批量导入历史数据 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- SheetJS for Excel parsing -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fire-red': '#8B0000',
+                        'fire-gold': '#FFD700',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #f5f5f5;
+        }
+        .glass-effect {
+            background: rgba(45, 45, 45, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .fire-gradient {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+        }
+        .upload-area {
+            border: 2px dashed rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover {
+            border-color: #FFD700;
+            background: rgba(255, 215, 0, 0.05);
+        }
+        .upload-area.dragover {
+            border-color: #FFD700;
+            background: rgba(255, 215, 0, 0.1);
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <div class="glass-effect shadow-2xl sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button onclick="goBack()" class="text-gray-300 hover:text-fire-gold transition-colors">
+                        <i class="fa fa-arrow-left text-2xl"></i>
+                    </button>
+                    <h1 class="text-3xl font-bold fire-gradient bg-clip-text text-transparent">批量导入历史数据</h1>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <i class="fa fa-user-md text-3xl text-fire-gold"></i>
+                    <span class="text-gray-300" id="doctorName">医生</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 py-8">
+        <!-- 使用说明 -->
+        <div class="glass-effect rounded-2xl p-6 mb-6 border-l-4 border-fire-gold">
+            <h3 class="text-xl font-bold text-fire-gold mb-4">
+                <i class="fa fa-info-circle mr-2"></i>使用说明
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-300">
+                <div>
+                    <p class="font-bold text-white mb-2">支持的文件格式：</p>
+                    <ul class="space-y-1 ml-4">
+                        <li><i class="fa fa-file-excel-o text-green-500 mr-2"></i>Excel文件 (.xlsx, .xls)</li>
+                        <li><i class="fa fa-file-text-o text-blue-500 mr-2"></i>CSV文件 (.csv)</li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-bold text-white mb-2">导入数据类型：</p>
+                    <ul class="space-y-1 ml-4">
+                        <li><i class="fa fa-users text-fire-gold mr-2"></i>患者基本信息</li>
+                        <li><i class="fa fa-file-text text-fire-gold mr-2"></i>诊断记录</li>
+                        <li><i class="fa fa-medkit text-fire-gold mr-2"></i>处方记录</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-gray-700">
+                <p class="text-xs text-gray-400">
+                    <i class="fa fa-exclamation-triangle text-yellow-500 mr-2"></i>
+                    <strong>重要提示：</strong>请先下载数据模板，按照模板格式填写数据后再导入。导入前请仔细检查数据格式，避免导入错误。
+                </p>
+            </div>
+        </div>
+
+        <!-- 下载模板 -->
+        <div class="glass-effect rounded-2xl p-6 mb-6">
+            <h3 class="text-xl font-bold text-white mb-4">
+                <i class="fa fa-download mr-2 text-fire-gold"></i>下载数据模板
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button onclick="downloadTemplate('patient')" class="flex items-center justify-center p-4 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl hover:from-blue-700 hover:to-blue-900 transition-all">
+                    <i class="fa fa-users text-3xl mr-3"></i>
+                    <div class="text-left">
+                        <p class="font-bold text-white">患者信息模板</p>
+                        <p class="text-xs text-gray-300">patient_template.xlsx</p>
+                    </div>
+                </button>
+
+                <button onclick="downloadTemplate('diagnosis')" class="flex items-center justify-center p-4 bg-gradient-to-br from-purple-600 to-purple-800 rounded-xl hover:from-purple-700 hover:to-purple-900 transition-all">
+                    <i class="fa fa-file-text text-3xl mr-3"></i>
+                    <div class="text-left">
+                        <p class="font-bold text-white">诊断记录模板</p>
+                        <p class="text-xs text-gray-300">diagnosis_template.xlsx</p>
+                    </div>
+                </button>
+
+                <button onclick="downloadTemplate('prescription')" class="flex items-center justify-center p-4 bg-gradient-to-br from-green-600 to-green-800 rounded-xl hover:from-green-700 hover:to-green-900 transition-all">
+                    <i class="fa fa-medkit text-3xl mr-3"></i>
+                    <div class="text-left">
+                        <p class="font-bold text-white">处方记录模板</p>
+                        <p class="text-xs text-gray-300">prescription_template.xlsx</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- 文件上传区域 -->
+        <div class="glass-effect rounded-2xl p-6 mb-6">
+            <h3 class="text-xl font-bold text-white mb-4">
+                <i class="fa fa-upload mr-2 text-fire-gold"></i>上传数据文件
+            </h3>
+
+            <!-- 数据类型选择 -->
+            <div class="mb-6">
+                <label class="block text-sm font-bold text-gray-300 mb-2">选择数据类型</label>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <button onclick="selectDataType('patient')" id="type-patient" class="data-type-btn p-4 border-2 border-gray-600 rounded-lg hover:border-fire-gold transition-all">
+                        <i class="fa fa-users text-2xl mb-2 block text-blue-500"></i>
+                        <span class="font-bold text-white">患者信息</span>
+                    </button>
+                    <button onclick="selectDataType('diagnosis')" id="type-diagnosis" class="data-type-btn p-4 border-2 border-gray-600 rounded-lg hover:border-fire-gold transition-all">
+                        <i class="fa fa-file-text text-2xl mb-2 block text-purple-500"></i>
+                        <span class="font-bold text-white">诊断记录</span>
+                    </button>
+                    <button onclick="selectDataType('prescription')" id="type-prescription" class="data-type-btn p-4 border-2 border-gray-600 rounded-lg hover:border-fire-gold transition-all">
+                        <i class="fa fa-medkit text-2xl mb-2 block text-green-500"></i>
+                        <span class="font-bold text-white">处方记录</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 上传区域 -->
+            <div id="uploadArea" class="upload-area rounded-xl p-12 text-center cursor-pointer" onclick="document.getElementById('fileInput').click()">
+                <i class="fa fa-cloud-upload text-6xl text-gray-500 mb-4"></i>
+                <p class="text-lg text-gray-300 mb-2">点击或拖拽文件到此处上传</p>
+                <p class="text-sm text-gray-500">支持 .xlsx, .xls, .csv 格式</p>
+                <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileSelect(event)">
+            </div>
+
+            <!-- 文件信息 -->
+            <div id="fileInfo" class="hidden mt-4 p-4 bg-gray-800 rounded-lg">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa fa-file text-2xl text-fire-gold"></i>
+                        <div>
+                            <p class="font-bold text-white" id="fileName"></p>
+                            <p class="text-sm text-gray-400" id="fileSize"></p>
+                        </div>
+                    </div>
+                    <button onclick="removeFile()" class="text-red-500 hover:text-red-400">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据预览 -->
+        <div id="previewSection" class="hidden glass-effect rounded-2xl p-6 mb-6">
+            <h3 class="text-xl font-bold text-white mb-4">
+                <i class="fa fa-eye mr-2 text-fire-gold"></i>数据预览
+                <span class="text-sm text-gray-400 ml-2">(前5条)</span>
+            </h3>
+            <div class="overflow-x-auto">
+                <table id="previewTable" class="w-full text-sm text-left">
+                    <thead class="bg-gray-800 text-gray-300">
+                        <tr id="previewHeader"></tr>
+                    </thead>
+                    <tbody id="previewBody" class="text-gray-300"></tbody>
+                </table>
+            </div>
+            <div class="mt-4 flex items-center justify-between text-sm">
+                <p class="text-gray-400">
+                    总计 <span class="text-fire-gold font-bold" id="totalRows">0</span> 条数据
+                </p>
+                <button onclick="startImport()" class="px-6 py-3 fire-gradient text-white rounded-lg font-bold hover:shadow-lg transition-all">
+                    <i class="fa fa-check mr-2"></i>开始导入
+                </button>
+            </div>
+        </div>
+
+        <!-- 导入进度 -->
+        <div id="progressSection" class="hidden glass-effect rounded-2xl p-6">
+            <h3 class="text-xl font-bold text-white mb-4">
+                <i class="fa fa-spinner fa-spin mr-2 text-fire-gold"></i>导入进度
+            </h3>
+
+            <div class="mb-4">
+                <div class="flex justify-between text-sm text-gray-300 mb-2">
+                    <span>正在导入...</span>
+                    <span><span id="currentProgress">0</span> / <span id="totalProgress">0</span></span>
+                </div>
+                <div class="w-full h-4 bg-gray-800 rounded-full overflow-hidden">
+                    <div id="progressBar" class="progress-bar h-full fire-gradient" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="importLog" class="bg-gray-900 rounded-lg p-4 max-h-64 overflow-y-auto text-xs text-gray-400 font-mono">
+                <p class="text-fire-gold">开始导入...</p>
+            </div>
+        </div>
+
+        <!-- 导入结果 -->
+        <div id="resultSection" class="hidden glass-effect rounded-2xl p-6 mt-6">
+            <div class="text-center mb-6">
+                <div id="successIcon" class="hidden w-20 h-20 rounded-full bg-green-600 flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-check text-white text-4xl"></i>
+                </div>
+                <div id="warningIcon" class="hidden w-20 h-20 rounded-full bg-yellow-600 flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-exclamation-triangle text-white text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2" id="resultTitle"></h3>
+                <p class="text-gray-400" id="resultMessage"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-green-900/30 border border-green-600 rounded-lg p-4 text-center">
+                    <p class="text-3xl font-bold text-green-500" id="successCount">0</p>
+                    <p class="text-sm text-gray-400 mt-1">成功导入</p>
+                </div>
+                <div class="bg-red-900/30 border border-red-600 rounded-lg p-4 text-center">
+                    <p class="text-3xl font-bold text-red-500" id="failCount">0</p>
+                    <p class="text-sm text-gray-400 mt-1">导入失败</p>
+                </div>
+                <div class="bg-yellow-900/30 border border-yellow-600 rounded-lg p-4 text-center">
+                    <p class="text-3xl font-bold text-yellow-500" id="skipCount">0</p>
+                    <p class="text-sm text-gray-400 mt-1">已跳过</p>
+                </div>
+            </div>
+
+            <!-- 错误详情 -->
+            <div id="errorDetails" class="hidden mb-6">
+                <h4 class="font-bold text-white mb-3">
+                    <i class="fa fa-exclamation-circle text-red-500 mr-2"></i>错误详情
+                </h4>
+                <div id="errorList" class="bg-gray-900 rounded-lg p-4 max-h-48 overflow-y-auto text-sm text-gray-400"></div>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="resetImport()" class="flex-1 px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-all">
+                    <i class="fa fa-refresh mr-2"></i>继续导入
+                </button>
+                <button onclick="goBack()" class="flex-1 px-6 py-3 fire-gradient text-white rounded-lg hover:shadow-lg transition-all">
+                    <i class="fa fa-check mr-2"></i>完成
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDoctor = null;
+        let selectedDataType = null;
+        let uploadedFile = null;
+        let parsedData = null;
+
+        // 页面加载初始化
+        window.onload = function() {
+            checkLogin();
+            setupDragAndDrop();
+        };
+
+        // 检查登录
+        function checkLogin() {
+            const doctor = JSON.parse(localStorage.getItem('currentDoctor') || 'null');
+            if (!doctor) {
+                alert('请先登录');
+                window.location.href = 'login.html';
+                return;
+            }
+            currentDoctor = doctor;
+            document.getElementById('doctorName').textContent = doctor.name;
+        }
+
+        // 设置拖拽上传
+        function setupDragAndDrop() {
+            const uploadArea = document.getElementById('uploadArea');
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, () => {
+                    uploadArea.classList.add('dragover');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, () => {
+                    uploadArea.classList.remove('dragover');
+                });
+            });
+
+            uploadArea.addEventListener('drop', handleDrop);
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        }
+
+        // 选择数据类型
+        function selectDataType(type) {
+            selectedDataType = type;
+
+            // 更新按钮样式
+            document.querySelectorAll('.data-type-btn').forEach(btn => {
+                btn.classList.remove('border-fire-gold', 'bg-gray-800');
+                btn.classList.add('border-gray-600');
+            });
+
+            const selectedBtn = document.getElementById('type-' + type);
+            selectedBtn.classList.remove('border-gray-600');
+            selectedBtn.classList.add('border-fire-gold', 'bg-gray-800');
+        }
+
+        // 文件选择
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        }
+
+        // 处理文件
+        function handleFile(file) {
+            if (!selectedDataType) {
+                alert('请先选择数据类型');
+                return;
+            }
+
+            // 验证文件类型
+            const validTypes = [
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                'application/vnd.ms-excel',
+                'text/csv'
+            ];
+
+            if (!validTypes.includes(file.type) && !file.name.match(/\.(xlsx|xls|csv)$/i)) {
+                alert('请上传 Excel (.xlsx, .xls) 或 CSV 文件');
+                return;
+            }
+
+            uploadedFile = file;
+
+            // 显示文件信息
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = formatFileSize(file.size);
+            document.getElementById('fileInfo').classList.remove('hidden');
+
+            // 解析文件
+            parseFile(file);
+        }
+
+        // 格式化文件大小
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        // 移除文件
+        function removeFile() {
+            uploadedFile = null;
+            parsedData = null;
+            document.getElementById('fileInfo').classList.add('hidden');
+            document.getElementById('previewSection').classList.add('hidden');
+            document.getElementById('fileInput').value = '';
+        }
+
+        // 解析文件
+        function parseFile(file) {
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                try {
+                    let data;
+
+                    if (file.name.endsWith('.csv')) {
+                        // 解析CSV
+                        data = parseCSV(e.target.result);
+                    } else {
+                        // 解析Excel
+                        const workbook = XLSX.read(e.target.result, { type: 'binary' });
+                        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                        data = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+                    }
+
+                    if (data.length < 2) {
+                        alert('文件中没有数据或格式不正确');
+                        return;
+                    }
+
+                    parsedData = data;
+                    showPreview(data);
+
+                } catch (error) {
+                    console.error('文件解析失败:', error);
+                    alert('文件解析失败，请检查文件格式是否正确');
+                }
+            };
+
+            if (file.name.endsWith('.csv')) {
+                reader.readAsText(file);
+            } else {
+                reader.readAsBinaryString(file);
+            }
+        }
+
+        // 解析CSV
+        function parseCSV(text) {
+            const lines = text.split('\n');
+            return lines.map(line => {
+                return line.split(',').map(cell => cell.trim());
+            });
+        }
+
+        // 显示预览
+        function showPreview(data) {
+            const headers = data[0];
+            const rows = data.slice(1, 6); // 前5条
+
+            // 表头
+            const headerRow = document.getElementById('previewHeader');
+            headerRow.innerHTML = '';
+            headers.forEach(header => {
+                const th = document.createElement('th');
+                th.className = 'px-4 py-2 border-b border-gray-700';
+                th.textContent = header;
+                headerRow.appendChild(th);
+            });
+
+            // 数据行
+            const tbody = document.getElementById('previewBody');
+            tbody.innerHTML = '';
+            rows.forEach((row, index) => {
+                if (row.length > 1 && row.some(cell => cell)) { // 跳过空行
+                    const tr = document.createElement('tr');
+                    tr.className = index % 2 === 0 ? 'bg-gray-800/50' : '';
+                    row.forEach(cell => {
+                        const td = document.createElement('td');
+                        td.className = 'px-4 py-2 border-b border-gray-800';
+                        td.textContent = cell || '-';
+                        tr.appendChild(td);
+                    });
+                    tbody.appendChild(tr);
+                }
+            });
+
+            // 总行数
+            document.getElementById('totalRows').textContent = data.length - 1;
+
+            document.getElementById('previewSection').classList.remove('hidden');
+        }
+
+        // 开始导入
+        function startImport() {
+            if (!parsedData || !selectedDataType) {
+                alert('请先上传文件并选择数据类型');
+                return;
+            }
+
+            // 显示进度区域
+            document.getElementById('previewSection').classList.add('hidden');
+            document.getElementById('progressSection').classList.remove('hidden');
+
+            const totalRows = parsedData.length - 1;
+            document.getElementById('totalProgress').textContent = totalRows;
+
+            // 执行导入
+            performImport(parsedData, selectedDataType);
+        }
+
+        // 执行导入
+        async function performImport(data, dataType) {
+            const headers = data[0];
+            const rows = data.slice(1);
+
+            let successCount = 0;
+            let failCount = 0;
+            let skipCount = 0;
+            const errors = [];
+
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+
+                // 跳过空行
+                if (!row.some(cell => cell)) {
+                    skipCount++;
+                    continue;
+                }
+
+                // 模拟导入延迟
+                await new Promise(resolve => setTimeout(resolve, 50));
+
+                try {
+                    // 转换为对象
+                    const record = {};
+                    headers.forEach((header, index) => {
+                        record[header] = row[index];
+                    });
+
+                    // 验证和导入
+                    const result = await importRecord(record, dataType, i + 2); // +2 因为Excel行号从1开始且第1行是表头
+
+                    if (result.success) {
+                        successCount++;
+                        logImport(`✓ 第 ${i + 2} 行导入成功`, 'success');
+                    } else {
+                        failCount++;
+                        errors.push({ row: i + 2, error: result.error });
+                        logImport(`✗ 第 ${i + 2} 行导入失败: ${result.error}`, 'error');
+                    }
+                } catch (error) {
+                    failCount++;
+                    errors.push({ row: i + 2, error: error.message });
+                    logImport(`✗ 第 ${i + 2} 行导入失败: ${error.message}`, 'error');
+                }
+
+                // 更新进度
+                const progress = Math.round(((i + 1) / rows.length) * 100);
+                document.getElementById('progressBar').style.width = progress + '%';
+                document.getElementById('currentProgress').textContent = i + 1;
+            }
+
+            // 显示结果
+            showResult(successCount, failCount, skipCount, errors);
+        }
+
+        // 导入单条记录
+        async function importRecord(record, dataType, rowNumber) {
+            try {
+                switch (dataType) {
+                    case 'patient':
+                        return importPatient(record);
+                    case 'diagnosis':
+                        return importDiagnosis(record);
+                    case 'prescription':
+                        return importPrescription(record);
+                    default:
+                        return { success: false, error: '未知的数据类型' };
+                }
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // 导入患者
+        function importPatient(record) {
+            // 验证必填字段
+            if (!record['姓名'] || !record['手机号']) {
+                return { success: false, error: '缺少必填字段（姓名、手机号）' };
+            }
+
+            // 检查是否已存在
+            const patients = JSON.parse(localStorage.getItem('patients') || '[]');
+            const existing = patients.find(p => p.phone === record['手机号']);
+
+            if (existing) {
+                return { success: false, error: '患者已存在（手机号重复）' };
+            }
+
+            // 创建患者记录
+            const patient = {
+                id: 'patient_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                name: record['姓名'],
+                phone: record['手机号'],
+                gender: record['性别'] || '未知',
+                age: parseInt(record['年龄']) || null,
+                address: record['地址'] || '',
+                idCard: record['身份证'] || '',
+                medicalHistory: record['病史'] || '',
+                allergies: record['过敏史'] || '',
+                registrationDate: new Date().toISOString(),
+                lastVisit: null
+            };
+
+            patients.push(patient);
+            localStorage.setItem('patients', JSON.stringify(patients));
+
+            return { success: true };
+        }
+
+        // 导入诊断
+        function importDiagnosis(record) {
+            // 验证必填字段
+            if (!record['患者手机号'] || !record['医生手机号'] || !record['诊断日期']) {
+                return { success: false, error: '缺少必填字段' };
+            }
+
+            // 验证患者是否存在
+            const patients = JSON.parse(localStorage.getItem('patients') || '[]');
+            const patient = patients.find(p => p.phone === record['患者手机号']);
+
+            if (!patient) {
+                return { success: false, error: '患者不存在' };
+            }
+
+            // 创建诊断记录
+            const diagnosis = {
+                id: 'diag_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                patientId: patient.id,
+                patientPhone: record['患者手机号'],
+                patientName: patient.name,
+                doctorPhone: record['医生手机号'],
+                doctorName: currentDoctor.name,
+                diagnosisDate: record['诊断日期'],
+                chiefComplaint: record['主诉'] || '',
+                diagnosis: record['诊断'] || '',
+                treatment: record['治疗方案'] || '',
+                notes: record['备注'] || '',
+                createTime: new Date().toISOString()
+            };
+
+            const diagnoses = JSON.parse(localStorage.getItem('diagnoses') || '[]');
+            diagnoses.unshift(diagnosis);
+            localStorage.setItem('diagnoses', JSON.stringify(diagnoses));
+
+            return { success: true };
+        }
+
+        // 导入处方
+        function importPrescription(record) {
+            // 验证必填字段
+            if (!record['患者手机号'] || !record['医生手机号'] || !record['处方日期']) {
+                return { success: false, error: '缺少必填字段' };
+            }
+
+            // 验证患者是否存在
+            const patients = JSON.parse(localStorage.getItem('patients') || '[]');
+            const patient = patients.find(p => p.phone === record['患者手机号']);
+
+            if (!patient) {
+                return { success: false, error: '患者不存在' };
+            }
+
+            // 创建处方记录
+            const prescription = {
+                id: 'presc_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                patientId: patient.id,
+                patientPhone: record['患者手机号'],
+                patientName: patient.name,
+                doctorPhone: record['医生手机号'],
+                doctorName: currentDoctor.name,
+                prescriptionDate: record['处方日期'],
+                treatment: record['治法'] || '',
+                mainHerbs: record['主药'] || '',
+                formula: record['完整处方'] || '',
+                dosage: parseInt(record['剂量']) || 7,
+                usage: record['用法'] || '',
+                price: parseFloat(record['药品总价']) || 0,
+                serviceCharge: parseFloat(record['服务费']) || 0,
+                totalPrice: parseFloat(record['总价']) || 0,
+                clinic: record['诊所'] || '',
+                notes: record['备注'] || '',
+                createTime: new Date().toISOString()
+            };
+
+            const prescriptions = JSON.parse(localStorage.getItem('prescriptions') || '[]');
+            prescriptions.unshift(prescription);
+            localStorage.setItem('prescriptions', JSON.stringify(prescriptions));
+
+            return { success: true };
+        }
+
+        // 记录日志
+        function logImport(message, type = 'info') {
+            const log = document.getElementById('importLog');
+            const p = document.createElement('p');
+
+            if (type === 'success') {
+                p.className = 'text-green-500';
+            } else if (type === 'error') {
+                p.className = 'text-red-500';
+            }
+
+            p.textContent = message;
+            log.appendChild(p);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        // 显示结果
+        function showResult(successCount, failCount, skipCount, errors) {
+            document.getElementById('progressSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+
+            document.getElementById('successCount').textContent = successCount;
+            document.getElementById('failCount').textContent = failCount;
+            document.getElementById('skipCount').textContent = skipCount;
+
+            if (failCount === 0) {
+                document.getElementById('successIcon').classList.remove('hidden');
+                document.getElementById('resultTitle').textContent = '导入成功！';
+                document.getElementById('resultMessage').textContent = `成功导入 ${successCount} 条数据`;
+            } else {
+                document.getElementById('warningIcon').classList.remove('hidden');
+                document.getElementById('resultTitle').textContent = '导入完成（有错误）';
+                document.getElementById('resultMessage').textContent = `成功 ${successCount} 条，失败 ${failCount} 条`;
+
+                // 显示错误详情
+                if (errors.length > 0) {
+                    document.getElementById('errorDetails').classList.remove('hidden');
+                    const errorList = document.getElementById('errorList');
+                    errorList.innerHTML = errors.map(err =>
+                        `<p class="mb-1">第 ${err.row} 行: ${err.error}</p>`
+                    ).join('');
+                }
+            }
+        }
+
+        // 重置导入
+        function resetImport() {
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('successIcon').classList.add('hidden');
+            document.getElementById('warningIcon').classList.add('hidden');
+            document.getElementById('errorDetails').classList.add('hidden');
+            removeFile();
+        }
+
+        // 下载模板
+        function downloadTemplate(type) {
+            let templateData, filename;
+
+            switch (type) {
+                case 'patient':
+                    templateData = [
+                        ['姓名', '手机号', '性别', '年龄', '地址', '身份证', '病史', '过敏史'],
+                        ['张三', '13800138000', '男', '45', '郑州市金水区', '410102198001011234', '高血压5年', '青霉素过敏'],
+                        ['李四', '13900139000', '女', '38', '郑州市二七区', '410103198501011234', '无', '无']
+                    ];
+                    filename = '患者信息模板.xlsx';
+                    break;
+
+                case 'diagnosis':
+                    templateData = [
+                        ['患者手机号', '医生手机号', '诊断日期', '主诉', '诊断', '治疗方案', '备注'],
+                        ['13800138000', currentDoctor.phone, '2026-01-15', '畏寒怕冷，手脚冰凉', '阳虚证', '桂枝法温阳', '建议避免生冷食物'],
+                        ['13900139000', currentDoctor.phone, '2026-01-16', '腰膝酸软，精神不振', '肾阳虚', '附子法扶阳', '配合适当运动']
+                    ];
+                    filename = '诊断记录模板.xlsx';
+                    break;
+
+                case 'prescription':
+                    templateData = [
+                        ['患者手机号', '医生手机号', '处方日期', '治法', '主药', '完整处方', '剂量', '用法', '药品总价', '服务费', '总价', '诊所', '备注'],
+                        ['13800138000', currentDoctor.phone, '2026-01-15', '桂枝法', '桂枝、白芍', '桂枝15g 白芍15g 生姜9g 大枣12枚 炙甘草6g', '7', '水煎服，日一剂', '200', '20', '220', '中原火神门总部', '温服'],
+                        ['13900139000', currentDoctor.phone, '2026-01-16', '附子法', '制附子、干姜', '制附子10g 干姜10g 党参15g 白术12g 茯苓15g 炙甘草6g', '7', '水煎服，日一剂', '280', '28', '308', '高新区分院', '热开至50度服用']
+                    ];
+                    filename = '处方记录模板.xlsx';
+                    break;
+            }
+
+            // 创建工作簿
+            const ws = XLSX.utils.aoa_to_sheet(templateData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+
+            // 下载
+            XLSX.writeFile(wb, filename);
+        }
+
+        // 返回
+        function goBack() {
+            window.location.href = 'home.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诊所注册 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 100%);
+            font-family: 'SimSun', serif;
+            margin: 0;
+        }
+        .form-step {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 加载侧边栏 -->
+    <div id="sidebarContainer"></div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content">
+        <!-- 页面标题 -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                <i class="fas fa-hospital text-red-700 mr-2"></i>
+                诊所注册
+            </h1>
+            <p class="text-gray-600">加入中原火神门合作诊所网络</p>
+        </div>
+
+        <!-- 步骤指示器 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <div class="flex items-center justify-between">
+                <div class="flex-1 text-center">
+                    <div id="step1Indicator" class="w-12 h-12 mx-auto bg-red-700 text-white rounded-full flex items-center justify-center text-xl font-bold mb-2">
+                        1
+                    </div>
+                    <p class="text-sm font-bold text-red-700">基本信息</p>
+                </div>
+                <div class="flex-1 border-t-4 border-gray-300"></div>
+                <div class="flex-1 text-center">
+                    <div id="step2Indicator" class="w-12 h-12 mx-auto bg-gray-300 text-white rounded-full flex items-center justify-center text-xl font-bold mb-2">
+                        2
+                    </div>
+                    <p class="text-sm text-gray-500">服务范围</p>
+                </div>
+                <div class="flex-1 border-t-4 border-gray-300"></div>
+                <div class="flex-1 text-center">
+                    <div id="step3Indicator" class="w-12 h-12 mx-auto bg-gray-300 text-white rounded-full flex items-center justify-center text-xl font-bold mb-2">
+                        3
+                    </div>
+                    <p class="text-sm text-gray-500">资质认证</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 表单内容 -->
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <form id="clinicRegistrationForm">
+
+                <!-- 步骤1：基本信息 -->
+                <div id="formStep1" class="form-step">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-red-700 pb-2">
+                        <i class="fas fa-info-circle text-red-700 mr-2"></i>
+                        基本信息
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">诊所名称 *</label>
+                            <input type="text" id="clinicName" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="请输入诊所全称">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">负责人姓名 *</label>
+                                <input type="text" id="ownerName" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="负责人姓名">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">联系电话 *</label>
+                                <input type="tel" id="phone" required pattern="[0-9]{11}" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="11位手机号">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">电子邮箱</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="example@email.com">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">详细地址 *</label>
+                            <textarea id="address" required rows="3" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="省市区街道门牌号"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">诊所简介</label>
+                            <textarea id="description" rows="4" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="简要介绍诊所特色、规模、优势等"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-end">
+                        <button type="button" onclick="goToStep(2)" class="px-8 py-3 bg-red-700 text-white font-bold rounded-lg hover:bg-red-800">
+                            下一步 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 步骤2：服务范围 -->
+                <div id="formStep2" class="form-step hidden">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-red-700 pb-2">
+                        <i class="fas fa-cogs text-red-700 mr-2"></i>
+                        服务范围
+                    </h2>
+
+                    <div class="space-y-6">
+                        <!-- 提供的服务 -->
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-3">提供的服务 *</label>
+                            <div class="space-y-3">
+                                <label class="flex items-start p-4 border-2 border-gray-300 rounded-lg hover:border-red-300 cursor-pointer">
+                                    <input type="checkbox" id="serviceDecoction" value="decoction" class="mt-1 mr-3">
+                                    <div>
+                                        <p class="font-bold text-gray-800">中药煎制</p>
+                                        <p class="text-sm text-gray-600">提供专业中药煎制服务，确保药效</p>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start p-4 border-2 border-gray-300 rounded-lg hover:border-red-300 cursor-pointer">
+                                    <input type="checkbox" id="serviceDelivery" value="delivery" class="mt-1 mr-3">
+                                    <div>
+                                        <p class="font-bold text-gray-800">配送服务</p>
+                                        <p class="text-sm text-gray-600">提供药品配送到家服务</p>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start p-4 border-2 border-gray-300 rounded-lg hover:border-red-300 cursor-pointer">
+                                    <input type="checkbox" id="serviceConsultation" value="consultation" class="mt-1 mr-3">
+                                    <div>
+                                        <p class="font-bold text-gray-800">现场问诊</p>
+                                        <p class="text-sm text-gray-600">支持患者到诊所现场问诊</p>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start p-4 border-2 border-gray-300 rounded-lg hover:border-red-300 cursor-pointer">
+                                    <input type="checkbox" id="serviceStorage" value="storage" class="mt-1 mr-3">
+                                    <div>
+                                        <p class="font-bold text-gray-800">药材储存</p>
+                                        <p class="text-sm text-gray-600">具备标准药材储存条件</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 配送范围 -->
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">配送范围</label>
+                            <input type="text" id="deliveryRange" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="如：全市配送、周边50公里内等">
+                        </div>
+
+                        <!-- 营业时间 -->
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">营业时间</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <input type="time" id="openTime" value="08:00" class="px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none">
+                                <input type="time" id="closeTime" value="18:00" class="px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- 日处理能力 -->
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">日处理能力（处方数）</label>
+                            <input type="number" id="dailyCapacity" min="1" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="每日可处理的处方数量">
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button type="button" onclick="goToStep(1)" class="px-8 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
+                            <i class="fas fa-arrow-left mr-2"></i>上一步
+                        </button>
+                        <button type="button" onclick="goToStep(3)" class="px-8 py-3 bg-red-700 text-white font-bold rounded-lg hover:bg-red-800">
+                            下一步 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 步骤3：资质认证 -->
+                <div id="formStep3" class="form-step hidden">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-red-700 pb-2">
+                        <i class="fas fa-certificate text-red-700 mr-2"></i>
+                        资质认证
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">营业执照编号 *</label>
+                            <input type="text" id="businessLicense" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="统一社会信用代码">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">医疗机构执业许可证编号 *</label>
+                            <input type="text" id="medicalLicense" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="医疗机构执业许可证编号">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">药品经营许可证编号</label>
+                            <input type="text" id="drugLicense" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="如有药品销售业务请填写">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">负责人资质证书</label>
+                            <input type="text" id="ownerCertificate" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-red-700 outline-none" placeholder="如：执业医师资格证号">
+                        </div>
+
+                        <!-- 文件上传提示 -->
+                        <div class="bg-blue-50 border-2 border-blue-300 rounded-lg p-4">
+                            <p class="text-blue-800 mb-2">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                <strong>资质证明材料</strong>
+                            </p>
+                            <p class="text-sm text-blue-700 mb-3">提交注册后，请将以下材料扫描件发送至审核邮箱：</p>
+                            <ul class="list-disc list-inside text-sm text-blue-700 space-y-1">
+                                <li>营业执照复印件</li>
+                                <li>医疗机构执业许可证复印件</li>
+                                <li>法人身份证复印件</li>
+                                <li>诊所现场照片（3-5张）</li>
+                            </ul>
+                            <p class="text-sm text-blue-700 mt-3">
+                                <strong>审核邮箱：</strong>clinic@zyfy.com
+                            </p>
+                        </div>
+
+                        <!-- 协议确认 -->
+                        <div class="border-2 border-gray-300 rounded-lg p-4">
+                            <label class="flex items-start cursor-pointer">
+                                <input type="checkbox" id="agreeTerms" required class="mt-1 mr-3">
+                                <div class="text-sm text-gray-700">
+                                    <p class="font-bold mb-2">我已阅读并同意：</p>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>《中原火神门合作诊所协议》</li>
+                                        <li>《药品质量管理规范》</li>
+                                        <li>《患者隐私保护条款》</li>
+                                    </ul>
+                                    <p class="mt-2 text-blue-600 hover:underline cursor-pointer">点击查看完整协议内容</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button type="button" onclick="goToStep(2)" class="px-8 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
+                            <i class="fas fa-arrow-left mr-2"></i>上一步
+                        </button>
+                        <button type="submit" class="px-8 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700">
+                            <i class="fas fa-check-circle mr-2"></i>提交注册
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- 返回按钮 -->
+        <div class="text-center mt-6">
+            <button onclick="window.location.href='clinic-management.html'" class="text-gray-600 hover:text-gray-800">
+                <i class="fas fa-arrow-left mr-2"></i>返回诊所管理
+            </button>
+        </div>
+
+    </div>
+
+    <!-- 提交成功弹窗 -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md mx-4 text-center">
+            <div class="mb-4">
+                <i class="fas fa-check-circle text-8xl text-green-500"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">注册提交成功！</h3>
+            <p class="text-gray-600 mb-4">您的诊所注册信息已提交，审核通过后将开通服务</p>
+            <div class="bg-blue-50 rounded-lg p-4 mb-4 text-left">
+                <p class="text-sm text-gray-700 mb-2">
+                    <strong>诊所编号：</strong><span id="clinicId"></span>
+                </p>
+                <p class="text-sm text-gray-700">
+                    <strong>审核时间：</strong>1-3个工作日
+                </p>
+            </div>
+            <p class="text-sm text-gray-600 mb-6">
+                请将资质证明材料发送至：<br>
+                <strong class="text-blue-600">clinic@zyfy.com</strong>
+            </p>
+            <button onclick="redirectToManagement()" class="px-8 py-3 bg-red-700 text-white font-bold rounded-lg hover:bg-red-800">
+                返回诊所管理
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+
+        // 切换步骤
+        function goToStep(step) {
+            // 验证当前步骤
+            if (step > currentStep) {
+                if (!validateStep(currentStep)) {
+                    return;
+                }
+            }
+
+            // 隐藏所有步骤
+            document.querySelectorAll('.form-step').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            // 显示目标步骤
+            document.getElementById(`formStep${step}`).classList.remove('hidden');
+
+            // 更新步骤指示器
+            updateStepIndicators(step);
+
+            currentStep = step;
+            window.scrollTo(0, 0);
+        }
+
+        // 更新步骤指示器
+        function updateStepIndicators(step) {
+            for (let i = 1; i <= 3; i++) {
+                const indicator = document.getElementById(`step${i}Indicator`);
+                if (i <= step) {
+                    indicator.classList.remove('bg-gray-300');
+                    indicator.classList.add('bg-red-700');
+                    indicator.parentElement.querySelector('p').classList.remove('text-gray-500');
+                    indicator.parentElement.querySelector('p').classList.add('text-red-700', 'font-bold');
+                } else {
+                    indicator.classList.remove('bg-red-700');
+                    indicator.classList.add('bg-gray-300');
+                    indicator.parentElement.querySelector('p').classList.remove('text-red-700', 'font-bold');
+                    indicator.parentElement.querySelector('p').classList.add('text-gray-500');
+                }
+            }
+        }
+
+        // 验证步骤
+        function validateStep(step) {
+            if (step === 1) {
+                const name = document.getElementById('clinicName').value.trim();
+                const owner = document.getElementById('ownerName').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const address = document.getElementById('address').value.trim();
+
+                if (!name || !owner || !phone || !address) {
+                    alert('请填写所有必填项（标记*的字段）');
+                    return false;
+                }
+
+                if (!/^[0-9]{11}$/.test(phone)) {
+                    alert('请输入正确的11位手机号');
+                    return false;
+                }
+            } else if (step === 2) {
+                const services = document.querySelectorAll('input[type="checkbox"]:checked');
+                if (services.length === 0) {
+                    alert('请至少选择一项服务');
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // 提交表单
+        document.getElementById('clinicRegistrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 验证协议确认
+            if (!document.getElementById('agreeTerms').checked) {
+                alert('请阅读并同意相关协议');
+                return;
+            }
+
+            // 收集表单数据
+            const formData = {
+                clinicId: 'CLINIC' + Date.now(),
+                clinicName: document.getElementById('clinicName').value,
+                ownerName: document.getElementById('ownerName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                description: document.getElementById('description').value,
+                services: {
+                    decoction: document.getElementById('serviceDecoction').checked,
+                    delivery: document.getElementById('serviceDelivery').checked,
+                    consultation: document.getElementById('serviceConsultation').checked,
+                    storage: document.getElementById('serviceStorage').checked
+                },
+                deliveryRange: document.getElementById('deliveryRange').value,
+                openTime: document.getElementById('openTime').value,
+                closeTime: document.getElementById('closeTime').value,
+                dailyCapacity: document.getElementById('dailyCapacity').value,
+                businessLicense: document.getElementById('businessLicense').value,
+                medicalLicense: document.getElementById('medicalLicense').value,
+                drugLicense: document.getElementById('drugLicense').value,
+                ownerCertificate: document.getElementById('ownerCertificate').value,
+                status: 'pending', // pending, approved, rejected
+                registrationDate: new Date().toISOString(),
+                approvalDate: null
+            };
+
+            // 保存到localStorage
+            let clinics = JSON.parse(localStorage.getItem('clinics') || '[]');
+            clinics.push(formData);
+            localStorage.setItem('clinics', JSON.stringify(clinics));
+
+            // 显示成功弹窗
+            document.getElementById('clinicId').textContent = formData.clinicId;
+            document.getElementById('successModal').classList.remove('hidden');
+        });
+
+        // 跳转到管理页面
+        function redirectToManagement() {
+            window.location.href = 'clinic-management.html';
+        }
+
+        // 加载侧边栏
+        fetch('components/sidebar.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('sidebarContainer').innerHTML = html;
+            });
+    </script>
+    </div> <!-- 关闭 main-content -->
+</body>
+</html>

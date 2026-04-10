@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者登录 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .login-card {
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .input-field:focus {
+            border-color: #D4AF37;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="w-full max-w-md px-6">
+        <!-- Logo区域 -->
+        <div class="text-center mb-8">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center mb-4 shadow-2xl mx-auto">
+                <i class="fa fa-fire text-white text-4xl"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-fuyang-red mb-2">中原火神诊疗工具</h1>
+            <p class="text-gray-600">Fu Yang TCM System</p>
+        </div>
+
+        <!-- 登录卡片 -->
+        <div class="glass-effect rounded-3xl shadow-2xl p-8 login-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">患者登录</h2>
+
+            <form onsubmit="handleLogin(event)">
+                <!-- 账号输入 -->
+                <div class="mb-5">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">
+                        <i class="fa fa-user text-fuyang-gold mr-2"></i>账号
+                    </label>
+                    <input
+                        type="text"
+                        id="username"
+                        class="input-field w-full px-4 py-3 rounded-xl border-2 border-gray-300 transition-all"
+                        placeholder="请输入账号（可留空）"
+                    >
+                </div>
+
+                <!-- 密码输入 -->
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">
+                        <i class="fa fa-lock text-fuyang-gold mr-2"></i>密码
+                    </label>
+                    <input
+                        type="password"
+                        id="password"
+                        class="input-field w-full px-4 py-3 rounded-xl border-2 border-gray-300 transition-all"
+                        placeholder="请输入密码（可留空）"
+                    >
+                </div>
+
+                <!-- 原型说明 -->
+                <div class="mb-6 p-4 bg-amber-50 border border-fuyang-gold/30 rounded-xl">
+                    <p class="text-sm text-gray-700 flex items-start">
+                        <i class="fa fa-info-circle text-fuyang-gold mr-2 mt-0.5"></i>
+                        <span>这是原型系统，无需填写账号密码即可登录，直接点击"立即登录"按钮。</span>
+                    </p>
+                </div>
+
+                <!-- 登录按钮 -->
+                <button
+                    type="submit"
+                    class="w-full bg-gradient-to-r from-fuyang-red to-red-700 text-white py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
+                >
+                    <i class="fa fa-sign-in mr-2"></i>立即登录
+                </button>
+            </form>
+
+            <!-- 其他选项 -->
+            <div class="mt-6 text-center space-y-3">
+                <p class="text-sm text-gray-600">
+                    还没有账号？<a href="#" class="text-fuyang-gold hover:text-fuyang-red font-semibold">立即注册</a>
+                </p>
+                <p class="text-sm text-gray-600">
+                    <a href="#" class="text-fuyang-gold hover:text-fuyang-red">忘记密码？</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- 底部信息 -->
+        <div class="mt-8 text-center text-sm text-gray-600">
+            <p>扶阳派中医诊疗 · 温阳扶正 · 调理脾肾</p>
+            <p class="mt-2">© 2025 中原火神诊疗工具 版权所有</p>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+
+            // 显示加载动画
+            const button = event.target.querySelector('button');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>登录中...';
+            button.disabled = true;
+
+            // 模拟登录延迟
+            setTimeout(() => {
+                // 存储登录状态（简单模拟）
+                localStorage.setItem('patientLoggedIn', 'true');
+                localStorage.setItem('patientName', '郑某某');
+
+                // 跳转到患者主页
+                window.location.href = 'index.html';
+            }, 800);
+        }
+
+        // 页面加载时检查是否已登录
+        window.onload = function() {
+            if (localStorage.getItem('patientLoggedIn') === 'true') {
+                // 已登录，询问是否继续
+                if (confirm('检测到您已登录，是否直接进入系统？')) {
+                    window.location.href = 'index.html';
+                } else {
+                    localStorage.removeItem('patientLoggedIn');
+                }
+            }
+        };
+    </script>
+</body>
+</html>

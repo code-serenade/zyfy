@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>临证实践 - 图文专栏 | 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+        .article-header { background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%); padding: 40px 0; color: #fff; }
+        .article-header-content { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        .article-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; }
+        .article-title { font-size: 32px; font-weight: bold; margin-bottom: 16px; }
+        .article-meta { display: flex; gap: 24px; font-size: 14px; opacity: 0.9; }
+        .main-content { max-width: 900px; margin: -40px auto 0; padding: 0 20px 60px; position: relative; z-index: 10; }
+        .article-body { background: #fff; border-radius: 12px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .article-content { line-height: 2; color: #333; font-size: 16px; }
+        .article-content h2 { font-size: 22px; color: #2196F3; margin: 32px 0 16px; padding-bottom: 10px; border-bottom: 2px solid #BBDEFB; }
+        .article-content h3 { font-size: 18px; color: #333; margin: 24px 0 12px; }
+        .article-content p { margin-bottom: 16px; text-align: justify; }
+        .article-content blockquote { background: #E3F2FD; border-left: 4px solid #2196F3; padding: 16px 20px; margin: 20px 0; color: #666; font-style: italic; }
+        .case-card { background: #fff; border: 1px solid #BBDEFB; border-radius: 12px; padding: 24px; margin: 24px 0; }
+        .case-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .case-title { font-size: 18px; font-weight: bold; color: #333; }
+        .case-tag { background: #2196F3; color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 12px; }
+        .case-info { background: #F5F5F5; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; color: #666; }
+        .prescription-box { background: #E3F2FD; padding: 16px; border-radius: 8px; }
+        .prescription-box h5 { color: #1565C0; margin-bottom: 12px; font-size: 14px; }
+        .prescription-box p { font-size: 14px; color: #333; line-height: 1.8; margin: 0; }
+        .herb-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .herb-tag { background: #2196F3; color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+        .article-content ul { margin: 16px 0; padding-left: 24px; }
+        .article-content li { margin-bottom: 8px; }
+        .article-footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid #eee; }
+        .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+        .article-tag { background: #f5f5f5; color: #666; padding: 6px 14px; border-radius: 16px; font-size: 13px; }
+        .article-actions { display: flex; gap: 16px; }
+        .article-action-btn { display: flex; align-items: center; gap: 8px; padding: 12px 24px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; color: #666; cursor: pointer; transition: all 0.3s; }
+        .article-action-btn:hover { border-color: #2196F3; color: #2196F3; }
+        .related-section { margin-top: 40px; }
+        .related-title { font-size: 20px; color: #333; margin-bottom: 20px; }
+        .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .related-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: all 0.3s; }
+        .related-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+        .related-card-cover { height: 120px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: bold; position: relative; }
+        .related-card-type { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.5); color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
+        .related-card-info { padding: 16px; }
+        .related-card-title { font-size: 14px; color: #333; margin-bottom: 8px; }
+        .related-card-desc { font-size: 12px; color: #999; }
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; }
+        .footer-links { display: flex; gap: 60px; }
+        .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+        .footer-col a { display: block; color: #999; font-size: 13px; margin-bottom: 10px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+        .ai-float { position: fixed; right: 20px; bottom: 100px; z-index: 100; }
+        .ai-float-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 28px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo"><span class="header-logo-text">中原火神扶阳传承平台</span></a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="premium.html" class="active">理论课程</a>
+                <a href="resource.html">资源库</a>
+                <a href="mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search"><input type="text" placeholder="搜索课程、医案、知识..."><span class="header-search-icon">🔍</span></div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="article-header">
+        <div class="article-header-content">
+            <span class="article-badge">📄 图文专栏</span>
+            <h1 class="article-title">临证实践</h1>
+            <div class="article-meta">
+                <span>作者：传承</span>
+                <span>分类：临床医案</span>
+                <span>阅读：2,145人</span>
+                <span>收藏：412次</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <article class="article-body">
+            <div class="article-content">
+                <p>中原火神扶阳学派临证实践，是将中原火神扶阳传承理论应用于临床的具体体现。通过真实医案的分析，展示"脉法药三位一体"的治病模式，为学习者提供宝贵的临床经验。</p>
+
+                <h2>一、临证辨治原则</h2>
+                <p>中原火神扶阳学派临证遵循"有邪去邪，无邪建中，最后填精"的治疗法则。在具体操作中，强调切脉、辨证、立法、遣药、处方五个步骤的有机统一。</p>
+
+                <blockquote>
+                    "临证之要，首在辨脉。脉之所示，即病之所在，即法之所向。脉法药三位一体，不可分离。" ——
+                </blockquote>
+
+                <h2>二、典型医案选析</h2>
+
+                <div class="case-card">
+                    <div class="case-header">
+                        <span class="case-title">痹症案</span>
+                        <span class="case-tag">附子桂枝法</span>
+                    </div>
+                    <div class="case-info">
+                        <strong>患者：</strong>袁某某，男，26岁<br>
+                        <strong>就诊时间：</strong>2010年9月8日<br>
+                        <strong>主诉：</strong>四肢关节疼痛，遇寒加重，舌淡苔白，脉沉细
+                    </div>
+                    <div class="prescription-box">
+                        <h5>处方组成</h5>
+                        <p>制附片60g（先煎2小时），苍术15g，石楠藤25g，松节15g，桂枝尖30g，独活15g，灵仙根25g，刺五加15g，小茴香20g，茯苓15g，木瓜20g，杜仲15g，淫羊藿25g，炙甘草5g，干姜60g。</p>
+                        <div class="herb-list">
+                            <span class="herb-tag">制附片60g</span>
+                            <span class="herb-tag">桂枝尖30g</span>
+                            <span class="herb-tag">干姜60g</span>
+                            <span class="herb-tag">淫羊藿25g</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-card">
+                    <div class="case-header">
+                        <span class="case-title">慢性胃炎案</span>
+                        <span class="case-tag">附子桂枝法</span>
+                    </div>
+                    <div class="case-info">
+                        <strong>患者：</strong>杨某某，女，39岁<br>
+                        <strong>病史：</strong>胆汁返流性胃炎，已服药2年<br>
+                        <strong>兼症：</strong>睡眠很差，舌淡胖，脉沉弱
+                    </div>
+                    <div class="prescription-box">
+                        <h5>处方组成</h5>
+                        <p>制附片60g（先煎2小时），苍术15g，砂仁15g，法半夏20g，陈皮15g，五灵脂10g，海螵蛸15g，桂枝尖25g，白蔻仁15g，茯苓20g，广木香15g，厚朴15g，枳壳15g，生姜60g。</p>
+                        <div class="herb-list">
+                            <span class="herb-tag">制附片60g</span>
+                            <span class="herb-tag">桂枝尖25g</span>
+                            <span class="herb-tag">生姜60g</span>
+                            <span class="herb-tag">法半夏20g</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-card">
+                    <div class="case-header">
+                        <span class="case-title">女性贫血案</span>
+                        <span class="case-tag">附子法</span>
+                    </div>
+                    <div class="case-info">
+                        <strong>患者：</strong>赵某某，女，32岁<br>
+                        <strong>主诉：</strong>面色苍白，神疲乏力，月经量少<br>
+                        <strong>舌脉：</strong>舌淡白，脉细弱无力
+                    </div>
+                    <div class="prescription-box">
+                        <h5>处方组成</h5>
+                        <p>制附片45g（先煎2小时），黄芪60g，潞党参30g，当归15g，白术20g，茯苓15g，炙甘草10g，干姜30g，大枣6枚，淫羊藿20g。</p>
+                        <div class="herb-list">
+                            <span class="herb-tag">制附片45g</span>
+                            <span class="herb-tag">黄芪60g</span>
+                            <span class="herb-tag">干姜30g</span>
+                            <span class="herb-tag">当归15g</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>三、临证心得</h2>
+                <h3>1. 附子用量</h3>
+                <p>中原火神扶阳学派善用大剂量附子，但必须久煎。制附片一般先煎2小时以上，以去其毒性，存其温阳之效。用量根据病情轻重，从30g至120g不等。</p>
+
+                <h3>2. 姜桂配伍</h3>
+                <p>姜、桂与附子常合用，三者各有侧重：附子温肾阳，桂枝温脾阳通经络，生姜温胃阳化饮邪。三药合用，可温通三焦。</p>
+
+                <h3>3. 脉证合参</h3>
+                <ul>
+                    <li><strong>脉沉细弱</strong>：阳虚里寒，附子法为主</li>
+                    <li><strong>脉浮而虚</strong>：表阳不固，桂枝法为主</li>
+                    <li><strong>脉沉兼浮</strong>：表里俱虚，附子桂枝合法</li>
+                    <li><strong>脉数不宁</strong>：须辨真假热，多为虚阳外越</li>
+                </ul>
+
+                <blockquote>
+                    "中原火神扶阳之要，不在用附子之多少，而在辨证之准确。辨证准确，一钱附子亦能中原火神扶阳；辨证不准，百两附子亦成毒药。"
+                </blockquote>
+            </div>
+
+            <div class="article-footer">
+                <div class="article-tags">
+                    <span class="article-tag">临证医案</span>
+                    <span class="article-tag">中原火神扶阳</span>
+                    <span class="article-tag">附子法</span>
+                    <span class="article-tag">桂枝法</span>
+                    <span class="article-tag">脉法药三位一体</span>
+                </div>
+                <div class="article-actions">
+                    <div class="article-action-btn">👍 点赞 (312)</div>
+                    <div class="article-action-btn">⭐ 收藏 (412)</div>
+                    <div class="article-action-btn">💬 评论 (58)</div>
+                    <div class="article-action-btn">📤 分享</div>
+                </div>
+                <div style="margin-top: 24px; padding: 20px; background: linear-gradient(135deg, #fff8f5 0%, #fff 100%); border: 1px solid #FFE0D0; border-radius: 8px;">
+                    <h4 style="color: #FF6633; margin-bottom: 12px;">📚 完整资料下载</h4>
+                    <p style="color: #666; margin-bottom: 12px;">本文节选自《卢氏临证实验录》，包含更多痹症、胃炎、肾结石、贫血等完整医案及处方点评。</p>
+                    <a href="../../resources/卢氏临证.md" download style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #FF6633; color: #fff; border-radius: 6px; font-size: 14px;">📥 下载完整资料 (卢氏临证.md)</a>
+                </div>
+            </div>
+        </article>
+
+        <section class="related-section">
+            <h2 class="related-title">相关推荐</h2>
+            <div class="related-grid">
+                <a href="article-guizhi.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);">
+                        <span class="related-card-type">📄 图文</span>
+                        桂枝法与附子法
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">桂枝法与附子法</h3>
+                        <p class="related-card-desc">中原火神扶阳三法精要讲解</p>
+                    </div>
+                </a>
+                <a href="article-yangzhuyin.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #fa8c16 0%, #ffc069 100%);">
+                        <span class="related-card-type">📄 图文</span>
+                        阳主阴从论
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">阳主阴从论</h3>
+                        <p class="related-card-desc">中原火神扶阳核心理论</p>
+                    </div>
+                </a>
+                <a href="detail-linzheng.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%);">
+                        <span class="related-card-type">📹 视频</span>
+                        临证视频课程
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">临证（视频版）</h3>
+                        <p class="related-card-desc">详细视频讲解</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a></div>
+                <div class="footer-col"><h4>传承</h4><a href="#"></a><a href="#"></a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+</body>
+</html>

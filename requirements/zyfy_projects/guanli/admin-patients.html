@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者管理 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .sidebar {
+    width: 250px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+.sidebar-footer {
+    flex-shrink: 0;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    background: rgba(255, 255, 255, 0.98);
+}
+        .main-content {
+            margin-left: 250px;
+        }
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+        .nav-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid #D4AF37;
+        }
+        .nav-item.active {
+            background: rgba(139, 26, 26, 0.1);
+            border-left: 4px solid #8B1A1A;
+        }
+        .patient-card {
+            transition: all 0.3s ease;
+        }
+        .patient-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 26, 26, 0.1);
+        }
+    
+/* 自定义滚动条 */
+.sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar-nav::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.5);
+}
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 左侧导航栏 -->
+    <div class="sidebar glass-effect shadow-2xl">
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center">
+                    <i class="fa fa-shield text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-fuyang-red">管理后台</h1>
+                    <p class="text-xs text-gray-500">Admin System</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 导航菜单 -->
+        <div class="sidebar-nav">
+            <nav class="p-4">
+            <a href="admin-home.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-home text-fuyang-gold"></i>
+                <span class="font-semibold">数据统计</span>
+            </a>
+            <a href="admin-doctors.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-user-md text-fuyang-gold"></i>
+                <span class="font-semibold">医生管理</span>
+            </a>
+            <a href="admin-patients.html" class="nav-item active flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-users text-fuyang-gold"></i>
+                <span class="font-semibold">患者管理</span>
+            </a>
+            <a href="admin-records.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-file-text text-fuyang-gold"></i>
+                <span class="font-semibold">病案管理</span>
+            </a>
+            <a href="admin-clinics.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-hospital-o text-fuyang-gold"></i>
+                <span class="font-semibold">诊所管理</span>
+            </a>
+            <a href="admin-subscriptions.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-credit-card text-fuyang-gold"></i>
+                <span class="font-semibold">订阅管理</span>
+            </a>
+            <a href="admin-batch-import.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-upload text-fuyang-gold"></i>
+                <span class="font-semibold">批量导入</span>
+            </a>
+            <a href="admin-pharmacy-orders.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-flask text-fuyang-gold"></i>
+                <span class="font-semibold">药房订单</span>
+            </a>
+            <a href="admin-drugstore-orders.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-shopping-bag text-fuyang-gold"></i>
+                <span class="font-semibold">药店订单</span>
+            </a>
+        </nav>
+        </div>
+
+        <!-- 底部用户信息 -->
+        <div class="sidebar-footer p-4">
+            <div class="flex items-center justify-between px-4 py-2">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white text-sm font-bold">
+                        管
+                    </div>
+                    <span class="text-sm font-semibold" id="adminName">系统管理员</span>
+                </div>
+                <button onclick="logout()" class="text-gray-600 hover:text-fuyang-red" title="退出登录">
+                    <i class="fa fa-sign-out"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 顶部栏 -->
+        <div class="glass-effect shadow-lg sticky top-0 z-40">
+            <div class="px-8 py-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">患者管理</h2>
+                        <p class="text-gray-600 text-sm mt-1">
+                            <i class="fa fa-users text-fuyang-gold mr-2"></i>
+                            管理系统所有患者信息
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <!-- 搜索和筛选区域 -->
+            <div class="glass-effect rounded-2xl p-6 shadow-lg mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <!-- 搜索框 -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fa fa-search text-fuyang-gold mr-2"></i>搜索患者
+                        </label>
+                        <input type="text" id="searchInput" placeholder="输入患者姓名、疾病或联系方式搜索..."
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold focus:border-transparent">
+                    </div>
+
+                    <!-- 状态筛选 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fa fa-filter text-fuyang-gold mr-2"></i>状态筛选
+                        </label>
+                        <select id="statusFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold focus:border-transparent">
+                            <option value="all">全部状态</option>
+                            <option value="active">诊疗中</option>
+                            <option value="completed">已结束</option>
+                        </select>
+                    </div>
+
+                    <!-- 排序方式 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fa fa-sort text-fuyang-gold mr-2"></i>排序方式
+                        </label>
+                        <select id="sortSelect" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold focus:border-transparent">
+                            <option value="name">按姓名</option>
+                            <option value="registration">按注册时间</option>
+                            <option value="courses">按病程数量</option>
+                            <option value="consultations">按就诊次数</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 统计卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="glass-effect rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">总患者数</p>
+                            <p class="text-3xl font-black text-blue-600" id="totalCount">0</p>
+                        </div>
+                        <i class="fa fa-users text-4xl text-blue-500/20"></i>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">诊疗中</p>
+                            <p class="text-3xl font-black text-fuyang-gold" id="activeCount">0</p>
+                        </div>
+                        <i class="fa fa-heartbeat text-4xl text-fuyang-gold/20"></i>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">已结束</p>
+                            <p class="text-3xl font-black text-green-600" id="completedCount">0</p>
+                        </div>
+                        <i class="fa fa-check-circle text-4xl text-green-500/20"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 患者列表 -->
+            <div id="patientsList" class="grid grid-cols-1 gap-4">
+                <!-- 动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-data.js"></script>
+    <script>
+        // 显示管理员名称
+        const adminName = localStorage.getItem('adminUsername') || '系统管理员';
+        document.getElementById('adminName').textContent = adminName;
+
+        let filteredPatients = [...PATIENTS_DATA];
+
+        // 更新统计数据
+        function updateStats() {
+            const totalCount = PATIENTS_DATA.length;
+            const activeCount = PATIENTS_DATA.filter(p => p.status === 'active').length;
+            const completedCount = PATIENTS_DATA.filter(p => p.status === 'completed').length;
+
+            document.getElementById('totalCount').textContent = totalCount;
+            document.getElementById('activeCount').textContent = activeCount;
+            document.getElementById('completedCount').textContent = completedCount;
+        }
+
+        // 搜索功能
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            filteredPatients = PATIENTS_DATA.filter(patient => {
+                const diseaseNames = patient.courses.map(c => c.disease).join(' ');
+                return patient.name.toLowerCase().includes(searchTerm) ||
+                       patient.phone.toLowerCase().includes(searchTerm) ||
+                       diseaseNames.toLowerCase().includes(searchTerm) ||
+                       (patient.address && patient.address.toLowerCase().includes(searchTerm));
+            });
+            applyFiltersAndSort();
+        });
+
+        // 状态筛选
+        document.getElementById('statusFilter').addEventListener('change', function(e) {
+            const status = e.target.value;
+            if (status === 'all') {
+                filteredPatients = [...PATIENTS_DATA];
+            } else {
+                filteredPatients = PATIENTS_DATA.filter(p => p.status === status);
+            }
+
+            // 重新应用搜索
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm) {
+                filteredPatients = filteredPatients.filter(patient => {
+                    const diseaseNames = patient.courses.map(c => c.disease).join(' ');
+                    return patient.name.toLowerCase().includes(searchTerm) ||
+                           patient.phone.toLowerCase().includes(searchTerm) ||
+                           diseaseNames.toLowerCase().includes(searchTerm) ||
+                           (patient.address && patient.address.toLowerCase().includes(searchTerm));
+                });
+            }
+
+            applyFiltersAndSort();
+        });
+
+        // 排序功能
+        document.getElementById('sortSelect').addEventListener('change', function(e) {
+            applyFiltersAndSort();
+        });
+
+        function applyFiltersAndSort() {
+            const sortBy = document.getElementById('sortSelect').value;
+
+            const sorted = [...filteredPatients].sort((a, b) => {
+                switch(sortBy) {
+                    case 'name':
+                        return a.name.localeCompare(b.name, 'zh-CN');
+                    case 'registration':
+                        return new Date(b.registrationDate) - new Date(a.registrationDate);
+                    case 'courses':
+                        return b.courses.length - a.courses.length;
+                    case 'consultations':
+                        const aTotal = a.courses.reduce((sum, c) => sum + c.consultations.length, 0);
+                        const bTotal = b.courses.reduce((sum, c) => sum + c.consultations.length, 0);
+                        return bTotal - aTotal;
+                    default:
+                        return 0;
+                }
+            });
+
+            renderPatients(sorted);
+        }
+
+        // 渲染患者列表
+        function renderPatients(patientsToRender = PATIENTS_DATA) {
+            const container = document.getElementById('patientsList');
+
+            if (patientsToRender.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-effect rounded-2xl p-12 shadow-lg text-center">
+                        <i class="fa fa-inbox text-6xl text-gray-300 mb-4"></i>
+                        <p class="text-gray-500 text-lg">暂无符合条件的患者</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = patientsToRender.map(patient => {
+                const activeCourses = patient.courses.filter(c => c.status === 'ongoing');
+                const completedCourses = patient.courses.filter(c => c.status === 'healed' || c.status === 'stopped');
+                const totalConsultations = patient.courses.reduce((sum, c) => sum + c.consultations.length, 0);
+
+                return `
+                    <div class="glass-effect rounded-2xl p-6 shadow-lg patient-card">
+                        <div class="flex items-start justify-between">
+                            <!-- 左侧:患者信息 -->
+                            <div class="flex-1">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-xl mr-4">
+                                        ${patient.name.charAt(0)}
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center space-x-3 mb-1">
+                                            <h3 class="text-xl font-bold text-gray-800">${patient.name}</h3>
+                                            ${getStatusBadge(patient.status)}
+                                            ${getModeBadge(patient.consultationMode)}
+                                        </div>
+                                        <p class="text-sm text-gray-600">
+                                            <i class="fa fa-user text-fuyang-gold mr-1"></i>
+                                            ${patient.gender === 'female' ? '女' : '男'} · ${patient.age}岁 · ${patient.phone}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-1">总病程</p>
+                                        <p class="text-lg font-bold text-gray-800">${patient.courses.length}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-1">诊疗中</p>
+                                        <p class="text-lg font-bold text-fuyang-gold">${activeCourses.length}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-1">已结束</p>
+                                        <p class="text-lg font-bold text-green-600">${completedCourses.length}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500 mb-1">总就诊</p>
+                                        <p class="text-lg font-bold text-blue-600">${totalConsultations}次</p>
+                                    </div>
+                                </div>
+
+                                <!-- 主要疾病 -->
+                                <div>
+                                    <p class="text-sm text-gray-600 mb-2">主要疾病:</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${patient.courses.map(c => `
+                                            <span class="px-3 py-1 bg-red-100 text-red-700 text-xs rounded-full">${c.disease}</span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 右侧:操作 -->
+                            <div class="ml-6">
+                                <button onclick="viewPatientDetail(${patient.id})" class="mb-2 bg-gradient-to-r from-fuyang-gold to-amber-600 text-white px-6 py-2 rounded-lg font-semibold hover:shadow-lg transition-all whitespace-nowrap">
+                                    <i class="fa fa-eye mr-2"></i>查看详情
+                                </button>
+                                <button onclick="viewPatientRecords(${patient.id})" class="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:shadow-lg transition-all whitespace-nowrap">
+                                    <i class="fa fa-file-text mr-2"></i>查看病案
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 获取状态徽章
+        function getStatusBadge(status) {
+            const badges = {
+                active: '<span class="px-3 py-1 bg-green-500 text-white text-xs rounded-full">诊疗中</span>',
+                completed: '<span class="px-3 py-1 bg-gray-500 text-white text-xs rounded-full">已结束</span>'
+            };
+            return badges[status] || '';
+        }
+
+        // 获取模式徽章
+        function getModeBadge(mode) {
+            const badges = {
+                online: '<span class="px-3 py-1 bg-blue-500 text-white text-xs rounded-full"><i class="fa fa-video-camera mr-1"></i>线上</span>',
+                offline: '<span class="px-3 py-1 bg-fuyang-gold text-white text-xs rounded-full"><i class="fa fa-hospital-o mr-1"></i>线下</span>'
+            };
+            return badges[mode] || '';
+        }
+
+        // 查看患者详情
+        function viewPatientDetail(patientId) {
+            window.location.href = `admin-patient-detail.html?id=${patientId}`;
+        }
+
+        // 查看患者病案
+        function viewPatientRecords(patientId) {
+            window.location.href = `admin-records.html?patientId=${patientId}`;
+        }
+
+        // 退出登录
+        function logout() {
+            if (confirm('确定要退出管理后台吗?')) {
+                localStorage.removeItem('adminLoggedIn');
+                localStorage.removeItem('adminUsername');
+                window.location.href = 'admin-login.html';
+            }
+        }
+
+        // 检查登录状态
+        if (!localStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'admin-login.html';
+        }
+
+        // 初始化
+        updateStats();
+        renderPatients();
+    </script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十二井穴自测 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .point-card.active {
+            border: 2px solid #D4AF37;
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFEDD5 100%);
+        }
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #22c55e 0%, #eab308 50%, #ef4444 100%);
+            outline: none;
+        }
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #D4AF37;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #D4AF37;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button onclick="location.href='index.html'" class="text-gray-600 hover:text-fuyang-gold" title="返回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red">
+                        <i class="fa fa-hand-paper-o text-fuyang-gold mr-2"></i>十二井穴自测
+                    </h1>
+                </div>
+                <div class="text-sm text-gray-600">
+                    步骤 3/4
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-6xl mx-auto px-6 py-8">
+        <!-- 进度条 -->
+        <div class="mb-8 glass-effect rounded-xl p-5 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-semibold text-gray-700">诊疗进度</span>
+                <span class="text-sm text-fuyang-gold font-semibold">75%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="bg-gradient-to-r from-fuyang-gold to-amber-500 h-3 rounded-full" style="width: 75%"></div>
+            </div>
+            <div class="flex justify-between mt-3 text-xs">
+                <span class="text-green-600"><i class="fa fa-check-circle mr-1"></i>视频问诊</span>
+                <span class="text-green-600"><i class="fa fa-check-circle mr-1"></i>舌诊</span>
+                <span class="text-fuyang-gold font-semibold"><i class="fa fa-circle mr-1"></i>井穴测量</span>
+                <span class="text-gray-400">查看处方</span>
+            </div>
+        </div>
+
+        <!-- 重要提示 -->
+        <div class="mb-6 glass-effect rounded-2xl p-5 shadow-lg border-l-4 border-fuyang-gold">
+            <div class="flex items-start">
+                <div class="w-12 h-12 rounded-xl bg-fuyang-gold flex items-center justify-center text-white mr-4 flex-shrink-0">
+                    <i class="fa fa-exclamation-triangle text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-2">测量前必读</h4>
+                    <div class="text-sm text-gray-700 space-y-1">
+                        <p><i class="fa fa-check-circle text-green-500 mr-2"></i><strong>正确位置：</strong>在指甲/趾甲上测量，不在皮肤上（更准确）</p>
+                        <p><i class="fa fa-check-circle text-green-500 mr-2"></i><strong>固定距离：</strong>保持艾条距离指甲3毫米恒定（可比性）</p>
+                        <p><i class="fa fa-check-circle text-green-500 mr-2"></i><strong>钢珠直径：</strong>3mm，稍微按压但不至按变形</p>
+                        <p><i class="fa fa-times-circle text-red-500 mr-2"></i><strong>不宜测量：</strong>过饥、过饱、疲劳、饮酒、手足冰冷时</p>
+                        <p><i class="fa fa-check-circle text-green-500 mr-2"></i><strong>必须满足：</strong>安静休息5分钟，手足恢复室温</p>
+                        <p><i class="fa fa-info-circle text-blue-500 mr-2"></i><strong>左右对称：</strong>倍数 = 较大值 ÷ 较小值，倍数越大临床意义越大</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 测量教程 - 详细指导 -->
+        <div class="mb-6 glass-effect rounded-2xl p-6 shadow-lg">
+            <h3 class="text-xl font-bold text-gray-800 mb-5 flex items-center">
+                <i class="fa fa-graduation-cap text-fuyang-gold mr-2"></i>
+                井穴自测四步法
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 第一步 -->
+                <div class="p-5 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl border-l-4 border-blue-500">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold mr-3">1</div>
+                        <h4 class="font-bold text-gray-800 text-lg">准备工具</h4>
+                    </div>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li><i class="fa fa-fire text-orange-500 mr-2"></i><strong>线香：</strong>无夹芯线香（直径3mm）</li>
+                        <li><i class="fa fa-clock-o text-blue-500 mr-2"></i><strong>计时：</strong>秒表或计时器</li>
+                        <li><i class="fa fa-pencil text-green-500 mr-2"></i><strong>记录：</strong>表格和笔</li>
+                        <li><i class="fa fa-lightbulb-o text-yellow-500 mr-2"></i><strong>打火机：</strong>点燃线香</li>
+                    </ul>
+                </div>
+
+                <!-- 第二步 -->
+                <div class="p-5 bg-gradient-to-br from-green-50 to-green-100 rounded-xl border-l-4 border-green-500">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center font-bold mr-3">2</div>
+                        <h4 class="font-bold text-gray-800 text-lg">定位穴位</h4>
+                    </div>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li><i class="fa fa-hand-o-right text-blue-500 mr-2"></i><strong>手部6穴：</strong>位于指甲角旁0.1寸</li>
+                        <li><i class="fa fa-street-view text-green-500 mr-2"></i><strong>足部6穴：</strong>位于趾甲角旁0.1寸</li>
+                        <li><i class="fa fa-map-marker text-red-500 mr-2"></i><strong>标记：</strong>用彩笔在穴位做标记</li>
+                        <li><i class="fa fa-warning text-orange-500 mr-2"></i><strong>关键：</strong>但测量在指甲上，非皮肤</li>
+                    </ul>
+                </div>
+
+                <!-- 第三步 -->
+                <div class="p-5 bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl border-l-4 border-yellow-500">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-yellow-500 text-white flex items-center justify-center font-bold mr-3">3</div>
+                        <h4 class="font-bold text-gray-800 text-lg">开始测量</h4>
+                    </div>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li><i class="fa fa-arrows-v text-purple-500 mr-2"></i><strong>距离：</strong>线香距指甲3mm，保持平行</li>
+                        <li><i class="fa fa-hourglass-start text-blue-500 mr-2"></i><strong>计时：</strong>线香靠近时开始计数</li>
+                        <li><i class="fa fa-thermometer-half text-red-500 mr-2"></i><strong>感受：</strong>平心静气，专注热感</li>
+                        <li><i class="fa fa-bell text-orange-500 mr-2"></i><strong>反馈：</strong>感到烫时立即报告</li>
+                    </ul>
+                </div>
+
+                <!-- 第四步 -->
+                <div class="p-5 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl border-l-4 border-purple-500">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold mr-3">4</div>
+                        <h4 class="font-bold text-gray-800 text-lg">记录数据</h4>
+                    </div>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li><i class="fa fa-edit text-blue-500 mr-2"></i><strong>即时：</strong>立即记录数值</li>
+                        <li><i class="fa fa-list-ol text-green-500 mr-2"></i><strong>顺序：</strong>左手→右手→左脚→右脚</li>
+                        <li><i class="fa fa-repeat text-orange-500 mr-2"></i><strong>依次：</strong>按顺序测24个穴位</li>
+                        <li><i class="fa fa-check text-purple-500 mr-2"></i><strong>核对：</strong>完成后检查无误</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手脚井穴测量点示意图 -->
+        <div class="mb-6 glass-effect rounded-2xl p-6 shadow-lg">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-image text-fuyang-gold mr-2"></i>
+                手脚井穴测量点示意图
+            </h3>
+            <p class="text-sm text-gray-600 mb-4">
+                以下示意图标注了12井穴在手足上的精确位置，请参照图片进行自测
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 手部测量点 -->
+                <div class="border-2 border-fuyang-gold/30 rounded-xl p-4 bg-gradient-to-br from-amber-50 to-orange-50">
+                    <h4 class="font-bold text-amber-800 mb-3 text-center">手部六井穴测量点</h4>
+                    <div class="flex justify-center items-center">
+                        <img src="../images/hand-foot-points.jpg" alt="手足井穴测量点示意图" class="max-w-full h-auto rounded-lg shadow-md" style="max-height: 350px;" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'200\'%3E%3Crect fill=\'%23f5f5f5\' width=\'300\' height=\'200\'/%3E%3Ctext fill=\'%23999\' font-size=\'14\' x=\'50%25\' y=\'50%25\' text-anchor=\'middle\'%3E图片加载中...%3C/text%3E%3C/svg%3E'">
+                    </div>
+                    <p class="text-xs text-gray-600 mt-3 text-center">
+                        从拇指到小指依次为：少商、商阳、中冲、关冲、少冲、少泽
+                    </p>
+                </div>
+
+                <!-- 足部测量点 -->
+                <div class="border-2 border-purple-300/50 rounded-xl p-4 bg-gradient-to-br from-purple-50 to-indigo-50">
+                    <h4 class="font-bold text-purple-800 mb-3 text-center">足部六井穴测量点</h4>
+                    <p class="text-sm text-gray-600 mb-2 text-center">
+                        请参照上图下半部分（十二井穴双足测量点）
+                    </p>
+                    <div class="mt-4 p-3 bg-white/70 rounded-lg">
+                        <p class="text-xs text-gray-700 text-center leading-relaxed">
+                            从大趾到小趾依次为：<br>
+                            <span class="font-semibold">隐白、大敦、厉兑、足窍阴、内至阴、外至阴</span>
+                        </p>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-3 text-center">
+                        <i class="fa fa-info-circle text-purple-500 mr-1"></i>
+                        内至阴/外至阴为特殊命名穴位
+                    </p>
+                </div>
+            </div>
+            <div class="mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 rounded">
+                <p class="text-sm text-blue-800">
+                    <i class="fa fa-lightbulb-o mr-2"></i>
+                    <strong>提示</strong>：请参照示意图确认每个井穴的准确位置，测量时线香距离趾甲/指甲3mm，测量点在趾甲/指甲上而非皮肤上。
+                </p>
+            </div>
+        </div>
+
+        <!-- 手脚井穴测量点示意图 -->
+        <div class="mb-6 glass-effect rounded-2xl p-6 shadow-lg">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-image text-fuyang-gold mr-2"></i>
+                手脚井穴测量点示意图
+            </h3>
+            <p class="text-sm text-gray-600 mb-4">
+                以下示意图标注了12井穴在手足上的精确位置，请参照图片进行自测
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 手部测量点 -->
+                <div class="border-2 border-fuyang-gold/30 rounded-xl p-4 bg-gradient-to-br from-amber-50 to-orange-50">
+                    <h4 class="font-bold text-amber-800 mb-3 text-center">手部六井穴测量点</h4>
+                    <div class="flex justify-center items-center">
+                        <img src="../images/hand-foot-points.jpg" alt="手足井穴测量点示意图" class="max-w-full h-auto rounded-lg shadow-md" style="max-height: 350px;" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'200\'%3E%3Crect fill=\'%23f5f5f5\' width=\'300\' height=\'200\'/%3E%3Ctext fill=\'%23999\' font-size=\'14\' x=\'50%25\' y=\'50%25\' text-anchor=\'middle\'%3E图片加载中...%3C/text%3E%3C/svg%3E'">
+                    </div>
+                    <p class="text-xs text-gray-600 mt-3 text-center">
+                        从拇指到小指依次为：少商、商阳、中冲、关冲、少冲、少泽
+                    </p>
+                </div>
+
+                <!-- 足部测量点 -->
+                <div class="border-2 border-purple-300/50 rounded-xl p-4 bg-gradient-to-br from-purple-50 to-indigo-50">
+                    <h4 class="font-bold text-purple-800 mb-3 text-center">足部六井穴测量点</h4>
+                    <p class="text-sm text-gray-600 mb-2 text-center">
+                        请参照上图下半部分（十二井穴双足测量点）
+                    </p>
+                    <div class="mt-4 p-3 bg-white/70 rounded-lg">
+                        <p class="text-xs text-gray-700 text-center leading-relaxed">
+                            从大趾到小趾依次为：<br>
+                            <span class="font-semibold">隐白、大敦、厉兑、足窍阴、内至阴、外至阴</span>
+                        </p>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-3 text-center">
+                        <i class="fa fa-info-circle text-purple-500 mr-1"></i>
+                        内至阴/外至阴为特殊命名穴位
+                    </p>
+                </div>
+            </div>
+            <div class="mt-4 p-3 bg-blue-50 border-l-4 border-blue-500 rounded">
+                <p class="text-sm text-blue-800">
+                    <i class="fa fa-lightbulb-o mr-2"></i>
+                    <strong>提示</strong>：请参照示意图确认每个井穴的准确位置，测量时线香距离趾甲/指甲3mm，测量点在趾甲/指甲上而非皮肤上。
+                </p>
+            </div>
+        </div>
+
+        <!-- 测量顺序说明 -->
+        <div class="mb-6 glass-effect rounded-2xl p-6 shadow-lg">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-list-ol text-fuyang-gold mr-2"></i>
+                标准测量顺序
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 bg-blue-50 rounded-xl">
+                    <h4 class="font-semibold text-blue-800 mb-3"><i class="fa fa-hand-o-right mr-2"></i>手部穴位（左→右）</h4>
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        <span class="font-bold text-blue-600">左手：</span>少商→商阳→中冲→关冲→少冲→少泽<br>
+                        <span class="font-bold text-blue-600">右手：</span>少商→商阳→中冲→关冲→少冲→少泽
+                    </p>
+                </div>
+                <div class="p-4 bg-green-50 rounded-xl">
+                    <h4 class="font-semibold text-green-800 mb-3"><i class="fa fa-street-view mr-2"></i>足部穴位（左→右）</h4>
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        <span class="font-bold text-green-600">左脚：</span>隐白→大敦→厉兑→足窍阴→内至阴→外至阴<br>
+                        <span class="font-bold text-green-600">右脚：</span>隐白→大敦→厉兑→足窍阴→内至阴→外至阴
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 测量进度 -->
+        <div class="mb-6 glass-effect rounded-xl p-5 shadow-lg">
+            <div class="flex items-center justify-between">
+                <span class="font-semibold text-gray-800">
+                    <i class="fa fa-tasks text-fuyang-gold mr-2"></i>
+                    测量进度
+                </span>
+                <span class="text-fuyang-gold font-bold" id="progress">0/12</span>
+            </div>
+        </div>
+
+        <!-- 井穴测量列表 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="wellPointsList">
+            <!-- 动态生成 -->
+        </div>
+
+        <!-- 提交按钮 -->
+        <div class="mt-8 glass-effect rounded-xl p-6 shadow-lg">
+            <button onclick="submitWellPoints()" id="submitBtn" class="w-full bg-gray-400 text-white py-4 rounded-xl font-bold text-lg cursor-not-allowed" disabled>
+                <i class="fa fa-lock mr-2"></i>请完成所有测量后提交
+            </button>
+            <p class="text-sm text-gray-600 text-center mt-3">
+                <i class="fa fa-info-circle mr-1"></i>需完成全部12个穴位的测量才能提交
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // 十二井穴数据
+        const wellPoints = [
+            { id: 1, name: '少商', meridian: '手太阴肺经', location: '手大指端内侧，距指甲角0.1寸', side: 'left', value: null },
+            { id: 2, name: '商阳', meridian: '手阳明大肠经', location: '手食指桡侧，距指甲角0.1寸', side: 'left', value: null },
+            { id: 3, name: '中冲', meridian: '手厥阴心包经', location: '手中指端，距指甲角0.1寸', side: 'left', value: null },
+            { id: 4, name: '关冲', meridian: '手少阳三焦经', location: '手无名指尺侧，距指甲角0.1寸', side: 'left', value: null },
+            { id: 5, name: '少冲', meridian: '手少阴心经', location: '手小指内侧，距指甲角0.1寸', side: 'left', value: null },
+            { id: 6, name: '少泽', meridian: '手太阳小肠经', location: '手小指外侧，距指甲角0.1寸', side: 'left', value: null },
+            { id: 7, name: '隐白', meridian: '足太阴脾经', location: '足大趾内侧，距趾甲角0.1寸', side: 'left', value: null },
+            { id: 8, name: '大敦', meridian: '足厥阴肝经', location: '足大趾外侧，距趾甲角0.1寸', side: 'left', value: null },
+            { id: 9, name: '厉兑', meridian: '足阳明胃经', location: '足第二趾外侧，距趾甲角0.1寸', side: 'left', value: null },
+            { id: 10, name: '足窍阴', meridian: '足少阳胆经', location: '足第四趾外侧，距趾甲角0.1寸', side: 'left', value: null },
+            { id: 11, name: '内至阴', meridian: '足少阴肾经', location: '足小趾内侧，距趾甲角0.1寸（特殊替代穴）', side: 'left', value: null },
+            { id: 12, name: '外至阴', meridian: '足太阳膀胱经', location: '足小趾外侧，距趾甲角0.1寸（特殊命名）', side: 'left', value: null }
+        ];
+
+        // 渲染井穴列表
+        function renderWellPoints() {
+            const container = document.getElementById('wellPointsList');
+            container.innerHTML = wellPoints.map((point, index) => `
+                <div class="glass-effect rounded-xl p-6 shadow-lg point-card" id="point-${point.id}">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h4 class="text-lg font-bold text-gray-800 mb-1">${index + 1}. ${point.name}</h4>
+                            <p class="text-sm text-fuyang-gold font-semibold">${point.meridian}</p>
+                            <p class="text-xs text-gray-600 mt-1">${point.location}</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white font-bold text-xl" id="value-${point.id}">
+                            -
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">热感评分 (0=不敏感, 10=非常敏感)</label>
+                        <input type="range" min="0" max="10" value="5" class="slider" id="slider-${point.id}" onchange="updateValue(${point.id}, this.value)">
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-600">
+                        <span>0 (阳虚)</span>
+                        <span>5 (正常)</span>
+                        <span>10 (阳盛)</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 更新数值
+        function updateValue(id, value) {
+            const point = wellPoints.find(p => p.id === id);
+            point.value = parseInt(value);
+            document.getElementById(`value-${id}`).textContent = value;
+            document.getElementById(`point-${id}`).classList.add('active');
+
+            // 更新进度
+            const completed = wellPoints.filter(p => p.value !== null).length;
+            document.getElementById('progress').textContent = `${completed}/12`;
+
+            // 检查是否全部完成
+            if (completed === 12) {
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.className = 'w-full bg-gradient-to-r from-fuyang-gold to-amber-500 text-white py-4 rounded-xl font-bold text-lg hover:shadow-xl transition-all';
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa fa-check-circle mr-2"></i>提交井穴数据，进入下一步';
+            }
+        }
+
+        // 提交井穴数据
+        function submitWellPoints() {
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>提交中...';
+            submitBtn.disabled = true;
+
+            // 保存数据到localStorage
+            localStorage.setItem('wellPointsData', JSON.stringify(wellPoints));
+
+            // 模拟提交
+            setTimeout(() => {
+                alert('井穴数据已提交！医生正在分析中，请稍候...');
+                // 跳转到查看处方页面
+                window.location.href = 'view-prescription.html';
+            }, 2000);
+        }
+
+        // 初始化
+        renderWellPoints();
+    </script>
+</body>
+</html>

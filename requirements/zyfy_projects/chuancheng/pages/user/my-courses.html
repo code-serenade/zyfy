@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的课程 - 中原火神扶阳传承平台</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <style>
+        .user-center-layout {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        /* 左侧边栏 */
+        .user-sidebar {
+            width: 240px;
+            flex-shrink: 0;
+        }
+
+        .user-profile-card {
+            background: #FFF;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .user-avatar-lg {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #40A9FF;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .user-avatar-lg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .user-school {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .user-id {
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .sign-in-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .sign-in-btn {
+            flex: 1;
+            height: 36px;
+            background: #FF6633;
+            color: #FFF;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .points-badge {
+            height: 36px;
+            padding: 0 12px;
+            background: #FFF5F0;
+            border: 1px solid #FFE0D0;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #FF6633;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 侧边菜单 */
+        .sidebar-menu {
+            background: #FFF;
+            border-radius: 8px;
+            margin-top: 16px;
+            overflow: hidden;
+        }
+
+        .sidebar-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 20px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu-item:hover {
+            background: #FFF5F0;
+        }
+
+        .sidebar-menu-item.active {
+            background: #FFF5F0;
+            color: #FF6633;
+            border-left-color: #FF6633;
+        }
+
+        .sidebar-menu-item i {
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* 右侧主内容 */
+        .user-main-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .content-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .content-tabs {
+            display: flex;
+            border-bottom: 1px solid #E8E8E8;
+            margin-bottom: 20px;
+        }
+
+        .content-tab {
+            padding: 12px 24px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .content-tab:hover {
+            color: #FF6633;
+        }
+
+        .content-tab.active {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .content-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 3px;
+            background: #FF6633;
+            border-radius: 2px;
+        }
+
+        /* 课程列表样式 */
+        .course-list-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: #FFF;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .course-list-cover {
+            width: 200px;
+            height: 120px;
+            border-radius: 6px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .course-list-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-list-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-list-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .course-list-meta {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .course-list-meta span {
+            margin-right: 20px;
+        }
+
+        .course-list-status {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: auto;
+        }
+
+        .status-tag {
+            font-size: 13px;
+            color: #FF6633;
+        }
+
+        .notes-count {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .continue-btn {
+            margin-left: auto;
+            padding: 8px 20px;
+            border: 1px solid #FF6633;
+            color: #FF6633;
+            background: #FFF;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .continue-btn:hover {
+            background: #FF6633;
+            color: #FFF;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: #FFF;
+            border-radius: 8px;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: #F5F5F5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-icon svg {
+            width: 60px;
+            height: 60px;
+            opacity: 0.3;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* AI助手弹窗 */
+        .ai-popup {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 300px;
+            background: #FFF;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 16px;
+            display: none;
+        }
+
+        .ai-popup.show {
+            display: block;
+        }
+
+        .ai-popup-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .ai-popup-content {
+            display: flex;
+            gap: 12px;
+        }
+
+        .ai-popup-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+        }
+
+        .ai-popup-text {
+            flex: 1;
+        }
+
+        .ai-popup-text p {
+            font-size: 13px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .ai-popup-btn {
+            padding: 8px 16px;
+            background: #FFF;
+            border: 1px solid #FF6633;
+            color: #FF6633;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .ai-popup-btn:hover {
+            background: #FF6633;
+            color: #FFF;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content" style="background: #F5F5F5;">
+        <div class="container">
+            <div class="user-center-layout">
+                <!-- 左侧边栏 -->
+                <aside class="user-sidebar">
+                    <div class="user-profile-card">
+                        <div class="user-avatar-lg">
+                            <img src="../../images/default-avatar.png" alt="头像" onerror="this.parentElement.innerHTML='<span style=color:#FFF;font-size:32px>用</span>'">
+                        </div>
+                        <div class="user-name">学员</div>
+                        <div class="user-school">中原火神扶阳传承平台 · 中医学员</div>
+                        <div class="user-id">
+                            <span>📋</span>
+                        </div>
+                        <div class="sign-in-row">
+                            <button class="sign-in-btn">签到</button>
+                            <div class="points-badge">学分: 10</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-menu">
+                        <a href="my-courses.html" class="sidebar-menu-item active">
+                            <i>📹</i> 我的课程
+                        </a>
+                        <a href="class.html" class="sidebar-menu-item">
+                            <i>🎓</i> 我的班级
+                        </a>
+                        <a href="certificates.html" class="sidebar-menu-item">
+                            <i>📜</i> 我的证书
+                        </a>
+                        <a href="favorites.html" class="sidebar-menu-item">
+                            <i>⭐</i> 我的收藏
+                        </a>
+                        <a href="settings.html" class="sidebar-menu-item">
+                            <i>⚙️</i> 个人设置
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- 右侧主内容 -->
+                <div class="user-main-content">
+                    <!-- 内容标签 -->
+                    <div class="content-tabs">
+                        <div class="content-tab active" data-tab="premium">精品课</div>
+                        <div class="content-tab" data-tab="mooc">慕课</div>
+                    </div>
+
+                    <!-- 精品课列表 -->
+                    <div class="tab-content active" id="premium-content">
+                        <div class="course-list-item">
+                            <div class="course-list-cover">
+                                <img src="../../images/course1.jpg" alt="扶阳医学导论" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22120%22%3E%3Crect fill=%22%23FF6633%22 width=%22200%22 height=%22120%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23FFF%22%3E扶阳医学导论%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="course-list-info">
+                                <h3 class="course-list-title">扶阳医学导论</h3>
+                                <div class="course-list-meta">
+                                    <span>共12节</span>
+                                    <span>学习人数: 1280</span>
+                                    <span>综合评分: 4.90</span>
+                                </div>
+                                <div class="course-list-status">
+                                    <span class="status-tag">学习中</span>
+                                    <span class="notes-count">笔记: 3</span>
+                                    <button class="continue-btn" onclick="location.href='../course/detail-yangzhuyin.html'">继续学习</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-list-item">
+                            <div class="course-list-cover">
+                                <img src="../../images/course2.jpg" alt="阳主阴从论" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22120%22%3E%3Crect fill=%22%239B59B6%22 width=%22200%22 height=%22120%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23FFF%22%3E阳主阴从论%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="course-list-info">
+                                <h3 class="course-list-title">阳主阴从论</h3>
+                                <div class="course-list-meta">
+                                    <span>共8节</span>
+                                    <span>学习人数: 956</span>
+                                    <span>综合评分: 4.85</span>
+                                </div>
+                                <div class="course-list-status">
+                                    <span class="status-tag">学习中</span>
+                                    <span class="notes-count">笔记: 2</span>
+                                    <button class="continue-btn" onclick="location.href='../course/detail-yangzhuyin.html'">继续学习</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-list-item">
+                            <div class="course-list-cover">
+                                <img src="../../images/course3.jpg" alt="扶阳全息舌诊" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22120%22%3E%3Crect fill=%22%23E91E63%22 width=%22200%22 height=%22120%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23FFF%22%3E扶阳全息舌诊%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="course-list-info">
+                                <h3 class="course-list-title">扶阳全息舌诊</h3>
+                                <div class="course-list-meta">
+                                    <span>共10节</span>
+                                    <span>学习人数: 823</span>
+                                    <span>综合评分: 4.88</span>
+                                </div>
+                                <div class="course-list-status">
+                                    <span class="status-tag">学习中</span>
+                                    <span class="notes-count">笔记: 1</span>
+                                    <button class="continue-btn" onclick="location.href='../course/detail-shezhen.html'">继续学习</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-list-item">
+                            <div class="course-list-cover">
+                                <img src="../../images/course4.jpg" alt="桂枝法与附子法" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22120%22%3E%3Crect fill=%22%232196F3%22 width=%22200%22 height=%22120%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23FFF%22%3E桂枝法与附子法%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="course-list-info">
+                                <h3 class="course-list-title">桂枝法与附子法</h3>
+                                <div class="course-list-meta">
+                                    <span>共15节</span>
+                                    <span>学习人数: 1567</span>
+                                    <span>综合评分: 4.92</span>
+                                </div>
+                                <div class="course-list-status">
+                                    <span class="status-tag">已完成</span>
+                                    <span class="notes-count">笔记: 5</span>
+                                    <button class="continue-btn" onclick="location.href='../course/detail-guizhi.html'">复习课程</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-list-item">
+                            <div class="course-list-cover">
+                                <img src="../../images/course5.jpg" alt="临证实践" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22120%22%3E%3Crect fill=%22%234CAF50%22 width=%22200%22 height=%22120%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23FFF%22%3E临证实践%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="course-list-info">
+                                <h3 class="course-list-title">临证实践——卢氏医案解析</h3>
+                                <div class="course-list-meta">
+                                    <span>共20节</span>
+                                    <span>学习人数: 1124</span>
+                                    <span>综合评分: 4.95</span>
+                                </div>
+                                <div class="course-list-status">
+                                    <span class="status-tag">学习中</span>
+                                    <span class="notes-count">笔记: 8</span>
+                                    <button class="continue-btn" onclick="location.href='../course/detail-linzheng.html'">继续学习</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 慕课列表 -->
+                    <div class="tab-content" id="mooc-content">
+                        <div class="course-list-item">
+                            <div class="course-list-cover">
+                                <img src="../../images/mooc1.jpg" alt="中医基础理论" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22120%22%3E%3Crect fill=%22%231890FF%22 width=%22200%22 height=%22120%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23FFF%22%3E中医基础理论%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="course-list-info">
+                                <h3 class="course-list-title">中医基础理论</h3>
+                                <div class="course-list-meta">
+                                    <span>北京中医药大学</span>
+                                    <span>学习人数: 28456</span>
+                                    <span>综合评分: 4.90</span>
+                                </div>
+                                <div class="course-list-status">
+                                    <span class="status-tag">学习中</span>
+                                    <span class="notes-count">进度: 65%</span>
+                                    <button class="continue-btn" onclick="location.href='../course/mooc-jichulilun-bucm.html'">继续学习</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-list-item">
+                            <div class="course-list-cover">
+                                <img src="../../images/mooc2.jpg" alt="中医诊断学" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22120%22%3E%3Crect fill=%22%23722ED1%22 width=%22200%22 height=%22120%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23FFF%22%3E中医诊断学%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="course-list-info">
+                                <h3 class="course-list-title">中医诊断学</h3>
+                                <div class="course-list-meta">
+                                    <span>南京中医药大学</span>
+                                    <span>学习人数: 15678</span>
+                                    <span>综合评分: 4.85</span>
+                                </div>
+                                <div class="course-list-status">
+                                    <span class="status-tag">学习中</span>
+                                    <span class="notes-count">进度: 42%</span>
+                                    <button class="continue-btn" onclick="location.href='../course/mooc-zhenduan-njutcm.html'">继续学习</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-list-item">
+                            <div class="course-list-cover">
+                                <img src="../../images/mooc3.jpg" alt="方剂学" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22120%22%3E%3Crect fill=%22%23FA8C16%22 width=%22200%22 height=%22120%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23FFF%22%3E方剂学%3C/text%3E%3C/svg%3E'">
+                            </div>
+                            <div class="course-list-info">
+                                <h3 class="course-list-title">方剂学</h3>
+                                <div class="course-list-meta">
+                                    <span>成都中医药大学</span>
+                                    <span>学习人数: 12345</span>
+                                    <span>综合评分: 4.88</span>
+                                </div>
+                                <div class="course-list-status">
+                                    <span class="status-tag">已完成</span>
+                                    <span class="notes-count">进度: 100%</span>
+                                    <button class="continue-btn" onclick="location.href='../course/mooc-fangji-cdutcm.html'">复习课程</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>我们</h3>
+                    <div class="footer-links">
+                        <a href="#">平台介绍</a>
+                        <a href="#">联系我们</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>产品</h3>
+                    <div class="footer-links">
+                        <a href="#">精品课程</a>
+                        <a href="#">慕课专区</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>案例</h3>
+                    <div class="footer-links">
+                        <a href="#">成功案例</a>
+                        <a href="#">合作院校</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>计划</h3>
+                    <div class="footer-links">
+                        <a href="#">发展规划</a>
+                        <a href="#">最新动态</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>联系方式</h3>
+                    <div class="footer-links">
+                        <a href="#">客服热线</a>
+                        <a href="#">在线咨询</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 中原火神扶阳传承平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI助手 -->
+    <div class="ai-assistant">
+        <button class="ai-assistant-btn" title="AI助手" onclick="toggleAiPopup()">🤖</button>
+    </div>
+
+    <!-- AI助手弹窗 -->
+    <div class="ai-popup" id="aiPopup">
+        <button class="ai-popup-close" onclick="toggleAiPopup()">&times;</button>
+        <div class="ai-popup-content">
+            <div class="ai-popup-avatar"></div>
+            <div class="ai-popup-text">
+                <p>嗨，你的AI学习伙伴已就绪，点击探索，让学习更有趣！</p>
+                <button class="ai-popup-btn" onclick="location.href='../ai/botrix.html'">去试试</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/app.js"></script>
+    <script>
+        // 标签切换
+        const tabs = document.querySelectorAll('.content-tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabName = this.dataset.tab;
+
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === tabName + '-content') {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // AI助手弹窗
+        function toggleAiPopup() {
+            const popup = document.getElementById('aiPopup');
+            popup.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

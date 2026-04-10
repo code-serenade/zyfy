@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>选择诊疗模式 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .mode-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .mode-card-online {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+
+        .mode-card-offline {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .feature-item {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .feature-item:nth-child(1) { animation-delay: 0.1s; }
+        .feature-item:nth-child(2) { animation-delay: 0.2s; }
+        .feature-item:nth-child(3) { animation-delay: 0.3s; }
+        .feature-item:nth-child(4) { animation-delay: 0.4s; }
+        .feature-item:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title-animation {
+            animation: titleFade 1s ease;
+        }
+
+        @keyframes titleFade {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-7xl w-full">
+        <!-- 标题区域 -->
+        <div class="text-center mb-12 title-animation">
+            <div class="inline-block mb-4">
+                <div class="w-20 h-20 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center mx-auto shadow-2xl">
+                    <i class="fa fa-fire text-white text-4xl"></i>
+                </div>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-3">中原火神诊疗工具</h1>
+            <p class="text-xl text-gray-600 mb-2">请选择您的诊疗模式</p>
+            <p class="text-sm text-gray-500">根据患者所在位置和诊疗需求选择合适的模式</p>
+        </div>
+
+        <!-- 模式选择卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            <!-- 线上模式 -->
+            <div onclick="selectMode('online')" class="mode-card mode-card-online rounded-3xl p-8 text-white shadow-2xl">
+                <div class="text-center mb-6">
+                    <div class="w-24 h-24 bg-white/20 backdrop-blur rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-video-camera text-white text-5xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-2">线上模式</h2>
+                    <p class="text-blue-100">远程视频诊疗</p>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <div class="feature-item flex items-start bg-white/10 backdrop-blur rounded-lg p-4">
+                        <i class="fa fa-check-circle text-white text-xl mr-3 mt-1"></i>
+                        <div>
+                            <p class="font-bold">视频实时问诊</p>
+                            <p class="text-sm text-blue-100">与患者视频通话，远程了解病情</p>
+                        </div>
+                    </div>
+                    <div class="feature-item flex items-start bg-white/10 backdrop-blur rounded-lg p-4">
+                        <i class="fa fa-check-circle text-white text-xl mr-3 mt-1"></i>
+                        <div>
+                            <p class="font-bold">远程舌诊拍照</p>
+                            <p class="text-sm text-blue-100">指导患者拍摄舌象，七要素分析</p>
+                        </div>
+                    </div>
+                    <div class="feature-item flex items-start bg-white/10 backdrop-blur rounded-lg p-4">
+                        <i class="fa fa-check-circle text-white text-xl mr-3 mt-1"></i>
+                        <div>
+                            <p class="font-bold">12井穴热感测量</p>
+                            <p class="text-sm text-blue-100">远程指导井穴测量，阴阳数字辨证</p>
+                        </div>
+                    </div>
+                    <div class="feature-item flex items-start bg-white/10 backdrop-blur rounded-lg p-4">
+                        <i class="fa fa-check-circle text-white text-xl mr-3 mt-1"></i>
+                        <div>
+                            <p class="font-bold">在线开具处方</p>
+                            <p class="text-sm text-blue-100">完成诊断后在线开方，邮寄药材</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="inline-block px-6 py-3 bg-white text-blue-600 rounded-full font-bold hover:bg-blue-50 transition-colors">
+                        <i class="fa fa-arrow-right mr-2"></i>
+                        选择线上模式
+                    </div>
+                </div>
+            </div>
+
+            <!-- 线下模式 -->
+            <div onclick="selectMode('offline')" class="mode-card mode-card-offline rounded-3xl p-8 text-white shadow-2xl">
+                <div class="text-center mb-6">
+                    <div class="w-24 h-24 bg-white/20 backdrop-blur rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-user-md text-white text-5xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-2">线下模式</h2>
+                    <p class="text-green-100">现场面对面诊疗</p>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <div class="feature-item flex items-start bg-white/10 backdrop-blur rounded-lg p-4">
+                        <i class="fa fa-check-circle text-white text-xl mr-3 mt-1"></i>
+                        <div>
+                            <p class="font-bold">现场问诊</p>
+                            <p class="text-sm text-green-100">面对面交流，全面了解病情</p>
+                        </div>
+                    </div>
+                    <div class="feature-item flex items-start bg-white/10 backdrop-blur rounded-lg p-4">
+                        <i class="fa fa-check-circle text-white text-xl mr-3 mt-1"></i>
+                        <div>
+                            <p class="font-bold">现场舌诊拍照</p>
+                            <p class="text-sm text-green-100">当面观察舌象，可选拍照记录</p>
+                        </div>
+                    </div>
+                    <div class="feature-item flex items-start bg-white/10 backdrop-blur rounded-lg p-4">
+                        <i class="fa fa-check-circle text-white text-xl mr-3 mt-1"></i>
+                        <div>
+                            <p class="font-bold">传统脉诊</p>
+                            <p class="text-sm text-green-100">医生亲自把脉，精确诊断阳虚程度</p>
+                        </div>
+                    </div>
+                    <div class="feature-item flex items-start bg-white/10 backdrop-blur rounded-lg p-4">
+                        <i class="fa fa-check-circle text-white text-xl mr-3 mt-1"></i>
+                        <div>
+                            <p class="font-bold">当场开具处方</p>
+                            <p class="text-sm text-green-100">现场诊断开方，立即抓药</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="inline-block px-6 py-3 bg-white text-green-600 rounded-full font-bold hover:bg-green-50 transition-colors">
+                        <i class="fa fa-arrow-right mr-2"></i>
+                        选择线下模式
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 提示信息 -->
+        <div class="text-center mt-8 text-gray-600">
+            <p class="text-sm">💡 提示：选择模式后将进入相应的诊疗流程</p>
+        </div>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script>
+        function selectMode(mode) {
+            console.log('选择模式:', mode);
+
+            // 保存模式到 localStorage
+            if (typeof dataManager !== 'undefined') {
+                const success = dataManager.setConsultationMode(mode);
+                console.log('模式保存结果:', success);
+
+                if (success) {
+                    const modeName = mode === 'online' ? '线上模式' : '线下模式';
+                    console.log('已选择:', modeName);
+
+                    // 根据模式跳转到不同的home页面
+                    setTimeout(() => {
+                        if (mode === 'online') {
+                            window.location.href = 'home.html';  // 线上模式首页
+                        } else {
+                            window.location.href = 'home-offline.html';  // 线下模式首页
+                        }
+                    }, 300);
+                } else {
+                    alert('模式设置失败，请重试');
+                }
+            } else {
+                console.error('dataManager 未加载');
+                // 即使未加载也允许跳转，使用默认模式
+                localStorage.setItem('consultationMode', mode);
+                setTimeout(() => {
+                    if (mode === 'online') {
+                        window.location.href = 'home.html';  // 线上模式首页
+                    } else {
+                        window.location.href = 'home-offline.html';  // 线下模式首页
+                    }
+                }, 300);
+            }
+        }
+    </script>
+</body>
+</html>

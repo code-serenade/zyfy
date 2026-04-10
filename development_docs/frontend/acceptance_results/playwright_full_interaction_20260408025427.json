@@ -1,0 +1,805 @@
+{
+  "time": "2026-04-08T02:52:32.818Z",
+  "base": "http://127.0.0.1:43127",
+  "checkedRoutes": 33,
+  "routePass": 33,
+  "routeFail": 0,
+  "clickPass": 33,
+  "clickFail": 33,
+  "routeDetails": [
+    {
+      "route": "/login",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/huanzhe/index",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/huanzhe/doctors-list",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/huanzhe/consultation-apply",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/huanzhe/patient-chat",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/huanzhe/view-prescription",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/yisheng/index",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/yisheng/patient-requests",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/yisheng/tongue-diagnosis",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/yisheng/diagnosis",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/yisheng/prescription",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/yisheng/follow-up",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/guanli/index",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/guanli/admin-doctors",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/guanli/admin-patients",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/guanli/admin-records",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/guanli/admin-batch-import",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/chuancheng/index",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-guizhi",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-linzheng",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-shezhen",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/chuancheng/pages/user/certificates",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/chuancheng/pages/user/practice",
+      "pass": true,
+      "note": "status=200"
+    },
+    {
+      "route": "/chuancheng/pages/user/todo",
+      "pass": true,
+      "note": "status=200"
+    }
+  ],
+  "clickDetails": [
+    {
+      "route": "/login",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/login",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/huanzhe/index",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/index",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/huanzhe/doctors-list",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/doctors-list",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/huanzhe/consultation-apply",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/consultation-apply",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/huanzhe/patient-chat",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/patient-chat",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/huanzhe/view-prescription",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/view-prescription",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/yisheng/index",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/index",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/yisheng/patient-requests",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patient-requests",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/yisheng/tongue-diagnosis",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/tongue-diagnosis",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/yisheng/diagnosis",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/diagnosis",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/yisheng/prescription",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/prescription",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/yisheng/follow-up",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/yisheng/follow-up",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/guanli/index",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/guanli/index",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/guanli/admin-doctors",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-doctors",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/guanli/admin-patients",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-patients",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/guanli/admin-records",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-records",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/guanli/admin-batch-import",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-batch-import",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/chuancheng/index",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/index",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-guizhi",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/article-guizhi",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-linzheng",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/video-linzheng",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-shezhen",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-shezhen",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/chuancheng/pages/user/certificates",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/certificates",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/chuancheng/pages/user/practice",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/practice",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    },
+    {
+      "route": "/chuancheng/pages/user/todo",
+      "idx": 0,
+      "text": "跟随系统",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": true
+    },
+    {
+      "route": "/chuancheng/pages/user/todo",
+      "idx": 1,
+      "text": "简体中文",
+      "href": "",
+      "before": "http://127.0.0.1:43127/login",
+      "after": "http://127.0.0.1:43127/login",
+      "pass": false,
+      "note": "TimeoutError: locator.click: Timeout 2500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href], button:not([disabled])').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <button dir"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模式切换诊断工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-red-100 border-l-4 border-red-500 p-4 mb-6">
+            <h1 class="text-2xl font-bold text-red-800 mb-2">🔧 模式切换诊断工具</h1>
+            <p class="text-red-700">请按照下面的步骤检查问题</p>
+        </div>
+
+        <!-- 步骤1：检查文件加载 -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-6">
+            <h2 class="text-xl font-bold mb-4">步骤1: 检查 data-manager.js 是否加载</h2>
+            <button onclick="checkDataManager()" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                点击检查
+            </button>
+            <div id="result1" class="mt-4 p-4 bg-gray-50 rounded"></div>
+        </div>
+
+        <!-- 步骤2：测试模式切换 -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-6">
+            <h2 class="text-xl font-bold mb-4">步骤2: 测试模式切换功能</h2>
+            <div class="space-x-2 mb-4">
+                <button onclick="testSwitch('online')" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                    切换到线上模式
+                </button>
+                <button onclick="testSwitch('offline')" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                    切换到线下模式
+                </button>
+            </div>
+            <div id="result2" class="mt-4 p-4 bg-gray-50 rounded"></div>
+        </div>
+
+        <!-- 步骤3：测试函数是否存在 -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-6">
+            <h2 class="text-xl font-bold mb-4">步骤3: 在 home.html 上测试</h2>
+            <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4">
+                <p class="font-bold mb-2">请打开 home.html，按 F12 打开控制台，然后输入：</p>
+                <code class="block bg-gray-800 text-green-400 p-3 rounded mb-2">
+                    typeof toggleModeMenu
+                </code>
+                <p class="text-sm mb-2">应该返回: "function"</p>
+
+                <code class="block bg-gray-800 text-green-400 p-3 rounded mb-2">
+                    typeof switchMode
+                </code>
+                <p class="text-sm mb-2">应该返回: "function"</p>
+
+                <code class="block bg-gray-800 text-green-400 p-3 rounded mb-2">
+                    typeof dataManager
+                </code>
+                <p class="text-sm mb-2">应该返回: "object"</p>
+            </div>
+        </div>
+
+        <!-- 步骤4：手动测试 -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-6">
+            <h2 class="text-xl font-bold mb-4">步骤4: 手动触发切换</h2>
+            <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4">
+                <p class="font-bold mb-2">在 home.html 的控制台中输入：</p>
+                <code class="block bg-gray-800 text-green-400 p-3 rounded mb-2">
+                    switchMode('offline')
+                </code>
+                <p class="text-sm mb-2">应该弹出提示"已切换至线下模式"</p>
+
+                <code class="block bg-gray-800 text-green-400 p-3 rounded mb-2">
+                    updateModeDisplay()
+                </code>
+                <p class="text-sm">应该看到卡片更新</p>
+            </div>
+        </div>
+
+        <!-- 控制台日志 -->
+        <div class="bg-white p-6 rounded-lg shadow-lg">
+            <h2 class="text-xl font-bold mb-4">控制台日志</h2>
+            <div id="console" class="bg-gray-900 text-green-400 p-4 rounded font-mono text-sm h-64 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script>
+        function log(message, type = 'info') {
+            const consoleDiv = document.getElementById('console');
+            const time = new Date().toLocaleTimeString();
+            const color = type === 'error' ? 'text-red-400' : type === 'success' ? 'text-green-400' : 'text-blue-400';
+            consoleDiv.innerHTML += `<div class="${color}">[${time}] ${message}</div>`;
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+
+        function checkDataManager() {
+            const result = document.getElementById('result1');
+            log('开始检查 dataManager...');
+
+            if (typeof dataManager === 'undefined') {
+                result.innerHTML = `
+                    <div class="text-red-600 font-bold">❌ 失败</div>
+                    <p class="text-red-600">dataManager 未定义</p>
+                    <p class="text-sm mt-2">可能原因：</p>
+                    <ul class="list-disc ml-6 text-sm">
+                        <li>data-manager.js 文件不存在</li>
+                        <li>data-manager.js 文件路径错误</li>
+                        <li>JavaScript 加载顺序问题</li>
+                    </ul>
+                `;
+                log('❌ dataManager 未定义', 'error');
+                return;
+            }
+
+            log('✓ dataManager 已定义', 'success');
+
+            // 测试各个方法
+            const tests = [];
+            try {
+                const mode = dataManager.getConsultationMode();
+                tests.push(`✓ getConsultationMode(): ${mode}`);
+                log(`✓ getConsultationMode(): ${mode}`, 'success');
+            } catch (e) {
+                tests.push(`❌ getConsultationMode() 失败: ${e.message}`);
+                log(`❌ getConsultationMode() 失败: ${e.message}`, 'error');
+            }
+
+            try {
+                const config = dataManager.getModeConfig();
+                tests.push(`✓ getModeConfig(): ${JSON.stringify(config.labels)}`);
+                log(`✓ getModeConfig() 成功`, 'success');
+            } catch (e) {
+                tests.push(`❌ getModeConfig() 失败: ${e.message}`);
+                log(`❌ getModeConfig() 失败: ${e.message}`, 'error');
+            }
+
+            result.innerHTML = `
+                <div class="text-green-600 font-bold">✅ 成功</div>
+                <div class="mt-2 space-y-1">
+                    ${tests.map(t => `<div class="text-sm">${t}</div>`).join('')}
+                </div>
+            `;
+        }
+
+        function testSwitch(mode) {
+            const result = document.getElementById('result2');
+            log(`尝试切换到 ${mode} 模式...`);
+
+            if (typeof dataManager === 'undefined') {
+                result.innerHTML = `<div class="text-red-600">❌ dataManager 未定义，无法切换</div>`;
+                log('❌ dataManager 未定义', 'error');
+                return;
+            }
+
+            try {
+                const success = dataManager.setConsultationMode(mode);
+                if (success) {
+                    const config = dataManager.getModeConfig();
+                    result.innerHTML = `
+                        <div class="text-green-600 font-bold">✅ 切换成功</div>
+                        <div class="mt-2">
+                            <p><strong>当前模式:</strong> ${config.labels.name}</p>
+                            <p><strong>描述:</strong> ${config.labels.description}</p>
+                        </div>
+                    `;
+                    log(`✅ 成功切换到 ${config.labels.name}`, 'success');
+                    alert(`✅ 已切换至${config.labels.name}`);
+                } else {
+                    result.innerHTML = `<div class="text-red-600">❌ 切换失败</div>`;
+                    log('❌ 切换失败', 'error');
+                }
+            } catch (e) {
+                result.innerHTML = `<div class="text-red-600">❌ 错误: ${e.message}</div>`;
+                log(`❌ 错误: ${e.message}`, 'error');
+            }
+        }
+
+        // 页面加载时自动检查
+        window.onload = function() {
+            log('=== 诊断工具已加载 ===');
+            setTimeout(checkDataManager, 500);
+        };
+    </script>
+</body>
+</html>

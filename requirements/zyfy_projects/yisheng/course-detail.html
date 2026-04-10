@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>病程详情 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: linear-gradient(180deg, #D4AF37, transparent);
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <button onclick="goBack()" class="text-gray-600 hover:text-fuyang-gold">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red">病程详情</h1>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- 患者基本信息 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg mb-6">
+            <div class="flex items-start justify-between">
+                <div class="flex items-start space-x-4">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white text-3xl font-bold">
+                        <span id="patientInitial"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center mb-2">
+                            <h2 class="text-2xl font-bold text-gray-800 mr-3" id="patientName"></h2>
+                            <span id="statusBadge" class="px-3 py-1 text-sm font-medium rounded-full"></span>
+                        </div>
+                        <div id="patientBasicInfo" class="flex items-center space-x-4 text-gray-600 mb-2">
+                            <!-- 动态加载 -->
+                        </div>
+                        <div class="bg-blue-50 border-l-4 border-blue-400 p-3 rounded-r-lg">
+                            <p class="text-sm font-semibold text-blue-800 mb-1">
+                                <i class="fa fa-stethoscope mr-2"></i>疾病诊断：<span id="diseaseName"></span>
+                            </p>
+                            <p class="text-sm text-gray-700" id="initialSymptoms"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="location.href='patient-chat.html'" class="px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-colors">
+                        <i class="fa fa-comments mr-2"></i>医患沟通
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 诊疗时间轴 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">
+                <i class="fa fa-history text-fuyang-red mr-2"></i>诊疗全流程
+            </h3>
+            <div id="timeline" class="space-y-8">
+                <!-- 动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script>
+        let currentPatient = null;
+        let currentCourse = null;
+
+        function loadCourseDetail() {
+            const patientId = parseInt(localStorage.getItem('currentPatientId'));
+            const courseId = parseInt(localStorage.getItem('currentCourseId')) || 1;
+
+            currentPatient = dataManager.getPatientById(patientId);
+            if (!currentPatient) {
+                alert('未找到患者信息');
+                location.href = 'patients-list.html';
+                return;
+            }
+
+            currentCourse = currentPatient.courses.find(c => c.courseId === courseId);
+            if (!currentCourse) {
+                currentCourse = currentPatient.courses[0];
+            }
+
+            // 显示患者基本信息
+            document.getElementById('patientInitial').textContent = currentPatient.name.charAt(0);
+            document.getElementById('patientName').textContent = currentPatient.name;
+
+            const statusConfig = {
+                'healed': { text: '已痊愈', color: 'bg-green-100 text-green-800 border-green-300' },
+                'medication': { text: '服药中', color: 'bg-blue-100 text-blue-800 border-blue-300' },
+                'follow_up': { text: '待复诊', color: 'bg-yellow-100 text-yellow-800 border-yellow-300' }
+            };
+
+            const config = statusConfig[currentCourse.status] || statusConfig['medication'];
+            const statusBadge = document.getElementById('statusBadge');
+            statusBadge.textContent = config.text;
+            statusBadge.className = `px-3 py-1 text-sm font-medium rounded-full border ${config.color}`;
+
+            const genderText = currentPatient.gender === 'male' ? '男' : '女';
+            const genderIcon = currentPatient.gender === 'male' ? 'fa-mars' : 'fa-venus';
+            const genderColor = currentPatient.gender === 'male' ? 'text-blue-500' : 'text-pink-500';
+
+            document.getElementById('patientBasicInfo').innerHTML = `
+                <span><i class="fa ${genderIcon} ${genderColor} mr-1"></i>${genderText} / ${currentPatient.age}岁</span>
+                <span><i class="fa fa-phone text-fuyang-gold mr-1"></i>${currentPatient.phone}</span>
+                <span><i class="fa fa-calendar text-fuyang-gold mr-1"></i>初诊: ${currentCourse.startDate}</span>
+            `;
+
+            document.getElementById('diseaseName').textContent = currentCourse.disease;
+            document.getElementById('initialSymptoms').textContent = currentCourse.initialSymptoms;
+
+            // 渲染时间轴
+            renderTimeline();
+        }
+
+        function renderTimeline() {
+            const timeline = document.getElementById('timeline');
+            const items = [];
+
+            // 添加所有诊疗记录
+            currentCourse.consultations.forEach((consultation, index) => {
+                items.push({
+                    type: 'consultation',
+                    date: consultation.date,
+                    data: consultation
+                });
+            });
+
+            // 添加所有沟通记录
+            currentCourse.communications.forEach(comm => {
+                items.push({
+                    type: 'communication',
+                    date: comm.date,
+                    data: comm
+                });
+            });
+
+            // 如果已结束,添加结束记录
+            if (currentCourse.endDate) {
+                items.push({
+                    type: 'completion',
+                    date: currentCourse.endDate,
+                    data: { outcome: currentCourse.outcome }
+                });
+            }
+
+            // 按日期排序
+            items.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            // 渲染
+            const html = items.map((item, index) => {
+                if (item.type === 'consultation') {
+                    return renderConsultation(item.data, index);
+                } else if (item.type === 'communication') {
+                    return renderCommunication(item.data);
+                } else {
+                    return renderCompletion(item.data);
+                }
+            }).join('');
+
+            timeline.innerHTML = html;
+        }
+
+        function renderConsultation(consultation, index) {
+            const typeText = consultation.type === 'initial' ? '初诊' : '复诊';
+            const typeColor = consultation.type === 'initial' ? 'fuyang-red' : 'fuyang-gold';
+
+            return `
+                <div class="timeline-item">
+                    <div class="timeline-dot bg-${typeColor} shadow-lg">
+                        <i class="fa ${consultation.type === 'initial' ? 'fa-stethoscope' : 'fa-refresh'} text-white"></i>
+                    </div>
+                    <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-${typeColor}/30 rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800">${typeText}记录</h4>
+                                <p class="text-sm text-gray-600">
+                                    <i class="fa fa-calendar mr-2"></i>${consultation.date}
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 bg-${typeColor} text-white text-sm rounded-full">诊次 ${consultation.consultationId}</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-white/80 rounded-lg p-4">
+                                <p class="text-sm font-semibold text-gray-700 mb-2">
+                                    <i class="fa fa-heartbeat text-fuyang-red mr-2"></i>诊断：
+                                </p>
+                                <p class="text-gray-800">${consultation.diagnosis}</p>
+                            </div>
+
+                            <div class="bg-white/80 rounded-lg p-4">
+                                <p class="text-sm font-semibold text-gray-700 mb-2">
+                                    <i class="fa fa-fire text-fuyang-gold mr-2"></i>治法：
+                                </p>
+                                <p class="text-gray-800 font-medium">${consultation.method}</p>
+                            </div>
+
+                            <div class="bg-white/80 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <p class="text-sm font-semibold text-gray-700">
+                                        <i class="fa fa-flask text-green-600 mr-2"></i>处方：
+                                    </p>
+                                    <span class="text-sm text-gray-600">${consultation.doses}</span>
+                                </div>
+                                <p class="text-gray-800 leading-relaxed text-sm">${consultation.prescription}</p>
+                            </div>
+
+                            ${consultation.note ? `
+                            <div class="bg-blue-50 border-l-4 border-blue-400 p-3 rounded-r-lg">
+                                <p class="text-sm text-blue-800">
+                                    <i class="fa fa-info-circle mr-2"></i>${consultation.note}
+                                </p>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCommunication(comm) {
+            const isDoctor = comm.sender === 'doctor';
+            const bgColor = isDoctor ? 'bg-purple-50' : 'bg-blue-50';
+            const icon = isDoctor ? 'fa-user-md' : 'fa-user';
+            const iconColor = isDoctor ? 'purple' : 'blue';
+
+            return `
+                <div class="timeline-item">
+                    <div class="timeline-dot bg-${iconColor}-500 shadow-lg">
+                        <i class="fa ${icon} text-white"></i>
+                    </div>
+                    <div class="${bgColor} border-2 border-${iconColor}-200 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <p class="font-semibold text-gray-800">
+                                ${isDoctor ? '医生' : '患者'} · ${comm.date} ${comm.time}
+                            </p>
+                        </div>
+                        <p class="text-gray-700">${comm.message}</p>
+                        ${comm.healthData ? `
+                        <div class="mt-2 flex flex-wrap gap-2">
+                            ${Object.entries(comm.healthData).map(([key, value]) => `
+                                <span class="px-2 py-1 bg-white rounded text-xs text-gray-600">
+                                    ${key}: ${value}
+                                </span>
+                            `).join('')}
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCompletion(data) {
+            return `
+                <div class="timeline-item">
+                    <div class="timeline-dot bg-green-500 shadow-lg">
+                        <i class="fa fa-check text-white"></i>
+                    </div>
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-300 rounded-xl p-6">
+                        <h4 class="text-xl font-bold text-green-800 mb-3">
+                            <i class="fa fa-check-circle mr-2"></i>治疗完成
+                        </h4>
+                        <p class="text-gray-700 mb-4">${data.outcome}</p>
+                        <div class="flex items-center text-sm text-green-700">
+                            <i class="fa fa-thumbs-up mr-2"></i>
+                            <span>诊疗圆满结束</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function goBack() {
+            const from = localStorage.getItem('fromPage');
+            if (from === 'patients-list') {
+                location.href = 'patients-list.html';
+            } else {
+                location.href = 'home.html';
+            }
+        }
+
+        window.onload = function() {
+            localStorage.setItem('fromPage', 'course-detail');
+            loadCourseDetail();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桂枝法与附子法 - 图文专栏 | 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+        .article-header { background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%); padding: 40px 0; color: #fff; }
+        .article-header-content { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        .article-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; }
+        .article-title { font-size: 32px; font-weight: bold; margin-bottom: 16px; }
+        .article-meta { display: flex; gap: 24px; font-size: 14px; opacity: 0.9; }
+        .main-content { max-width: 900px; margin: -40px auto 0; padding: 0 20px 60px; position: relative; z-index: 10; }
+        .article-body { background: #fff; border-radius: 12px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .article-content { line-height: 2; color: #333; font-size: 16px; }
+        .article-content h2 { font-size: 22px; color: #9B59B6; margin: 32px 0 16px; padding-bottom: 10px; border-bottom: 2px solid #E8D5F0; }
+        .article-content h3 { font-size: 18px; color: #333; margin: 24px 0 12px; }
+        .article-content p { margin-bottom: 16px; text-align: justify; }
+        .article-content blockquote { background: #f9f5fc; border-left: 4px solid #9B59B6; padding: 16px 20px; margin: 20px 0; color: #666; font-style: italic; }
+        .method-card { background: linear-gradient(135deg, #f9f5fc 0%, #fff 100%); border: 1px solid #E8D5F0; border-radius: 12px; padding: 24px; margin: 24px 0; }
+        .method-card h4 { color: #9B59B6; margin-bottom: 12px; font-size: 18px; }
+        .method-card p { margin-bottom: 12px; }
+        .herb-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .herb-tag { background: #9B59B6; color: #fff; padding: 4px 12px; border-radius: 15px; font-size: 13px; }
+        .article-content ul { margin: 16px 0; padding-left: 24px; }
+        .article-content li { margin-bottom: 8px; }
+        .article-footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid #eee; }
+        .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+        .article-tag { background: #f5f5f5; color: #666; padding: 6px 14px; border-radius: 16px; font-size: 13px; }
+        .article-actions { display: flex; gap: 16px; }
+        .article-action-btn { display: flex; align-items: center; gap: 8px; padding: 12px 24px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; color: #666; cursor: pointer; transition: all 0.3s; }
+        .article-action-btn:hover { border-color: #9B59B6; color: #9B59B6; }
+        .related-section { margin-top: 40px; }
+        .related-title { font-size: 20px; color: #333; margin-bottom: 20px; }
+        .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .related-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: all 0.3s; }
+        .related-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+        .related-card-cover { height: 120px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: bold; position: relative; }
+        .related-card-type { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.5); color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
+        .related-card-info { padding: 16px; }
+        .related-card-title { font-size: 14px; color: #333; margin-bottom: 8px; }
+        .related-card-desc { font-size: 12px; color: #999; }
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; }
+        .footer-links { display: flex; gap: 60px; }
+        .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+        .footer-col a { display: block; color: #999; font-size: 13px; margin-bottom: 10px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+        .ai-float { position: fixed; right: 20px; bottom: 100px; z-index: 100; }
+        .ai-float-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 28px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo"><span class="header-logo-text">中原火神扶阳传承平台</span></a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="premium.html" class="active">理论课程</a>
+                <a href="resource.html">资源库</a>
+                <a href="mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search"><input type="text" placeholder="搜索课程、医案、知识..."><span class="header-search-icon">🔍</span></div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="article-header">
+        <div class="article-header-content">
+            <span class="article-badge">📄 图文专栏</span>
+            <h1 class="article-title">桂枝法与附子法</h1>
+            <div class="article-meta">
+                <span>作者：中原火神扶阳学派</span>
+                <span>分类：治法精要</span>
+                <span>阅读：1,923人</span>
+                <span>收藏：367次</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <article class="article-body">
+            <div class="article-content">
+                <p>中原火神扶阳传承治病之法，归纳起来主要有三法：桂枝法、附子法、附子桂枝法（水土合德之法）。这三法涵盖了中原火神扶阳学派临床治疗的核心方法论，是脉法药三位一体的具体体现。</p>
+
+                <h2>一、桂枝法 - 治表症阳虚</h2>
+                <p>切脉有表症阳虚应用桂枝法。桂枝法立土极于后天，调和营卫，温通阳气。适用于表阳虚弱、营卫不和的病症。</p>
+
+                <div class="method-card">
+                    <h4>桂枝法常用药物</h4>
+                    <p>桂枝法以温通阳气、调和营卫为主，常用药物包括：</p>
+                    <div class="herb-list">
+                        <span class="herb-tag">桂枝尖</span>
+                        <span class="herb-tag">白术/苍术</span>
+                        <span class="herb-tag">小茴香</span>
+                        <span class="herb-tag">生姜</span>
+                        <span class="herb-tag">炙甘草</span>
+                        <span class="herb-tag">淫羊藿</span>
+                    </div>
+                </div>
+
+                <blockquote>
+                    桂枝法要义在于"立土极于后天"，通过温养脾胃中焦，使后天之本得以健运，阳气得以升发。
+                </blockquote>
+
+                <h2>二、附子法 - 治里症阳虚</h2>
+                <p>切脉有里症阳虚应用附子法。附子法立水极于先天，温肾壮阳，回阳救逆。适用于肾阳虚衰、真阳不足的病症。</p>
+
+                <div class="method-card">
+                    <h4>附子法常用药物</h4>
+                    <p>附子法以温肾回阳、扶助元阳为主，常用药物包括：</p>
+                    <div class="herb-list">
+                        <span class="herb-tag">制附片</span>
+                        <span class="herb-tag">干姜</span>
+                        <span class="herb-tag">肉桂</span>
+                        <span class="herb-tag">炙甘草</span>
+                        <span class="herb-tag">补骨脂</span>
+                        <span class="herb-tag">菟丝子</span>
+                    </div>
+                </div>
+
+                <h2>三、附子桂枝法 - 水土合德</h2>
+                <p>切脉有表里皆虚应用附子桂枝法，即水土合德之法。此法兼顾先后天，既温肾阳以固根本，又温脾阳以化生万物。</p>
+
+                <div class="method-card">
+                    <h4>水土合德法常用药物</h4>
+                    <p>先后天并调，水火既济，常用药物包括：</p>
+                    <div class="herb-list">
+                        <span class="herb-tag">制附片</span>
+                        <span class="herb-tag">桂枝</span>
+                        <span class="herb-tag">干姜</span>
+                        <span class="herb-tag">白术</span>
+                        <span class="herb-tag">炙甘草</span>
+                        <span class="herb-tag">生姜</span>
+                        <span class="herb-tag">大枣</span>
+                    </div>
+                </div>
+
+                <h2>四、三法临证要点</h2>
+                <ul>
+                    <li><strong>辨脉为先</strong>：三法运用必须以脉诊为依据，脉浮而虚用桂枝法，脉沉而弱用附子法</li>
+                    <li><strong>阴阳为纲</strong>：判断阴阳属性是选法的根本</li>
+                    <li><strong>表里为目</strong>：病位在表在里决定具体用法</li>
+                    <li><strong>虚实为要</strong>：虚则补之，实则泻之，中原火神扶阳以补虚为主</li>
+                </ul>
+
+                <blockquote>
+                    "法无定法，以脉为准。脉之所示，即法之所向。" ——
+                </blockquote>
+            </div>
+
+            <div class="article-footer">
+                <div class="article-tags">
+                    <span class="article-tag">桂枝法</span>
+                    <span class="article-tag">附子法</span>
+                    <span class="article-tag">水土合德</span>
+                    <span class="article-tag">中原火神扶阳三法</span>
+                </div>
+                <div class="article-actions">
+                    <div class="article-action-btn">👍 点赞 (256)</div>
+                    <div class="article-action-btn">⭐ 收藏 (367)</div>
+                    <div class="article-action-btn">💬 评论 (42)</div>
+                    <div class="article-action-btn">📤 分享</div>
+                </div>
+                <div style="margin-top: 24px; padding: 20px; background: linear-gradient(135deg, #fff8f5 0%, #fff 100%); border: 1px solid #FFE0D0; border-radius: 8px;">
+                    <h4 style="color: #FF6633; margin-bottom: 12px;">📚 完整资料下载</h4>
+                    <p style="color: #666; margin-bottom: 12px;">本文节选自《扶阳治病》，包含治病次第学、阳主阴从论、阴阳辨证两大法则、桂枝法附子法等完整理论。</p>
+                    <a href="../../resources/扶阳治病.md" download style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #FF6633; color: #fff; border-radius: 6px; font-size: 14px; margin-right: 12px;">📥 下载扶阳治病.md</a>
+                    <a href="../../resources/阴阳数字.md" download style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #1890FF; color: #fff; border-radius: 6px; font-size: 14px;">📥 下载阴阳数字.md</a>
+                </div>
+            </div>
+        </article>
+
+        <section class="related-section">
+            <h2 class="related-title">相关推荐</h2>
+            <div class="related-grid">
+                <a href="article-yangzhuyin.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #fa8c16 0%, #ffc069 100%);">
+                        <span class="related-card-type">📄 图文</span>
+                        阳主阴从论
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">阳主阴从论</h3>
+                        <p class="related-card-desc">中原火神扶阳传承核心理论</p>
+                    </div>
+                </a>
+                <a href="article-linzheng.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #40A9FF 0%, #1890FF 100%);">
+                        <span class="related-card-type">📄 图文</span>
+                        临证实践
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">临证实践</h3>
+                        <p class="related-card-desc">真实医案解析</p>
+                    </div>
+                </a>
+                <a href="detail-guizhi.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);">
+                        <span class="related-card-type">📹 视频</span>
+                        桂枝附子法视频课
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">桂枝附子法（视频版）</h3>
+                        <p class="related-card-desc">详细视频讲解</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a></div>
+                <div class="footer-col"><h4>传承</h4><a href="#"></a><a href="#"></a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+</body>
+</html>

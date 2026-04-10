@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>测试舌诊跳转</title>
+</head>
+<body>
+    <h1>测试舌诊跳转功能</h1>
+    <p>当前模式: <span id="mode"></span></p>
+    <button onclick="testJump()">测试跳转</button>
+    <div id="result"></div>
+
+    <script>
+        // 测试模式设置
+        const mode = localStorage.getItem('consultationMode') || 'online';
+        document.getElementById('mode').textContent = mode;
+
+        const isOnline = mode === 'online';
+        let patientData = JSON.parse(localStorage.getItem('currentPatient') || '{}');
+
+        function testJump() {
+            console.log('测试跳转开始');
+            console.log('isOnline:', isOnline);
+            console.log('patientData:', patientData);
+
+            // 保存舌诊数据
+            patientData.tongueData = {
+                color: '',
+                test: 'test data'
+            };
+            localStorage.setItem('currentPatient', JSON.stringify(patientData));
+
+            console.log('数据已保存');
+
+            // 模拟跳转逻辑
+            let targetPage = '';
+            if (isOnline) {
+                targetPage = 'well-points.html';
+            } else {
+                targetPage = 'pulse-diagnosis.html';
+            }
+
+            document.getElementById('result').innerHTML = `
+                <p>应该跳转到: ${targetPage}</p>
+                <p><a href="${targetPage}">点击手动跳转</a></p>
+            `;
+
+            console.log('即将跳转到:', targetPage);
+
+            // 实际跳转
+            setTimeout(() => {
+                window.location.href = targetPage;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

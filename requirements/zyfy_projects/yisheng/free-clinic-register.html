@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊患者登记 - 中原火神义诊系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- QRCode.js for QR code generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .fire-gradient {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+        }
+        @media print {
+            body { background: white; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+        }
+        .print-only { display: none; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <div class="glass-effect shadow-lg sticky top-0 z-50 no-print">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button onclick="goBack()" class="text-gray-600 hover:text-red-700">
+                        <i class="fa fa-arrow-left text-2xl"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-2xl font-bold text-red-800">义诊患者登记</h1>
+                        <p class="text-sm text-gray-600">Free Clinic Patient Registration</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="px-4 py-2 bg-red-100 text-red-800 rounded-lg font-bold">
+                        <i class="fa fa-heart mr-2"></i>义诊活动
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 py-8">
+        <!-- 登记表单 -->
+        <div class="glass-effect rounded-2xl shadow-xl p-8 mb-6 no-print">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">
+                <i class="fa fa-edit text-red-700 mr-2"></i>患者信息登记
+            </h2>
+
+            <form id="registrationForm" class="space-y-6">
+                <!-- 基本信息 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            姓名 <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="patientName" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            性别 <span class="text-red-500">*</span>
+                        </label>
+                        <select id="patientGender" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none">
+                            <option value="">请选择</option>
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            年龄 <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" id="patientAge" required min="1" max="120"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            联系电话 <span class="text-red-500">*</span>
+                        </label>
+                        <input type="tel" id="patientPhone" required pattern="[0-9]{11}"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none"
+                               placeholder="请输入11位手机号">
+                    </div>
+                </div>
+
+                <!-- 详细信息 -->
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">
+                        住址
+                    </label>
+                    <input type="text" id="patientAddress"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none"
+                           placeholder="请输入详细住址">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">
+                        主诉（主要不适症状）
+                    </label>
+                    <textarea id="chiefComplaint" rows="3"
+                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none"
+                              placeholder="请简要描述主要不适症状..."></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">
+                        既往病史
+                    </label>
+                    <textarea id="medicalHistory" rows="2"
+                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none"
+                              placeholder="如眩晕头痛、消渴症等..."></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">
+                        过敏史
+                    </label>
+                    <input type="text" id="allergies"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none"
+                           placeholder="如青霉素过敏、海鲜过敏等...">
+                </div>
+
+                <!-- 提交按钮 -->
+                <div class="flex gap-4">
+                    <button type="button" onclick="resetForm()"
+                            class="flex-1 px-6 py-4 bg-gray-200 text-gray-700 rounded-lg font-bold hover:bg-gray-300 transition-all">
+                        <i class="fa fa-refresh mr-2"></i>重置
+                    </button>
+                    <button type="submit"
+                            class="flex-1 px-6 py-4 fire-gradient text-white rounded-lg font-bold hover:shadow-xl transition-all">
+                        <i class="fa fa-qrcode mr-2"></i>生成二维码
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 二维码显示区域 -->
+        <div id="qrCodeSection" class="hidden glass-effect rounded-2xl shadow-xl p-8">
+            <div class="text-center mb-6">
+                <div class="inline-block bg-green-100 rounded-full p-4 mb-4">
+                    <i class="fa fa-check-circle text-green-600 text-4xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">登记成功！</h2>
+                <p class="text-gray-600 mt-2">请保存或打印您的义诊二维码</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 左侧：二维码 -->
+                <div class="text-center">
+                    <div class="bg-white p-8 rounded-xl shadow-lg inline-block">
+                        <div id="qrcode" class="flex items-center justify-center mb-4"></div>
+                        <p class="text-sm text-gray-600 mb-2">扫码查看患者信息</p>
+                        <p class="text-xs text-gray-400">编号: <span id="qrCodeId" class="font-mono"></span></p>
+                    </div>
+                    <div class="mt-6 space-y-3">
+                        <button onclick="printQRCode()" class="w-full px-6 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-all no-print">
+                            <i class="fa fa-print mr-2"></i>打印二维码
+                        </button>
+                        <button onclick="downloadQRCode()" class="w-full px-6 py-3 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700 transition-all no-print">
+                            <i class="fa fa-download mr-2"></i>下载二维码
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右侧：患者信息摘要 -->
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fa fa-user text-red-700 mr-2"></i>患者信息摘要
+                    </h3>
+                    <div class="bg-gray-50 rounded-xl p-6 space-y-3 text-sm">
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="text-gray-600">姓名</span>
+                            <span class="font-bold text-gray-800" id="summaryName"></span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="text-gray-600">性别</span>
+                            <span class="font-bold text-gray-800" id="summaryGender"></span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="text-gray-600">年龄</span>
+                            <span class="font-bold text-gray-800" id="summaryAge"></span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="text-gray-600">联系电话</span>
+                            <span class="font-bold text-gray-800" id="summaryPhone"></span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-200 pb-2">
+                            <span class="text-gray-600">登记时间</span>
+                            <span class="font-bold text-gray-800" id="summaryTime"></span>
+                        </div>
+                        <div class="border-b border-gray-200 pb-2">
+                            <span class="text-gray-600 block mb-1">主诉</span>
+                            <span class="text-gray-800" id="summaryComplaint"></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-4">
+                        <p class="text-sm text-blue-800">
+                            <i class="fa fa-info-circle mr-2"></i>
+                            <strong>温馨提示：</strong>
+                        </p>
+                        <ul class="text-xs text-blue-700 mt-2 space-y-1 ml-6">
+                            <li>• 请妥善保管此二维码</li>
+                            <li>• 分诊时出示二维码给工作人员扫描</li>
+                            <li>• 医生可通过扫码查看您的详细信息</li>
+                            <li>• 抓药时也需要出示此二维码</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex gap-4 no-print">
+                <button onclick="registerAnother()" class="flex-1 px-6 py-3 bg-red-100 text-red-700 rounded-lg font-bold hover:bg-red-200 transition-all">
+                    <i class="fa fa-plus mr-2"></i>继续登记其他患者
+                </button>
+                <button onclick="viewAllPatients()" class="flex-1 px-6 py-3 fire-gradient text-white rounded-lg font-bold hover:shadow-xl transition-all">
+                    <i class="fa fa-list mr-2"></i>查看所有登记患者
+                </button>
+            </div>
+        </div>
+
+        <!-- 打印样式的二维码卡片 -->
+        <div class="print-only" id="printCard">
+            <div style="max-width: 400px; margin: 0 auto; padding: 20px; border: 2px solid #333; text-align: center;">
+                <h2 style="font-size: 24px; font-weight: bold; color: #8B0000; margin-bottom: 10px;">中原火神义诊</h2>
+                <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Free Clinic QR Code</p>
+
+                <div id="qrcodePrint" style="margin: 20px auto;"></div>
+
+                <div style="margin-top: 20px; text-align: left; font-size: 14px; line-height: 1.8;">
+                    <p><strong>姓名：</strong><span id="printName"></span></p>
+                    <p><strong>性别：</strong><span id="printGender"></span> &nbsp;&nbsp; <strong>年龄：</strong><span id="printAge"></span>岁</p>
+                    <p><strong>电话：</strong><span id="printPhone"></span></p>
+                    <p><strong>编号：</strong><span id="printId" style="font-family: monospace;"></span></p>
+                    <p><strong>时间：</strong><span id="printTime"></span></p>
+                </div>
+
+                <p style="margin-top: 30px; padding-top: 20px; border-top: 1px dashed #ccc; font-size: 12px; color: #999;">
+                    请妥善保管此卡片，就诊时出示给工作人员
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentQRCodeData = null;
+
+        // 表单提交
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateQRCode();
+        });
+
+        // 生成二维码
+        function generateQRCode() {
+            // 获取表单数据
+            const patientData = {
+                id: 'FC_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                name: document.getElementById('patientName').value,
+                gender: document.getElementById('patientGender').value,
+                age: parseInt(document.getElementById('patientAge').value),
+                phone: document.getElementById('patientPhone').value,
+                address: document.getElementById('patientAddress').value || '未填写',
+                chiefComplaint: document.getElementById('chiefComplaint').value || '未填写',
+                medicalHistory: document.getElementById('medicalHistory').value || '无',
+                allergies: document.getElementById('allergies').value || '无',
+                registrationTime: new Date().toISOString(),
+                status: 'registered', // registered -> triaged -> diagnosed -> dispensed -> completed
+                triageTime: null,
+                diagnosisTime: null,
+                dispenseTime: null,
+                doctorId: null,
+                prescriptionId: null
+            };
+
+            // 保存到localStorage
+            const freeClinicPatients = JSON.parse(localStorage.getItem('freeClinicPatients') || '[]');
+            freeClinicPatients.push(patientData);
+            localStorage.setItem('freeClinicPatients', JSON.stringify(freeClinicPatients));
+
+            currentQRCodeData = patientData;
+
+            // 清除旧的二维码
+            document.getElementById('qrcode').innerHTML = '';
+            document.getElementById('qrcodePrint').innerHTML = '';
+
+            // 生成新的二维码（显示用）
+            new QRCode(document.getElementById('qrcode'), {
+                text: JSON.stringify({ type: 'freeClinic', id: patientData.id }),
+                width: 200,
+                height: 200,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            // 生成打印用二维码
+            new QRCode(document.getElementById('qrcodePrint'), {
+                text: JSON.stringify({ type: 'freeClinic', id: patientData.id }),
+                width: 150,
+                height: 150,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            // 填充摘要信息
+            document.getElementById('qrCodeId').textContent = patientData.id;
+            document.getElementById('summaryName').textContent = patientData.name;
+            document.getElementById('summaryGender').textContent = patientData.gender;
+            document.getElementById('summaryAge').textContent = patientData.age + '岁';
+            document.getElementById('summaryPhone').textContent = patientData.phone;
+            document.getElementById('summaryTime').textContent = new Date(patientData.registrationTime).toLocaleString('zh-CN');
+            document.getElementById('summaryComplaint').textContent = patientData.chiefComplaint;
+
+            // 填充打印信息
+            document.getElementById('printName').textContent = patientData.name;
+            document.getElementById('printGender').textContent = patientData.gender;
+            document.getElementById('printAge').textContent = patientData.age;
+            document.getElementById('printPhone').textContent = patientData.phone;
+            document.getElementById('printId').textContent = patientData.id;
+            document.getElementById('printTime').textContent = new Date(patientData.registrationTime).toLocaleString('zh-CN');
+
+            // 显示二维码区域，隐藏表单
+            document.getElementById('registrationForm').parentElement.classList.add('hidden');
+            document.getElementById('qrCodeSection').classList.remove('hidden');
+
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 打印二维码
+        function printQRCode() {
+            window.print();
+        }
+
+        // 下载二维码
+        function downloadQRCode() {
+            const qrCanvas = document.querySelector('#qrcode canvas');
+            if (!qrCanvas) {
+                alert('二维码生成中，请稍候...');
+                return;
+            }
+
+            // 创建一个新的canvas，添加患者信息
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 400;
+            canvas.height = 550;
+
+            // 白色背景
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 标题
+            ctx.fillStyle = '#8B0000';
+            ctx.font = 'bold 24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('中原火神义诊', canvas.width / 2, 40);
+
+            // 二维码
+            ctx.drawImage(qrCanvas, 100, 70, 200, 200);
+
+            // 患者信息
+            ctx.fillStyle = '#333333';
+            ctx.font = '16px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('姓名: ' + currentQRCodeData.name, 50, 300);
+            ctx.fillText('性别: ' + currentQRCodeData.gender + '  年龄: ' + currentQRCodeData.age + '岁', 50, 330);
+            ctx.fillText('电话: ' + currentQRCodeData.phone, 50, 360);
+
+            ctx.font = '12px monospace';
+            ctx.fillText('编号: ' + currentQRCodeData.id, 50, 390);
+
+            ctx.font = '12px Arial';
+            ctx.fillText('时间: ' + new Date(currentQRCodeData.registrationTime).toLocaleString('zh-CN'), 50, 420);
+
+            // 底部提示
+            ctx.fillStyle = '#999999';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('请妥善保管，就诊时出示给工作人员', canvas.width / 2, 500);
+
+            // 下载
+            const link = document.createElement('a');
+            link.download = '义诊二维码_' + currentQRCodeData.name + '_' + Date.now() + '.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // 继续登记其他患者
+        function registerAnother() {
+            document.getElementById('qrCodeSection').classList.add('hidden');
+            document.getElementById('registrationForm').parentElement.classList.remove('hidden');
+            resetForm();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 重置表单
+        function resetForm() {
+            document.getElementById('registrationForm').reset();
+        }
+
+        // 查看所有登记患者
+        function viewAllPatients() {
+            window.location.href = 'free-clinic-patients.html';
+        }
+
+        // 返回
+        function goBack() {
+            if (confirm('确定要返回吗？未保存的数据将丢失。')) {
+                window.location.href = 'home.html';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频问诊 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: #000;
+            overflow: hidden;
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+        .video-main {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-self {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+            height: 150px;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            border-radius: 12px;
+            border: 2px solid #D4AF37;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            cursor: move;
+        }
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+        .control-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .control-btn:hover {
+            transform: scale(1.1);
+        }
+        .status-bar {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 50px;
+            color: white;
+        }
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <!-- 医生视频(大窗口) -->
+        <div class="video-main">
+            <div class="text-center">
+                <div class="w-40 h-40 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center mb-6 mx-auto shadow-2xl">
+                    <i class="fa fa-user-md text-white text-7xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-white mb-2" id="doctorNameVideo">张仲景医生</h2>
+                <p class="text-gray-400 pulse"><i class="fa fa-circle text-green-500 mr-2"></i>视频连接中...</p>
+            </div>
+        </div>
+
+        <!-- 患者视频(小窗口,可拖动) -->
+        <div class="video-self" id="selfVideo">
+            <div class="w-full h-full flex items-center justify-center">
+                <i class="fa fa-user text-fuyang-gold text-5xl"></i>
+            </div>
+        </div>
+
+        <!-- 状态栏 -->
+        <div class="status-bar">
+            <div class="flex items-center space-x-4">
+                <button onclick="location.href='index.html'" class="text-white hover:text-fuyang-gold" title="返回首页">
+                    <i class="fa fa-home text-xl"></i>
+                </button>
+                <div class="h-4 w-px bg-gray-500"></div>
+                <div class="flex items-center">
+                    <i class="fa fa-heartbeat text-fuyang-gold mr-2"></i>
+                    <span class="text-sm font-semibold" id="currentStage">视频问诊中</span>
+                </div>
+                <div class="h-4 w-px bg-gray-500"></div>
+                <div class="text-sm text-gray-300" id="timer">00:00</div>
+            </div>
+        </div>
+
+        <!-- 控制按钮 -->
+        <div class="controls">
+            <!-- 麦克风 -->
+            <div class="control-btn bg-gray-700 hover:bg-gray-600" id="micBtn" onclick="toggleMic()">
+                <i class="fa fa-microphone text-white text-2xl" id="micIcon"></i>
+            </div>
+
+            <!-- 摄像头 -->
+            <div class="control-btn bg-gray-700 hover:bg-gray-600" id="cameraBtn" onclick="toggleCamera()">
+                <i class="fa fa-video-camera text-white text-2xl" id="cameraIcon"></i>
+            </div>
+
+            <!-- 结束通话 -->
+            <div class="control-btn bg-red-600 hover:bg-red-700" onclick="endCall()">
+                <i class="fa fa-phone text-white text-2xl" style="transform: rotate(135deg);"></i>
+            </div>
+
+            <!-- 切换环节 -->
+            <div class="control-btn bg-fuyang-gold hover:bg-amber-500" onclick="nextStage()">
+                <i class="fa fa-arrow-right text-white text-2xl"></i>
+            </div>
+        </div>
+
+        <!-- 提示信息 -->
+        <div id="notification" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black/90 text-white px-8 py-4 rounded-xl text-center" style="display: none;">
+            <i class="fa fa-info-circle text-fuyang-gold mr-2"></i>
+            <span id="notificationText"></span>
+        </div>
+    </div>
+
+    <script>
+        let micOn = true;
+        let cameraOn = true;
+        let currentStage = 'video'; // video, tongue, wellpoints, prescription
+        let timerSeconds = 0;
+        let timerInterval;
+
+        // 加载医生信息
+        const selectedDoctor = JSON.parse(localStorage.getItem('selectedDoctor') || '{}');
+        if (selectedDoctor.name) {
+            document.getElementById('doctorNameVideo').textContent = selectedDoctor.name + ' 医生';
+        }
+
+        // 开始计时器
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                const minutes = Math.floor(timerSeconds / 60);
+                const seconds = timerSeconds % 60;
+                document.getElementById('timer').textContent =
+                    String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+            }, 1000);
+        }
+
+        // 切换麦克风
+        function toggleMic() {
+            micOn = !micOn;
+            const icon = document.getElementById('micIcon');
+            const btn = document.getElementById('micBtn');
+            if (micOn) {
+                icon.className = 'fa fa-microphone text-white text-2xl';
+                btn.className = 'control-btn bg-gray-700 hover:bg-gray-600';
+            } else {
+                icon.className = 'fa fa-microphone-slash text-white text-2xl';
+                btn.className = 'control-btn bg-red-600';
+                showNotification('麦克风已关闭');
+            }
+        }
+
+        // 切换摄像头
+        function toggleCamera() {
+            cameraOn = !cameraOn;
+            const icon = document.getElementById('cameraIcon');
+            const btn = document.getElementById('cameraBtn');
+            if (cameraOn) {
+                icon.className = 'fa fa-video-camera text-white text-2xl';
+                btn.className = 'control-btn bg-gray-700 hover:bg-gray-600';
+            } else {
+                icon.className = 'fa fa-ban text-white text-2xl';
+                btn.className = 'control-btn bg-red-600';
+                showNotification('摄像头已关闭');
+            }
+        }
+
+        // 显示通知
+        function showNotification(text) {
+            const notification = document.getElementById('notification');
+            document.getElementById('notificationText').textContent = text;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 2000);
+        }
+
+        // 切换环节
+        function nextStage() {
+            if (currentStage === 'video') {
+                showNotification('视频问诊已完成，即将进入舌诊环节');
+                setTimeout(() => {
+                    window.location.href = 'tongue-upload.html';
+                }, 2000);
+            }
+        }
+
+        // 结束通话
+        function endCall() {
+            if (confirm('确定要结束视频问诊吗？')) {
+                clearInterval(timerInterval);
+                showNotification('视频问诊已结束');
+                setTimeout(() => {
+                    window.location.href = 'tongue-upload.html';
+                }, 1500);
+            }
+        }
+
+        // 拖动小窗口
+        const selfVideo = document.getElementById('selfVideo');
+        let isDragging = false;
+        let currentX, currentY, initialX, initialY;
+
+        selfVideo.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            initialX = e.clientX - selfVideo.offsetLeft;
+            initialY = e.clientY - selfVideo.offsetTop;
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                e.preventDefault();
+                currentX = e.clientX - initialX;
+                currentY = e.clientY - initialY;
+                selfVideo.style.left = currentX + 'px';
+                selfVideo.style.top = currentY + 'px';
+                selfVideo.style.right = 'auto';
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        // 初始化
+        window.onload = function() {
+            startTimer();
+            // 模拟连接成功
+            setTimeout(() => {
+                document.querySelector('.pulse').innerHTML = '<i class="fa fa-circle text-green-500 mr-2"></i>连接成功';
+                showNotification('视频问诊开始，请配合医生回答问题');
+            }, 2000);
+        };
+    </script>
+</body>
+</html>

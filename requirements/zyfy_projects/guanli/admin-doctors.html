@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医生管理 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .sidebar {
+    width: 250px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+.sidebar-footer {
+    flex-shrink: 0;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    background: rgba(255, 255, 255, 0.98);
+}
+        .main-content {
+            margin-left: 250px;
+        }
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+        .nav-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid #D4AF37;
+        }
+        .nav-item.active {
+            background: rgba(139, 26, 26, 0.1);
+            border-left: 4px solid #8B1A1A;
+        }
+        .doctor-card {
+            transition: all 0.3s ease;
+        }
+        .doctor-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 26, 26, 0.15);
+        }
+    
+/* 自定义滚动条 */
+.sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar-nav::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.5);
+}
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 左侧导航栏 -->
+    <div class="sidebar glass-effect shadow-2xl">
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center">
+                    <i class="fa fa-shield text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-fuyang-red">管理后台</h1>
+                    <p class="text-xs text-gray-500">Admin System</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 导航菜单 -->
+        <div class="sidebar-nav">
+            <nav class="p-4">
+            <a href="admin-home.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-home text-fuyang-gold"></i>
+                <span class="font-semibold">数据统计</span>
+            </a>
+            <a href="admin-doctors.html" class="nav-item active flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-user-md text-fuyang-gold"></i>
+                <span class="font-semibold">医生管理</span>
+            </a>
+            <a href="admin-patients.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-users text-fuyang-gold"></i>
+                <span class="font-semibold">患者管理</span>
+            </a>
+            <a href="admin-records.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-file-text text-fuyang-gold"></i>
+                <span class="font-semibold">病案管理</span>
+            </a>
+            <a href="admin-clinics.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-hospital-o text-fuyang-gold"></i>
+                <span class="font-semibold">诊所管理</span>
+            </a>
+            <a href="admin-subscriptions.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-credit-card text-fuyang-gold"></i>
+                <span class="font-semibold">订阅管理</span>
+            </a>
+            <a href="admin-batch-import.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-upload text-fuyang-gold"></i>
+                <span class="font-semibold">批量导入</span>
+            </a>
+            <a href="admin-pharmacy-orders.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-flask text-fuyang-gold"></i>
+                <span class="font-semibold">药房订单</span>
+            </a>
+            <a href="admin-drugstore-orders.html" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg mb-2">
+                <i class="fa fa-shopping-bag text-fuyang-gold"></i>
+                <span class="font-semibold">药店订单</span>
+            </a>
+        </nav>
+        </div>
+
+        <!-- 底部用户信息 -->
+        <div class="sidebar-footer p-4">
+            <div class="flex items-center justify-between px-4 py-2">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white text-sm font-bold">
+                        管
+                    </div>
+                    <span class="text-sm font-semibold" id="adminName">系统管理员</span>
+                </div>
+                <button onclick="logout()" class="text-gray-600 hover:text-fuyang-red" title="退出登录">
+                    <i class="fa fa-sign-out"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 顶部栏 -->
+        <div class="glass-effect shadow-lg sticky top-0 z-40">
+            <div class="px-8 py-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">医生管理</h2>
+                        <p class="text-gray-600 text-sm mt-1">
+                            <i class="fa fa-user-md text-fuyang-gold mr-2"></i>
+                            管理系统所有医生信息
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <!-- 搜索和筛选区域 -->
+            <div class="glass-effect rounded-2xl p-6 shadow-lg mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <!-- 搜索框 -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fa fa-search text-fuyang-gold mr-2"></i>搜索医生
+                        </label>
+                        <input type="text" id="searchInput" placeholder="输入医生姓名或擅长领域搜索..."
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold focus:border-transparent">
+                    </div>
+
+                    <!-- 状态筛选 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fa fa-filter text-fuyang-gold mr-2"></i>状态筛选
+                        </label>
+                        <select id="statusFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold focus:border-transparent">
+                            <option value="all">全部状态</option>
+                            <option value="online">在线</option>
+                            <option value="offline">离线</option>
+                            <option value="busy">忙碌</option>
+                        </select>
+                    </div>
+
+                    <!-- 排序方式 -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fa fa-sort text-fuyang-gold mr-2"></i>排序方式
+                        </label>
+                        <select id="sortSelect" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold focus:border-transparent">
+                            <option value="name">按姓名</option>
+                            <option value="consultations">按接诊量</option>
+                            <option value="patients">按患者数</option>
+                            <option value="experience">按工作年限</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 统计卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="glass-effect rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">在职医生</p>
+                            <p class="text-3xl font-black text-blue-600" id="totalDoctors">0</p>
+                        </div>
+                        <i class="fa fa-user-md text-4xl text-blue-500/20"></i>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">在线医生</p>
+                            <p class="text-3xl font-black text-green-600" id="onlineDoctors">0</p>
+                        </div>
+                        <i class="fa fa-circle text-4xl text-green-500/20"></i>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">今日接诊</p>
+                            <p class="text-3xl font-black text-fuyang-gold" id="todayConsultations">0</p>
+                        </div>
+                        <i class="fa fa-calendar-check-o text-4xl text-fuyang-gold/20"></i>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">累计接诊</p>
+                            <p class="text-3xl font-black text-purple-600" id="totalConsultations">0</p>
+                        </div>
+                        <i class="fa fa-heartbeat text-4xl text-purple-500/20"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 医生列表 -->
+            <div id="doctorsList" class="grid grid-cols-1 gap-6">
+                <!-- 动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置挂号费模态框 -->
+    <div id="registrationFeeModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="glass-effect rounded-2xl shadow-2xl max-w-md w-full p-6">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-money text-white text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">设置挂号费</h3>
+                <p class="text-sm text-gray-600 mt-2">医生：<span id="modalDoctorName"></span></p>
+            </div>
+
+            <div class="space-y-4 mb-6">
+                <!-- 当前挂号费 -->
+                <div class="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                    <p class="text-sm text-gray-600 mb-1">当前挂号费</p>
+                    <p class="text-3xl font-bold text-fuyang-red">¥<span id="currentFee"></span></p>
+                </div>
+
+                <!-- 新挂号费输入 -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">新挂号费（元）</label>
+                    <input type="number" id="newRegistrationFee" min="100" step="10"
+                           class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-amber-500 outline-none text-lg font-semibold"
+                           placeholder="请输入挂号费金额">
+                    <p class="text-xs text-gray-500 mt-2">
+                        <i class="fa fa-info-circle text-blue-500 mr-1"></i>
+                        挂号费最低为¥100，用于保障医生的诊疗服务
+                    </p>
+                </div>
+
+                <!-- 说明 -->
+                <div class="bg-amber-50 rounded-lg p-3 border border-amber-200">
+                    <p class="text-xs text-gray-700 leading-relaxed">
+                        <strong class="text-amber-800">温馨提示：</strong>
+                        <br>• 挂号费是患者预约挂号时支付的费用
+                        <br>• 挂号费不计入医生的年费退款营收
+                        <br>• 挂号费只用于保障医生的诊疗服务
+                    </p>
+                </div>
+            </div>
+
+            <!-- 隐藏字段 -->
+            <input type="hidden" id="modalDoctorId">
+
+            <!-- 按钮 -->
+            <div class="flex gap-4">
+                <button onclick="closeRegistrationFeeModal()" class="flex-1 px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 font-semibold">
+                    取消
+                </button>
+                <button onclick="saveRegistrationFee()" class="flex-1 px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-lg hover:from-amber-600 hover:to-amber-700 font-semibold">
+                    <i class="fa fa-check mr-2"></i>保存设置
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-data.js"></script>
+    <script>
+        // 显示管理员名称
+        const adminName = localStorage.getItem('adminUsername') || '系统管理员';
+        document.getElementById('adminName').textContent = adminName;
+
+        // 从患者数据中提取医生信息
+        function extractDoctors() {
+            const doctorMap = new Map();
+
+            PATIENTS_DATA.forEach(patient => {
+                patient.courses.forEach(course => {
+                    if (course.consultations && course.consultations.length > 0) {
+                        const doctorName = "张医生"; // 从数据中提取,这里简化处理
+
+                        if (!doctorMap.has(doctorName)) {
+                            doctorMap.set(doctorName, {
+                                id: "DOC001",
+                                name: doctorName,
+                                gender: "male",
+                                experience: "20年",
+                                specialty: ["温阳扶正", "脾肾调理", "妇科调理"],
+                                introduction: "扶阳派资深医师,擅长运用桂枝法、附子法治疗各类疑难杂症,临床经验丰富。",
+                                status: "online",
+                                modes: ["online", "offline"],
+                                consultations: 0,
+                                patients: new Set()
+                            });
+                        }
+
+                        const doctor = doctorMap.get(doctorName);
+                        doctor.consultations += course.consultations.length;
+                        doctor.patients.add(patient.id);
+                    }
+                });
+            });
+
+            // 添加其他医生(模拟数据)
+            doctorMap.set("李医生", {
+                id: "DOC002",
+                name: "李医生",
+                gender: "female",
+                experience: "15年",
+                specialty: ["妇科调理", "小儿推拿"],
+                introduction: "扶阳派传人,专注妇科及儿科疾病调理,深受患者信赖。",
+                status: "offline",
+                modes: ["offline"],
+                consultations: 85,
+                patients: new Set([2001, 2002, 2003])
+            });
+
+            doctorMap.set("王医生", {
+                id: "DOC003",
+                name: "王医生",
+                gender: "male",
+                experience: "12年",
+                specialty: ["脾胃调理", "慢性病管理"],
+                introduction: "擅长脾胃疾病及慢性病调理,注重整体辨证施治。",
+                status: "online",
+                modes: ["online", "offline"],
+                consultations: 72,
+                patients: new Set([3001, 3002])
+            });
+
+            return Array.from(doctorMap.values());
+        }
+
+        let doctors = extractDoctors();
+        let filteredDoctors = [...doctors];
+
+        // 更新统计数据
+        function updateStats() {
+            document.getElementById('totalDoctors').textContent = doctors.length;
+            document.getElementById('onlineDoctors').textContent = doctors.filter(d => d.status === 'online').length;
+
+            let totalConsultations = 0;
+            doctors.forEach(d => {
+                totalConsultations += d.consultations;
+            });
+            document.getElementById('totalConsultations').textContent = totalConsultations;
+            document.getElementById('todayConsultations').textContent = Math.floor(Math.random() * 15) + 5;
+        }
+
+        updateStats();
+
+        // 搜索功能
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            filteredDoctors = doctors.filter(doctor => {
+                return doctor.name.toLowerCase().includes(searchTerm) ||
+                       doctor.specialty.some(s => s.toLowerCase().includes(searchTerm)) ||
+                       doctor.introduction.toLowerCase().includes(searchTerm);
+            });
+            applyFiltersAndSort();
+        });
+
+        // 状态筛选
+        document.getElementById('statusFilter').addEventListener('change', function(e) {
+            const status = e.target.value;
+            if (status === 'all') {
+                filteredDoctors = [...doctors];
+            } else {
+                filteredDoctors = doctors.filter(d => d.status === status);
+            }
+
+            // 重新应用搜索
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm) {
+                filteredDoctors = filteredDoctors.filter(doctor => {
+                    return doctor.name.toLowerCase().includes(searchTerm) ||
+                           doctor.specialty.some(s => s.toLowerCase().includes(searchTerm)) ||
+                           doctor.introduction.toLowerCase().includes(searchTerm);
+                });
+            }
+
+            applyFiltersAndSort();
+        });
+
+        // 排序功能
+        document.getElementById('sortSelect').addEventListener('change', function(e) {
+            applyFiltersAndSort();
+        });
+
+        function applyFiltersAndSort() {
+            const sortBy = document.getElementById('sortSelect').value;
+
+            const sorted = [...filteredDoctors].sort((a, b) => {
+                switch(sortBy) {
+                    case 'name':
+                        return a.name.localeCompare(b.name, 'zh-CN');
+                    case 'consultations':
+                        return b.consultations - a.consultations;
+                    case 'patients':
+                        return b.patients.size - a.patients.size;
+                    case 'experience':
+                        const aYears = parseInt(a.experience);
+                        const bYears = parseInt(b.experience);
+                        return bYears - aYears;
+                    default:
+                        return 0;
+                }
+            });
+
+            renderDoctors(sorted);
+        }
+
+        // 渲染医生列表
+        function renderDoctors(doctorsToRender = doctors) {
+            const container = document.getElementById('doctorsList');
+
+            if (doctorsToRender.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-effect rounded-2xl p-12 shadow-lg text-center">
+                        <i class="fa fa-inbox text-6xl text-gray-300 mb-4"></i>
+                        <p class="text-gray-500 text-lg">暂无符合条件的医生</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = doctorsToRender.map(doctor => `
+                <div class="glass-effect rounded-2xl p-6 shadow-lg doctor-card">
+                    <div class="flex items-start justify-between">
+                        <!-- 左侧:医生信息 -->
+                        <div class="flex-1">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white font-bold text-2xl mr-4">
+                                    ${doctor.name.charAt(0)}
+                                </div>
+                                <div>
+                                    <div class="flex items-center space-x-3 mb-1">
+                                        <h3 class="text-xl font-bold text-gray-800">${doctor.name}</h3>
+                                        ${getStatusBadge(doctor.status)}
+                                    </div>
+                                    <p class="text-sm text-gray-600">
+                                        <i class="fa fa-stethoscope text-fuyang-gold mr-1"></i>
+                                        临床经验 ${doctor.experience}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <!-- 擅长领域 -->
+                                <div>
+                                    <p class="text-sm text-gray-600 mb-2">擅长领域:</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${doctor.specialty.map(s => `
+                                            <span class="px-3 py-1 bg-amber-100 text-fuyang-red text-xs rounded-full">${s}</span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                <!-- 诊疗模式 -->
+                                <div>
+                                    <p class="text-sm text-gray-600 mb-2">诊疗模式:</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${doctor.modes.includes('online') ? '<span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs rounded-full"><i class="fa fa-video-camera mr-1"></i>线上</span>' : ''}
+                                        ${doctor.modes.includes('offline') ? '<span class="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full"><i class="fa fa-hospital-o mr-1"></i>线下</span>' : ''}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-gray-700 mb-4">${doctor.introduction}</p>
+                        </div>
+
+                        <!-- 右侧:统计数据 -->
+                        <div class="ml-6 text-right">
+                            <div class="glass-effect rounded-xl p-4 mb-3">
+                                <div class="text-3xl font-black text-fuyang-red mb-1">${doctor.consultations}</div>
+                                <div class="text-xs text-gray-600">累计接诊</div>
+                            </div>
+                            <div class="glass-effect rounded-xl p-4">
+                                <div class="text-3xl font-black text-blue-600 mb-1">${doctor.patients.size}</div>
+                                <div class="text-xs text-gray-600">负责患者</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 挂号费显示 -->
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <div class="bg-amber-50 rounded-lg p-3 mb-3 border border-amber-200">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-gray-600 mb-1">当前挂号费</p>
+                                    <p class="text-2xl font-bold text-fuyang-red">¥${doctor.registrationFee || 100}</p>
+                                </div>
+                                <button onclick="showSetRegistrationFeeModal('${doctor.id}', '${doctor.name}', ${doctor.registrationFee || 100})" class="px-4 py-2 bg-amber-500 text-white text-sm rounded-lg hover:bg-amber-600 transition-all">
+                                    <i class="fa fa-cog mr-1"></i>设置
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="flex space-x-3">
+                        <button onclick="viewDoctorDetail('${doctor.id}')" class="flex-1 bg-gradient-to-r from-fuyang-gold to-amber-600 text-white py-2 rounded-lg font-semibold hover:shadow-lg transition-all">
+                            <i class="fa fa-eye mr-2"></i>查看详情
+                        </button>
+                        <button onclick="editDoctor('${doctor.id}')" class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white py-2 rounded-lg font-semibold hover:shadow-lg transition-all">
+                            <i class="fa fa-edit mr-2"></i>编辑信息
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 获取状态徽章
+        function getStatusBadge(status) {
+            const badges = {
+                online: '<span class="px-3 py-1 bg-green-500 text-white text-xs rounded-full flex items-center"><i class="fa fa-circle mr-1 text-xs"></i>在线</span>',
+                offline: '<span class="px-3 py-1 bg-gray-500 text-white text-xs rounded-full">离线</span>',
+                busy: '<span class="px-3 py-1 bg-orange-500 text-white text-xs rounded-full">忙碌</span>'
+            };
+            return badges[status] || '';
+        }
+
+        // 查看医生详情
+        function viewDoctorDetail(doctorId) {
+            window.location.href = `admin-doctor-detail.html?id=${doctorId}`;
+        }
+
+        // 编辑医生信息
+        function editDoctor(doctorId) {
+            alert('编辑医生信息功能待开发\n医生ID: ' + doctorId);
+        }
+
+        // 显示设置挂号费模态框
+        let currentSettingDoctor = null;
+        function showSetRegistrationFeeModal(doctorId, doctorName, currentFee) {
+            const doctor = doctors.find(d => d.id === doctorId);
+            if (!doctor) {
+                alert('未找到医生信息');
+                return;
+            }
+
+            currentSettingDoctor = {id: doctorId, name: doctorName};
+            document.getElementById('modalDoctorName').textContent = doctorName;
+            document.getElementById('currentFee').textContent = currentFee;
+            document.getElementById('newRegistrationFee').value = currentFee;
+            document.getElementById('registrationFeeModal').classList.remove('hidden');
+        }
+
+        // 关闭设置挂号费模态框
+        function closeRegistrationFeeModal() {
+            document.getElementById('registrationFeeModal').classList.add('hidden');
+            currentSettingDoctor = null;
+        }
+
+        // 保存挂号费设置
+        function saveRegistrationFee() {
+            if (!currentSettingDoctor) {
+                alert('系统错误：未找到医生信息');
+                return;
+            }
+
+            const newFee = parseFloat(document.getElementById('newRegistrationFee').value);
+
+            if (!newFee || newFee < 100) {
+                alert('❌ 挂号费不能低于¥100！');
+                return;
+            }
+
+            // 更新医生的挂号费
+            const storedDoctors = JSON.parse(localStorage.getItem('doctors') || '[]');
+            const doctorIndex = storedDoctors.findIndex(d => d.id === currentSettingDoctor.id || d.phone === currentSettingDoctor.id);
+
+            if (doctorIndex !== -1) {
+                storedDoctors[doctorIndex].registrationFee = newFee;
+                localStorage.setItem('doctors', JSON.stringify(storedDoctors));
+
+                alert(`✅ 设置成功！\n\n${currentSettingDoctor.name}的挂号费已更新为 ¥${newFee}`);
+
+                // 关闭模态框并刷新列表
+                closeRegistrationFeeModal();
+                loadDoctors();
+                renderDoctors();
+            } else {
+                alert('未找到该医生信息');
+            }
+        }
+
+        // 退出登录
+        function logout() {
+            if (confirm('确定要退出管理后台吗?')) {
+                localStorage.removeItem('adminLoggedIn');
+                localStorage.removeItem('adminUsername');
+                window.location.href = 'admin-login.html';
+            }
+        }
+
+        // 检查登录状态
+        if (!localStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'admin-login.html';
+        }
+
+        // 初始化
+        renderDoctors();
+    </script>
+</body>
+</html>
+

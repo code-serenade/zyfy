@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>临床案例 - 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+
+        /* 顶部导航 */
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid #ddd; color: #666; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+
+        /* Banner区域 */
+        .banner-section { background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); padding: 60px 0; }
+        .banner-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; text-align: center; color: #fff; }
+        .banner-title { font-size: 36px; margin-bottom: 16px; }
+        .banner-subtitle { font-size: 18px; opacity: 0.9; }
+
+        /* 主内容 */
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+
+        /* 分类标签 */
+        .category-tabs { display: flex; gap: 30px; margin-bottom: 30px; border-bottom: 1px solid #e8e8e8; padding-bottom: 15px; }
+        .category-tab { font-size: 16px; color: #666; cursor: pointer; padding-bottom: 15px; margin-bottom: -16px; border-bottom: 2px solid transparent; }
+        .category-tab:hover, .category-tab.active { color: #FF6633; border-bottom-color: #FF6633; }
+
+        /* 区域标题 */
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .section-title { font-size: 20px; color: #333; display: flex; align-items: center; gap: 8px; }
+        .section-title::before { content: ''; width: 4px; height: 20px; background: #FF6633; border-radius: 2px; }
+        .more-link { color: #999; font-size: 14px; text-decoration: none; }
+        .more-link:hover { color: #FF6633; }
+
+        /* 课程网格 */
+        .course-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
+
+        /* 课程卡片 */
+        .course-card {
+            display: block;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        .course-cover {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+        .course-info { padding: 16px; }
+        .course-title { font-size: 15px; color: #333; font-weight: 500; margin-bottom: 8px; line-height: 1.4; }
+        .course-teacher { font-size: 13px; color: #999; margin-bottom: 12px; }
+        .course-footer { display: flex; justify-content: space-between; align-items: center; }
+        .course-price { color: #FF6633; font-size: 14px; font-weight: 500; }
+        .course-students { color: #999; font-size: 12px; }
+
+        /* 页脚 */
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; }
+        .footer-links { display: flex; gap: 60px; }
+        .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+        .footer-col a { display: block; color: #999; font-size: 13px; margin-bottom: 10px; text-decoration: none; }
+        .footer-col a:hover { color: #fff; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+
+        /* AI助手 */
+        .ai-float { position: fixed; right: 20px; bottom: 100px; z-index: 100; }
+        .ai-float-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 24px; border: none; }
+
+        /* 内容类型标记 */
+        .course-type-icon { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.6); color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 11px; display: flex; align-items: center; gap: 4px; }
+        .course-card { position: relative; }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="premium.html">理论课程</a>
+                <a href="resource.html">资源库</a>
+                <a href="mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner区域 -->
+    <section class="banner-section">
+        <div class="banner-container">
+            <h1 class="banner-title">临床案例，经验传承</h1>
+            <p class="banner-subtitle">医案精选，中原火神扶阳临证心得</p>
+        </div>
+    </section>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 分类标签 -->
+        <div class="category-tabs">
+            <span class="category-tab active">内科医案</span>
+            <span class="category-tab">外科医案</span>
+            <span class="category-tab">妇科医案</span>
+        </div>
+
+        <!-- 临床案例 -->
+        <div class="section-header">
+            <h2 class="section-title">临床医案精选</h2>
+            <a href="#" class="more-link">更多 ></a>
+        </div>
+        <div class="course-grid">
+            <!-- 课程卡片1 -->
+            <a href="detail-linzheng.html" class="course-card">
+                <span class="course-type-icon">📹 视频</span>
+                <img class="course-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='160'%3E%3Crect fill='%2340A9FF' width='300' height='160'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%23FFF'%3E慢性胃炎案%3C/text%3E%3C/svg%3E" alt="慢性胃炎案">
+                <div class="course-info">
+                    <h3 class="course-title">慢性胃炎案-附子桂枝法</h3>
+                    <div class="course-teacher">医案</div>
+                    <div class="course-footer">
+                        <span class="course-price">免费</span>
+                        <span class="course-students">689人学习</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 课程卡片2 -->
+            <a href="detail-linzheng.html" class="course-card">
+                <span class="course-type-icon">📹 视频</span>
+                <img class="course-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='160'%3E%3Crect fill='%2300BCD4' width='300' height='160'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%23FFF'%3E痹症案%3C/text%3E%3C/svg%3E" alt="痹症案">
+                <div class="course-info">
+                    <h3 class="course-title">痹症案-水土合德之法</h3>
+                    <div class="course-teacher">医案</div>
+                    <div class="course-footer">
+                        <span class="course-price">免费</span>
+                        <span class="course-students">542人学习</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 课程卡片3 -->
+            <a href="detail-linzheng.html" class="course-card">
+                <span class="course-type-icon">📹 视频</span>
+                <img class="course-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='160'%3E%3Crect fill='%234CAF50' width='300' height='160'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%23FFF'%3E肾结石案%3C/text%3E%3C/svg%3E" alt="肾结石案">
+                <div class="course-info">
+                    <h3 class="course-title">肾结石案-参芪填精法</h3>
+                    <div class="course-teacher">医案</div>
+                    <div class="course-footer">
+                        <span class="course-price">免费</span>
+                        <span class="course-students">456人学习</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 课程卡片4 -->
+            <a href="detail-linzheng.html" class="course-card">
+                <span class="course-type-icon">📹 视频</span>
+                <img class="course-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='160'%3E%3Crect fill='%232196F3' width='300' height='160'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%23FFF'%3E女性贫血案%3C/text%3E%3C/svg%3E" alt="女性贫血案">
+                <div class="course-info">
+                    <h3 class="course-title">女性贫血案-益气生血</h3>
+                    <div class="course-teacher">医案</div>
+                    <div class="course-footer">
+                        <span class="course-price">免费</span>
+                        <span class="course-students">378人学习</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 课程卡片5 -->
+            <a href="detail-linzheng.html" class="course-card">
+                <span class="course-type-icon">📹 视频</span>
+                <img class="course-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='160'%3E%3Crect fill='%23FF6633' width='300' height='160'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%23FFF'%3E咳嗽案%3C/text%3E%3C/svg%3E" alt="咳嗽案">
+                <div class="course-info">
+                    <h3 class="course-title">咳嗽案-宣肺止咳法</h3>
+                    <div class="course-teacher">医案</div>
+                    <div class="course-footer">
+                        <span class="course-price">免费</span>
+                        <span class="course-students">523人学习</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 课程卡片6 -->
+            <a href="detail-linzheng.html" class="course-card">
+                <span class="course-type-icon">📹 视频</span>
+                <img class="course-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='160'%3E%3Crect fill='%239B59B6' width='300' height='160'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%23FFF'%3E失眠案%3C/text%3E%3C/svg%3E" alt="失眠案">
+                <div class="course-info">
+                    <h3 class="course-title">失眠案-交通心肾法</h3>
+                    <div class="course-teacher">医案</div>
+                    <div class="course-footer">
+                        <span class="course-price">免费</span>
+                        <span class="course-students">467人学习</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 课程卡片7 -->
+            <a href="detail-linzheng.html" class="course-card">
+                <span class="course-type-icon">📹 视频</span>
+                <img class="course-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='160'%3E%3Crect fill='%23E91E63' width='300' height='160'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%23FFF'%3E眩晕案%3C/text%3E%3C/svg%3E" alt="眩晕案">
+                <div class="course-info">
+                    <h3 class="course-title">眩晕案-平肝潜阳法</h3>
+                    <div class="course-teacher">医案</div>
+                    <div class="course-footer">
+                        <span class="course-price">免费</span>
+                        <span class="course-students">398人学习</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 课程卡片8 -->
+            <a href="detail-linzheng.html" class="course-card">
+                <span class="course-type-icon">📹 视频</span>
+                <img class="course-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='160'%3E%3Crect fill='%23FF8C00' width='300' height='160'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='18' fill='%23FFF'%3E腰痛案%3C/text%3E%3C/svg%3E" alt="腰痛案">
+                <div class="course-info">
+                    <h3 class="course-title">腰痛案-温肾壮阳法</h3>
+                    <div class="course-teacher">医案</div>
+                    <div class="course-footer">
+                        <span class="course-price">免费</span>
+                        <span class="course-students">512人学习</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a></div>
+                <div class="footer-col"><h4>传承</h4><a href="#"></a><a href="#"></a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a></div>
+                <div class="footer-col"><h4>联系方式</h4><a href="#">客服热线</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+
+    <!-- AI助手 -->
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Playwright 原型全路由审计（登录后真实点击）
+
+- time: 2026-04-09T02:47:31.512Z
+- checked routes: 191
+- route pass/fail: 195/1
+- redirect failures: 0
+- expected redirects(after login): 4
+- click pass/fail: 0/0
+- raw: development_docs/frontend/acceptance_results/playwright_prototype_audit_20260409024937.json
+
+## route failures
+- /chuancheng/pages/auth/register | redirected=false | TimeoutError: page.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('input[placeholder="请输入账号"]')[22m
+
+
+## click failures (top 120)

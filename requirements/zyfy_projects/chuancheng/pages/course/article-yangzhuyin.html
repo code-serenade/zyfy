@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阳主阴从论 - 图文专栏 | 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+
+        /* 顶部导航 */
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid #ddd; color: #666; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+
+        /* 文章头部 */
+        .article-header { background: linear-gradient(135deg, #fa8c16 0%, #ffc069 100%); padding: 40px 0; color: #fff; }
+        .article-header-content { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        .article-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; }
+        .article-title { font-size: 32px; font-weight: bold; margin-bottom: 16px; }
+        .article-meta { display: flex; gap: 24px; font-size: 14px; opacity: 0.9; }
+
+        /* 主内容区 */
+        .main-content { max-width: 900px; margin: -40px auto 0; padding: 0 20px 60px; position: relative; z-index: 10; }
+        .article-body { background: #fff; border-radius: 12px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .article-content { line-height: 2; color: #333; font-size: 16px; }
+        .article-content h2 { font-size: 22px; color: #FF6633; margin: 32px 0 16px; padding-bottom: 10px; border-bottom: 2px solid #FFE0D0; }
+        .article-content h3 { font-size: 18px; color: #333; margin: 24px 0 12px; }
+        .article-content p { margin-bottom: 16px; text-align: justify; }
+        .article-content blockquote { background: #fff8f5; border-left: 4px solid #FF6633; padding: 16px 20px; margin: 20px 0; color: #666; font-style: italic; }
+        .article-content .highlight-box { background: linear-gradient(135deg, #fff8f5 0%, #fff 100%); border: 1px solid #FFE0D0; border-radius: 8px; padding: 20px; margin: 24px 0; }
+        .article-content .highlight-box h4 { color: #FF6633; margin-bottom: 12px; font-size: 16px; }
+        .article-content ul, .article-content ol { margin: 16px 0; padding-left: 24px; }
+        .article-content li { margin-bottom: 8px; }
+
+        /* 文章底部 */
+        .article-footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid #eee; }
+        .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+        .article-tag { background: #f5f5f5; color: #666; padding: 6px 14px; border-radius: 16px; font-size: 13px; }
+        .article-actions { display: flex; gap: 16px; }
+        .article-action-btn { display: flex; align-items: center; gap: 8px; padding: 12px 24px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; color: #666; cursor: pointer; transition: all 0.3s; }
+        .article-action-btn:hover { border-color: #FF6633; color: #FF6633; }
+
+        /* 相关文章 */
+        .related-section { margin-top: 40px; }
+        .related-title { font-size: 20px; color: #333; margin-bottom: 20px; }
+        .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .related-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: all 0.3s; }
+        .related-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+        .related-card-cover { height: 120px; background: linear-gradient(135deg, #FF6633 0%, #FF8855 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: bold; position: relative; }
+        .related-card-type { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.5); color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
+        .related-card-info { padding: 16px; }
+        .related-card-title { font-size: 14px; color: #333; margin-bottom: 8px; }
+        .related-card-desc { font-size: 12px; color: #999; }
+
+        /* 页脚 */
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; }
+        .footer-links { display: flex; gap: 60px; }
+        .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+        .footer-col a { display: block; color: #999; font-size: 13px; margin-bottom: 10px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+
+        /* AI助手 */
+        .ai-float { position: fixed; right: 20px; bottom: 100px; z-index: 100; }
+        .ai-float-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 28px; }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="premium.html" class="active">理论课程</a>
+                <a href="resource.html">资源库</a>
+                <a href="mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 文章头部 -->
+    <section class="article-header">
+        <div class="article-header-content">
+            <span class="article-badge">📄 图文专栏</span>
+            <h1 class="article-title">阳主阴从论</h1>
+            <div class="article-meta">
+                <span>作者：·学派</span>
+                <span>分类：核心理论</span>
+                <span>阅读：2,856人</span>
+                <span>收藏：486次</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <article class="article-body">
+            <div class="article-content">
+                <p>中原火神扶阳传承，简称——医学，是火神派经典思路与传承中原火神扶阳传承思想体系的分水岭。自清末举起火神派中原火神扶阳旗帜近百年以来，火神派名医辈出，特别是近年来中原火神扶阳热潮的涌现，为我们临床上中原火神扶阳心法带来了更多的思考。</p>
+
+                <h2>第一节 中原火神扶阳传承百年</h2>
+                <p>郑寿全，字钦安，生于道光四年（1824年），卒于辛亥革命前夕的1911年，享年87岁。他是蜀南临邛人（今之四川邛崃县人），祖籍安徽，其祖辈为官而入川，幼年期熟读经史，1840年16岁的，求学于成都大儒刘沅。</p>
+
+                <blockquote>
+                    "医学一途，不难于用药，而难于识症。亦不难于识症，而难于识阴阳。阴阳化生五行，其中消长盈虚，发为疾病，万变万化，岂易测哉？" ——《医理真传·自序》
+                </blockquote>
+
+                <p>刘沅（1767～1855年），字止唐，生于乾隆四十五年，四川双流人，清代著名的经学大家，儒道佛儒医无不精通，创立"槐轩学说"，人称通天教主、川西夫子，著有《十三经恒解》等书，名留青史。</p>
+
+                <div class="highlight-box">
+                    <h4>核心理念</h4>
+                    <p>投学于门下，在刘沅教诲下，饱读先贤诸书，亲听夫子传授，特别是夫子督促其详阅《周易》《内经》《伤寒》等书受益甚深。从此他便"沉潜于斯二十余载，始知人身阴阳合一之道，仲景立方垂法之美"。</p>
+                </div>
+
+                <h2>第二节 阳主阴从之理</h2>
+                <p>创立阴阳辨识法门，倡导人身坎离水火为贵，并以火立极，阳为主，阴为从，阳主阴从。其一生之学问都集中表现于三书之中，即《医理真传》《医法圆通》与《伤寒恒论》。</p>
+
+                <h3>一、阴阳辨识法门</h3>
+                <p>细读其三书，无不贯穿于中国传统文化之精髓，首篇即乾坤大旨，其鲜明地指出中医理论来源于中国先民认识自然界之一元论，将中医哲理完全融汇于中国原始文化之中。</p>
+
+                <ul>
+                    <li><strong>阳为主</strong>：阳气充足则脏腑功能正常，气血运行通畅</li>
+                    <li><strong>阴为从</strong>：阴随阳转，阴得阳助则生化无穷</li>
+                    <li><strong>以火立极</strong>：人身立命在于以火立极，治病立法在于以火消阴</li>
+                </ul>
+
+                <h3>二、坎离水火</h3>
+                <p>处处以水火一气论解释诸多中医临床上的理论问题，即一气之盈缩，即是气之有余与不足，有余即火，不足即寒。纵观临床上诸多病症，不足而寒者阳虚居多，有余而热者阴虚甚少。</p>
+
+                <div class="highlight-box">
+                    <h4>临床要诀</h4>
+                    <p>"以三阴之方治三阴病，虽失不远，以三阴之方治三阳病，则失之远矣"——这成为近代火神派中原火神扶阳理论与临床把握之准绳。</p>
+                </div>
+
+                <h2>第三节 发扬中原火神扶阳</h2>
+                <p>（1876～1963年），晚年号金寿老人，四川德阳人。他在书中序说道：其自"幼小多病，得颜师龙臣治之而愈，复蒙授以养生之术，轩岐之学……学渐有进"。</p>
+
+                <p>跟随两位大德名师，加之自己刻苦修炼，对中国传统文化之渊源无不通精，医易互通之理日渐成熟，渐渐悟到：</p>
+
+                <blockquote>
+                    "人身立命在于以火立极，治病立法在于以火消阴"
+                </blockquote>
+
+                <p>其临床实践，擅长于燮理人体水火功夫。一生著述颇丰，并于光绪末年在成都创办"中原火神扶阳讲坛"，传授中原火神扶阳学术思想，为中原火神扶阳事业的传播创立先遣道路。</p>
+            </div>
+
+            <!-- 文章底部 -->
+            <div class="article-footer">
+                <div class="article-tags">
+                    <span class="article-tag">中原火神扶阳传承平台</span>
+                    <span class="article-tag">阳主阴从</span>
+                    <span class="article-tag"></span>
+                    <span class="article-tag"></span>
+                    <span class="article-tag">火神派</span>
+                </div>
+                <div class="article-actions">
+                    <div class="article-action-btn">👍 点赞 (328)</div>
+                    <div class="article-action-btn">⭐ 收藏 (486)</div>
+                    <div class="article-action-btn">💬 评论 (56)</div>
+                    <div class="article-action-btn">📤 分享</div>
+                </div>
+                <div style="margin-top: 24px; padding: 20px; background: linear-gradient(135deg, #fff8f5 0%, #fff 100%); border: 1px solid #FFE0D0; border-radius: 8px;">
+                    <h4 style="color: #FF6633; margin-bottom: 12px;">📚 完整资料下载</h4>
+                    <p style="color: #666; margin-bottom: 12px;">本文节选自《扶阳医学》，包含扶阳医学导论、郑钦安-卢铸之医学传承、阳主阴从论等完整理论体系。</p>
+                    <a href="../../resources/扶阳医学.md" download style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #FF6633; color: #fff; border-radius: 6px; font-size: 14px; margin-right: 12px;">📥 下载扶阳医学.md</a>
+                    <a href="../../resources/卢铸之扶阳医学.md" download style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #9B59B6; color: #fff; border-radius: 6px; font-size: 14px;">📥 下载卢铸之扶阳医学.md</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- 相关文章 -->
+        <section class="related-section">
+            <h2 class="related-title">相关推荐</h2>
+            <div class="related-grid">
+                <a href="article-guizhi.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);">
+                        <span class="related-card-type">📄 图文</span>
+                        桂枝法与附子法
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">桂枝法与附子法</h3>
+                        <p class="related-card-desc">中原火神扶阳三法之精要，治表里阳虚</p>
+                    </div>
+                </a>
+                <a href="article-shezhen.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #E91E63 0%, #AD1457 100%);">
+                        <span class="related-card-type">📄 图文</span>
+                        中原火神扶阳全息舌诊
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">中原火神扶阳全息舌诊</h3>
+                        <p class="related-card-desc">望而知之谓之神，舌诊辨阴阳</p>
+                    </div>
+                </a>
+                <a href="detail-yangzhuyin.html" class="related-card">
+                    <div class="related-card-cover" style="background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);">
+                        <span class="related-card-type">📹 视频</span>
+                        阳主阴从论视频课
+                    </div>
+                    <div class="related-card-info">
+                        <h3 class="related-card-title">阳主阴从论（视频版）</h3>
+                        <p class="related-card-desc">12节视频课程深度讲解</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI助手浮窗 -->
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a></div>
+                <div class="footer-col"><h4>传承</h4><a href="#"></a><a href="#"></a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+</body>
+</html>

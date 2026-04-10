@@ -1,0 +1,21 @@
+# Copy to local.machine.toml when you need custom machine settings.
+# If local.machine.toml is missing, scripts/auto_prepare.py will auto-create it from this file.
+
+[frontend]
+web_api_proxy = "http://1.85.61.130:29001"
+admin_api_proxy = "http://1.85.61.130:29001"
+auth_proxy = "http://1.85.61.130:29001"
+file_proxy = "http://1.85.61.130:29002"
+
+[backend]
+http_port = 19878
+jwt_verify_url = "http://1.85.61.130:29001/internal/jwt_verify_config"
+jwt_verify_header = "x-internal-token"
+jwt_verify_token = "dev-internal-token-change-me"
+
+db_url = "postgres://postgres:123456@localhost:15432/test"
+db_max_connections = 10
+db_min_connections = 1
+db_connect_timeout = 30
+db_idle_timeout = 600
+db_sql_logging = false

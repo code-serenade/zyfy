@@ -1,0 +1,205 @@
+{
+  "time": "2026-04-08T02:56:39.587Z",
+  "base": "http://127.0.0.1:43127",
+  "checkedRoutes": 32,
+  "routePass": 32,
+  "routeFail": 0,
+  "redirectFail": 0,
+  "clickPass": 0,
+  "clickFail": 0,
+  "routeDetails": [
+    {
+      "route": "/huanzhe/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/index"
+    },
+    {
+      "route": "/huanzhe/doctors-list",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/doctors-list"
+    },
+    {
+      "route": "/huanzhe/consultation-apply",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/consultation-apply"
+    },
+    {
+      "route": "/huanzhe/patient-chat",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/patient-chat"
+    },
+    {
+      "route": "/huanzhe/view-prescription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/view-prescription"
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/medication-delivery"
+    },
+    {
+      "route": "/yisheng/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/index"
+    },
+    {
+      "route": "/yisheng/patient-requests",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-requests"
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/patient-info"
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/video-consultation"
+    },
+    {
+      "route": "/yisheng/tongue-diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/tongue-diagnosis"
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/pulse-diagnosis"
+    },
+    {
+      "route": "/yisheng/diagnosis",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/diagnosis"
+    },
+    {
+      "route": "/yisheng/prescription",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/prescription"
+    },
+    {
+      "route": "/yisheng/follow-up",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/follow-up"
+    },
+    {
+      "route": "/guanli/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/index"
+    },
+    {
+      "route": "/guanli/admin-doctors",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-doctors"
+    },
+    {
+      "route": "/guanli/admin-patients",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-patients"
+    },
+    {
+      "route": "/guanli/admin-records",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-records"
+    },
+    {
+      "route": "/guanli/admin-batch-import",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-batch-import"
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-pharmacy-orders"
+    },
+    {
+      "route": "/chuancheng/index",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/index"
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/premium"
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/resource"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/mooc"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-guizhi",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/article-guizhi"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-linzheng",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/video-linzheng"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-shezhen",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/course/detail-shezhen"
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/center"
+    },
+    {
+      "route": "/chuancheng/pages/user/certificates",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/certificates"
+    },
+    {
+      "route": "/chuancheng/pages/user/practice",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/practice"
+    },
+    {
+      "route": "/chuancheng/pages/user/todo",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/user/todo"
+    }
+  ],
+  "clickDetails": []
+}

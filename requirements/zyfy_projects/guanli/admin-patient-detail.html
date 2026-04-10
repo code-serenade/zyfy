@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者详情 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .course-card {
+            transition: all 0.3s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+    
+/* 自定义滚动条 */
+.sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar-nav::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.5);
+}
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button onclick="history.back()" class="text-gray-600 hover:text-fuyang-gold">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red">
+                        <i class="fa fa-user text-fuyang-gold mr-2"></i>患者详情
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </nav>
+        </div>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- 患者基本信息 -->
+        <div class="glass-effect rounded-2xl p-8 shadow-lg mb-8">
+            <div class="flex items-start justify-between mb-6">
+                <div class="flex items-center">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-4xl font-bold mr-6" id="patientAvatar">
+                        患
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2" id="patientName">患者姓名</h2>
+                        <div class="flex items-center space-x-4 text-sm text-gray-600 mb-2">
+                            <span id="patientGender">性别</span>
+                            <span>|</span>
+                            <span id="patientAge">年龄</span>
+                            <span>|</span>
+                            <span><i class="fa fa-phone text-fuyang-gold mr-1"></i><span id="patientPhone">联系电话</span></span>
+                            <span id="statusBadge"></span>
+                        </div>
+                        <p class="text-gray-700"><i class="fa fa-map-marker text-fuyang-gold mr-2"></i><span id="patientAddress">地址</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 诊疗模式 -->
+            <div>
+                <p class="text-sm font-semibold text-gray-700 mb-2">诊疗模式:</p>
+                <div class="flex flex-wrap gap-2" id="modeList">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计数据 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="text-center">
+                    <div class="text-4xl font-black text-blue-600 mb-2" id="totalCourses">0</div>
+                    <div class="text-sm text-gray-600">病程总数</div>
+                </div>
+            </div>
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="text-center">
+                    <div class="text-4xl font-black text-green-600 mb-2" id="activeCourses">0</div>
+                    <div class="text-sm text-gray-600">诊疗中</div>
+                </div>
+            </div>
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="text-center">
+                    <div class="text-4xl font-black text-fuyang-red mb-2" id="totalConsultations">0</div>
+                    <div class="text-sm text-gray-600">累计就诊次数</div>
+                </div>
+            </div>
+            <div class="glass-effect rounded-xl p-6 shadow-lg">
+                <div class="text-center">
+                    <div class="text-4xl font-black text-purple-600 mb-2" id="totalDays">0</div>
+                    <div class="text-sm text-gray-600">累计诊疗天数</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 各病程诊疗数据综合对比图表 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">
+                <i class="fa fa-bar-chart text-fuyang-gold mr-2"></i>各病程诊疗数据综合对比
+            </h3>
+            <div style="position: relative; height: 320px;">
+                <canvas id="courseComprehensiveChart"></canvas>
+            </div>
+        </div>
+
+        <!-- 病程列表 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">
+                <i class="fa fa-file-text text-fuyang-gold mr-2"></i>所有病程
+            </h3>
+            <div id="coursesList" class="grid grid-cols-1 gap-4">
+                <!-- 动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-data.js"></script>
+    <script>
+        // 防止重复执行
+        (function() {
+            if (window.patientDetailInitialized) {
+                console.warn('Patient detail page already initialized');
+                return;
+            }
+            window.patientDetailInitialized = true;
+
+            // 获取URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            const patientId = parseInt(urlParams.get('id'));
+
+            // 查找患者
+            const patient = PATIENTS_DATA.find(p => p.id === patientId);
+            if (!patient) {
+                alert('未找到患者信息');
+                history.back();
+                return;
+            }
+
+            // 显示患者基本信息
+            document.getElementById('patientName').textContent = patient.name;
+            document.getElementById('patientGender').textContent = patient.gender === 'female' ? '女' : '男';
+            document.getElementById('patientAge').textContent = patient.age + '岁';
+            document.getElementById('patientPhone').textContent = patient.contact;
+            document.getElementById('patientAddress').textContent = patient.address;
+            document.getElementById('patientAvatar').textContent = patient.name.charAt(0);
+
+            // 状态徽章
+            const statusBadges = {
+                active: '<span class="px-3 py-1 bg-green-500 text-white text-xs rounded-full"><i class="fa fa-circle mr-1"></i>诊疗中</span>',
+                completed: '<span class="px-3 py-1 bg-gray-500 text-white text-xs rounded-full">已结束</span>'
+            };
+            document.getElementById('statusBadge').innerHTML = statusBadges[patient.status] || '';
+
+            // 诊疗模式
+            const modeList = document.getElementById('modeList');
+            const modes = new Set();
+            patient.courses.forEach(course => {
+                if (course.mode) modes.add(course.mode);
+            });
+
+            let modeHTML = '';
+            modes.forEach(mode => {
+                if (mode === 'online') {
+                    modeHTML += '<span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full"><i class="fa fa-video-camera mr-1"></i>线上</span>';
+                } else {
+                    modeHTML += '<span class="px-3 py-1 bg-green-100 text-green-700 text-sm rounded-full"><i class="fa fa-hospital-o mr-1"></i>线下</span>';
+                }
+            });
+            modeList.innerHTML = modeHTML;
+
+            // 计算患者统计数据
+            let totalCourses = patient.courses.length;
+            let activeCourses = patient.courses.filter(c => c.status === 'ongoing').length;
+            let totalConsultations = 0;
+            let totalDays = 0;
+
+            // 准备各病程综合数据对比
+            const courseLabels = [];
+            const consultationCounts = [];  // 就诊次数
+            const communicationCounts = []; // 沟通次数
+            const prescriptionCounts = [];  // 处方数量
+
+            patient.courses.forEach(course => {
+                totalConsultations += course.consultations.length;
+
+                // 计算病程天数
+                const startDate = new Date(course.startDate);
+                const endDate = course.endDate ? new Date(course.endDate) : new Date();
+                const days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+                totalDays += days;
+
+                // 收集各病程数据
+                courseLabels.push(course.disease);
+                consultationCounts.push(course.consultations.length);
+                communicationCounts.push(course.communications ? course.communications.length : 0);
+
+                // 计算有处方的就诊次数
+                const prescriptionCount = course.consultations.filter(c => c.prescription && c.prescription !== '无').length;
+                prescriptionCounts.push(prescriptionCount);
+            });
+
+            // 更新统计数据
+            document.getElementById('totalCourses').textContent = totalCourses;
+            document.getElementById('activeCourses').textContent = activeCourses;
+            document.getElementById('totalConsultations').textContent = totalConsultations;
+            document.getElementById('totalDays').textContent = totalDays;
+
+            // 各病程诊疗数据综合对比图表
+            new Chart(document.getElementById('courseComprehensiveChart'), {
+                type: 'bar',
+                data: {
+                    labels: courseLabels,
+                    datasets: [
+                        {
+                            label: '就诊次数',
+                            data: consultationCounts,
+                            backgroundColor: '#8B1A1A',
+                            borderColor: '#8B1A1A',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: '沟通次数',
+                            data: communicationCounts,
+                            backgroundColor: '#D4AF37',
+                            borderColor: '#D4AF37',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: '处方数量',
+                            data: prescriptionCounts,
+                            backgroundColor: '#10B981',
+                            borderColor: '#10B981',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 2.2,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                padding: 15,
+                                font: { size: 13 },
+                                usePointStyle: true,
+                                pointStyle: 'rectRounded'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            padding: 12,
+                            titleFont: { size: 14, weight: 'bold' },
+                            bodyFont: { size: 13 },
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.dataset.label || '';
+                                    const value = context.parsed.y || 0;
+                                    return ` ${label}: ${value}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1,
+                                font: { size: 11 }
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: { size: 11 },
+                                maxRotation: 45,
+                                minRotation: 0
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 渲染病程列表
+            const coursesList = document.getElementById('coursesList');
+            let coursesHTML = '';
+            patient.courses.forEach(course => {
+                const consultationCount = course.consultations.length;
+                const communicationCount = course.communications ? course.communications.length : 0;
+
+                // 计算病程天数
+                const startDate = new Date(course.startDate);
+                const endDate = course.endDate ? new Date(course.endDate) : new Date();
+                const days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+
+                // 状态徽章
+                let statusBadge = '';
+                if (course.status === 'ongoing') {
+                    statusBadge = '<span class="px-3 py-1 bg-orange-500 text-white text-xs rounded-full">诊疗中</span>';
+                } else if (course.status === 'healed') {
+                    statusBadge = '<span class="px-3 py-1 bg-green-500 text-white text-xs rounded-full">已治愈</span>';
+                } else if (course.status === 'stopped') {
+                    statusBadge = '<span class="px-3 py-1 bg-gray-500 text-white text-xs rounded-full">已停药</span>';
+                }
+
+                // 模式徽章
+                let modeBadge = '';
+                if (course.mode === 'online') {
+                    modeBadge = '<span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full"><i class="fa fa-video-camera mr-1"></i>线上</span>';
+                } else {
+                    modeBadge = '<span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full"><i class="fa fa-hospital-o mr-1"></i>线下</span>';
+                }
+
+                coursesHTML += `
+                    <div class="course-card glass-effect rounded-lg p-6 cursor-pointer" onclick="viewCourseDetail(${patient.id}, ${course.courseId})">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <h4 class="text-xl font-bold text-gray-800">${course.disease}</h4>
+                                    ${statusBadge}
+                                    ${modeBadge}
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">
+                                    <i class="fa fa-calendar text-fuyang-gold mr-2"></i>
+                                    ${course.startDate} 至 ${course.endDate || '诊疗中'}
+                                    <span class="ml-4"><i class="fa fa-clock-o text-fuyang-gold mr-2"></i>${days}天</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 mb-4">
+                            <div class="text-center bg-blue-50 rounded-lg py-3">
+                                <div class="text-2xl font-black text-blue-600">${consultationCount}</div>
+                                <div class="text-xs text-gray-600">就诊次数</div>
+                            </div>
+                            <div class="text-center bg-purple-50 rounded-lg py-3">
+                                <div class="text-2xl font-black text-purple-600">${communicationCount}</div>
+                                <div class="text-xs text-gray-600">沟通次数</div>
+                            </div>
+                            <div class="text-center bg-green-50 rounded-lg py-3">
+                                <div class="text-2xl font-black text-green-600">${course.consultations.filter(c => c.prescription && c.prescription !== '无').length}</div>
+                                <div class="text-xs text-gray-600">处方数量</div>
+                            </div>
+                        </div>
+
+                        <!-- 最近就诊 -->
+                        ${course.consultations.length > 0 ? `
+                        <div class="bg-amber-50 border-l-4 border-fuyang-gold rounded-lg p-4">
+                            <p class="text-xs text-gray-600 mb-2">最近就诊 (${course.consultations[course.consultations.length - 1].date}):</p>
+                            <p class="text-sm text-gray-800 font-semibold mb-1">${course.consultations[course.consultations.length - 1].diagnosis}</p>
+                            <p class="text-sm text-fuyang-red">${course.consultations[course.consultations.length - 1].method}</p>
+                        </div>
+                        ` : ''}
+
+                        <!-- 查看按钮 -->
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <button onclick="viewCourseDetail(${patient.id}, ${course.courseId}); event.stopPropagation();" class="w-full bg-gradient-to-r from-fuyang-gold to-amber-600 text-white py-2 rounded-lg font-semibold hover:shadow-lg transition-all">
+                                <i class="fa fa-eye mr-2"></i>查看完整时间轴
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            coursesList.innerHTML = coursesHTML;
+
+            window.viewCourseDetail = function(patientId, courseId) {
+                window.location.href = `admin-record-detail.html?patientId=${patientId}&courseId=${courseId}`;
+            };
+        })();
+    </script>
+</body>
+</html>

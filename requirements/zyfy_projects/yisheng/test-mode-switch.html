@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模式切换测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-2xl font-bold mb-6">模式切换功能测试</h1>
+
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-6">
+            <h2 class="text-lg font-bold mb-4">当前模式</h2>
+            <div id="currentMode" class="text-xl font-bold text-blue-600"></div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-6">
+            <h2 class="text-lg font-bold mb-4">切换模式</h2>
+            <button onclick="testSwitchMode('online')" class="px-4 py-2 bg-blue-500 text-white rounded mr-2">
+                切换到线上模式
+            </button>
+            <button onclick="testSwitchMode('offline')" class="px-4 py-2 bg-green-600 text-white rounded">
+                切换到线下模式
+            </button>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-lg">
+            <h2 class="text-lg font-bold mb-4">模式配置详情</h2>
+            <pre id="modeConfig" class="bg-gray-50 p-4 rounded text-sm"></pre>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-lg mt-6">
+            <h2 class="text-lg font-bold mb-4">控制台日志</h2>
+            <div id="console" class="bg-gray-900 text-green-400 p-4 rounded text-sm font-mono h-64 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script>
+        function log(message) {
+            const consoleDiv = document.getElementById('console');
+            const time = new Date().toLocaleTimeString();
+            consoleDiv.innerHTML += `[${time}] ${message}\n`;
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function updateDisplay() {
+            try {
+                log('开始更新显示...');
+
+                // 检查 dataManager 是否存在
+                if (typeof dataManager === 'undefined') {
+                    log('❌ 错误：dataManager 未定义');
+                    document.getElementById('currentMode').textContent = '错误：dataManager 未定义';
+                    return;
+                }
+
+                log('✓ dataManager 已加载');
+
+                // 获取当前模式
+                const mode = dataManager.getConsultationMode();
+                log(`当前模式：${mode}`);
+
+                // 获取模式配置
+                const config = dataManager.getModeConfig();
+                log(`模式配置：${JSON.stringify(config, null, 2)}`);
+
+                // 更新显示
+                document.getElementById('currentMode').textContent = config.labels.name;
+                document.getElementById('currentMode').className = 'text-xl font-bold text-' + config.labels.color + '-600';
+                document.getElementById('modeConfig').textContent = JSON.stringify(config, null, 2);
+
+                log('✓ 显示更新完成');
+            } catch (error) {
+                log(`❌ 错误：${error.message}`);
+                console.error(error);
+            }
+        }
+
+        function testSwitchMode(mode) {
+            try {
+                log(`\n=== 尝试切换到${mode}模式 ===`);
+
+                if (typeof dataManager === 'undefined') {
+                    log('❌ 错误：dataManager 未定义');
+                    alert('错误：dataManager 未定义');
+                    return;
+                }
+
+                const success = dataManager.setConsultationMode(mode);
+                log(`setConsultationMode 返回：${success}`);
+
+                if (success) {
+                    log('✓ 模式切换成功');
+                    updateDisplay();
+                    alert(`✅ 已切换至${mode === 'online' ? '线上' : '线下'}模式`);
+                } else {
+                    log('❌ 模式切换失败');
+                    alert('模式切换失败');
+                }
+            } catch (error) {
+                log(`❌ 错误：${error.message}`);
+                console.error(error);
+                alert(`错误：${error.message}`);
+            }
+        }
+
+        // 页面加载时执行
+        window.onload = function() {
+            log('=== 页面加载完成 ===');
+            log(`dataManager 类型：${typeof dataManager}`);
+            log(`dataManager 对象：${dataManager}`);
+            updateDisplay();
+        };
+    </script>
+</body>
+</html>

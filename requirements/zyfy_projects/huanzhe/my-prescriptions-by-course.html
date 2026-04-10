@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的处方归档 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 24px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 23px;
+            top: 50px;
+            bottom: -12px;
+            width: 2px;
+            background: linear-gradient(180deg, #D4AF37, transparent);
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button onclick="location.href='index.html'" class="text-gray-600 hover:text-fuyang-gold" title="返回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red">
+                        <i class="fa fa-archive text-fuyang-gold mr-2"></i>我的处方归档
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- 提示信息 -->
+        <div class="mb-6 glass-effect rounded-xl p-4 shadow-lg no-print">
+            <div class="flex items-center">
+                <i class="fa fa-lightbulb-o text-fuyang-gold text-xl mr-3"></i>
+                <p class="text-sm text-gray-700">
+                    <strong>处方归档：</strong>按病程组织查看您的所有处方记录，清晰了解每个病程的诊疗过程和处方变化。
+                </p>
+            </div>
+        </div>
+
+        <!-- 病程列表 -->
+        <div id="coursesList">
+            <div class="text-center py-12">
+                <i class="fa fa-spinner fa-spin text-4xl text-fuyang-gold mb-4"></i>
+                <p class="text-gray-600">加载病程数据中...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载患者数据 -->
+    <script src="patient-data.js"></script>
+
+    <script>
+        let courses = [];
+
+        // 初始化
+        window.onload = function() {
+            loadCourses();
+        };
+
+        // 加载病程数据
+        function loadCourses() {
+            const patient = getCurrentPatient();
+            courses = patient.courses;
+            renderCourses();
+        }
+
+        // 渲染病程列表
+        function renderCourses() {
+            const container = document.getElementById('coursesList');
+
+            if (courses.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 glass-effect rounded-2xl">
+                        <i class="fa fa-folder-open-o text-6xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-600 text-lg">暂无病程记录</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = courses.map((course, courseIndex) => {
+                const statusConfig = getStatusConfig(course.status);
+                const duration = calculateDuration(course.startDate, course.endDate);
+
+                return `
+                    <div class="glass-effect rounded-2xl p-8 shadow-lg mb-8">
+                        <!-- 病程头部 -->
+                        <div class="flex items-start justify-between mb-6 pb-6 border-b-2 border-gray-200">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-3">
+                                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white mr-4 shadow-lg">
+                                        <i class="fa fa-heartbeat text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center mb-1">
+                                            <h2 class="text-2xl font-bold text-gray-800 mr-3">${course.disease}</h2>
+                                            <span class="px-4 py-1 ${statusConfig.bgClass} ${statusConfig.textClass} text-sm font-bold rounded-full shadow-md">
+                                                ${statusConfig.icon} ${statusConfig.label}
+                                            </span>
+                                        </div>
+                                        <p class="text-sm text-gray-600">
+                                            <i class="fa fa-user-md text-fuyang-gold mr-1"></i>${course.doctorName}
+                                            <span class="mx-2">|</span>
+                                            <i class="fa fa-calendar text-fuyang-gold mr-1"></i>${course.startDate} ~ ${course.endDate || '进行中'}
+                                            <span class="mx-2">|</span>
+                                            <i class="fa fa-clock-o text-fuyang-gold mr-1"></i>${duration}天
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-600 mb-1">诊疗次数</p>
+                                <p class="text-3xl font-bold text-fuyang-red">${course.consultations.length}</p>
+                            </div>
+                        </div>
+
+                        <!-- 初始症状 -->
+                        <div class="mb-6 p-5 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border-l-4 border-fuyang-gold">
+                            <p class="text-xs text-gray-600 mb-1 font-semibold">初始症状</p>
+                            <p class="text-sm text-gray-800">${course.initialSymptoms}</p>
+                        </div>
+
+                        <!-- 诊疗时间线 -->
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-6 flex items-center">
+                                <i class="fa fa-history text-fuyang-gold mr-2"></i>
+                                诊疗处方时间线
+                                <span class="ml-3 text-sm text-gray-500 font-normal">（共${course.consultations.length}次诊疗）</span>
+                            </h3>
+                            <div>
+                                ${renderPrescriptionTimeline(course.consultations, courseIndex)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 渲染处方时间线
+        function renderPrescriptionTimeline(consultations, courseIndex) {
+            return consultations.map((consultation, index) => {
+                const isInitial = consultation.type === 'initial';
+                const visitNumber = isInitial ? '初诊' : `第${index}诊`;
+                const dotColor = isInitial ? 'bg-gradient-to-br from-blue-500 to-blue-600' : 'bg-gradient-to-br from-green-500 to-green-600';
+
+                return `
+                    <div class="timeline-item">
+                        <!-- 时间线圆点 -->
+                        <div class="timeline-dot ${dotColor} text-white">
+                            ${isInitial ? '<i class="fa fa-star"></i>' : index}
+                        </div>
+
+                        <!-- 诊疗卡片 -->
+                        <div class="glass-effect rounded-xl p-6 shadow-md hover:shadow-xl transition-all">
+                            <!-- 头部 -->
+                            <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-200">
+                                <div class="flex items-center space-x-3">
+                                    <span class="px-4 py-2 ${dotColor} text-white font-bold rounded-lg shadow-md">
+                                        ${visitNumber}
+                                    </span>
+                                    <span class="text-gray-600">
+                                        <i class="fa fa-calendar text-fuyang-gold mr-1"></i>${consultation.date}
+                                    </span>
+                                </div>
+                                <button onclick="printPrescription(${courseIndex}, ${index})" class="px-4 py-2 bg-white border-2 border-fuyang-gold text-fuyang-red rounded-lg font-bold hover:bg-fuyang-gold hover:text-white transition-all no-print">
+                                    <i class="fa fa-print mr-2"></i>打印处方
+                                </button>
+                            </div>
+
+                            <!-- 诊断信息 -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div class="p-4 bg-red-50 rounded-lg">
+                                    <p class="text-xs text-gray-600 mb-1 font-semibold">中医诊断</p>
+                                    <p class="text-sm text-gray-800 font-bold">${consultation.tcmDiagnosis}</p>
+                                </div>
+                                <div class="p-4 bg-blue-50 rounded-lg">
+                                    <p class="text-xs text-gray-600 mb-1 font-semibold">治疗方法</p>
+                                    <p class="text-sm text-gray-800 font-bold">${consultation.method}</p>
+                                </div>
+                            </div>
+
+                            ${consultation.tcmSyndrome ? `
+                            <div class="mb-4 p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+                                <p class="text-xs text-gray-600 mb-1 font-semibold">病机分析</p>
+                                <p class="text-sm text-gray-800">${consultation.tcmSyndrome}</p>
+                            </div>
+                            ` : ''}
+
+                            <!-- 处方详情 -->
+                            <div class="p-6 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl border-2 border-fuyang-gold">
+                                <h4 class="text-md font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fa fa-leaf text-fuyang-gold mr-2"></i>
+                                    处方药物
+                                </h4>
+                                <div class="p-4 bg-white rounded-lg shadow-inner mb-4">
+                                    <p class="text-sm text-gray-800 leading-relaxed">${consultation.prescription}</p>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-bold text-fuyang-red">
+                                        <i class="fa fa-medkit mr-1"></i>${consultation.doses}
+                                    </span>
+                                    ${consultation.煎煮方法 ? `
+                                    <button onclick="toggleDecoction(${courseIndex}-${index})" class="text-sm text-fuyang-gold hover:text-fuyang-red font-semibold">
+                                        <i class="fa fa-fire mr-1"></i>查看煎煮方法
+                                    </button>
+                                    ` : ''}
+                                </div>
+                                ${consultation.煎煮方法 ? `
+                                <div id="decoction-${courseIndex}-${index}" style="display:none;" class="mt-4 p-3 bg-red-50 rounded-lg border-l-4 border-red-500">
+                                    <p class="text-xs font-bold text-red-700 mb-1">
+                                        <i class="fa fa-fire mr-1"></i>煎煮方法
+                                    </p>
+                                    <p class="text-xs text-gray-800">${consultation.煎煮方法}</p>
+                                </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- 医嘱和注意事项 -->
+                            ${consultation.advice || consultation.注意事项 ? `
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                ${consultation.advice ? `
+                                <div class="p-4 bg-blue-50 rounded-lg">
+                                    <p class="text-xs text-gray-600 mb-1 font-semibold">
+                                        <i class="fa fa-commenting text-blue-500 mr-1"></i>医嘱
+                                    </p>
+                                    <p class="text-sm text-gray-800">${consultation.advice}</p>
+                                </div>
+                                ` : ''}
+                                ${consultation.注意事项 ? `
+                                <div class="p-4 bg-yellow-50 rounded-lg">
+                                    <p class="text-xs text-gray-600 mb-1 font-semibold">
+                                        <i class="fa fa-exclamation-circle text-yellow-600 mr-1"></i>注意事项
+                                    </p>
+                                    <p class="text-sm text-gray-800">${consultation.注意事项}</p>
+                                </div>
+                                ` : ''}
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 切换煎煮方法显示
+        function toggleDecoction(id) {
+            const element = document.getElementById('decoction-' + id);
+            if (element) {
+                element.style.display = element.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+
+        // 获取状态配置
+        function getStatusConfig(status) {
+            const configs = {
+                ongoing: {
+                    label: '进行中',
+                    icon: '<i class="fa fa-spinner"></i>',
+                    bgClass: 'bg-orange-100',
+                    textClass: 'text-orange-700'
+                },
+                healed: {
+                    label: '已治愈',
+                    icon: '<i class="fa fa-check-circle"></i>',
+                    bgClass: 'bg-green-100',
+                    textClass: 'text-green-700'
+                },
+                paused: {
+                    label: '已暂停',
+                    icon: '<i class="fa fa-pause-circle"></i>',
+                    bgClass: 'bg-gray-100',
+                    textClass: 'text-gray-700'
+                }
+            };
+            return configs[status] || configs.ongoing;
+        }
+
+        // 计算持续时间
+        function calculateDuration(startDate, endDate) {
+            const start = new Date(startDate);
+            const end = endDate ? new Date(endDate) : new Date();
+            const diffTime = Math.abs(end - start);
+            return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        }
+
+        // 打印处方
+        function printPrescription(courseIndex, consultationIndex) {
+            window.print();
+        }
+    </script>
+</body>
+</html>

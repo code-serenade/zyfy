@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中原火神扶阳传承研修班 - 中原火神扶阳传承平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            background-color: #0a1929;
+            min-height: 100vh;
+        }
+
+        /* 顶部导航栏 */
+        .header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            height: 64px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            margin-right: 50px;
+        }
+
+        .header-logo-text { font-size: 18px;
+            font-weight: 600;
+            color: #FF6633;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 30px;
+            flex: 1;
+        }
+
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+
+        .header-nav a:hover {
+            color: #FF6633;
+        }
+
+        .header-search {
+            position: relative;
+            margin: 0 30px;
+        }
+
+        .header-search input {
+            width: 200px;
+            height: 36px;
+            padding: 0 40px 0 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 18px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .header-search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 8px 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6633 0%, #FF8855 100%);
+            color: #fff;
+        }
+
+        .btn-text {
+            background: transparent;
+            color: #666;
+        }
+
+        /* 主内容区域 */
+        .hero-section {
+            position: relative;
+            min-height: calc(100vh - 64px);
+            background: linear-gradient(135deg, #0a1929 0%, #1a2942 50%, #0f2744 100%);
+            overflow: hidden;
+        }
+
+        /* 背景装饰 */
+        .hero-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0.3;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+            border-radius: 50%;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
+            bottom: -100px;
+            left: -50px;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        /* 主标题 */
+        .main-title {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.3;
+        }
+
+        .title-highlight {
+            background: linear-gradient(135deg, #60d5ff 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-divider {
+            display: inline-block;
+            margin: 0 16px;
+            color: #60d5ff;
+        }
+
+        .title-main {
+            color: #fff;
+            display: block;
+            margin-top: 16px;
+        }
+
+        .title-period {
+            color: #94a3b8;
+            font-size: 36px;
+        }
+
+        /* 报名按钮 */
+        .cta-button {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .btn-register {
+            padding: 16px 60px;
+            font-size: 18px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(59, 130, 246, 0.6);
+        }
+
+        /* 特色卖点 */
+        .features {
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px 30px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateX(8px);
+        }
+
+        .feature-icon {
+            width: 28px;
+            height: 28px;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .checkmark {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .feature-text {
+            font-size: 18px;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        /* 平台介绍 */
+        .platform-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .platform-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .platform-subtitle {
+            font-size: 18px;
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+
+        .platform-highlight {
+            color: #60d5ff;
+            font-weight: 500;
+        }
+
+        /* 装饰性图标 */
+        .floating-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .icon {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .icon:nth-child(1) {
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .icon:nth-child(2) {
+            top: 25%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .icon:nth-child(3) {
+            bottom: 30%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .icon:nth-child(4) {
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* 响应式 */
+        @media (max-width: 968px) {
+            .main-title {
+                font-size: 32px;
+            }
+
+            .title-period {
+                font-size: 24px;
+            }
+
+            .hero-content {
+                padding: 60px 30px;
+            }
+
+            .feature-text {
+                font-size: 16px;
+            }
+
+            .platform-section {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-nav {
+                display: none;
+            }
+
+            .header-search {
+                display: none;
+            }
+
+            .main-title {
+                font-size: 24px;
+            }
+
+            .btn-register {
+                padding: 12px 40px;
+                font-size: 16px;
+            }
+        }
+    
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="skills.html">技能认证</a>
+            </nav>
+
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <section class="hero-section">
+        <div class="hero-bg"></div>
+
+        <!-- 装饰性浮动图标 -->
+        <div class="floating-icons">
+            <div class="icon">🤖</div>
+            <div class="icon">💡</div>
+            <div class="icon">📚</div>
+            <div class="icon">🎓</div>
+        </div>
+
+        <div class="hero-content">
+            <!-- 主标题 -->
+            <h1 class="main-title">
+                <span class="title-highlight">传承经典</span>
+                <span class="title-divider">|</span>
+                <span class="title-main">
+                    中原火神扶阳传承临床应用高级研修班
+                    <span class="title-period">（第三期）</span>
+                </span>
+            </h1>
+
+            <!-- 报名按钮 -->
+            <div class="cta-button">
+                <button class="btn-register" onclick="register()">报名开启</button>
+            </div>
+
+            <!-- 特色卖点 -->
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <div class="checkmark">✓</div>
+                    </div>
+                    <div class="feature-text">
+                        中原火神扶阳传承认证证书 / 脉诊技能认证
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <div class="checkmark">✓</div>
+                    </div>
+                    <div class="feature-text">
+                        、中原火神扶阳学派系统培训学时证明
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <div class="checkmark">✓</div>
+                    </div>
+                    <div class="feature-text">
+                        赠送《中原火神扶阳传承理论与临床》教材及临床案例集
+                    </div>
+                </div>
+            </div>
+
+            <!-- 平台介绍 -->
+            <div class="platform-section">
+                <h2 class="platform-title">中原火神扶阳传承平台</h2>
+                <p class="platform-subtitle">
+                    基于<span class="platform-highlight">阳主阴从理论体系</span> +
+                    <span class="platform-highlight">脉法药三位一体</span>临床实践教学
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function register() {
+            alert('报名功能开发中...\n\n报名流程：\n1. 填写个人信息\n2. 选择培训班次\n3. 支付费用\n4. 获取学习资料\n5. 参加线上/线下培训');
+        }
+
+        // 添加滚动效果
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+                heroContent.style.opacity = 1 - scrolled / 800;
+            }
+        });
+    </script>
+</body>
+</html>

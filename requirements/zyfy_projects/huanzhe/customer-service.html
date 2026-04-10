@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线客服 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-primary': '#1E5E8B',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        .service-card.active {
+            border-color: #D4AF37;
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+        }
+        .chat-bubble {
+            max-width: 80%;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .quick-reply-btn {
+            transition: all 0.2s ease;
+        }
+        .quick-reply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .faq-tab-btn {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+        .faq-tab-btn.active {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            color: white;
+        }
+        .faq-tab-btn:hover:not(.active) {
+            background: #e5e7eb;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <a href="index.html" class="text-fuyang-primary hover:text-fuyang-gold transition-colors">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </a>
+                    <div>
+                        <h1 class="text-xl font-bold text-fuyang-primary">在线客服</h1>
+                        <p class="text-xs text-gray-500">我们随时为您服务</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+                    <span class="text-sm text-green-600">在线</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-6 py-8">
+        <!-- 服务类型选择 -->
+        <div class="mb-8">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">
+                <i class="fa fa-th-large text-fuyang-gold mr-2"></i>请选择咨询类型
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- 病理知识 -->
+                <div onclick="selectServiceType('病理知识')" class="service-card glass-effect rounded-xl p-6 cursor-pointer border-2 border-transparent" data-type="病理知识">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center mb-4">
+                        <i class="fa fa-heartbeat text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">病理知识咨询</h3>
+                    <p class="text-sm text-gray-600">了解扶阳医学原理、疾病调理方法、中医养生知识等</p>
+                    <div class="mt-3 flex flex-wrap gap-1">
+                        <span class="px-2 py-1 bg-red-100 text-red-700 text-xs rounded">阳虚体质</span>
+                        <span class="px-2 py-1 bg-red-100 text-red-700 text-xs rounded">调理方法</span>
+                        <span class="px-2 py-1 bg-red-100 text-red-700 text-xs rounded">养生保健</span>
+                    </div>
+                </div>
+
+                <!-- 平台使用 -->
+                <div onclick="selectServiceType('平台使用')" class="service-card glass-effect rounded-xl p-6 cursor-pointer border-2 border-transparent" data-type="平台使用">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mb-4">
+                        <i class="fa fa-mobile text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">平台使用帮助</h3>
+                    <p class="text-sm text-gray-600">挂号流程、处方查看、用药提醒、功能操作等使用问题</p>
+                    <div class="mt-3 flex flex-wrap gap-1">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">如何挂号</span>
+                        <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">查看处方</span>
+                        <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">功能指引</span>
+                    </div>
+                </div>
+
+                <!-- 情绪疏导 -->
+                <div onclick="selectServiceType('情绪疏导')" class="service-card glass-effect rounded-xl p-6 cursor-pointer border-2 border-transparent" data-type="情绪疏导">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center mb-4">
+                        <i class="fa fa-smile-o text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">情绪疏导支持</h3>
+                    <p class="text-sm text-gray-600">就医焦虑、病情担忧、心理压力等情绪问题的倾听与开导</p>
+                    <div class="mt-3 flex flex-wrap gap-1">
+                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded">倾诉陪伴</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded">心理支持</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded">压力缓解</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 咨询对话区 -->
+        <div class="glass-effect rounded-2xl shadow-lg overflow-hidden" id="chatSection" style="display: none;">
+            <!-- 对话头部 -->
+            <div class="bg-gradient-to-r from-fuyang-primary to-blue-700 p-4 text-white">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                            <i class="fa fa-headphones text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold" id="serviceTypeTitle">客服咨询</p>
+                            <p class="text-xs text-blue-200">专业团队为您服务</p>
+                        </div>
+                    </div>
+                    <button onclick="endChat()" class="px-4 py-2 bg-white/20 rounded-lg text-sm hover:bg-white/30 transition-colors">
+                        <i class="fa fa-times mr-1"></i>结束对话
+                    </button>
+                </div>
+            </div>
+
+            <!-- 对话内容 -->
+            <div id="chatMessages" class="p-6 h-80 overflow-y-auto bg-gray-50 space-y-4">
+                <!-- 对话消息将动态添加 -->
+            </div>
+
+            <!-- 快捷回复按钮 -->
+            <div id="quickReplySection" class="p-4 bg-gray-50 border-t">
+                <p class="text-xs text-gray-500 mb-2">
+                    <i class="fa fa-bolt text-amber-500 mr-1"></i>常见问题快速咨询
+                </p>
+                <div id="quickReplyButtons" class="flex flex-wrap gap-2">
+                    <!-- 动态生成快捷按钮 -->
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="p-4 bg-white border-t">
+                <div class="flex items-end space-x-3">
+                    <div class="flex-1">
+                        <textarea id="messageInput" rows="2" placeholder="请输入您的问题..."
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-fuyang-gold focus:ring-2 focus:ring-fuyang-gold/20 outline-none resize-none"
+                                  onkeypress="handleKeyPress(event)"></textarea>
+                    </div>
+                    <button onclick="sendMessage()" class="px-6 py-3 bg-gradient-to-r from-fuyang-gold to-amber-600 text-white rounded-lg hover:from-amber-600 hover:to-amber-700 transition-all">
+                        <i class="fa fa-paper-plane mr-2"></i>发送
+                    </button>
+                </div>
+                <div class="flex items-center justify-between mt-2">
+                    <p class="text-xs text-gray-500">
+                        <i class="fa fa-info-circle mr-1"></i>按Enter发送消息，Shift+Enter换行
+                    </p>
+                    <button onclick="transferToHuman()" class="text-xs text-fuyang-primary hover:text-fuyang-gold transition-colors">
+                        <i class="fa fa-user mr-1"></i>转人工客服
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 常见问题 -->
+        <div class="glass-effect rounded-2xl p-6 mt-8" id="faqSection">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">
+                <i class="fa fa-question-circle text-fuyang-gold mr-2"></i>常见问题
+            </h2>
+
+            <!-- FAQ分类标签 -->
+            <div class="flex gap-2 mb-4">
+                <button onclick="filterFAQ('all')" class="faq-tab-btn active px-4 py-2 rounded-lg text-sm transition-colors">全部</button>
+                <button onclick="filterFAQ('platform')" class="faq-tab-btn px-4 py-2 rounded-lg text-sm transition-colors">平台使用</button>
+                <button onclick="filterFAQ('medical')" class="faq-tab-btn px-4 py-2 rounded-lg text-sm transition-colors">病理知识</button>
+                <button onclick="filterFAQ('emotional')" class="faq-tab-btn px-4 py-2 rounded-lg text-sm transition-colors">情绪支持</button>
+            </div>
+
+            <div class="space-y-3" id="faqList">
+                <!-- 平台使用类 -->
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="platform">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">如何预约挂号？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        在首页点击"预约挂号"，选择您想要就诊的医生，选择合适的时间段，支付挂号费即可完成预约。您可以在"我的预约"中查看预约状态。挂号费为10元/次。
+                    </p>
+                </div>
+
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="platform">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">如何查看医生开具的处方？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        在首页点击"处方记录"，即可查看所有历史处方和用药指导。每个处方都包含药物组成、服用方法和注意事项。您也可以在"健康数据流"中查看完整的诊疗时间线，包括舌苔图片和12井穴数据对比。
+                    </p>
+                </div>
+
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="platform">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">如何选择诊所配药？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        医生开具处方后，您可以在处方详情页面选择诊所配药选项。系统会显示附近的合作诊所列表，您可以根据地址和距离选择最方便的诊所进行煎药配送。
+                    </p>
+                </div>
+
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="platform">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">用药提醒如何设置？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        在处方详情页面，点击"设置用药提醒"按钮，选择服药时间（早、中、晚），系统会在每天的固定时间推送提醒通知。您也可以在"我的设置"中管理所有用药提醒。
+                    </p>
+                </div>
+
+                <!-- 病理知识类 -->
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="medical">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">什么是扶阳派中医？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        扶阳派是中医的重要流派之一，核心理念是"阳主阴从"，强调人体阳气的重要性。通过温阳、扶阳的方法调理身体，改善阳虚体质，治疗各类慢性疾病。主要代表人物有郑钦安、卢火神等。
+                    </p>
+                </div>
+
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="medical">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">服药期间有什么注意事项？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        服药时需将药热开至50度左右再服用，服药前后避免生冷水果。服药期间禁止服用清热解毒类药物，避免饮酒，忌食辛辣刺激性食物。若处方中含有附子等温热药材，请严格按照医嘱服用，切勿自行增减剂量。详细说明请查看处方页面的服药指导。
+                    </p>
+                </div>
+
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="medical">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">什么是阳虚体质？如何调理？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        阳虚体质主要表现为畏寒怕冷、手脚冰凉、精神不振、面色苍白、腰膝酸软等。扶阳派通过温阳补火的方法调理，常用附子、干姜、肉桂等温阳药材。日常生活中要注意保暖，避免贪凉，适当运动，保持良好作息。
+                    </p>
+                </div>
+
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="medical">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">附子是什么药？为什么要用附子？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        附子是扶阳派常用的温阳药物，具有回阳救逆、补火助阳的功效，被称为"回阳第一品"。但附子需要经过专业炮制才能使用，生附子有毒，切勿自行购买服用。我们的处方都是由资深医师开具，药材都经过专业煎制，请放心服用。
+                    </p>
+                </div>
+
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="medical">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">12井穴检测是什么？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        12井穴是十二经络在手指和脚趾末端的重要穴位，通过检测井穴的电导率可以反映经络的通畅程度和脏腑功能状态。医生会根据井穴数据结合舌诊、脉诊等四诊信息，综合判断您的体质和病情。
+                    </p>
+                </div>
+
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="medical">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">多久能看到调理效果？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        每个人的体质和病情不同，见效时间也会有差异。一般来说，急性症状1-2周可见改善，慢性疾病需要1-3个月的调理周期。请坚持按时服药，配合良好的生活习惯，定期复诊让医生调整方案。您可以在"健康数据流"中查看舌苔和井穴数据的变化趋势。
+                    </p>
+                </div>
+
+                <!-- 情绪支持类 -->
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="emotional">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">为什么我总是担心病情？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        面对疾病产生焦虑和担心是很正常的心理反应。这说明您很重视自己的健康，这是积极的态度。建议您多与医生沟通，了解自己的病情和治疗方案，知识可以帮助缓解未知带来的恐惧。同时，保持规律作息、适当运动、与亲友倾诉都有助于缓解焦虑情绪。
+                    </p>
+                </div>
+
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="emotional">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">调理期间感到疲惫和压力怎么办？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        调理身体确实需要时间和耐心，这个过程中感到疲惫是身体在修复的正常反应。请给自己一些时间休息和调整，不要对自己要求太高。可以尝试一些放松活动，如听音乐、散步、冥想等。记住，您已经在积极治疗，这本身就是很勇敢的行为。
+                    </p>
+                </div>
+
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="emotional">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">家人不理解我的治疗方式怎么办？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        家人的不理解可能源于对中医或扶阳派不够了解。您可以邀请家人一起来问诊，让医生向他们解释治疗原理和预期效果。同时，您也可以分享一些中医养生知识，或者通过自己调理后的改善让家人看到效果。沟通和理解需要时间，请保持耐心。
+                    </p>
+                </div>
+
+                <div onclick="showAnswer(this)" class="faq-item p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors" data-category="emotional">
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium text-gray-800">如何保持积极的治疗心态？</span>
+                        <i class="fa fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2 hidden">
+                        积极的心态对治疗效果很重要。建议您每天记录身体的积极变化，哪怕是很小的改善也值得庆祝。在"健康数据流"中可以看到数据对比，这能让您直观感受到调理的进展。此外，加入患者交流群，与有相似经历的病友互相鼓励，也是很好的情绪支持途径。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentServiceType = '';
+        let chatHistory = [];
+        let messageCount = 0;
+
+        // 快捷回复配置
+        const quickReplies = {
+            '病理知识': [
+                '什么是扶阳派？',
+                '阳虚体质如何调理？',
+                '附子有什么作用？',
+                '12井穴是什么？',
+                '多久能见效？'
+            ],
+            '平台使用': [
+                '如何挂号？',
+                '如何查看处方？',
+                '如何选择诊所？',
+                '用药提醒怎么设置？'
+            ],
+            '情绪疏导': [
+                '我很担心病情',
+                '感到压力很大',
+                '家人不理解我',
+                '如何保持积极心态？'
+            ]
+        };
+
+        // 选择服务类型
+        function selectServiceType(type) {
+            currentServiceType = type;
+            messageCount = 0;
+
+            // 更新卡片样式
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.classList.remove('active');
+                if (card.dataset.type === type) {
+                    card.classList.add('active');
+                }
+            });
+
+            // 显示对话区
+            document.getElementById('chatSection').style.display = 'block';
+            document.getElementById('serviceTypeTitle').textContent = type + '咨询';
+
+            // 清空并添加欢迎消息
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+
+            const welcomeMessages = {
+                '病理知识': '您好！我是病理知识咨询客服。我可以为您解答关于扶阳医学原理、疾病调理方法、中医养生等方面的问题。请问有什么可以帮助您的？',
+                '平台使用': '您好！我是平台使用帮助客服。如果您在使用过程中遇到任何问题，比如挂号、查看处方、用药提醒等，都可以问我。请问有什么可以帮助您的？',
+                '情绪疏导': '您好！我是情绪疏导支持客服。如果您在就医过程中感到焦虑、担忧或压力，都可以和我聊聊。我会认真倾听，陪伴您度过这段时光。请问您今天感觉怎么样？'
+            };
+
+            addMessage('service', welcomeMessages[type]);
+
+            // 加载快捷回复按钮
+            loadQuickReplies(type);
+
+            // 滚动到对话区
+            document.getElementById('chatSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 加载快捷回复按钮
+        function loadQuickReplies(type) {
+            const container = document.getElementById('quickReplyButtons');
+            container.innerHTML = '';
+
+            if (quickReplies[type]) {
+                quickReplies[type].forEach(reply => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quick-reply-btn px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm text-gray-700 hover:border-fuyang-gold hover:text-fuyang-gold transition-all';
+                    btn.innerHTML = `<i class="fa fa-comment-o mr-1"></i>${reply}`;
+                    btn.onclick = () => {
+                        document.getElementById('messageInput').value = reply;
+                        sendMessage();
+                    };
+                    container.appendChild(btn);
+                });
+            }
+        }
+
+        // 添加消息
+        function addMessage(sender, text) {
+            const chatMessages = document.getElementById('chatMessages');
+            const isUser = sender === 'user';
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+
+            messageDiv.innerHTML = `
+                <div class="chat-bubble ${isUser ? 'bg-fuyang-gold text-white' : 'bg-white border border-gray-200'} rounded-2xl px-4 py-3 shadow-sm">
+                    ${!isUser ? '<div class="flex items-center mb-1"><i class="fa fa-headphones text-fuyang-primary mr-2"></i><span class="text-xs text-gray-500">客服</span></div>' : ''}
+                    <p class="${isUser ? '' : 'text-gray-700'} text-sm whitespace-pre-line">${text}</p>
+                    <div class="text-xs ${isUser ? 'text-amber-100' : 'text-gray-400'} mt-1">${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</div>
+                </div>
+            `;
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            chatHistory.push({ sender, text, time: new Date().toISOString() });
+            messageCount++;
+
+            // 每5条消息后提示满意度评价
+            if (messageCount === 5 && sender === 'service') {
+                setTimeout(() => showSatisfactionPrompt(), 2000);
+            }
+        }
+
+        // 发送消息
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            addMessage('user', text);
+            input.value = '';
+            input.style.height = 'auto';
+
+            // 模拟客服回复
+            setTimeout(() => {
+                const response = getAutoResponse(text);
+                addMessage('service', response);
+            }, 1000);
+        }
+
+        // 增强的自动回复系统
+        function getAutoResponse(text) {
+            const lowerText = text.toLowerCase();
+
+            if (currentServiceType === '病理知识') {
+                // 阳虚相关
+                if (lowerText.includes('阳虚') || lowerText.includes('怕冷') || lowerText.includes('手脚冰凉')) {
+                    return '阳虚体质的典型表现是怕冷、手脚冰凉、精神不振、面色苍白、腰膝酸软等。扶阳派中医认为，阳气是生命活动的根本动力，阳虚则需要通过温阳、扶阳的方法来调理。\n\n调理建议：\n1. 避免生冷食物，多吃温热性食物\n2. 注意保暖，避免受寒\n3. 适当运动，如散步、太极\n4. 配合医生开具的温阳方剂调理\n5. 保持良好作息，避免熬夜';
+                }
+                // 附子相关
+                else if (lowerText.includes('附子') || lowerText.includes('川乌')) {
+                    return '附子是扶阳派常用的温阳药物，具有回阳救逆、补火助阳的功效，被称为"回阳第一品"。\n\n重要提示：\n⚠️ 附子需要经过专业炮制才能使用\n⚠️ 生附子有毒，切勿自行购买服用\n⚠️ 必须按医嘱剂量服用，不可自行增减\n⚠️ 服药时需热开至50度左右\n⚠️ 孕妇、儿童需特别注意\n\n我们的处方都是由资深医师开具，药材都经过专业煎制，请放心服用。';
+                }
+                // 12井穴相关
+                else if (lowerText.includes('井穴') || lowerText.includes('12井穴') || lowerText.includes('经络')) {
+                    return '12井穴是十二经络在手指和脚趾末端的重要穴位，包括：\n\n手部6个：少商、商阳、中冲、关冲、少冲、少泽\n足部6个：隐白、厉兑、大敦、足窍阴、至阴、涌泉\n\n通过检测井穴的电导率可以反映：\n• 经络的通畅程度\n• 脏腑功能状态\n• 气血运行情况\n\n医生会根据井穴数据结合舌诊、脉诊等四诊信息，综合判断您的体质和病情。您可以在"健康数据流"中查看井穴数据的变化趋势。';
+                }
+                // 见效时间
+                else if (lowerText.includes('多久') || lowerText.includes('见效') || lowerText.includes('效果')) {
+                    return '每个人的体质和病情不同，见效时间也会有差异：\n\n急性症状：1-2周可见改善\n慢性疾病：需要1-3个月的调理周期\n体质调理：需要3-6个月持续调理\n\n影响疗效的因素：\n✓ 坚持按时服药\n✓ 遵守服药禁忌\n✓ 保持良好生活习惯\n✓ 定期复诊调整方案\n✓ 保持积极心态\n\n建议您在"健康数据流"中查看舌苔和井穴数据的变化趋势，这能让您直观感受到调理的进展。';
+                }
+                // 扶阳派介绍
+                else if (lowerText.includes('扶阳派') || lowerText.includes('扶阳')) {
+                    return '扶阳派是中医的重要流派之一，由清代名医郑钦安创立，后经卢铸之（卢火神）等医家发扬光大。\n\n核心理念：\n• "阳主阴从" - 阳气主导生命活动\n• "阳气为本" - 人体健康的根本\n• "扶阳抑阴" - 温阳祛寒的治疗原则\n\n主要特点：\n✓ 善用温热药物（附子、干姜、肉桂等）\n✓ 注重扶助人体阳气\n✓ 擅长治疗阳虚证和寒证\n✓ 对慢性病、疑难病有独特疗效\n\n适用病症：畏寒怕冷、手脚冰凉、腰膝酸软、精神不振、慢性腹泻、慢性咳嗽等。';
+                }
+                else {
+                    return '感谢您的提问！关于病理知识方面的问题，建议您在问诊时详细向医生咨询，医生会根据您的具体情况给出专业的解答和调理方案。\n\n您也可以：\n• 查看下方的"常见问题"获取更多信息\n• 点击快捷按钮快速咨询\n• 转接人工客服获得更详细的解答\n\n还有其他问题吗？';
+                }
+            }
+            else if (currentServiceType === '平台使用') {
+                // 挂号相关
+                if (lowerText.includes('挂号') || lowerText.includes('预约')) {
+                    return '📋 挂号流程详解：\n\n1️⃣ 选择医生\n   在首页点击"预约挂号"，浏览医生列表，查看医生简介和擅长领域\n\n2️⃣ 选择时间\n   查看医生坐诊安排，选择合适的日期和时段（显示余号数量）\n\n3️⃣ 填写信息\n   确认患者信息，选择就诊地点\n\n4️⃣ 支付挂号费\n   挂号费为10元/次，支持微信/支付宝支付\n\n5️⃣ 完成预约\n   您可以在"我的预约"中查看预约详情和状态\n\n提示：建议提前1-2天预约，如需改期请提前取消。';
+                }
+                // 处方相关
+                else if (lowerText.includes('处方') || lowerText.includes('药')) {
+                    return '💊 处方查看和管理：\n\n查看处方：\n• 首页点击"处方记录"\n• 在"健康数据流"中查看完整诊疗时间线\n\n处方内容包括：\n✓ 药物组成和剂量\n✓ 服用方法和注意事项\n✓ 药品总价和服务费\n✓ 用药指导和禁忌说明\n\n配药选项：\n• 选择诊所煎药配送\n• 查看诊所地址和联系方式\n• 追踪配送状态\n\n用药提醒：\n• 设置每日服药时间\n• 接收推送提醒通知\n\n还有其他问题吗？';
+                }
+                // 诊所配药
+                else if (lowerText.includes('诊所') || lowerText.includes('配药') || lowerText.includes('煎药')) {
+                    return '🏥 诊所配药服务：\n\n如何选择诊所：\n1. 医生开具处方后，在处方详情页面选择"诊所配药"\n2. 系统显示附近的合作诊所列表\n3. 查看诊所地址、距离和服务评价\n4. 选择最方便的诊所\n\n服务内容：\n✓ 专业中药煎制\n✓ 真空包装保鲜\n✓ 配送到家服务\n✓ 用药指导说明\n\n费用说明：\n• 药品费用（医生标注）\n• 10%平台服务费\n• 煎药配送费（诊所收取）\n\n如需帮助可联系诊所或转人工客服。';
+                }
+                // 健康数据流
+                else if (lowerText.includes('健康') || lowerText.includes('数据') || lowerText.includes('时间线')) {
+                    return '📊 健康数据流功能：\n\n"健康数据流"是您的个人健康档案，包含：\n\n🔍 诊疗记录：\n• 就诊时间和医生\n• 四诊信息（望闻问切）\n• 诊断结果和调理建议\n\n💊 处方记录：\n• 历次处方详情\n• 用药方法和注意事项\n\n📈 数据对比：\n• 舌苔图片对比（最近5次）\n• 12井穴雷达图对比（最近vs首次）\n• 健康趋势分析\n\n在首页点击"健康数据流"即可查看完整的诊疗时间线，直观感受调理效果。';
+                }
+                else {
+                    return '您好，请问您在使用平台时遇到了什么具体问题？\n\n您可以：\n• 描述具体的操作步骤或页面\n• 点击快捷按钮快速咨询\n• 查看下方"常见问题"\n• 转接人工客服获得指导\n\n我会尽力为您解答！';
+                }
+            }
+            else if (currentServiceType === '情绪疏导') {
+                // 担心焦虑
+                if (lowerText.includes('担心') || lowerText.includes('害怕') || lowerText.includes('焦虑') || lowerText.includes('紧张')) {
+                    return '我理解您的担忧和焦虑，面对疾病产生这样的情绪是很正常的反应。💙\n\n请记住：\n✨ 您已经迈出了积极就医的第一步，这本身就是非常勇敢的行为\n✨ 扶阳派中医有丰富的调理经验，很多患者经过调理后都有明显改善\n✨ 焦虑往往源于未知，多与医生沟通可以帮助缓解恐惧\n\n建议您：\n• 保持规律作息，充足睡眠有助于情绪稳定\n• 适当运动，如散步、瑜伽，释放压力\n• 与亲友倾诉，分享感受\n• 记录身体的积极变化，增强信心\n\n让我们一起保持积极的心态，配合医生的治疗方案。有什么想说的，我都在这里倾听。';
+                }
+                // 压力疲惫
+                else if (lowerText.includes('累') || lowerText.includes('压力') || lowerText.includes('辛苦') || lowerText.includes('疲惫')) {
+                    return '听起来您最近承受了不少压力，照顾自己的身体确实需要付出时间和精力。辛苦您了。🌸\n\n请记得：\n💗 您的付出和努力都是值得的\n💗 身体的恢复需要时间，不要对自己太苛刻\n💗 适当休息不是懒惰，而是必要的自我关爱\n\n给自己一些放松的时间：\n• 听喜欢的音乐\n• 看轻松的书籍或影视\n• 练习深呼吸或冥想\n• 泡个热水脚，舒缓身心\n\n您已经做得很好了。有什么想倾诉的，都可以和我说说。';
+                }
+                // 家人理解
+                else if (lowerText.includes('家人') || lowerText.includes('不理解') || lowerText.includes('家里')) {
+                    return '家人的不理解确实会让人感到委屈和孤独。这种感受我能理解。🤝\n\n关于家人不理解的原因：\n• 可能对中医或扶阳派了解不够\n• 担心您的身体和治疗效果\n• 对治疗费用或时间有顾虑\n\n您可以尝试：\n✓ 邀请家人一起来问诊，让医生解释治疗原理\n✓ 分享一些中医养生知识，增进理解\n✓ 记录自己调理后的改善，用效果说话\n✓ 表达您的感受，诚恳沟通\n\n沟通和理解需要时间，请保持耐心。无论如何，照顾好自己的身体是最重要的。您并不孤单，我们都在支持您。';
+                }
+                // 积极心态
+                else if (lowerText.includes('心态') || lowerText.includes('积极') || lowerText.includes('坚持') || lowerText.includes('信心')) {
+                    return '保持积极心态对治疗效果确实很重要！很高兴您有这样的意识。👍\n\n培养积极心态的方法：\n\n📝 记录进步：\n• 每天记录身体的积极变化\n• 哪怕是很小的改善也值得庆祝\n• 在"健康数据流"中查看数据对比\n\n🎯 设定小目标：\n• 今天按时吃药\n• 这周坚持早睡\n• 每天散步15分钟\n\n💬 寻求支持：\n• 与有相似经历的病友交流\n• 加入患者互助群\n• 定期与医生沟通\n\n🌈 保持希望：\n• 相信身体有自我修复能力\n• 相信医生的专业能力\n• 相信自己能够好转\n\n您已经走在康复的路上了，加油！';
+                }
+                else {
+                    return '我在这里倾听您的心声。💙\n\n无论是关于病情的担忧，还是生活中的压力，都可以和我说说。分享出来，心情会轻松很多。\n\n您也可以：\n• 查看下方的"常见问题"获取情绪支持建议\n• 点击快捷按钮表达您的感受\n• 转接人工客服进行深入交流\n\n我会认真倾听，陪伴您。';
+                }
+            }
+
+            return '感谢您的咨询！我已经记录了您的问题。如需更详细的解答，可以转接人工客服，我们的专业团队会尽快为您服务。您还可以继续描述具体情况，以便我们更好地帮助您。';
+        }
+
+        // 处理按键
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        // 转人工客服
+        function transferToHuman() {
+            if (!currentServiceType) {
+                alert('请先选择咨询类型');
+                return;
+            }
+
+            addMessage('service', '正在为您转接人工客服，请稍候...');
+
+            setTimeout(() => {
+                addMessage('service', '您好，我是人工客服。我已经看到了您之前的对话记录，请问还有什么可以帮助您的？\n\n⏰ 人工客服工作时间：\n周一至周五 9:00-18:00\n周六至周日 9:00-17:00\n\n如在非工作时间，我们会在工作时间内尽快回复您。您也可以留言，我们会优先处理。');
+            }, 2000);
+        }
+
+        // 显示满意度评价
+        function showSatisfactionPrompt() {
+            const chatMessages = document.getElementById('chatMessages');
+            const promptDiv = document.createElement('div');
+            promptDiv.className = 'flex justify-center my-4';
+            promptDiv.innerHTML = `
+                <div class="bg-gradient-to-r from-amber-50 to-amber-100 rounded-xl p-4 border border-amber-200 shadow-sm max-w-md">
+                    <p class="text-sm text-gray-700 mb-3 text-center">
+                        <i class="fa fa-star text-amber-500 mr-1"></i>
+                        请问本次咨询对您有帮助吗？
+                    </p>
+                    <div class="flex justify-center gap-2">
+                        <button onclick="rateSatisfaction('满意')" class="px-4 py-2 bg-green-500 text-white rounded-lg text-sm hover:bg-green-600 transition-colors">
+                            <i class="fa fa-thumbs-up mr-1"></i>满意
+                        </button>
+                        <button onclick="rateSatisfaction('一般')" class="px-4 py-2 bg-gray-400 text-white rounded-lg text-sm hover:bg-gray-500 transition-colors">
+                            <i class="fa fa-meh-o mr-1"></i>一般
+                        </button>
+                        <button onclick="rateSatisfaction('不满意')" class="px-4 py-2 bg-red-500 text-white rounded-lg text-sm hover:bg-red-600 transition-colors">
+                            <i class="fa fa-thumbs-down mr-1"></i>不满意
+                        </button>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(promptDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // 评价满意度
+        function rateSatisfaction(rating) {
+            // 保存评价
+            const satisfactionRecord = {
+                type: currentServiceType,
+                rating: rating,
+                time: new Date().toISOString(),
+                messageCount: messageCount
+            };
+
+            const records = JSON.parse(localStorage.getItem('satisfactionRecords') || '[]');
+            records.push(satisfactionRecord);
+            localStorage.setItem('satisfactionRecords', JSON.stringify(records));
+
+            // 显示感谢消息
+            let thankMessage = '';
+            if (rating === '满意') {
+                thankMessage = '感谢您的肯定！我们会继续努力为您提供更好的服务。😊';
+            } else if (rating === '一般') {
+                thankMessage = '感谢您的反馈！我们会不断改进服务质量。如有具体建议，欢迎告诉我们。';
+            } else {
+                thankMessage = '非常抱歉没能帮到您。我们会认真对待您的意见，努力改进。是否需要转接人工客服？';
+            }
+
+            addMessage('service', thankMessage);
+        }
+
+        // 结束对话
+        function endChat() {
+            if (chatHistory.length === 0) {
+                document.getElementById('chatSection').style.display = 'none';
+                document.querySelectorAll('.service-card').forEach(card => {
+                    card.classList.remove('active');
+                });
+                currentServiceType = '';
+                return;
+            }
+
+            if (confirm('确定要结束本次对话吗？')) {
+                // 保存对话记录
+                const records = JSON.parse(localStorage.getItem('customerServiceRecords') || '[]');
+                records.unshift({
+                    type: currentServiceType,
+                    messages: chatHistory,
+                    messageCount: messageCount,
+                    startTime: chatHistory[0].time,
+                    endTime: new Date().toISOString()
+                });
+
+                // 只保留最近20条记录
+                if (records.length > 20) {
+                    records.splice(20);
+                }
+
+                localStorage.setItem('customerServiceRecords', JSON.stringify(records));
+
+                // 重置状态
+                document.getElementById('chatSection').style.display = 'none';
+                document.querySelectorAll('.service-card').forEach(card => {
+                    card.classList.remove('active');
+                });
+                currentServiceType = '';
+                chatHistory = [];
+                messageCount = 0;
+
+                // 显示提示
+                alert('对话已结束，记录已保存。感谢您的咨询！');
+            }
+        }
+
+        // FAQ分类过滤
+        function filterFAQ(category) {
+            const items = document.querySelectorAll('.faq-item');
+            const buttons = document.querySelectorAll('.faq-tab-btn');
+
+            // 更新按钮状态
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // 过滤FAQ项目
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = item.dataset.category === category ? 'block' : 'none';
+                }
+            });
+        }
+
+        // 显示/隐藏答案
+        function showAnswer(element) {
+            const answer = element.querySelector('p');
+            const icon = element.querySelector('i.fa-chevron-down, i.fa-chevron-up');
+
+            if (answer && icon) {
+                answer.classList.toggle('hidden');
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+            }
+        }
+
+        // 页面加载时的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('客服系统已加载');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的预约 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #D4AF37 0%, #F59E0B 100%);
+            color: white;
+        }
+        .appointment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button onclick="location.href='index.html'" class="text-gray-600 hover:text-fuyang-gold" title="返回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red">
+                        <i class="fa fa-calendar-check-o text-fuyang-gold mr-2"></i>我的预约
+                    </h1>
+                </div>
+                <button onclick="location.href='doctors-list.html?mode=offline'" class="px-4 py-2 bg-gradient-to-r from-fuyang-gold to-amber-500 text-white rounded-lg font-semibold hover:shadow-lg transition-all">
+                    <i class="fa fa-plus mr-2"></i>新建预约
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-6xl mx-auto px-6 py-8">
+        <!-- 统计信息 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="glass-effect rounded-xl p-5 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">全部预约</p>
+                        <p class="text-2xl font-bold text-gray-800" id="totalCount">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                        <i class="fa fa-calendar text-white text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-effect rounded-xl p-5 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">待就诊</p>
+                        <p class="text-2xl font-bold text-orange-600" id="pendingCount">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
+                        <i class="fa fa-clock-o text-white text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-effect rounded-xl p-5 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">已完成</p>
+                        <p class="text-2xl font-bold text-green-600" id="completedCount">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
+                        <i class="fa fa-check-circle text-white text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-effect rounded-xl p-5 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">已取消</p>
+                        <p class="text-2xl font-bold text-gray-600" id="cancelledCount">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gray-500 to-gray-600 flex items-center justify-center">
+                        <i class="fa fa-times-circle text-white text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 筛选标签 -->
+        <div class="mb-6 glass-effect rounded-xl p-4 shadow-lg">
+            <div class="flex flex-wrap gap-3">
+                <button onclick="filterAppointments('all')" class="tab-active px-5 py-2 rounded-lg font-semibold transition-all" id="tab-all">
+                    全部
+                </button>
+                <button onclick="filterAppointments('pending')" class="px-5 py-2 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-all" id="tab-pending">
+                    待就诊
+                </button>
+                <button onclick="filterAppointments('confirmed')" class="px-5 py-2 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-all" id="tab-confirmed">
+                    已确认
+                </button>
+                <button onclick="filterAppointments('completed')" class="px-5 py-2 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-all" id="tab-completed">
+                    已完成
+                </button>
+                <button onclick="filterAppointments('cancelled')" class="px-5 py-2 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-all" id="tab-cancelled">
+                    已取消
+                </button>
+            </div>
+        </div>
+
+        <!-- 预约列表 -->
+        <div id="appointmentsList">
+            <div class="text-center py-12">
+                <i class="fa fa-spinner fa-spin text-4xl text-fuyang-gold mb-4"></i>
+                <p class="text-gray-600">加载预约记录中...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载患者数据 -->
+    <script src="patient-data.js"></script>
+
+    <script>
+        let allAppointments = [];
+        let currentFilter = 'all';
+
+        // 初始化
+        window.onload = function() {
+            loadAppointments();
+        };
+
+        // 加载预约数据
+        function loadAppointments() {
+            allAppointments = getPatientAppointments();
+            updateStatistics();
+            renderAppointments();
+        }
+
+        // 更新统计数据
+        function updateStatistics() {
+            document.getElementById('totalCount').textContent = allAppointments.length;
+            document.getElementById('pendingCount').textContent = allAppointments.filter(a => a.status === 'pending' || a.status === 'confirmed').length;
+            document.getElementById('completedCount').textContent = allAppointments.filter(a => a.status === 'completed').length;
+            document.getElementById('cancelledCount').textContent = allAppointments.filter(a => a.status === 'cancelled').length;
+        }
+
+        // 筛选预约
+        function filterAppointments(status) {
+            currentFilter = status;
+
+            // 更新标签样式
+            ['all', 'pending', 'confirmed', 'completed', 'cancelled'].forEach(s => {
+                const tab = document.getElementById('tab-' + s);
+                if (s === status) {
+                    tab.className = 'tab-active px-5 py-2 rounded-lg font-semibold transition-all';
+                } else {
+                    tab.className = 'px-5 py-2 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-all';
+                }
+            });
+
+            renderAppointments();
+        }
+
+        // 渲染预约列表
+        function renderAppointments() {
+            const container = document.getElementById('appointmentsList');
+
+            let filteredAppointments = allAppointments;
+            if (currentFilter !== 'all') {
+                if (currentFilter === 'pending') {
+                    filteredAppointments = allAppointments.filter(a => a.status === 'pending' || a.status === 'confirmed');
+                } else {
+                    filteredAppointments = allAppointments.filter(a => a.status === currentFilter);
+                }
+            }
+
+            if (filteredAppointments.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 glass-effect rounded-2xl">
+                        <i class="fa fa-calendar-times-o text-6xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-600 text-lg">暂无预约记录</p>
+                        <button onclick="location.href='doctors-list.html?mode=offline'" class="mt-4 px-6 py-3 bg-gradient-to-r from-fuyang-gold to-amber-500 text-white rounded-xl font-semibold hover:shadow-lg transition-all">
+                            <i class="fa fa-plus mr-2"></i>立即预约
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredAppointments.map(appointment => {
+                const statusConfig = getStatusConfig(appointment.status);
+                const isPast = new Date(appointment.appointmentDate) < new Date();
+                const canCancel = (appointment.status === 'pending' || appointment.status === 'confirmed') && !isPast;
+
+                return `
+                    <div class="glass-effect rounded-2xl p-6 shadow-lg mb-4 appointment-card transition-all">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-3">
+                                    <span class="inline-block px-3 py-1 ${statusConfig.bgClass} ${statusConfig.textClass} text-xs font-semibold rounded-full">
+                                        ${statusConfig.icon} ${statusConfig.label}
+                                    </span>
+                                    <span class="ml-3 text-sm text-gray-600">
+                                        <i class="fa ${appointment.type === 'offline' ? 'fa-hospital-o' : 'fa-video-camera'} mr-1"></i>
+                                        ${appointment.type === 'offline' ? '线下问诊' : '线上问诊'}
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <p class="text-xs text-gray-600 mb-1">医生信息</p>
+                                        <p class="font-bold text-gray-800 text-lg">
+                                            <i class="fa fa-user-md text-fuyang-gold mr-2"></i>${appointment.doctorName}
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-600 mb-1">就诊时间</p>
+                                        <p class="font-bold text-gray-800 text-lg">
+                                            <i class="fa fa-calendar text-fuyang-gold mr-2"></i>${formatDate(appointment.appointmentDate)}
+                                        </p>
+                                        <p class="text-sm text-gray-600">
+                                            <i class="fa fa-clock-o mr-1"></i>${appointment.appointmentTime}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <p class="text-xs text-gray-600 mb-1">就诊原因</p>
+                                    <p class="text-sm text-gray-800">${appointment.reason}</p>
+                                </div>
+
+                                <div class="text-xs text-gray-500">
+                                    <i class="fa fa-clock-o mr-1"></i>预约时间：${appointment.createTime}
+                                </div>
+                            </div>
+
+                            <div class="ml-4 flex flex-col space-y-2">
+                                ${canCancel ? `
+                                    <button onclick="cancelAppointment(${appointment.appointmentId})" class="px-4 py-2 bg-red-500 text-white rounded-lg text-sm font-semibold hover:bg-red-600 transition-all">
+                                        <i class="fa fa-times mr-1"></i>取消预约
+                                    </button>
+                                ` : ''}
+                                ${appointment.status === 'completed' ? `
+                                    <button onclick="viewPrescription(${appointment.appointmentId})" class="px-4 py-2 bg-blue-500 text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition-all">
+                                        <i class="fa fa-file-text mr-1"></i>查看处方
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 获取状态配置
+        function getStatusConfig(status) {
+            const configs = {
+                pending: {
+                    label: '待确认',
+                    icon: '<i class="fa fa-clock-o"></i>',
+                    bgClass: 'bg-yellow-100',
+                    textClass: 'text-yellow-700'
+                },
+                confirmed: {
+                    label: '已确认',
+                    icon: '<i class="fa fa-check"></i>',
+                    bgClass: 'bg-blue-100',
+                    textClass: 'text-blue-700'
+                },
+                completed: {
+                    label: '已完成',
+                    icon: '<i class="fa fa-check-circle"></i>',
+                    bgClass: 'bg-green-100',
+                    textClass: 'text-green-700'
+                },
+                cancelled: {
+                    label: '已取消',
+                    icon: '<i class="fa fa-times-circle"></i>',
+                    bgClass: 'bg-gray-100',
+                    textClass: 'text-gray-700'
+                }
+            };
+            return configs[status] || configs.pending;
+        }
+
+        // 取消预约
+        function cancelAppointment(appointmentId) {
+            if (!confirm('确定要取消此预约吗？')) {
+                return;
+            }
+
+            const appointment = allAppointments.find(a => a.appointmentId === appointmentId);
+            if (appointment) {
+                appointment.status = 'cancelled';
+                updateStatistics();
+                renderAppointments();
+                alert('预约已取消');
+            }
+        }
+
+        // 查看处方
+        function viewPrescription(appointmentId) {
+            // 跳转到处方查看页面
+            location.href = 'view-prescription.html';
+        }
+
+        // 格式化日期
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+            return date.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }) +
+                   ' ' + weekdays[date.getDay()];
+        }
+    </script>
+</body>
+</html>

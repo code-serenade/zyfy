@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学术动态 - 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+
+        /* 顶部导航 */
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid #ddd; color: #666; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+
+        /* 主内容 */
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+
+        /* 竞技赛安排横幅 */
+        .schedule-banner { background: linear-gradient(135deg, #4A5DC9 0%, #6B7FD9 100%); border-radius: 12px; padding: 30px 40px; margin-bottom: 30px; color: #fff; }
+        .schedule-title { font-size: 32px; font-weight: bold; text-align: center; margin-bottom: 30px; }
+        .schedule-timeline { display: flex; justify-content: space-between; align-items: flex-start; position: relative; }
+        .schedule-timeline::before { content: ''; position: absolute; top: 35px; left: 10%; right: 10%; height: 2px; background: rgba(255,255,255,0.3); border-style: dashed; }
+        .timeline-item { display: flex; flex-direction: column; align-items: center; flex: 1; position: relative; z-index: 1; }
+        .timeline-date { font-size: 14px; margin-bottom: 12px; opacity: 0.9; }
+        .timeline-dot { width: 16px; height: 16px; background: #fff; border-radius: 50%; margin-bottom: 12px; }
+        .timeline-name { font-size: 14px; text-align: center; max-width: 100px; }
+
+        /* 内容区域布局 */
+        .content-wrapper { display: flex; gap: 30px; }
+
+        /* 左侧分类 */
+        .sidebar { width: 200px; flex-shrink: 0; }
+        .category-btn { display: block; width: 100%; padding: 12px 20px; margin-bottom: 8px; background: #fff; border: none; border-radius: 24px; font-size: 14px; color: #333; cursor: pointer; text-align: left; transition: all 0.3s; }
+        .category-btn:hover { background: #fff5f0; color: #FF6633; }
+        .category-btn.active { background: #FF6633; color: #fff; }
+
+        /* 右侧活动列表 */
+        .activity-list { flex: 1; }
+        .activity-item { background: #fff; border-radius: 8px; padding: 20px 24px; margin-bottom: 16px; transition: all 0.3s; cursor: pointer; }
+        .activity-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+        .activity-title { font-size: 16px; color: #333; font-weight: 500; margin-bottom: 12px; line-height: 1.5; }
+        .activity-title:hover { color: #FF6633; }
+        .activity-desc { font-size: 14px; color: #666; margin-bottom: 12px; line-height: 1.6; }
+        .activity-meta { display: flex; align-items: center; gap: 16px; }
+        .activity-tag { font-size: 12px; color: #999; }
+        .activity-date { font-size: 12px; color: #999; display: flex; align-items: center; gap: 4px; }
+
+        /* 页脚 */
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; }
+        .footer-links { display: flex; gap: 60px; }
+        .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+        .footer-col a { display: block; color: #999; font-size: 13px; margin-bottom: 10px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+
+        /* AI助手浮窗 */
+        .ai-float { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 100; display: flex; flex-direction: column; gap: 12px; }
+        .ai-float-btn { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 20px; }
+        .help-btn { width: 48px; height: 48px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); font-size: 12px; color: #666; }
+        .help-btn span:first-child { font-size: 18px; }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../course/premium.html">理论课程</a>
+                <a href="../course/resource.html">资源库</a>
+                <a href="../course/mooc.html">慕课培训</a>
+                <a href="skills.html">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 学术活动安排横幅 -->
+        <div class="schedule-banner">
+            <h2 class="schedule-title">中原火神扶阳传承学术活动</h2>
+            <div class="schedule-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">1月-3月</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-name">中原火神扶阳理论研讨会</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">4月-6月</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-name">脉诊技能培训班</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">7月-8月</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-name">临床案例分享会</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">9月-10月</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-name">方剂学高级研修</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">11月-12月</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-name">年度学术总结</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="content-wrapper">
+            <!-- 左侧分类 -->
+            <aside class="sidebar">
+                <button class="category-btn active">全部动态</button>
+                <button class="category-btn">学术会议</button>
+                <button class="category-btn">培训通知</button>
+                <button class="category-btn">名医讲座</button>
+                <button class="category-btn">临床交流</button>
+                <button class="category-btn">新课发布</button>
+                <button class="category-btn">行业资讯</button>
+            </aside>
+
+            <!-- 右侧活动列表 -->
+            <div class="activity-list">
+                <a href="activity-detail.html" class="activity-item">
+                    <h3 class="activity-title">中原火神扶阳传承基础课程 免费学习！</h3>
+                    <p class="activity-desc">中原火神扶阳传承入门课程限时免费！学习、中原火神扶阳学派核心理论，掌握阳主阴从的辨证思维。</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag">新课发布</span>
+                        <span class="activity-date">◎ 2025-01-15</span>
+                    </div>
+                </a>
+
+                <a href="activity-detail.html" class="activity-item">
+                    <h3 class="activity-title">名医讲座｜中原火神扶阳临床经验分享</h3>
+                    <p class="activity-desc">特邀中原火神扶阳学派传人分享临床用药经验，深入解析桂枝法、附子法的临床应用。</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag">名医讲座</span>
+                        <span class="activity-date">◎ 2025-01-10</span>
+                    </div>
+                </a>
+
+                <a href="activity-detail.html" class="activity-item">
+                    <h3 class="activity-title">脉诊技能培训班招生通知</h3>
+                    <p class="activity-desc">系统学习中原火神扶阳脉法，掌握浮沉迟数、虚实寒热的脉象辨识，提升临床诊断能力。</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag">培训通知</span>
+                        <span class="activity-date">◎ 2025-01-05</span>
+                    </div>
+                </a>
+
+                <a href="activity-detail.html" class="activity-item">
+                    <h3 class="activity-title">临床案例｜慢性胃炎中原火神扶阳治疗分享</h3>
+                    <p class="activity-desc">分享慢性胃炎的中原火神扶阳治疗思路，通过温阳健脾、理气和胃的方法取得良好疗效。</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag">临床交流</span>
+                        <span class="activity-date">◎ 2024-12-28</span>
+                    </div>
+                </a>
+
+                <a href="activity-detail.html" class="activity-item">
+                    <h3 class="activity-title">第三届中原火神扶阳传承学术研讨会通知</h3>
+                    <p class="activity-desc">汇聚中原火神扶阳学派专家学者，共同探讨中原火神扶阳传承的理论创新与临床应用。</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag">学术会议</span>
+                        <span class="activity-date">◎ 2024-12-20</span>
+                    </div>
+                </a>
+
+                <a href="activity-detail.html" class="activity-item">
+                    <h3 class="activity-title">新课上线｜《伤寒论》中原火神扶阳解读课程</h3>
+                    <p class="activity-desc">从中原火神扶阳视角解读《伤寒论》经典条文，深入理解张仲景六经辨证与中原火神扶阳思想的关系。</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag">新课发布</span>
+                        <span class="activity-date">◎ 2024-12-15</span>
+                    </div>
+                </a>
+
+                <a href="activity-detail.html" class="activity-item">
+                    <h3 class="activity-title">行业资讯｜中医中原火神扶阳疗法获临床认可</h3>
+                    <p class="activity-desc">多项临床研究表明，中原火神扶阳疗法在治疗虚寒性疾病方面具有显著疗效，受到业界广泛关注。</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag">行业资讯</span>
+                        <span class="activity-date">◎ 2024-12-10</span>
+                    </div>
+                </a>
+
+                <a href="activity-detail.html" class="activity-item">
+                    <h3 class="activity-title">临床经验｜痹症的中原火神扶阳治疗心得</h3>
+                    <p class="activity-desc">分享风湿痹症的中原火神扶阳治疗经验，探讨温阳散寒、祛风除湿的用药方法与注意事项。</p>
+                    <div class="activity-meta">
+                        <span class="activity-tag">临床交流</span>
+                        <span class="activity-date">◎ 2024-12-05</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a></div>
+                <div class="footer-col"><h4>传承</h4><a href="#"></a><a href="#"></a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a></div>
+                <div class="footer-col"><h4>联系方式</h4><a href="#">客服热线</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+
+    <!-- AI助手浮窗 -->
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+        <div class="help-btn"><span>?</span><span>帮助</span></div>
+        <div class="help-btn"><span>💬</span><span>客服</span></div>
+        <div class="help-btn"><span>✉️</span><span>反馈</span></div>
+    </div>
+
+    <script>
+        // 分类切换
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1190 @@
+{
+  "time": "2026-04-09T02:50:44.454Z",
+  "base": "http://127.0.0.1:43127",
+  "checkedRoutes": 191,
+  "routePass": 12,
+  "routeFail": 184,
+  "redirectFail": 184,
+  "expectedRedirects": 0,
+  "clickPass": 0,
+  "clickFail": 0,
+  "routeDetails": [
+    {
+      "route": "/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/login"
+    },
+    {
+      "route": "/huanzhe/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/login"
+    },
+    {
+      "route": "/yisheng/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/login"
+    },
+    {
+      "route": "/guanli/admin-login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-login"
+    },
+    {
+      "route": "/chuancheng/pages/auth/login (pre-login)",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/auth/login"
+    },
+    {
+      "route": "/login",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/about",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/dashboard",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/doctors",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/patients",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/records",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/clinics",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/subscriptions",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/import-jobs",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/pharmacy-orders",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/admin/drugstore-orders",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-home",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-doctors",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-doctor-detail",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-patients",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-patient-detail",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-records",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-record-detail",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-clinics",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-subscriptions",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-batch-import",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-pharmacy-orders",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-drugstore-orders",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/hub",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/courses",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/activities",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/learning/favorites",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/engagement/hub",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/engagement/mall",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/engagement/messages-feedback",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/index",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/list",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/open",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/premium",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/resource",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-detail",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-study",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-yixue",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-zhibing",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-linzheng",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/list",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skills",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fuyang",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-jingluo",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-maizhen",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/skill-fangji",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/activity/aigc",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/favorites",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/message/list",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/mall/index",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/order/index",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/my-courses",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/center",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/settings",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/subscription",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/ai/botrix",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-guizhi",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-shezhen",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/article-yangzhuyin",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-guizhi",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-linzheng",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-shezhen",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/detail-yangzhuyin",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangji-cdutcm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-fangjixue",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-bucm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-gzzy",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-hactcm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-jnu",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichulilun-sdutcm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-jichuliun-bucm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neijing-hactcm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-ccucm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-neike-njutcm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-rumen-bucm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-bucm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-jnu",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhenduan-njutcm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-cdutcm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-hactcm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyao-njutcm",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/mooc-zhongyaoxue",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-guizhi",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-linzheng",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-maifa",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-shezhen",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/course/video-yangzhuyin",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/certificates",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/class",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/earnings",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/errors",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/practice",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/role-select",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/user/todo",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/hub",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/assets-reports",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/appointments",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/courses-consultations",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/prescription-delivery",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/medical/chat",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/hub",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/hub",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/appointments",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/prescriptions",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/chat",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/courses-reports",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-profile",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-appointments",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-consultation-status",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-checkin-status",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/my-courses",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/medication-reminders",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/tongue-upload",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/patient/well-points-self-test",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/doctors-list",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/appointment-offline",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/consultation-apply",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/waiting-queue",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-prescriptions",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-prescriptions-by-course",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-prescription-status",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/medication-reminders",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/medication-delivery",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/patient-chat",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-courses",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-profile",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/tongue-upload",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/well-points-self-test",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/feedback",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/appointments",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/courses",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/consultations",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/patients-list",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/patient-detail",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/diagnosis",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/follow-up",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/prescription",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/pharmacy-management",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/doctor/drugstore-management",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patients-list",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-detail",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/diagnosis",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/follow-up",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/prescription",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pharmacy-management",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/drugstore-management",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-chat",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/customer-service",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/index",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-appointments",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-checkin-status",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/my-consultation-status",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/patient-chat-old",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/personal-timeline",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/registration-payment",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/registration",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/registration, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/video-consultation-patient",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/view-prescription",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/complete-diagnosis",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/course-detail",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/feedback",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/home-offline",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/home",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/import-data",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/index",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/medical-record",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/mode-select",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-info",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-requests",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/patient-timeline",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pharmacy-dispense",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis-template",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/pulse-diagnosis",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/registration-payment",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/subscription-management",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/tongue-diagnosis",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/triage-station",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/video-consultation",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/well-points",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/clinic-management",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/clinic-registration",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/data-import",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/doctor-subscription",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/index",
+      "pass": false,
+      "redirected": true,
+      "note": "status=200, current=/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/yisheng/login",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/yisheng/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/huanzhe/login",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/huanzhe/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/guanli/admin-login",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/guanli/admin-login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/auth/login",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/auth/login, expectedAuthedRedirect=false"
+    },
+    {
+      "route": "/chuancheng/pages/auth/register",
+      "pass": true,
+      "redirected": false,
+      "note": "status=200, current=/chuancheng/pages/auth/register, expectedAuthedRedirect=false"
+    }
+  ],
+  "clickDetails": []
+}

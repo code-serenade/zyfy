@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用药提醒 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .reminder-card {
+            transition: all 0.3s ease;
+        }
+        .reminder-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button onclick="location.href='index.html'" class="text-gray-600 hover:text-fuyang-gold" title="返回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red">
+                        <i class="fa fa-bell text-fuyang-gold mr-2"></i>用药提醒
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- 今日用药概览 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-calendar-check-o text-fuyang-gold mr-2"></i>
+                今日用药计划
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-sm text-gray-700 font-semibold">早上服药</p>
+                        <i class="fa fa-sun-o text-2xl text-orange-500"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-blue-600 mb-1" id="morningDoses">0</p>
+                    <p class="text-xs text-gray-600">07:00 - 09:00</p>
+                </div>
+                <div class="p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-sm text-gray-700 font-semibold">中午服药</p>
+                        <i class="fa fa-adjust text-2xl text-yellow-500"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-green-600 mb-1" id="noonDoses">0</p>
+                    <p class="text-xs text-gray-600">12:00 - 13:00</p>
+                </div>
+                <div class="p-6 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-sm text-gray-700 font-semibold">晚上服药</p>
+                        <i class="fa fa-moon-o text-2xl text-indigo-500"></i>
+                    </div>
+                    <p class="text-3xl font-bold text-purple-600 mb-1" id="eveningDoses">0</p>
+                    <p class="text-xs text-gray-600">18:00 - 20:00</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 当前用药列表 -->
+        <div class="mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-medkit text-fuyang-gold mr-2"></i>
+                当前用药
+            </h3>
+            <div id="currentMedications" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 动态加载 -->
+            </div>
+        </div>
+
+        <!-- 用药历史记录 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-history text-fuyang-gold mr-2"></i>
+                用药历史记录
+            </h3>
+            <div id="medicationHistory">
+                <!-- 动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载患者数据 -->
+    <script src="patient-data.js"></script>
+
+    <script>
+        let medications = [];
+
+        window.onload = function() {
+            loadMedications();
+        };
+
+        function loadMedications() {
+            const patient = getCurrentPatient();
+
+            // 收集所有用药记录
+            medications = [];
+            patient.courses.forEach(course => {
+                if (course.medicationRecords) {
+                    course.medicationRecords.forEach(med => {
+                        medications.push({
+                            ...med,
+                            disease: course.disease,
+                            doctorName: course.doctorName
+                        });
+                    });
+                }
+            });
+
+            // 今日用药计划（示例数据）
+            document.getElementById('morningDoses').textContent = '1';
+            document.getElementById('noonDoses').textContent = '0';
+            document.getElementById('eveningDoses').textContent = '1';
+
+            renderCurrentMedications();
+            renderHistory();
+        }
+
+        function renderCurrentMedications() {
+            const container = document.getElementById('currentMedications');
+            const current = medications.filter(m => m.status === 'ongoing');
+
+            if (current.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-2 text-center py-12 glass-effect rounded-2xl">
+                        <i class="fa fa-check-circle text-6xl text-green-400 mb-4"></i>
+                        <p class="text-gray-600 text-lg">当前无需用药</p>
+                        <p class="text-sm text-gray-500 mt-2">所有处方已完成或暂停</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = current.map(med => {
+                const progress = (med.completedDoses / med.totalDoses) * 100;
+
+                return `
+                    <div class="glass-effect rounded-2xl p-6 shadow-lg reminder-card">
+                        <!-- 头部 -->
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white mr-3">
+                                        <i class="fa fa-medkit"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 text-lg">${med.prescriptionName}</h4>
+                                        <p class="text-xs text-gray-600">${med.disease}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">
+                                进行中
+                            </span>
+                        </div>
+
+                        <!-- 用药进度 -->
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-semibold text-gray-700">用药进度</span>
+                                <span class="text-sm font-bold text-fuyang-gold">${med.completedDoses}/${med.totalDoses} 剂</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-fuyang-gold to-amber-500 h-3 rounded-full transition-all" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 服药时间 -->
+                        <div class="p-4 bg-amber-50 rounded-lg mb-4">
+                            <p class="text-xs text-gray-600 mb-2 font-semibold">
+                                <i class="fa fa-clock-o text-fuyang-gold mr-1"></i>服药时间
+                            </p>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 bg-blue-500 text-white text-xs rounded-full">早 07:00</span>
+                                <span class="px-3 py-1 bg-purple-500 text-white text-xs rounded-full">晚 19:00</span>
+                            </div>
+                        </div>
+
+                        <!-- 注意事项 -->
+                        <div class="p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+                            <p class="text-xs font-bold text-yellow-800 mb-1">
+                                <i class="fa fa-exclamation-triangle mr-1"></i>服药提醒
+                            </p>
+                            <p class="text-xs text-gray-700">温服，饭后半小时服用，忌生冷寒凉</p>
+                        </div>
+
+                        <!-- 操作按钮 -->
+                        <div class="mt-4 flex space-x-2">
+                            <button onclick="markAsTaken(${med.medicationId})" class="flex-1 px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg font-semibold hover:shadow-lg transition-all">
+                                <i class="fa fa-check mr-2"></i>已服药
+                            </button>
+                            <button onclick="viewDetail(${med.medicationId})" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-all">
+                                <i class="fa fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('medicationHistory');
+            const history = medications.filter(m => m.status === 'completed');
+
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <p class="text-center text-gray-500 py-8">暂无历史记录</p>
+                `;
+                return;
+            }
+
+            container.innerHTML = history.map(med => {
+                return `
+                    <div class="flex items-center justify-between p-5 bg-gradient-to-r from-gray-50 to-white rounded-xl mb-3 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">${med.prescriptionName}</h4>
+                                <p class="text-sm text-gray-600">
+                                    ${med.disease} · ${med.startDate} - ${med.endDate}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600 mb-1">依从性</p>
+                            <p class="text-xl font-bold text-green-600">${med.adherence}%</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function markAsTaken(medicationId) {
+            alert('已记录本次服药，请按时服用下一剂！');
+            // 这里可以添加实际的记录逻辑
+        }
+
+        function viewDetail(medicationId) {
+            location.href = 'my-prescriptions.html?tab=medication';
+        }
+    </script>
+</body>
+</html>

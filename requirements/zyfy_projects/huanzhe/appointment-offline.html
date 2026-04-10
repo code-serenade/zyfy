@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预约线下问诊 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .time-slot {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .time-slot:hover {
+            transform: scale(1.05);
+        }
+        .time-slot.selected {
+            background: linear-gradient(135deg, #D4AF37 0%, #F59E0B 100%);
+            color: white;
+            border-color: #D4AF37;
+        }
+        .time-slot.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .time-slot.disabled:hover {
+            transform: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button onclick="location.href='index.html'" class="text-gray-600 hover:text-fuyang-gold" title="返回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <button onclick="location.href='doctors-list.html?mode=offline'" class="text-gray-600 hover:text-fuyang-gold ml-2">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red">
+                        <i class="fa fa-calendar-plus-o text-fuyang-gold mr-2"></i>预约线下问诊
+                    </h1>
+                </div>
+                <div class="text-sm text-gray-600">
+                    步骤 <span id="stepNumber">1</span>/3
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-6 py-8">
+        <!-- 进度指示器 -->
+        <div class="mb-8 glass-effect rounded-xl p-5 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-semibold text-gray-700">预约进度</span>
+                <span class="text-sm text-fuyang-gold font-semibold" id="progressText">选择日期</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="bg-gradient-to-r from-fuyang-gold to-amber-500 h-3 rounded-full transition-all" id="progressBar" style="width: 33%"></div>
+            </div>
+            <div class="flex justify-between mt-3 text-xs">
+                <span class="text-fuyang-gold font-semibold"><i class="fa fa-circle mr-1"></i>选择日期</span>
+                <span class="text-gray-400">选择时间</span>
+                <span class="text-gray-400">确认预约</span>
+            </div>
+        </div>
+
+        <!-- 医生信息 -->
+        <div class="mb-6 glass-effect rounded-2xl p-6 shadow-lg">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-user-md text-fuyang-gold mr-2"></i>
+                预约医生
+            </h3>
+            <div class="flex items-center" id="doctorInfo">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center mr-4">
+                    <i class="fa fa-user-md text-white text-2xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 text-lg" id="doctorName">加载中...</h4>
+                    <p class="text-sm text-gray-600" id="doctorTitle">-</p>
+                    <p class="text-sm text-fuyang-gold" id="doctorSpecialty">-</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 步骤1: 选择日期 -->
+        <div id="step1" class="glass-effect rounded-2xl p-6 shadow-lg">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">
+                <i class="fa fa-calendar text-fuyang-gold mr-2"></i>
+                选择就诊日期
+            </h3>
+            <div id="dateSelector" class="grid grid-cols-7 gap-3">
+                <!-- 动态生成 -->
+            </div>
+        </div>
+
+        <!-- 步骤2: 选择时间段 -->
+        <div id="step2" class="glass-effect rounded-2xl p-6 shadow-lg" style="display: none;">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">
+                <i class="fa fa-clock-o text-fuyang-gold mr-2"></i>
+                选择就诊时间
+            </h3>
+            <p class="text-sm text-gray-600 mb-4">已选日期：<span class="font-bold text-fuyang-gold" id="selectedDateDisplay"></span></p>
+            <div id="timeSlots" class="grid grid-cols-4 gap-3">
+                <!-- 动态生成 -->
+            </div>
+        </div>
+
+        <!-- 步骤3: 填写预约信息 -->
+        <div id="step3" class="glass-effect rounded-2xl p-6 shadow-lg" style="display: none;">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">
+                <i class="fa fa-edit text-fuyang-gold mr-2"></i>
+                填写预约信息
+            </h3>
+
+            <div class="mb-4 p-4 bg-blue-50 rounded-xl">
+                <p class="text-sm text-gray-700">
+                    <strong>就诊时间：</strong><span id="appointmentSummary"></span>
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">就诊原因 *</label>
+                    <select id="reasonSelect" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuyang-gold">
+                        <option value="">请选择就诊原因</option>
+                        <option value="初诊">初诊</option>
+                        <option value="复诊">复诊</option>
+                        <option value="慢性病调理">慢性病调理</option>
+                        <option value="体质调理">体质调理</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+
+                <div id="otherReasonDiv" style="display: none;">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">请说明具体原因</label>
+                    <input type="text" id="otherReason" placeholder="请输入就诊原因" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuyang-gold">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">症状描述（选填）</label>
+                    <textarea id="symptoms" rows="4" placeholder="请简要描述您的症状，帮助医生提前了解情况" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuyang-gold"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">联系电话 *</label>
+                    <input type="tel" id="phone" value="138****2001" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuyang-gold">
+                </div>
+            </div>
+
+            <div class="mt-6 p-4 bg-yellow-50 rounded-xl border-l-4 border-yellow-500">
+                <p class="text-sm text-gray-700">
+                    <i class="fa fa-exclamation-triangle text-yellow-600 mr-2"></i>
+                    <strong>温馨提示：</strong>请提前15分钟到达诊室，携带身份证和就诊卡。如需取消预约，请至少提前2小时操作。
+                </p>
+            </div>
+
+            <button onclick="submitAppointment()" class="w-full mt-6 bg-gradient-to-r from-fuyang-gold to-amber-500 text-white py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition-all">
+                <i class="fa fa-check-circle mr-2"></i>确认预约
+            </button>
+        </div>
+    </div>
+
+    <!-- 加载患者数据 -->
+    <script src="patient-data.js"></script>
+
+    <script>
+        let selectedDoctor = null;
+        let selectedDate = null;
+        let selectedTime = null;
+        let currentStep = 1;
+
+        // 初始化
+        window.onload = function() {
+            loadDoctorInfo();
+            generateDateOptions();
+
+            // 监听就诊原因选择
+            document.getElementById('reasonSelect').addEventListener('change', function() {
+                if (this.value === '其他') {
+                    document.getElementById('otherReasonDiv').style.display = 'block';
+                } else {
+                    document.getElementById('otherReasonDiv').style.display = 'none';
+                }
+            });
+        };
+
+        // 加载医生信息
+        function loadDoctorInfo() {
+            const doctorData = JSON.parse(localStorage.getItem('selectedDoctor') || '{}');
+
+            if (!doctorData.id) {
+                // 使用默认医生信息（原型展示）
+                selectedDoctor = {
+                    id: 1,
+                    name: '李明远',
+                    title: '主任中医师',
+                    expertise: '擅长运用扶阳理论治疗各种慢性病、疑难病'
+                };
+            } else {
+                selectedDoctor = doctorData;
+            }
+
+            document.getElementById('doctorName').textContent = selectedDoctor.name || '医生';
+            document.getElementById('doctorTitle').textContent = selectedDoctor.title || '';
+            const expertise = selectedDoctor.expertise || selectedDoctor.description || '';
+            document.getElementById('doctorSpecialty').textContent = expertise ? '专长：' + expertise : '';
+        }
+
+        // 生成日期选项（未来14天）- 简化版，不依赖医生出诊表
+        function generateDateOptions() {
+            const container = document.getElementById('dateSelector');
+            const today = new Date();
+            const options = [];
+
+            for (let i = 0; i < 14; i++) {
+                const date = new Date(today);
+                date.setDate(date.getDate() + i);
+
+                const dayOfWeek = date.getDay();
+                const weekdayName = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][dayOfWeek];
+
+                // 周日休息，其他时间都可预约（原型展示）
+                const isAvailable = dayOfWeek !== 0;
+
+                const dateStr = date.toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' });
+
+                options.push(`
+                    <div onclick="selectDate('${date.toISOString().split('T')[0]}')"
+                         class="time-slot ${!isAvailable ? 'disabled' : ''} p-4 bg-white border-2 border-gray-200 rounded-xl text-center hover:border-fuyang-gold transition-all">
+                        <p class="text-sm text-gray-600 mb-1">${weekdayName}</p>
+                        <p class="font-bold text-gray-800">${dateStr}</p>
+                        <p class="text-xs ${isAvailable ? 'text-green-600' : 'text-gray-400'} mt-1">
+                            ${isAvailable ? '可预约' : '休息'}
+                        </p>
+                    </div>
+                `);
+            }
+
+            container.innerHTML = options.join('');
+        }
+
+        // 选择日期
+        function selectDate(dateStr) {
+            const date = new Date(dateStr);
+            const dayOfWeek = date.getDay();
+
+            // 检查是否为周日（休息日）
+            if (dayOfWeek === 0) {
+                alert('周日休息，请选择其他日期');
+                return;
+            }
+
+            selectedDate = dateStr;
+
+            // 更新UI
+            document.querySelectorAll('#dateSelector .time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            // 生成固定的时间段选项（原型展示）
+            const defaultSlots = ['08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'];
+            generateTimeSlots(defaultSlots);
+
+            // 切换到步骤2
+            switchToStep(2);
+        }
+
+        // 生成时间段选项
+        function generateTimeSlots(slots) {
+            const container = document.getElementById('timeSlots');
+            const date = new Date(selectedDate);
+
+            document.getElementById('selectedDateDisplay').textContent =
+                date.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'long' });
+
+            const now = new Date();
+            const isToday = date.toDateString() === now.toDateString();
+
+            container.innerHTML = slots.map(slot => {
+                const [hour] = slot.split(':');
+                const isPast = isToday && parseInt(hour) <= now.getHours();
+
+                return `
+                    <div onclick="selectTime('${slot}')"
+                         class="time-slot ${isPast ? 'disabled' : ''} p-4 bg-white border-2 border-gray-200 rounded-xl text-center">
+                        <p class="font-bold text-gray-800 text-lg">${slot}</p>
+                        <p class="text-xs ${isPast ? 'text-gray-400' : 'text-green-600'} mt-1">
+                            ${isPast ? '已过期' : '可预约'}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 选择时间
+        function selectTime(time) {
+            // 检查是否已过期
+            if (event.currentTarget.classList.contains('disabled')) {
+                return;
+            }
+
+            selectedTime = time;
+
+            // 更新UI
+            document.querySelectorAll('#timeSlots .time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            // 延迟切换到步骤3
+            setTimeout(() => {
+                switchToStep(3);
+            }, 500);
+        }
+
+        // 切换步骤
+        function switchToStep(step) {
+            currentStep = step;
+
+            // 隐藏所有步骤
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step3').style.display = 'none';
+
+            // 显示当前步骤
+            document.getElementById('step' + step).style.display = 'block';
+
+            // 更新进度
+            document.getElementById('stepNumber').textContent = step;
+            document.getElementById('progressBar').style.width = (step * 33) + '%';
+
+            const progressTexts = ['选择日期', '选择时间', '确认预约'];
+            document.getElementById('progressText').textContent = progressTexts[step - 1];
+
+            // 更新进度指示器
+            const indicators = document.querySelectorAll('.flex.justify-between.mt-3.text-xs span');
+            indicators.forEach((indicator, index) => {
+                if (index < step) {
+                    indicator.className = 'text-fuyang-gold font-semibold';
+                    indicator.innerHTML = '<i class="fa fa-check-circle mr-1"></i>' + indicator.textContent.replace(/.*<\/i>/, '');
+                } else if (index === step) {
+                    indicator.className = 'text-fuyang-gold font-semibold';
+                    indicator.innerHTML = '<i class="fa fa-circle mr-1"></i>' + indicator.textContent.replace(/.*<\/i>/, '');
+                } else {
+                    indicator.className = 'text-gray-400';
+                }
+            });
+
+            // 如果是步骤3，显示预约摘要
+            if (step === 3) {
+                const date = new Date(selectedDate);
+                const dateStr = date.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'long' });
+                document.getElementById('appointmentSummary').textContent = `${dateStr} ${selectedTime}`;
+            }
+
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 提交预约
+        function submitAppointment() {
+            const reason = document.getElementById('reasonSelect').value;
+            const otherReason = document.getElementById('otherReason').value;
+            const symptoms = document.getElementById('symptoms').value;
+            const phone = document.getElementById('phone').value;
+
+            // 验证
+            if (!reason) {
+                alert('请选择就诊原因');
+                return;
+            }
+
+            if (reason === '其他' && !otherReason) {
+                alert('请说明具体就诊原因');
+                return;
+            }
+
+            if (!phone) {
+                alert('请输入联系电话');
+                return;
+            }
+
+            // 组装预约数据
+            const appointmentData = {
+                appointmentId: Date.now(),
+                type: 'offline',
+                doctorId: selectedDoctor.id,
+                doctorName: selectedDoctor.name,
+                appointmentDate: selectedDate,
+                appointmentTime: selectedTime,
+                reason: reason === '其他' ? otherReason : reason,
+                symptoms: symptoms,
+                phone: phone,
+                status: 'pending',  // pending-待确认, confirmed-已确认, completed-已完成, cancelled-已取消
+                createTime: new Date().toLocaleString('zh-CN')
+            };
+
+            // 模拟提交
+            const submitBtn = event.target;
+            submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>提交中...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                // 保存预约记录到患者数据
+                const patient = getCurrentPatient();
+                if (!patient.appointments) {
+                    patient.appointments = [];
+                }
+                patient.appointments.push(appointmentData);
+
+                // 更新localStorage
+                const allPatients = JSON.parse(localStorage.getItem('patients') || '[]');
+                const patientIndex = allPatients.findIndex(p => p.id === patient.id);
+                if (patientIndex !== -1) {
+                    allPatients[patientIndex] = patient;
+                    localStorage.setItem('patients', JSON.stringify(allPatients));
+                }
+
+                // 保存最新预约（用于跳转后显示）
+                localStorage.setItem('latestAppointment', JSON.stringify(appointmentData));
+
+                alert('预约成功！\n\n预约状态：待确认\n就诊时间：' + selectedDate + ' ' + selectedTime + '\n\n请按时到诊，如需取消预约请至少提前2小时操作。');
+                location.href = 'my-appointments.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医生列表 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .doctor-card {
+            transition: all 0.3s ease;
+        }
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(139, 26, 26, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button onclick="location.href='index.html'" class="text-gray-600 hover:text-fuyang-gold" title="返回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <button onclick="history.back()" class="text-gray-600 hover:text-fuyang-gold ml-2">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red" id="pageTitle">选择医生</h1>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white font-bold">
+                        张
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- 模式说明 -->
+        <div class="mb-6 glass-effect rounded-xl p-5 shadow-lg">
+            <div class="flex items-start">
+                <i class="fa fa-info-circle text-fuyang-gold text-2xl mr-4 mt-1"></i>
+                <div class="flex-1">
+                    <h3 class="font-bold text-gray-800 mb-2" id="modeTitle">线下问诊</h3>
+                    <p class="text-sm text-gray-600 mb-2" id="modeDesc">到中医馆面诊，医生现场把脉诊疗，深入了解病情</p>
+                    <div class="flex items-center text-xs text-gray-500">
+                        <i class="fa fa-clock-o mr-1"></i>
+                        <span>选择医生后需支付挂号费（¥100起）</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 医生列表 -->
+        <div id="doctorsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 动态生成 -->
+        </div>
+    </div>
+
+    <!-- 加载患者数据 -->
+    <script src="patient-data.js"></script>
+
+    <script>
+        // 获取模式参数
+        const urlParams = new URLSearchParams(window.location.search);
+        const mode = urlParams.get('mode') || 'offline'; // offline 或 online
+
+        // 从患者数据中获取医生列表
+        let doctors = getAllDoctors().map(doctor => {
+            // 提取擅长领域，移除"擅长"等前缀
+            let expertiseText = doctor.expertise || '';
+            expertiseText = expertiseText.replace(/^擅长(运用扶阳理论)?治疗?/, '');
+
+            // 使用顿号或逗号分隔，取前2项
+            let specialtyList = expertiseText.split(/[、，]/).filter(s => s.trim()).slice(0, 2);
+
+            return {
+                id: doctor.id,
+                name: doctor.name,
+                avatar: doctor.name.charAt(0),
+                experience: doctor.experience,
+                specialty: specialtyList,
+                description: doctor.expertise,
+                status: 'available',
+                offlineAvailable: doctor.availableOffline,
+                onlineAvailable: doctor.availableOnline,
+                rating: doctor.rating,
+                consultationFee: doctor.consultationFee
+            };
+        });
+
+        // 根据模式过滤医生
+        function filterDoctors() {
+            if (mode === 'online') {
+                return doctors.filter(d => d.onlineAvailable);
+            } else {
+                return doctors.filter(d => d.offlineAvailable);
+            }
+        }
+
+        // 渲染医生列表
+        function renderDoctors() {
+            const filteredDoctors = filterDoctors();
+            const container = document.getElementById('doctorsList');
+
+            container.innerHTML = filteredDoctors.map(doctor => `
+                <div class="glass-effect rounded-2xl p-6 shadow-lg doctor-card">
+                    <!-- 医生头像和状态 -->
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white font-bold text-2xl mr-4">
+                                ${doctor.avatar}
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">${doctor.name}</h3>
+                                <p class="text-sm text-gray-600">临床经验 ${doctor.experience}</p>
+                            </div>
+                        </div>
+                        ${getStatusBadge(doctor.status)}
+                    </div>
+
+                    <!-- 擅长领域 -->
+                    ${doctor.specialty && doctor.specialty.length > 0 ? `
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-600 mb-2">擅长：</p>
+                        <div class="flex flex-wrap gap-2">
+                            ${doctor.specialty.map(s => `
+                                <span class="px-3 py-1 bg-amber-100 text-fuyang-red text-xs rounded-full">${s}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    <!-- 简介 -->
+                    <p class="text-sm text-gray-700 mb-4">${doctor.description}</p>
+
+                    <!-- 操作按钮 -->
+                    ${getActionButton(doctor)}
+                </div>
+            `).join('');
+        }
+
+        // 获取状态徽章
+        function getStatusBadge(status) {
+            const badges = {
+                available: '<span class="px-3 py-1 bg-green-500 text-white text-xs rounded-full flex items-center"><i class="fa fa-circle mr-1 text-xs"></i>可预约</span>',
+                busy: '<span class="px-3 py-1 bg-orange-500 text-white text-xs rounded-full">忙碌中</span>',
+                offline: '<span class="px-3 py-1 bg-gray-500 text-white text-xs rounded-full">已约满</span>'
+            };
+            return badges[status] || '';
+        }
+
+        // 获取操作按钮
+        function getActionButton(doctor) {
+            if (doctor.status === 'available') {
+                if (mode === 'online') {
+                    return `
+                        <button onclick="startOnlineConsultation(${doctor.id})" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                            <i class="fa fa-video-camera mr-2"></i>选择医生并挂号
+                        </button>
+                    `;
+                } else {
+                    return `
+                        <button onclick="makeAppointment(${doctor.id})" class="w-full bg-gradient-to-r from-fuyang-red to-red-700 text-white py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                            <i class="fa fa-calendar-plus-o mr-2"></i>选择医生并挂号
+                        </button>
+                    `;
+                }
+            } else if (doctor.status === 'busy') {
+                return '<button class="w-full bg-gray-400 text-white py-3 rounded-xl font-semibold cursor-not-allowed">暂时忙碌</button>';
+            } else {
+                return '<button class="w-full bg-gray-400 text-white py-3 rounded-xl font-semibold cursor-not-allowed">暂不可约</button>';
+            }
+        }
+
+        // 预约线下问诊
+        function makeAppointment(doctorId) {
+            const doctor = doctors.find(d => d.id === doctorId);
+            // 保存医生信息和问诊模式
+            localStorage.setItem('selectedDoctor', JSON.stringify(doctor));
+            localStorage.setItem('consultationMode', mode); // 保存线上/线下模式
+            // 跳转到挂号付费页面
+            window.location.href = 'registration-payment.html';
+        }
+
+        // 开始在线问诊
+        function startOnlineConsultation(doctorId) {
+            const doctor = doctors.find(d => d.id === doctorId);
+            // 保存医生信息和问诊模式
+            localStorage.setItem('selectedDoctor', JSON.stringify(doctor));
+            localStorage.setItem('consultationMode', mode); // 保存线上/线下模式
+            // 跳转到挂号付费页面
+            window.location.href = 'registration-payment.html';
+        }
+
+        // 初始化页面
+        function initPage() {
+            if (mode === 'online') {
+                document.getElementById('pageTitle').textContent = '线上问诊';
+                document.getElementById('modeTitle').textContent = '线上问诊';
+                document.getElementById('modeDesc').textContent = '在家视频问诊，医生远程指导舌诊和井穴自测，方便快捷';
+            } else {
+                document.getElementById('pageTitle').textContent = '线下问诊';
+                document.getElementById('modeTitle').textContent = '线下问诊';
+                document.getElementById('modeDesc').textContent = '到中医馆面诊，医生现场把脉诊疗，深入了解病情';
+            }
+            renderDoctors();
+        }
+
+        initPage();
+    </script>
+</body>
+</html>

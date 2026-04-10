@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊药房抓药 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-primary': '#1E5E8B',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        #video {
+            transform: scaleX(-1);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4">
+    <div class="max-w-6xl mx-auto">
+        <!-- 导航栏 -->
+        <div class="glass-effect rounded-xl p-3 shadow-lg mb-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center text-fuyang-primary hover:text-blue-800">
+                    <i class="fa fa-arrow-left mr-2"></i>返回主页
+                </a>
+                <div class="flex space-x-2">
+                    <a href="triage-checkin.html" class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full hover:bg-gray-300">分诊台</a>
+                    <a href="doctor-consult.html" class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full hover:bg-gray-300">医生台</a>
+                    <span class="px-3 py-1 bg-amber-600 text-white text-sm rounded-full">药房</span>
+                    <a href="admin-statistics.html" class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full hover:bg-gray-300">统计</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 头部 -->
+        <div class="glass-effect rounded-2xl p-6 shadow-lg mb-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-bold text-fuyang-primary mb-2">义诊药房工作台</h1>
+                    <p class="text-gray-600">扫描患者二维码查看处方并配药</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm text-gray-600">今日配药</p>
+                    <p class="text-3xl font-bold text-purple-600" id="dispensedCount">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- 左侧：扫码配药 -->
+            <div class="glass-effect rounded-2xl p-6 shadow-lg">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fa fa-qrcode text-fuyang-gold mr-2"></i>扫描患者二维码
+                </h2>
+
+                <div class="space-y-4">
+                    <button onclick="startCamera()" id="startCameraBtn"
+                            class="w-full py-3 bg-gradient-to-r from-fuyang-primary to-blue-700 text-white rounded-xl font-bold shadow-lg">
+                        <i class="fa fa-camera mr-2"></i>打开摄像头扫码
+                    </button>
+                    <button onclick="stopCamera()" id="stopCameraBtn" class="hidden w-full py-3 bg-gray-500 text-white rounded-xl font-bold">
+                        <i class="fa fa-stop mr-2"></i>停止扫码
+                    </button>
+
+                    <div id="cameraSection" class="hidden">
+                        <div class="relative bg-black rounded-xl overflow-hidden">
+                            <video id="video" class="w-full" autoplay></video>
+                            <canvas id="canvas" class="hidden"></canvas>
+                            <div class="absolute inset-0 pointer-events-none">
+                                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-48 h-48 border-4 border-fuyang-gold rounded-lg"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-300 my-4 relative">
+                        <span class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white px-3 text-sm text-gray-500">或</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">手动输入患者手机号</label>
+                        <div class="flex space-x-2">
+                            <input type="tel" id="manualPhoneInput" pattern="[0-9]{11}"
+                                   class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-fuyang-gold"
+                                   placeholder="输入11位手机号">
+                            <button onclick="manualSearch()" class="px-6 py-3 bg-blue-500 text-white rounded-lg font-bold hover:bg-blue-600">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 待配药队列 -->
+                <div class="mt-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">待配药队列</h3>
+                    <div class="space-y-2" id="pendingList">
+                        <div class="text-center py-8 text-gray-500 text-sm">
+                            暂无待配药患者
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：配药详情 -->
+            <div id="prescriptionSection" class="hidden glass-effect rounded-2xl p-6 shadow-lg">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">
+                        <i class="fa fa-flask text-fuyang-gold mr-2"></i>处方详情
+                    </h2>
+                    <button onclick="closePrescription()" class="text-gray-600 hover:text-gray-800">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- 患者信息 -->
+                <div class="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h3 class="font-bold text-blue-800 mb-2">患者信息</h3>
+                    <div id="patientInfo" class="text-sm space-y-1">
+                        <!-- 动态填充 -->
+                    </div>
+                </div>
+
+                <!-- 处方内容 -->
+                <div class="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                    <h3 class="font-bold text-amber-800 mb-2">处方内容</h3>
+                    <div id="prescriptionContent" class="text-sm">
+                        <!-- 动态填充 -->
+                    </div>
+                </div>
+
+                <!-- 配药确认 -->
+                <div class="mt-6">
+                    <button onclick="confirmDispense()" class="w-full py-4 bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition-all">
+                        <i class="fa fa-check mr-2"></i>确认配药完成
+                    </button>
+                </div>
+            </div>
+
+            <!-- 今日配药记录 -->
+            <div class="lg:col-span-2 glass-effect rounded-2xl p-6 shadow-lg">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">
+                        <i class="fa fa-history text-fuyang-gold mr-2"></i>今日配药记录
+                    </h2>
+                    <button onclick="refreshAll()" class="text-blue-600 hover:text-blue-800">
+                        <i class="fa fa-refresh mr-1"></i>刷新
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gradient-to-r from-fuyang-gold/20 to-amber-300/20">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">患者</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">性别/年龄</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">诊断</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">剂数</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">医生</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-gray-700">配药时间</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dispensedList">
+                            <tr>
+                                <td colspan="6" class="text-center py-8 text-gray-500">暂无配药记录</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let video = null;
+        let canvas = null;
+        let canvasContext = null;
+        let scanning = false;
+        let currentPatient = null;
+
+        function startCamera() {
+            video = document.getElementById('video');
+            canvas = document.getElementById('canvas');
+            canvasContext = canvas.getContext('2d');
+
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+                .then(function(stream) {
+                    video.srcObject = stream;
+                    video.setAttribute('playsinline', true);
+                    video.play();
+                    scanning = true;
+
+                    document.getElementById('cameraSection').classList.remove('hidden');
+                    document.getElementById('startCameraBtn').classList.add('hidden');
+                    document.getElementById('stopCameraBtn').classList.remove('hidden');
+
+                    requestAnimationFrame(scanQRCode);
+                })
+                .catch(function(error) {
+                    alert('无法访问摄像头：' + error.message);
+                });
+        }
+
+        function stopCamera() {
+            scanning = false;
+            if (video && video.srcObject) {
+                video.srcObject.getTracks().forEach(track => track.stop());
+            }
+
+            document.getElementById('cameraSection').classList.add('hidden');
+            document.getElementById('startCameraBtn').classList.remove('hidden');
+            document.getElementById('stopCameraBtn').classList.add('hidden');
+        }
+
+        function scanQRCode() {
+            if (!scanning) return;
+
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                canvas.height = video.videoHeight;
+                canvas.width = video.videoWidth;
+                canvasContext.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                const imageData = canvasContext.getImageData(0, 0, canvas.width, canvas.height);
+                const code = jsQR(imageData.data, imageData.width, imageData.height);
+
+                if (code) {
+                    try {
+                        const data = JSON.parse(code.data);
+                        if (data.type === 'clinic_patient') {
+                            stopCamera();
+                            loadPatient(data.id);
+                            return;
+                        }
+                    } catch (e) {}
+                }
+            }
+
+            requestAnimationFrame(scanQRCode);
+        }
+
+        function manualSearch() {
+            const phone = document.getElementById('manualPhoneInput').value.trim();
+
+            if (!phone || !/^1[3-9]\d{9}$/.test(phone)) {
+                alert('请输入正确的11位手机号！');
+                return;
+            }
+
+            const clinicPatients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const patient = clinicPatients.find(p => p.phone === phone);
+
+            if (!patient) {
+                alert('未找到该患者！');
+                return;
+            }
+
+            loadPatient(patient.id);
+        }
+
+        function loadPatient(patientId) {
+            const clinicPatients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const patient = clinicPatients.find(p => p.id === patientId);
+
+            if (!patient) {
+                alert('未找到患者信息！');
+                return;
+            }
+
+            if (patient.status !== 'consulted') {
+                if (patient.status === 'dispensed') {
+                    alert('该患者已配药完成！');
+                } else {
+                    alert('该患者尚未完成就诊，请先完成问诊开方！');
+                }
+                return;
+            }
+
+            currentPatient = patient;
+            showPrescription(patient);
+        }
+
+        function showPrescription(patient) {
+            document.getElementById('prescriptionSection').classList.remove('hidden');
+
+            // 显示患者信息
+            document.getElementById('patientInfo').innerHTML = `
+                <div><strong>姓名：</strong>${patient.name} (${patient.gender === 'male' ? '男' : '女'} / ${patient.age}岁)</div>
+                <div><strong>电话：</strong>${patient.phone}</div>
+                ${patient.allergies ? `<div class="text-orange-600"><strong>⚠️ 过敏史：</strong>${patient.allergies}</div>` : ''}
+            `;
+
+            // 显示处方内容
+            const rx = patient.prescription;
+            document.getElementById('prescriptionContent').innerHTML = `
+                <div class="space-y-2">
+                    <div><strong>诊断：</strong>${rx.diagnosis}</div>
+                    <div>
+                        <strong>处方：</strong>
+                        <pre class="mt-2 p-3 bg-white rounded border border-gray-200 whitespace-pre-wrap font-mono text-sm">${rx.content}</pre>
+                    </div>
+                    <div><strong>剂数：</strong>${rx.doses}剂</div>
+                    <div><strong>服法：</strong>${rx.usage}</div>
+                    ${rx.instructions ? `<div><strong>医嘱：</strong>${rx.instructions}</div>` : ''}
+                    <div class="text-xs text-gray-600">处方医生：${patient.doctorName}</div>
+                </div>
+            `;
+        }
+
+        function closePrescription() {
+            document.getElementById('prescriptionSection').classList.add('hidden');
+            currentPatient = null;
+            document.getElementById('manualPhoneInput').value = '';
+        }
+
+        function confirmDispense() {
+            if (!currentPatient) return;
+
+            if (!confirm(`确认已为 ${currentPatient.name} 配药完成吗？`)) {
+                return;
+            }
+
+            // 更新状态
+            const clinicPatients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const index = clinicPatients.findIndex(p => p.id === currentPatient.id);
+
+            if (index !== -1) {
+                clinicPatients[index].status = 'dispensed';
+                clinicPatients[index].dispensedTime = new Date().toISOString();
+                localStorage.setItem('clinicPatients', JSON.stringify(clinicPatients));
+            }
+
+            alert(`✅ ${currentPatient.name} 配药完成！`);
+
+            closePrescription();
+            refreshAll();
+        }
+
+        function refreshAll() {
+            const clinicPatients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            const today = new Date().toDateString();
+
+            // 待配药队列
+            const pending = clinicPatients.filter(p => p.status === 'consulted');
+            const pendingList = document.getElementById('pendingList');
+
+            if (pending.length === 0) {
+                pendingList.innerHTML = '<div class="text-center py-8 text-gray-500 text-sm">暂无待配药患者</div>';
+            } else {
+                pendingList.innerHTML = pending.map(p => `
+                    <div onclick="loadPatient('${p.id}')" class="p-3 bg-white border border-amber-300 rounded-lg cursor-pointer hover:bg-amber-50 transition-colors">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-bold text-gray-800">${p.name}</p>
+                                <p class="text-xs text-gray-600">${p.gender === 'male' ? '男' : '女'} / ${p.age}岁</p>
+                            </div>
+                            <i class="fa fa-chevron-right text-gray-400"></i>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // 今日配药记录
+            const dispensedToday = clinicPatients.filter(p => {
+                if (p.status === 'dispensed') {
+                    const dispenseDate = new Date(p.dispensedTime).toDateString();
+                    return dispenseDate === today;
+                }
+                return false;
+            });
+
+            document.getElementById('dispensedCount').textContent = dispensedToday.length;
+
+            const dispensedList = document.getElementById('dispensedList');
+            if (dispensedToday.length === 0) {
+                dispensedList.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-gray-500">暂无配药记录</td></tr>';
+            } else {
+                dispensedList.innerHTML = dispensedToday.sort((a, b) =>
+                    new Date(b.dispensedTime) - new Date(a.dispensedTime)
+                ).map(p => `
+                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                        <td class="px-4 py-3 text-sm font-semibold">${p.name}</td>
+                        <td class="px-4 py-3 text-sm">${p.gender === 'male' ? '男' : '女'} / ${p.age}岁</td>
+                        <td class="px-4 py-3 text-sm">${p.prescription.diagnosis}</td>
+                        <td class="px-4 py-3 text-sm">${p.prescription.doses}剂</td>
+                        <td class="px-4 py-3 text-sm">${p.doctorName}</td>
+                        <td class="px-4 py-3 text-sm text-gray-600">${new Date(p.dispensedTime).toLocaleTimeString('zh-CN')}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // 页面加载时刷新
+        refreshAll();
+        setInterval(refreshAll, 30000);
+    </script>
+</body>
+</html>

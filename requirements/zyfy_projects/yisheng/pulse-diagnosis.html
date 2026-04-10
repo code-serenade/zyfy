@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>脉诊记录 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .pulse-input {
+            @apply w-full px-3 py-2 border-2 border-gray-200 rounded-lg;
+            @apply focus:border-fuyang-gold focus:outline-none;
+            transition: all 0.3s ease;
+        }
+        .pulse-checkbox {
+            @apply w-5 h-5 text-fuyang-red focus:ring-fuyang-gold;
+        }
+        .position-card {
+            @apply glass-effect rounded-xl p-4 mb-4 shadow-lg;
+        }
+        .emphasis-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid #D4AF37;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <button onclick="goHome()" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors" title="回首页">
+                        <i class="fa fa-home text-gray-600"></i>
+                    </button>
+                    <button onclick="goBack()" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors" title="返回上一步">
+                        <i class="fa fa-arrow-left text-gray-600"></i>
+                    </button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <div>
+                        <h1 class="text-xl font-bold text-fuyang-red">脉诊记录</h1>
+                        <p class="text-xs text-gray-500">Pulse Diagnosis</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-heartbeat text-fuyang-red text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-6xl mx-auto px-6 py-8">
+        <!-- 流程指示器 -->
+        <div class="bg-white rounded-xl p-4 mb-6 shadow-lg">
+            <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span class="ml-2 text-green-600 font-medium">患者信息</span>
+                </div>
+                <div class="w-8 h-1 bg-green-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span class="ml-2 text-green-600 font-medium">现场问诊</span>
+                </div>
+                <div class="w-8 h-1 bg-green-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span class="ml-2 text-green-600 font-medium">舌诊</span>
+                </div>
+                <div class="w-8 h-1 bg-amber-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                    <span class="ml-2 text-amber-600 font-medium">脉诊</span>
+                </div>
+                <div class="w-8 h-1 bg-gray-200"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">5</div>
+                    <span class="ml-2 text-gray-400">诊断处方</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 理论说明区 -->
+        <div class="glass-effect rounded-2xl p-6 mb-8 shadow-lg bg-gradient-to-br from-blue-50 to-indigo-50">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fa fa-book text-fuyang-gold mr-2"></i>脉诊理论
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div>
+                    <h3 class="font-bold text-fuyang-red mb-2">脉诊核心地位</h3>
+                    <ul class="space-y-1 text-gray-700">
+                        <li>• 贯穿"切脉、辨证、立法、遣药、处方"五个进程</li>
+                        <li>• 切脉可知"气"与"阳"</li>
+                        <li>• <span class="font-bold text-fuyang-red">左尺脉至骨</span>是判断阳虚程度的核心依据</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-fuyang-red mb-2">扶阳医学八大脉象</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white rounded-full text-xs font-bold">浮</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs font-bold">沉</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs font-bold">迟</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs font-bold">数</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs font-bold">紧</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs font-bold">滞</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs font-bold">滑</span>
+                        <span class="px-3 py-1 bg-white rounded-full text-xs font-bold">涩</span>
+                    </div>
+                    <p class="mt-2 text-gray-600 text-xs">
+                        <strong>紧脉</strong>：寒邪侵袭 | <strong>滞脉</strong>：阳虚气化不畅
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 切脉程序说明 -->
+        <div class="glass-effect rounded-2xl p-6 mb-8 shadow-lg">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">
+                <i class="fa fa-list-ol text-fuyang-gold mr-2"></i>切脉程序
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-lg p-4">
+                    <div class="w-10 h-10 bg-fuyang-gold rounded-full flex items-center justify-center text-white font-bold mb-2">1</div>
+                    <h3 class="font-bold mb-2">整体切脉</h3>
+                    <p class="text-gray-600">先整体切知浮脉，再切知沉脉</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-lg p-4">
+                    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mb-2">2</div>
+                    <h3 class="font-bold mb-2">五脏脉诊</h3>
+                    <p class="text-gray-600">一个一个指头感悟五脏脉</p>
+                </div>
+                <div class="bg-gradient-to-br from-red-50 to-pink-50 rounded-lg p-4">
+                    <div class="w-10 h-10 bg-fuyang-red rounded-full flex items-center justify-center text-white font-bold mb-2">3</div>
+                    <h3 class="font-bold mb-2">重点诊察</h3>
+                    <p class="text-gray-600">左尺脉重取至骨，判断阳虚</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 整体脉象 -->
+        <div class="position-card">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">
+                <i class="fa fa-globe text-fuyang-red mr-2"></i>整体脉象
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" id="overall_float" class="pulse-checkbox">
+                        <span class="font-semibold">浮脉</span>
+                    </label>
+                    <p class="text-xs text-gray-500 ml-7">轻取即得，重按反减</p>
+                </div>
+                <div>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" id="overall_sink" class="pulse-checkbox">
+                        <span class="font-semibold">沉脉</span>
+                    </label>
+                    <p class="text-xs text-gray-500 ml-7">重按始得，轻取不应</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">整体特征</label>
+                    <select id="overall_characteristic" class="pulse-input">
+                        <option value="">请选择</option>
+                        <option value="缓力神">缓力神（健康）</option>
+                        <option value="无缓无力无神">无缓无力无神</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-4">
+                <label class="block text-sm font-semibold mb-2">整体描述</label>
+                <input type="text" id="overall_description" class="pulse-input" placeholder="例如：左手轻取微浮紧，沉取微紧滑稍短">
+            </div>
+        </div>
+
+        <!-- 左手脉象 - 重点区域 -->
+        <div class="emphasis-box rounded-2xl p-6 mb-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-fuyang-red mb-2">
+                <i class="fa fa-hand-o-left mr-2"></i>左手脉象
+            </h3>
+            <p class="text-sm text-gray-700 mb-6">
+                <i class="fa fa-star text-fuyang-gold mr-1"></i>
+                <strong>左尺脉至骨</strong>是判断阳虚程度的核心依据，需特别详细记录
+            </p>
+
+            <!-- 左寸脉（心） -->
+            <div class="position-card bg-white/80">
+                <h4 class="font-bold text-lg mb-3">
+                    <span class="inline-block w-8 h-8 bg-red-500 text-white rounded-full text-center leading-8 mr-2">寸</span>
+                    心脉
+                </h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_cun" data-value="洪勾">
+                        <span class="text-sm">洪勾（正常）</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_cun" data-value="欠勾">
+                        <span class="text-sm">欠勾</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_cun" data-value="微紧">
+                        <span class="text-sm">微紧</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_cun" data-value="滞">
+                        <span class="text-sm">滞</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_cun" data-value="短">
+                        <span class="text-sm">短</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_cun" data-value="沉">
+                        <span class="text-sm">沉</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_cun" data-value="弱">
+                        <span class="text-sm">弱</span>
+                    </label>
+                </div>
+                <input type="text" id="left_cun_desc" class="pulse-input" placeholder="详细描述">
+            </div>
+
+            <!-- 左关脉（肝胆） -->
+            <div class="position-card bg-white/80">
+                <h4 class="font-bold text-lg mb-3">
+                    <span class="inline-block w-8 h-8 bg-green-600 text-white rounded-full text-center leading-8 mr-2">关</span>
+                    肝胆脉
+                </h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_guan" data-value="弦">
+                        <span class="text-sm">弦（正常）</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_guan" data-value="横宽">
+                        <span class="text-sm">横宽</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_guan" data-value="紧滞">
+                        <span class="text-sm">紧滞</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_guan" data-value="洪大">
+                        <span class="text-sm">洪大</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_guan" data-value="逆">
+                        <span class="text-sm">逆</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_guan" data-value="浮">
+                        <span class="text-sm">浮</span>
+                    </label>
+                </div>
+                <input type="text" id="left_guan_desc" class="pulse-input" placeholder="详细描述">
+            </div>
+
+            <!-- 左尺脉（肾） - 最重要！ -->
+            <div class="position-card bg-gradient-to-br from-amber-100 to-yellow-100 border-4 border-fuyang-gold">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-bold text-xl">
+                        <span class="inline-block w-10 h-10 bg-fuyang-red text-white rounded-full text-center leading-10 mr-2">尺</span>
+                        肾脉（重取至骨）
+                    </h4>
+                    <span class="px-4 py-2 bg-fuyang-red text-white rounded-full text-sm font-bold animate-pulse">
+                        <i class="fa fa-star mr-1"></i>核心诊断
+                    </span>
+                </div>
+                <div class="mb-4 p-3 bg-red-50 border-l-4 border-fuyang-red rounded">
+                    <p class="text-sm font-semibold text-fuyang-red">
+                        <i class="fa fa-exclamation-circle mr-1"></i>
+                        左尺脉至骨是判断阳虚程度的核心依据，需记录最详细！
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="沉">
+                        <span class="text-sm font-semibold">沉（正常）</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="浮">
+                        <span class="text-sm text-red-600 font-semibold">浮（阳外越）</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="弱">
+                        <span class="text-sm font-semibold">弱</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="沉弱">
+                        <span class="text-sm font-semibold">沉弱</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="短">
+                        <span class="text-sm font-semibold">短</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="稍短">
+                        <span class="text-sm">稍短</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="紧">
+                        <span class="text-sm font-semibold">紧</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="微紧">
+                        <span class="text-sm">微紧</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="滞">
+                        <span class="text-sm font-semibold">滞</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="微滞">
+                        <span class="text-sm">微滞</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="涩">
+                        <span class="text-sm">涩</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="缓">
+                        <span class="text-sm">缓</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="不缓">
+                        <span class="text-sm">不缓</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="欠缓">
+                        <span class="text-sm">欠缓</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="乏力神">
+                        <span class="text-sm">乏力神</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="left_chi" data-value="硬">
+                        <span class="text-sm">硬</span>
+                    </label>
+                </div>
+                <label class="block text-sm font-bold mb-2 text-fuyang-red">详细描述（必填）</label>
+                <textarea id="left_chi_desc" rows="2" class="pulse-input" placeholder="例如：左尺沉弱稍短欠缓，重取至骨乏力神"></textarea>
+            </div>
+
+            <!-- 膀胱脉 -->
+            <div class="position-card bg-white/80">
+                <h4 class="font-bold text-lg mb-3">
+                    <span class="inline-block w-8 h-8 bg-blue-400 text-white rounded-full text-center leading-8 mr-2">膀</span>
+                    膀胱脉（表证参考）
+                </h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="bladder" data-value="微紧">
+                        <span class="text-sm">微紧</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="bladder" data-value="紧">
+                        <span class="text-sm">紧</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="bladder" data-value="滞">
+                        <span class="text-sm">滞</span>
+                    </label>
+                </div>
+                <input type="text" id="bladder_desc" class="pulse-input" placeholder="详细描述">
+            </div>
+        </div>
+
+        <!-- 右手脉象 -->
+        <div class="glass-effect rounded-2xl p-6 mb-8 shadow-lg">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                <i class="fa fa-hand-o-right text-fuyang-gold mr-2"></i>右手脉象
+            </h3>
+
+            <!-- 右寸脉（肺） -->
+            <div class="position-card">
+                <h4 class="font-bold text-lg mb-3">
+                    <span class="inline-block w-8 h-8 bg-cyan-500 text-white rounded-full text-center leading-8 mr-2">寸</span>
+                    肺脉
+                </h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_cun" data-value="浮">
+                        <span class="text-sm">浮（正常）</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_cun" data-value="沉">
+                        <span class="text-sm">沉</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_cun" data-value="紧">
+                        <span class="text-sm">紧</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_cun" data-value="滞">
+                        <span class="text-sm">滞</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_cun" data-value="弱">
+                        <span class="text-sm">弱</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_cun" data-value="短">
+                        <span class="text-sm">短</span>
+                    </label>
+                </div>
+                <input type="text" id="right_cun_desc" class="pulse-input" placeholder="详细描述">
+            </div>
+
+            <!-- 右关脉（脾胃） -->
+            <div class="position-card">
+                <h4 class="font-bold text-lg mb-3">
+                    <span class="inline-block w-8 h-8 bg-yellow-600 text-white rounded-full text-center leading-8 mr-2">关</span>
+                    脾胃脉
+                </h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_guan" data-value="和缓">
+                        <span class="text-sm">和缓（正常）</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_guan" data-value="紧">
+                        <span class="text-sm">紧</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_guan" data-value="微紧">
+                        <span class="text-sm">微紧</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_guan" data-value="滞">
+                        <span class="text-sm">滞</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_guan" data-value="滑">
+                        <span class="text-sm">滑</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_guan" data-value="短">
+                        <span class="text-sm">短</span>
+                    </label>
+                </div>
+                <input type="text" id="right_guan_desc" class="pulse-input" placeholder="详细描述">
+            </div>
+
+            <!-- 右尺脉（命门） -->
+            <div class="position-card bg-gradient-to-br from-orange-50 to-red-50">
+                <h4 class="font-bold text-lg mb-3">
+                    <span class="inline-block w-8 h-8 bg-orange-600 text-white rounded-full text-center leading-8 mr-2">尺</span>
+                    命门脉
+                </h4>
+                <p class="text-xs text-gray-600 mb-3">
+                    <i class="fa fa-info-circle text-fuyang-gold mr-1"></i>
+                    判断命门火强弱
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_chi" data-value="有力">
+                        <span class="text-sm">有力</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_chi" data-value="弱">
+                        <span class="text-sm">弱</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_chi" data-value="沉">
+                        <span class="text-sm">沉</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_chi" data-value="紧">
+                        <span class="text-sm">紧</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_chi" data-value="滞">
+                        <span class="text-sm">滞</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="pulse-checkbox" data-position="right_chi" data-value="短">
+                        <span class="text-sm">短</span>
+                    </label>
+                </div>
+                <input type="text" id="right_chi_desc" class="pulse-input" placeholder="详细描述">
+            </div>
+        </div>
+
+        <!-- 综合脉象描述 -->
+        <div class="glass-effect rounded-2xl p-6 mb-8 shadow-lg">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">
+                <i class="fa fa-file-text-o text-fuyang-gold mr-2"></i>综合脉象描述
+            </h3>
+            <p class="text-sm text-gray-600 mb-3">
+                按照临床记录格式，完整描述整体脉象
+            </p>
+            <textarea id="comprehensive_pulse" rows="4" class="pulse-input"
+                placeholder="例如：左手轻取微浮紧，沉取微紧滑稍短；心微紧滞，胆微紧，肝滞微逆浮，膀胱脉微紧滞，左尺气滞稍短欠缓；肺稍滞，胃微紧，脾稍滑短微紧。"></textarea>
+        </div>
+
+        <!-- 脉诊分析 -->
+        <div id="analysisSection" class="glass-effect rounded-2xl p-6 mb-8 shadow-lg hidden">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">
+                <i class="fa fa-stethoscope text-fuyang-red mr-2"></i>脉诊分析
+            </h3>
+            <div id="analysisContent" class="space-y-4">
+                <!-- 动态生成分析内容 -->
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="flex gap-4">
+            <button onclick="goBack()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-4 px-6 rounded-xl transition-colors">
+                <i class="fa fa-arrow-left mr-2"></i>返回
+            </button>
+            <button onclick="savePulseDiagnosis()" class="flex-1 bg-gradient-to-r from-fuyang-red to-red-700 hover:from-red-800 hover:to-red-900 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition-all">
+                <i class="fa fa-check mr-2"></i>保存并继续
+            </button>
+        </div>
+    </div>
+
+    <script src="data-manager.js"></script>
+    <script>
+        // 回首页函数 - 根据模式跳转到对应的首页
+        function goHome() {
+            const mode = localStorage.getItem('consultationMode') || 'online';
+            if (mode === 'online') {
+                location.href = 'home.html';
+            } else {
+                location.href = 'home-offline.html';
+            }
+        }
+
+        let pulseData = {
+            overall: {
+                float: false,
+                sink: false,
+                characteristic: '',
+                description: ''
+            },
+            left: {
+                cun: { checked: [], description: '' },
+                guan: { checked: [], description: '' },
+                chi: { checked: [], description: '' },
+                bladder: { checked: [], description: '' }
+            },
+            right: {
+                cun: { checked: [], description: '' },
+                guan: { checked: [], description: '' },
+                chi: { checked: [], description: '' }
+            },
+            comprehensive: ''
+        };
+
+        // 加载已保存的数据
+        function loadPulseData() {
+            const courseId = localStorage.getItem('currentCourseId');
+            if (courseId) {
+                const course = dataManager.getCourseById(parseInt(courseId));
+                if (course && course.pulseDiagnosis) {
+                    pulseData = course.pulseDiagnosis;
+                    restoreFormData();
+                }
+            }
+        }
+
+        // 恢复表单数据
+        function restoreFormData() {
+            document.getElementById('overall_float').checked = pulseData.overall.float;
+            document.getElementById('overall_sink').checked = pulseData.overall.sink;
+            document.getElementById('overall_characteristic').value = pulseData.overall.characteristic;
+            document.getElementById('overall_description').value = pulseData.overall.description;
+
+            // 恢复各部位的复选框和描述
+            ['left', 'right'].forEach(hand => {
+                const positions = hand === 'left' ? ['cun', 'guan', 'chi', 'bladder'] : ['cun', 'guan', 'chi'];
+                positions.forEach(pos => {
+                    const key = hand === 'left' ? `left_${pos}` : `right_${pos}`;
+                    if (hand === 'left' && pos === 'bladder') {
+                        key = 'bladder';
+                    }
+
+                    // 恢复复选框
+                    const checkboxes = document.querySelectorAll(`input[data-position="${key}"]`);
+                    checkboxes.forEach(cb => {
+                        const data = hand === 'left' && pos === 'bladder' ? pulseData.left.bladder : pulseData[hand][pos];
+                        if (data && data.checked && data.checked.includes(cb.dataset.value)) {
+                            cb.checked = true;
+                        }
+                    });
+
+                    // 恢复描述
+                    const descId = hand === 'left' && pos === 'bladder' ? 'bladder_desc' : `${hand}_${pos}_desc`;
+                    const descEl = document.getElementById(descId);
+                    if (descEl) {
+                        const data = hand === 'left' && pos === 'bladder' ? pulseData.left.bladder : pulseData[hand][pos];
+                        descEl.value = data ? data.description : '';
+                    }
+                });
+            });
+
+            document.getElementById('comprehensive_pulse').value = pulseData.comprehensive;
+
+            updateAnalysis();
+        }
+
+        // 监听复选框变化
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                updatePulseData();
+                updateAnalysis();
+            });
+        });
+
+        // 监听文本输入变化
+        document.querySelectorAll('input[type="text"], textarea, select').forEach(input => {
+            input.addEventListener('input', function() {
+                updatePulseData();
+                if (this.id === 'comprehensive_pulse' || this.id.includes('desc')) {
+                    updateAnalysis();
+                }
+            });
+        });
+
+        // 更新脉诊数据
+        function updatePulseData() {
+            pulseData.overall = {
+                float: document.getElementById('overall_float').checked,
+                sink: document.getElementById('overall_sink').checked,
+                characteristic: document.getElementById('overall_characteristic').value,
+                description: document.getElementById('overall_description').value
+            };
+
+            // 更新各部位数据
+            ['left_cun', 'left_guan', 'left_chi', 'bladder', 'right_cun', 'right_guan', 'right_chi'].forEach(position => {
+                const checkboxes = document.querySelectorAll(`input[data-position="${position}"]:checked`);
+                const checked = Array.from(checkboxes).map(cb => cb.dataset.value);
+                const descEl = document.getElementById(`${position}_desc`);
+
+                if (position === 'bladder') {
+                    pulseData.left.bladder = {
+                        checked: checked,
+                        description: descEl ? descEl.value : ''
+                    };
+                } else if (position.startsWith('left_')) {
+                    const pos = position.replace('left_', '');
+                    pulseData.left[pos] = {
+                        checked: checked,
+                        description: descEl ? descEl.value : ''
+                    };
+                } else if (position.startsWith('right_')) {
+                    const pos = position.replace('right_', '');
+                    pulseData.right[pos] = {
+                        checked: checked,
+                        description: descEl ? descEl.value : ''
+                    };
+                }
+            });
+
+            pulseData.comprehensive = document.getElementById('comprehensive_pulse').value;
+        }
+
+        // 更新分析
+        function updateAnalysis() {
+            const analysisSection = document.getElementById('analysisSection');
+            const analysisContent = document.getElementById('analysisContent');
+
+            // 检查是否有足够数据进行分析
+            const hasData = pulseData.left.chi.checked.length > 0 ||
+                           pulseData.left.chi.description ||
+                           pulseData.comprehensive;
+
+            if (!hasData) {
+                analysisSection.classList.add('hidden');
+                return;
+            }
+
+            analysisSection.classList.remove('hidden');
+
+            let html = '';
+
+            // 分析左尺脉（最重要）
+            if (pulseData.left.chi.checked.length > 0 || pulseData.left.chi.description) {
+                const chiAnalysis = analyzeLeftChi();
+                html += `
+                    <div class="p-4 rounded-lg ${chiAnalysis.severity === 'high' ? 'bg-red-50 border-2 border-fuyang-red' : 'bg-yellow-50 border-2 border-fuyang-gold'}">
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-star text-fuyang-gold mr-2"></i>
+                            左尺脉分析（核心）
+                        </h4>
+                        <p class="text-gray-800 mb-2">${chiAnalysis.conclusion}</p>
+                        <p class="text-sm text-gray-600">${chiAnalysis.suggestion}</p>
+                    </div>
+                `;
+            }
+
+            // 综合分析
+            const overallAnalysis = analyzeOverall();
+            if (overallAnalysis) {
+                html += `
+                    <div class="p-4 rounded-lg bg-blue-50 border-2 border-blue-300">
+                        <h4 class="font-bold text-lg mb-2">综合分析</h4>
+                        <p class="text-gray-800">${overallAnalysis}</p>
+                    </div>
+                `;
+            }
+
+            analysisContent.innerHTML = html;
+        }
+
+        // 分析左尺脉
+        function analyzeLeftChi() {
+            const chi = pulseData.left.chi;
+            let severity = 'normal';
+            let conclusion = '';
+            let suggestion = '';
+
+            const yangDeficiencySigns = ['弱', '沉弱', '短', '稍短', '不缓', '欠缓', '乏力神'];
+            const yangEscapeSigns = ['浮'];
+            const coldSigns = ['紧', '微紧', '硬'];
+            const stagnationSigns = ['滞', '微滞', '涩'];
+
+            const hasYangDeficiency = chi.checked.some(item => yangDeficiencySigns.includes(item));
+            const hasYangEscape = chi.checked.some(item => yangEscapeSigns.includes(item));
+            const hasCold = chi.checked.some(item => coldSigns.includes(item));
+            const hasStagnation = chi.checked.some(item => stagnationSigns.includes(item));
+
+            if (hasYangEscape) {
+                severity = 'high';
+                conclusion = '左尺脉浮，提示阳气外越，病情较重。';
+                suggestion = '⚠️ 禁用桂枝法！应考虑附子法固阳，防止阳脱。';
+            } else if (hasYangDeficiency) {
+                severity = 'high';
+                conclusion = '左尺脉至骨' + chi.checked.join('、') + '，提示明显肾阳虚。';
+                suggestion = '💊 建议：可考虑附子法温补肾阳。剂量根据具体症状和脉象强弱决定。';
+            } else if (hasCold && hasStagnation) {
+                severity = 'medium';
+                conclusion = '左尺脉有寒滞之象。';
+                suggestion = '💊 建议：温阳散寒，可考虑桂枝法或附子法。';
+            } else if (chi.description) {
+                conclusion = '左尺脉：' + chi.description;
+                suggestion = '请结合整体脉象和临床症状综合判断。';
+            } else {
+                conclusion = '左尺脉正常或偏正常。';
+                suggestion = '继续观察其他部位脉象。';
+            }
+
+            return { severity, conclusion, suggestion };
+        }
+
+        // 综合分析
+        function analyzeOverall() {
+            const parts = [];
+
+            // 整体脉象
+            if (pulseData.overall.float && pulseData.overall.sink) {
+                parts.push('整体脉浮沉兼见');
+            } else if (pulseData.overall.float) {
+                parts.push('整体脉浮，多为表证或阳气外浮');
+            } else if (pulseData.overall.sink) {
+                parts.push('整体脉沉，多为里证');
+            }
+
+            // 紧脉（寒邪）
+            const hasTightPulse = ['left_cun', 'left_guan', 'left_chi', 'bladder', 'right_cun', 'right_guan', 'right_chi']
+                .some(pos => {
+                    const data = pos === 'bladder' ? pulseData.left.bladder :
+                                pos.startsWith('left_') ? pulseData.left[pos.replace('left_', '')] :
+                                pulseData.right[pos.replace('right_', '')];
+                    return data && data.checked.some(item => item.includes('紧'));
+                });
+            if (hasTightPulse) {
+                parts.push('多处见紧脉，提示有寒邪侵袭');
+            }
+
+            // 滞脉（气化不畅）
+            const hasSlowPulse = ['left_cun', 'left_guan', 'left_chi', 'right_cun', 'right_guan', 'right_chi']
+                .some(pos => {
+                    const data = pos.startsWith('left_') ? pulseData.left[pos.replace('left_', '')] :
+                                pulseData.right[pos.replace('right_', '')];
+                    return data && data.checked.some(item => item.includes('滞'));
+                });
+            if (hasSlowPulse) {
+                parts.push('多处见滞脉，提示阳虚气化不流畅');
+            }
+
+            return parts.length > 0 ? parts.join('；') + '。' : '';
+        }
+
+        // 保存脉诊数据
+        function savePulseDiagnosis() {
+            updatePulseData();
+
+            // 保存到 currentPatient（允许空数据，无任何限制）
+            const patientData = JSON.parse(localStorage.getItem('currentPatient') || '{}');
+            patientData.pulseDiagnosis = pulseData;
+            localStorage.setItem('currentPatient', JSON.stringify(patientData));
+
+            // 如果存在病程信息则保存
+            const courseId = localStorage.getItem('currentCourseId');
+            if (courseId) {
+                const course = dataManager.getCourseById(parseInt(courseId));
+                if (course) {
+                    course.pulseDiagnosis = pulseData;
+                    course.pulseDiagnosisCompleted = true;
+                    course.updatedAt = new Date().toISOString();
+                    dataManager.updateCourse(course);
+                }
+            }
+
+            // 直接跳转到诊断页面（无任何限制）
+            location.href = 'diagnosis.html';
+        }
+
+        function goBack() {
+            if (confirm('确定要返回吗？未保存的数据将丢失。')) {
+                history.back();
+            }
+        }
+
+        // 页面加载时
+        window.onload = function() {
+            loadPulseData();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者时间轴 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .timeline-line {
+            position: absolute;
+            left: 29px;
+            top: 60px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #D4AF37, #8B1A1A);
+        }
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 3px solid white;
+            position: absolute;
+            left: 20px;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        .timeline-item {
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover {
+            transform: translateX(5px);
+        }
+        .event-card {
+            transition: all 0.3s ease;
+        }
+        .event-card:hover {
+            box-shadow: 0 10px 30px rgba(139, 26, 26, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <button onclick="goBack()" class="text-gray-600 hover:text-fuyang-gold">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-fuyang-red">患者时间轴</h1>
+                </div>
+                <div id="patientHeader" class="flex items-center space-x-3">
+                    <!-- 动态加载 -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-6xl mx-auto px-6 py-8">
+        <!-- 患者摘要卡片 -->
+        <div class="glass-effect rounded-2xl shadow-xl p-6 mb-8" id="patientSummary">
+            <!-- 动态加载 -->
+        </div>
+
+        <!-- 时间轴容器 -->
+        <div class="relative">
+            <div class="timeline-line"></div>
+            <div id="timelineContainer" class="space-y-6">
+                <!-- 动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 患者数据 ====================
+        const PATIENTS_DATA = [
+            // 线下诊疗案例
+            {
+                id: 1001,
+                name: "郑某某",
+                gender: "female",
+                age: 48,
+                phone: "138****2001",
+                status: "completed",
+                consultationMode: "offline",
+                courses: [{
+                    courseId: 1,
+                    disease: "慢性肾炎",
+                    status: "healed",
+                    startDate: "2007-01-18",
+                    endDate: "2007-04-30",
+                    initialSymptoms: "慢性肾炎病史3年,双下肢水肿,面色晦暗,腰膝酸软,畏寒肢冷,神疲乏力,头晕头痛,失眠多梦,舌苔腻厚。患者长期服药治疗效果不佳,近期水肿加重,遂来求诊。",
+                    consultations: [
+                        {
+                            date: "2007-01-18",
+                            type: "initial",
+                            diagnosis: "慢性肾炎,证属脾肾阳虚,水湿内停",
+                            method: "桂枝法合二陈汤,温阳健脾,化湿利水",
+                            prescription: "桂枝尖15g,苍术15g,法半夏20g,石菖蒲20g,硃茯神15g,陈皮15g,南山楂20g,白芷15g,木蝴蝶20g,炙甘草5g,生姜30g",
+                            doses: "3剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2007-01-21",
+                            type: "follow_up",
+                            diagnosis: "表症渐解,脾肾阳虚仍在",
+                            method: "党参黄芪法合填精法,大补元气,益肾填精",
+                            prescription: "潞党参30g,白术15g,杭巴戟20g,菟丝子20g,黄芪40g,砂仁15g,肉苁蓉20g,陈皮15g,茯苓15g,炙杜仲15g,木蝴蝶20g,炙甘草5g,生姜30g",
+                            doses: "14剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2007-02-15",
+                            type: "follow_up",
+                            diagnosis: "肾阳渐复,继续温阳填精",
+                            method: "党参黄芪法合肉桂,温肾助阳",
+                            prescription: "潞党参30g,白术15g,杭巴戟20g,菟丝子20g,黄芪40g,砂仁15g,肉苁蓉20g,陈皮15g,炙杜仲15g,木蝴蝶20g,肉桂15g,硃茯神15g,炙甘草5g,生姜30g",
+                            doses: "21剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2007-03-20",
+                            type: "follow_up",
+                            diagnosis: "症状明显好转,水肿基本消退",
+                            method: "继续前法,巩固疗效",
+                            prescription: "潞党参30g,白术15g,杭巴戟20g,菟丝子20g,黄芪40g,砂仁15g,肉苁蓉20g,陈皮15g,茯苓15g,炙杜仲15g,肉桂15g,炙甘草5g,生姜30g",
+                            doses: "14剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2007-04-10",
+                            type: "follow_up",
+                            diagnosis: "诸症改善,精神好转",
+                            method: "继续温阳填精,调理善后",
+                            prescription: "潞党参30g,白术15g,杭巴戟20g,菟丝子20g,黄芪35g,砂仁15g,肉苁蓉20g,茯苓15g,炙杜仲15g,肉桂12g,炙甘草5g,生姜30g",
+                            doses: "14剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2007-04-30",
+                            type: "follow_up",
+                            diagnosis: "病情稳定,水肿消失,精神饱满",
+                            method: "停药观察,注意保养",
+                            prescription: "无",
+                            doses: "嘱咐患者注意休息,避免劳累,忌食生冷"
+                        }
+                    ],
+                    communications: [
+                        {
+                            date: "2007-01-25",
+                            time: "14:30",
+                            sender: "patient",
+                            message: "张医生,服药后感觉好多了,水肿有所减轻,但还是觉得有点累,这正常吗?"
+                        },
+                        {
+                            date: "2007-01-25",
+                            time: "15:10",
+                            sender: "doctor",
+                            message: "这是正常现象。您的病程较长,身体虚弱,恢复需要一个过程。继续服药,注意休息,避免劳累。饮食上要清淡,少盐,多吃温补食物。"
+                        },
+                        {
+                            date: "2007-02-20",
+                            time: "10:20",
+                            sender: "patient",
+                            message: "张医生,我这次服药感觉手脚暖和了很多,睡眠也好了,但偶尔还会腰酸,需要调整药方吗?"
+                        },
+                        {
+                            date: "2007-02-20",
+                            time: "16:45",
+                            sender: "doctor",
+                            message: "很好!说明肾阳在逐渐恢复。腰为肾之府,肾虚则腰酸,这需要一段时间调理。目前的方子已经在温肾助阳,继续服用即可。平时可以做做腰部按摩,有助于缓解。"
+                        },
+                        {
+                            date: "2007-03-25",
+                            time: "09:15",
+                            sender: "patient",
+                            message: "张医生,今天去医院复查,医生说各项指标都有明显改善,真的太感谢您了!我现在气色好多了,家人都说我像换了个人。"
+                        },
+                        {
+                            date: "2007-03-25",
+                            time: "11:30",
+                            sender: "doctor",
+                            message: "这是好消息!说明治疗方向是对的,您的身体正在恢复。但要注意,肾病调理需要较长时间,不能掉以轻心。继续服药,保持良好的生活习惯,定期复查。"
+                        },
+                        {
+                            date: "2007-04-15",
+                            time: "19:40",
+                            sender: "patient",
+                            message: "医生,我现在基本没什么不舒服了,是不是可以停药了?还需要继续吃吗?"
+                        },
+                        {
+                            date: "2007-04-16",
+                            time: "08:20",
+                            sender: "doctor",
+                            message: "症状消失不代表完全康复,目前正是巩固疗效的关键时期。建议您再服用一段时间进行调理,待身体完全恢复稳定后再逐渐停药。切不可因症状改善就擅自停药,以免反复。"
+                        }
+                    ]
+                }]
+            },
+            {
+                id: 1002,
+                name: "程某某",
+                gender: "female",
+                age: 29,
+                phone: "139****2002",
+                status: "completed",
+                consultationMode: "offline",
+                courses: [{
+                    courseId: 2,
+                    disease: "手臂牛皮癣",
+                    status: "healed",
+                    startDate: "2010-06-09",
+                    endDate: "2010-08-20",
+                    initialSymptoms: "双手臂牛皮癣2年余,皮损呈银白色鳞屑状,伴瘙痒,夜间尤甚。患者常感疲乏,汗出较多,睡眠不佳,多梦易醒。曾用多种外用药物治疗,效果不显。脉沉而弱,舌淡苔白。",
+                    consultations: [
+                        {
+                            date: "2010-06-09",
+                            type: "initial",
+                            diagnosis: "牛皮癣,证属里阳虚,气血不足",
+                            method: "附子法,温阳益气,调和水火",
+                            prescription: "制附片60g(先煎2小时),白术15g,炙升麻15g,陈皮15g,潞党参30g,黄芪30g,木蝴蝶20g,砂仁15g,柏子仁20g,熟枣仁15g,硃茯神15g,炙甘草5g,生姜45g",
+                            doses: "7剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2010-06-16",
+                            type: "follow_up",
+                            diagnosis: "睡眠仍差,加强潜阳安神",
+                            method: "附子法合龙牡,重镇安神",
+                            prescription: "制附片60g(先煎2小时),白术15g,炙升麻15g,砂仁15g,潞党参30g,黄芪30g,柏子仁20g,熟枣仁15g,硃茯神15g,生龙骨30g,生牡蛎30g,炙甘草5g,生姜45g",
+                            doses: "7剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2010-06-21",
+                            type: "follow_up",
+                            diagnosis: "睡眠好转,加强化痰散结",
+                            method: "附子法合法半夏,化痰散结",
+                            prescription: "制附片60g(先煎2小时),白术15g,炙升麻15g,砂仁15g,潞党参30g,黄芪30g,硃茯神15g,生龙骨30g,生牡蛎30g,木蝴蝶20g,陈皮15g,炙甘草5g,生姜45g。法半夏20g,另包配3付,先用",
+                            doses: "7剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2010-07-05",
+                            type: "follow_up",
+                            diagnosis: "皮损开始好转,继续前法",
+                            method: "继续温阳益气,化痰散结",
+                            prescription: "制附片60g(先煎2小时),白术15g,炙升麻15g,砂仁15g,潞党参30g,黄芪30g,硃茯神15g,生龙骨30g,生牡蛎30g,木蝴蝶20g,陈皮15g,法半夏20g,炙甘草5g,生姜45g",
+                            doses: "14剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2010-07-22",
+                            type: "follow_up",
+                            diagnosis: "皮损明显减轻,鳞屑减少",
+                            method: "继续前法,巩固疗效",
+                            prescription: "制附片60g(先煎2小时),白术15g,炙升麻15g,砂仁15g,潞党参30g,黄芪30g,硃茯神15g,生龙骨30g,生牡蛎30g,木蝴蝶20g,陈皮15g,法半夏20g,炙甘草5g,生姜45g",
+                            doses: "14剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2010-08-10",
+                            type: "follow_up",
+                            diagnosis: "皮损基本消退,睡眠良好",
+                            method: "减量巩固",
+                            prescription: "制附片45g(先煎2小时),白术15g,潞党参25g,黄芪25g,硃茯神15g,陈皮15g,法半夏15g,炙甘草5g,生姜30g",
+                            doses: "10剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2010-08-20",
+                            type: "follow_up",
+                            diagnosis: "痊愈",
+                            method: "停药观察",
+                            prescription: "无",
+                            doses: "嘱咐患者注意饮食,避免辛辣刺激,保持心情舒畅"
+                        }
+                    ],
+                    communications: [
+                        {
+                            date: "2010-06-12",
+                            time: "20:15",
+                            sender: "patient",
+                            message: "张医生,服药后感觉精神好些了,但手上的皮损还是很痒,这需要多久才能好啊?"
+                        },
+                        {
+                            date: "2010-06-13",
+                            time: "09:30",
+                            sender: "doctor",
+                            message: "牛皮癣的治疗需要一个过程,不能急于求成。您现在精神好转说明身体的阳气在恢复,这是好现象。皮损的改善需要时间,一般要1-2个月才能看到明显效果。瘙痒时不要用手抓,可以用温水轻轻擦拭。"
+                        },
+                        {
+                            date: "2010-06-25",
+                            time: "15:40",
+                            sender: "patient",
+                            message: "医生,我发现最近睡眠好多了,以前总是做梦,现在能睡个好觉了。手臂上的鳞屑好像也少了一些,是不是开始有效果了?"
+                        },
+                        {
+                            date: "2010-06-25",
+                            time: "18:20",
+                            sender: "doctor",
+                            message: "非常好!睡眠改善说明心肾相交了,这是治疗的关键。鳞屑减少说明药物开始起效,继续坚持服药。平时要注意保持皮肤清洁,避免外伤感染。"
+                        },
+                        {
+                            date: "2010-07-12",
+                            time: "11:20",
+                            sender: "patient",
+                            message: "张医生,我手臂上的红色斑块明显变淡了,同事都说我最近气色好了很多。真的很感谢您!"
+                        },
+                        {
+                            date: "2010-07-12",
+                            time: "14:10",
+                            sender: "doctor",
+                            message: "这是您坚持治疗的结果。目前病情正在向好的方向发展,但还不能放松警惕。继续服药调理,保持良好的作息习惯,避免熬夜和情绪波动。"
+                        },
+                        {
+                            date: "2010-07-28",
+                            time: "16:50",
+                            sender: "patient",
+                            message: "医生,现在基本看不出来有皮损了,只剩下一点点印子。我是不是快好了?"
+                        },
+                        {
+                            date: "2010-07-28",
+                            time: "19:30",
+                            sender: "doctor",
+                            message: "病情恢复得很好!但牛皮癣容易复发,现在正是巩固疗效的关键时期。建议您再服用一段时间的药进行调理,同时注意饮食清淡,避免海鲜、辛辣等发物。"
+                        },
+                        {
+                            date: "2010-08-15",
+                            time: "10:05",
+                            sender: "patient",
+                            message: "张医生,我现在手臂上完全看不出来了,就像没得过病一样。这次治疗真的太成功了,谢谢您!"
+                        },
+                        {
+                            date: "2010-08-15",
+                            time: "15:40",
+                            sender: "doctor",
+                            message: "恭喜您康复!但要记住,皮肤病的根源在于体内阳气不足,虽然表面症状消失了,但还要注意保养。平时多吃温补食物,少碰生冷,保持心情愉快,定期复查。如有复发迹象及时就诊。"
+                        }
+                    ]
+                }]
+            },
+            {
+                id: 1003,
+                name: "李某某",
+                gender: "male",
+                age: 67,
+                phone: "137****2003",
+                status: "completed",
+                consultationMode: "offline",
+                courses: [{
+                    courseId: 3,
+                    disease: "肺部肿瘤",
+                    status: "medication",
+                    startDate: "2011-02-22",
+                    endDate: "2011-04-20",
+                    initialSymptoms: "肺部发现肿物半年,咳嗽,痰多,胸闷气短,夜间尤甚。患者年老体弱,汗出较多,畏寒肢冷,食欲不振。舌苔腻厚,脉浮细弱。已确诊肺部肿瘤,患者拒绝手术,要求中医调理。",
+                    consultations: [
+                        {
+                            date: "2011-02-22",
+                            type: "initial",
+                            diagnosis: "肺部肿瘤,证属脾肾阳虚,痰湿内阻",
+                            method: "桂枝法合二陈汤,温阳化痰,扶正祛邪",
+                            prescription: "桂枝尖20g,白术15g,硃茯神15g,法半夏20g,小茴香20g,陈皮15g,淫羊藿20g,炙甘草5g,生姜30g",
+                            doses: "3剂,日一剂,水煎服。去法半夏,加生龙牡各30g,杭巴戟20g,菟丝子20g,淫羊藿25g。4剂"
+                        },
+                        {
+                            date: "2011-03-02",
+                            type: "follow_up",
+                            diagnosis: "症状略有改善,继续调理",
+                            method: "桂枝法合填精法,扶正固本",
+                            prescription: "桂枝尖20g,白术15g,硃茯神15g,法半夏20g,小茴香20g,陈皮15g,淫羊藿25g,生龙齿30g,生牡蛎30g,杭巴戟20g,菟丝子20g,炙甘草5g,生姜30g",
+                            doses: "3剂,日一剂,水煎服。桂枝尖减为15g,去小茴香、淫羊藿、杭巴戟、菟丝子,加黄芪30g,柏子仁20g,熟枣仁15g。4剂"
+                        },
+                        {
+                            date: "2011-03-09",
+                            type: "follow_up",
+                            diagnosis: "睡眠改善,气短减轻",
+                            method: "桂枝法合益气安神",
+                            prescription: "桂枝尖15g,白术15g,硃茯神15g,陈皮15g,生龙齿30g,生牡蛎30g,黄芪30g,柏子仁20g,熟枣仁15g,炙甘草5g,生姜30g",
+                            doses: "3剂,日一剂,水煎服。去硃茯神,加附片60g(先煎2小时),桂枝尖用25g,生姜用60g,淫羊藿20g。4剂"
+                        },
+                        {
+                            date: "2011-03-20",
+                            type: "follow_up",
+                            diagnosis: "精神好转,继续扶正",
+                            method: "附子桂枝法,温阳扶正",
+                            prescription: "制附片60g(先煎2小时),桂枝尖25g,白术15g,黄芪30g,陈皮15g,生龙齿30g,生牡蛎30g,柏子仁20g,熟枣仁15g,淫羊藿20g,炙甘草5g,生姜60g",
+                            doses: "7剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2011-04-01",
+                            type: "follow_up",
+                            diagnosis: "症状明显改善,继续调理",
+                            method: "继续温阳扶正",
+                            prescription: "制附片60g(先煎2小时),桂枝尖20g,白术15g,黄芪30g,潞党参25g,陈皮15g,法半夏15g,硃茯神15g,淫羊藿20g,炙甘草5g,生姜50g",
+                            doses: "14剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2011-04-20",
+                            type: "follow_up",
+                            diagnosis: "病情稳定,精神尚可",
+                            method: "继续服药调理",
+                            prescription: "制附片60g(先煎2小时),桂枝尖15g,白术15g,黄芪30g,潞党参25g,陈皮15g,法半夏15g,硃茯神15g,炙甘草5g,生姜50g",
+                            doses: "14剂,日一剂,水煎服,长期调理"
+                        }
+                    ],
+                    communications: [
+                        {
+                            date: "2011-02-26",
+                            time: "16:20",
+                            sender: "patient",
+                            message: "张医生,吃了您开的药,感觉咳嗽少了一些,但还是觉得胸闷。"
+                        },
+                        {
+                            date: "2011-02-27",
+                            time: "10:15",
+                            sender: "doctor",
+                            message: "这是好现象,说明药物开始起效。胸闷是因为肺气不畅,痰湿阻滞,需要慢慢调理。您的病情较重,恢复需要时间,不要着急。继续服药,注意休息。"
+                        },
+                        {
+                            date: "2011-03-12",
+                            time: "14:30",
+                            sender: "patient",
+                            message: "医生,我最近睡眠好多了,以前夜里总是醒,现在能睡踏实了。精神也好了些。"
+                        },
+                        {
+                            date: "2011-03-12",
+                            time: "19:10",
+                            sender: "doctor",
+                            message: "很好!睡眠改善说明您的身体在恢复,心神得养。继续保持,平时可以做些轻微的活动,如散步、太极拳等,有助于气血流通。"
+                        },
+                        {
+                            date: "2011-03-25",
+                            time: "11:40",
+                            sender: "patient",
+                            message: "张医生,家人说我最近气色好多了,我自己也觉得没那么累了。咳嗽也少了很多。"
+                        },
+                        {
+                            date: "2011-03-25",
+                            time: "15:30",
+                            sender: "doctor",
+                            message: "这说明治疗方向是对的,您的正气在逐渐恢复。但肿瘤的治疗是个长期过程,需要持续调理。保持良好的心态很重要,要有战胜疾病的信心。"
+                        },
+                        {
+                            date: "2011-04-08",
+                            time: "09:20",
+                            sender: "patient",
+                            message: "医生,我昨天去医院复查,医生说肿瘤没有继续长大,这是不是说明有效果了?"
+                        },
+                        {
+                            date: "2011-04-08",
+                            time: "13:50",
+                            sender: "doctor",
+                            message: "这是非常好的消息!说明您的正气在抵抗病邪,肿瘤得到控制。继续坚持服药,保持现在的治疗方案。同时要注意营养,适当增加蛋白质摄入,增强体质。"
+                        }
+                    ]
+                }]
+            },
+            // 线上诊疗案例
+            {
+                id: 2001,
+                name: "胡某某",
+                gender: "female",
+                age: 28,
+                phone: "158****3001",
+                status: "completed",
+                consultationMode: "online",
+                courses: [{
+                    courseId: 4,
+                    disease: "月经不调(求子)",
+                    status: "healed",
+                    startDate: "2014-10-07",
+                    endDate: "2015-03-15",
+                    initialSymptoms: "患者结婚3年未孕,月经不调,周期不定,短则40天,长则4个月不来。来月时有血块,小腹会阴部疼痛,色暗,时间6天左右。月经期自初潮就是如此。去年因胆囊结石行切除术,目前饮食、大小便均正常,偶尔胃胀。",
+                    consultations: [
+                        {
+                            date: "2014-10-07",
+                            type: "initial",
+                            diagnosis: "月经不调,不孕症,证属表里两寒,肾阳不足",
+                            method: "桂枝法合二陈汤,温经散寒,化湿通络",
+                            prescription: "桂枝尖30g,贡术15g,茯神15g,法半夏20g,南山楂20g,石菖蒲20g,生陈皮15g,砂仁15g,炙甘草15g,生姜60g",
+                            doses: "3剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2014-10-10",
+                            type: "follow_up",
+                            diagnosis: "表里皆阳虚,加强温阳",
+                            method: "附子桂枝法,温阳散寒",
+                            prescription: "制附片60g(先煎2小时),桂枝尖30g,贡术15g,茯神15g,法半夏20g,南山楂20g,石菖蒲20g,生陈皮15g,砂仁15g,炙甘草15g,生姜60g",
+                            doses: "3剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2014-10-15",
+                            type: "follow_up",
+                            diagnosis: "加强暖宫调经",
+                            method: "附子桂枝法合温宫散寒",
+                            prescription: "制附片80g(先煎2小时),桂枝尖30g,贡术15g,茯神15g,法半夏20g,炒小茴香20g,公丁香15g,砂仁15g,青皮15g,炙甘草15g,淫羊藿20g,生姜80g",
+                            doses: "3剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2014-10-25",
+                            type: "follow_up",
+                            diagnosis: "月经来潮,继续调理",
+                            method: "继续温阳调经",
+                            prescription: "制附片80g(先煎2小时),桂枝尖30g,贡术15g,茯神15g,法半夏20g,炒小茴香20g,砂仁15g,青皮15g,炙甘草15g,淫羊藿20g,生姜80g",
+                            doses: "7剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2014-11-10",
+                            type: "follow_up",
+                            diagnosis: "月经周期渐规律,继续调理",
+                            method: "温肾暖宫,调经助孕",
+                            prescription: "制附片80g(先煎2小时),桂枝尖30g,贡术15g,茯神15g,炒小茴香20g,公丁香15g,砂仁15g,淫羊藿20g,杭巴戟20g,菟丝子20g,炙甘草15g,生姜80g",
+                            doses: "14剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2014-12-15",
+                            type: "follow_up",
+                            diagnosis: "月经周期基本正常,继续调理",
+                            method: "继续温肾填精,调经助孕",
+                            prescription: "制附片80g(先煎2小时),桂枝尖25g,贡术15g,茯神15g,炒小茴香20g,公丁香12g,砂仁15g,淫羊藿20g,杭巴戟25g,菟丝子25g,肉苁蓉20g,炙甘草15g,生姜70g",
+                            doses: "21剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2015-03-15",
+                            type: "follow_up",
+                            diagnosis: "已怀孕,停药养胎",
+                            method: "停药观察",
+                            prescription: "无",
+                            doses: "嘱咐注意休息,定期产检,饮食营养均衡"
+                        }
+                    ],
+                    communications: [
+                        {
+                            date: "2014-10-12",
+                            time: "21:30",
+                            sender: "patient",
+                            message: "张医生,服药后感觉手脚暖和了,但小腹还是有点凉,这正常吗?"
+                        },
+                        {
+                            date: "2014-10-13",
+                            time: "09:15",
+                            sender: "doctor",
+                            message: "这是正常现象。您的病程较长,宫寒严重,需要较长时间调理。手脚暖和说明药物开始起效,小腹凉是因为子宫寒凉未除,继续服药会逐渐改善。平时可以用热水袋敷小腹,有助于散寒。"
+                        },
+                        {
+                            date: "2014-10-28",
+                            time: "14:20",
+                            sender: "patient",
+                            message: "医生,我来月经了!这次比以前规律多了,只隔了35天。而且这次痛经没有以前那么严重了。"
+                        },
+                        {
+                            date: "2014-10-28",
+                            time: "17:45",
+                            sender: "doctor",
+                            message: "这是非常好的消息!说明您的宫寒在改善,月经周期开始规律。痛经减轻说明经络开始通畅。继续坚持治疗,争取让月经完全正常,为怀孕做准备。"
+                        },
+                        {
+                            date: "2014-11-20",
+                            time: "19:10",
+                            sender: "patient",
+                            message: "张医生,这个月又来了,32天,基本正常了!我老公说我最近气色好多了,希望能早点怀上宝宝。"
+                        },
+                        {
+                            date: "2014-11-21",
+                            time: "10:30",
+                            sender: "doctor",
+                            message: "恭喜您!月经周期正常是怀孕的基础。现在您的身体正在向好的方向发展。怀孕需要身体调理到最佳状态,不要着急。保持心情愉快,适当运动,配合服药,好孕自然会来。"
+                        },
+                        {
+                            date: "2014-12-25",
+                            time: "16:40",
+                            sender: "patient",
+                            message: "医生,我已经连续三个月周期正常了,每次都是30-33天。小腹也不那么凉了,是不是快可以怀孕了?"
+                        },
+                        {
+                            date: "2014-12-26",
+                            time: "08:50",
+                            sender: "doctor",
+                            message: "很好!您的身体在稳步恢复。月经正常说明卵巢功能在改善,子宫环境也在变好。再调理一段时间,让身体更加稳固,怀孕的机会就会大大增加。同时建议您和爱人都放松心态,顺其自然。"
+                        },
+                        {
+                            date: "2015-01-15",
+                            time: "10:25",
+                            sender: "patient",
+                            message: "张医生,我这个月月经推迟了一周还没来,是不是又不正常了?有点担心。"
+                        },
+                        {
+                            date: "2015-01-15",
+                            time: "14:20",
+                            sender: "doctor",
+                            message: "不要着急,推迟一周可能是怀孕的信号,也可能是其他原因。建议您先用早孕试纸测试一下,或者去医院抽血查HCG。如果怀孕了,那就是好消息。如果没有,我们再调整治疗方案。"
+                        },
+                        {
+                            date: "2015-01-16",
+                            time: "20:15",
+                            sender: "patient",
+                            message: "张医生!我测了,两道杠!我怀孕了!真的太高兴了!感谢您这几个月的治疗!"
+                        },
+                        {
+                            date: "2015-01-17",
+                            time: "09:30",
+                            sender: "doctor",
+                            message: "恭喜恭喜!这是您坚持治疗的结果。现在开始要注意养胎,停服中药,多休息,避免劳累和情绪波动。饮食要营养均衡,按时产检。有任何不适及时就医。祝您孕期顺利,母子平安!"
+                        }
+                    ],
+                    reports: [
+                        {
+                            date: "2014-10-07",
+                            type: "12井穴测量",
+                            result: "左手平均15.2秒,右手平均14.8秒,双手井穴热感时间偏长,提示阳气不足"
+                        },
+                        {
+                            date: "2014-10-25",
+                            type: "12井穴测量",
+                            result: "左手平均12.5秒,右手平均12.1秒,较前次缩短,阳气有所恢复"
+                        },
+                        {
+                            date: "2014-11-15",
+                            type: "12井穴测量",
+                            result: "左手平均10.3秒,右手平均10.8秒,继续改善"
+                        },
+                        {
+                            date: "2015-01-18",
+                            type: "血HCG检查",
+                            result: "血HCG 1256 mIU/ml,确诊早孕"
+                        }
+                    ]
+                }]
+            },
+            {
+                id: 2002,
+                name: "朱某某",
+                gender: "female",
+                age: 45,
+                phone: "159****3002",
+                status: "active",
+                consultationMode: "online",
+                courses: [{
+                    courseId: 5,
+                    disease: "冠心病",
+                    status: "medication",
+                    startDate: "2014-02-18",
+                    endDate: null,
+                    initialSymptoms: "确诊冠心病3年余,经常出现胸闷气短心悸,经过调治后发作次数减少。目前月经量少、色暗,5天左右经期,睡眠时间短,浅睡多梦,下午精神差,偶尔喉咙痒、干,喝水可缓解,胃酸、打嗝,偶尔胃痛,有十二指肠溃疡病史。",
+                    consultations: [
+                        {
+                            date: "2014-02-18",
+                            type: "initial",
+                            diagnosis: "冠心病,证属正气弱,胃气弱,心阳不足",
+                            method: "桂枝法合化湿降逆",
+                            prescription: "桂枝尖30g,贡术15g,茯神15g,法半夏20g,南山楂20g,石菖蒲20g,砂仁15g,青皮15g,炙甘草15g,生姜60g",
+                            doses: "1剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2014-02-20",
+                            type: "follow_up",
+                            diagnosis: "加强协调阴阳",
+                            method: "桂枝法合淫羊藿",
+                            prescription: "桂枝尖30g,贡术15g,茯神15g,法半夏20g,南山楂20g,石菖蒲20g,砂仁15g,青皮15g,炙甘草15g,生姜60g,淫羊藿20g",
+                            doses: "2剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2014-02-25",
+                            type: "follow_up",
+                            diagnosis: "表里皆阳虚,加强温阳",
+                            method: "附子桂枝法,温阳助心",
+                            prescription: "制附片60g(先煎2小时),桂枝尖30g,贡术15g,茯神15g,上安桂20g,炒茴香20g,砂仁15g,青皮15g,炙甘草15g,淫羊藿20g,生姜60g",
+                            doses: "3剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2014-03-10",
+                            type: "follow_up",
+                            diagnosis: "心悸减轻,继续调理",
+                            method: "继续温阳助心,加强益气",
+                            prescription: "制附片60g(先煎2小时),桂枝尖30g,贡术15g,潞党参30g,茯神15g,上安桂20g,炒茴香20g,砂仁15g,青皮15g,炙甘草15g,淫羊藿20g,生姜60g",
+                            doses: "7剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2014-03-25",
+                            type: "follow_up",
+                            diagnosis: "症状明显改善,继续巩固",
+                            method: "继续温阳益气",
+                            prescription: "制附片60g(先煎2小时),桂枝尖25g,贡术15g,潞党参30g,茯神15g,上安桂15g,炒茴香20g,砂仁15g,青皮15g,炙甘草15g,淫羊藿20g,生姜50g",
+                            doses: "14剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2014-04-20",
+                            type: "follow_up",
+                            diagnosis: "病情稳定,长期调理",
+                            method: "继续温阳益气,调理善后",
+                            prescription: "制附片60g(先煎2小时),桂枝尖20g,白术15g,潞党参30g,茯神15g,炒茴香15g,砂仁15g,陈皮15g,炙甘草15g,生姜50g",
+                            doses: "21剂,日一剂,水煎服,长期服用"
+                        }
+                    ],
+                    communications: [
+                        {
+                            date: "2014-02-22",
+                            time: "15:40",
+                            sender: "patient",
+                            message: "张医生,吃了您的药,感觉胸闷好了一些,但晚上还是睡不好,总是做梦。"
+                        },
+                        {
+                            date: "2014-02-23",
+                            time: "09:20",
+                            sender: "doctor",
+                            message: "胸闷改善说明心阳在恢复。睡眠不好是因为心肾不交,这需要较长时间调理。您可以在睡前用温水泡脚,有助于改善睡眠。继续服药,会逐渐好转。"
+                        },
+                        {
+                            date: "2014-03-01",
+                            time: "20:15",
+                            sender: "patient",
+                            message: "医生,我最近心慌的次数明显少了,以前一天要发作好几次,现在两三天才一次。"
+                        },
+                        {
+                            date: "2014-03-02",
+                            time: "10:30",
+                            sender: "doctor",
+                            message: "这是非常好的进展!说明您的心脏功能在改善。冠心病的调理需要长期坚持,不能因为症状改善就停药。继续保持现在的治疗方案,同时注意情绪稳定,避免劳累。"
+                        },
+                        {
+                            date: "2014-03-15",
+                            time: "16:50",
+                            sender: "patient",
+                            message: "张医生,我现在睡眠好多了,能睡4-5个小时了,以前只能睡2-3个小时。而且醒来后精神也好了。"
+                        },
+                        {
+                            date: "2014-03-16",
+                            time: "08:45",
+                            sender: "doctor",
+                            message: "太好了!睡眠改善说明心肾相交了,这对心脏疾病的恢复非常重要。继续坚持,争取睡眠质量进一步提高。平时可以做些轻松的运动,如散步、八段锦等。"
+                        },
+                        {
+                            date: "2014-04-05",
+                            time: "11:20",
+                            sender: "patient",
+                            message: "医生,我昨天去医院复查,心电图比以前好多了,医生都很惊讶。我也觉得精神好多了,下午也不困了。"
+                        },
+                        {
+                            date: "2014-04-05",
+                            time: "14:30",
+                            sender: "doctor",
+                            message: "恭喜您!这说明治疗非常有效。但冠心病是慢性病,需要长期管理。现在病情稳定,我们调整为长期调理方案。您要继续服药,定期复查,保持良好的生活习惯。"
+                        },
+                        {
+                            date: "2014-04-25",
+                            time: "19:10",
+                            sender: "patient",
+                            message: "张医生,我现在基本没有什么不舒服了,这个药还要吃多久呢?"
+                        },
+                        {
+                            date: "2014-04-26",
+                            time: "09:15",
+                            sender: "doctor",
+                            message: "症状消失不代表疾病痊愈。冠心病需要长期调理,至少要坚持半年到一年。现在正是巩固疗效的关键时期,千万不能因为感觉好了就停药,否则容易反复。建议您继续服药,每3个月复查一次。"
+                        }
+                    ],
+                    reports: [
+                        {
+                            date: "2014-02-18",
+                            type: "12井穴测量",
+                            result: "左手平均13.5秒,右手平均13.2秒,心包经井穴尤其偏长(16.8秒),提示心阳不足"
+                        },
+                        {
+                            date: "2014-03-10",
+                            type: "12井穴测量",
+                            result: "左手平均11.2秒,右手平均11.5秒,心包经井穴缩短至13.5秒,心阳渐复"
+                        },
+                        {
+                            date: "2014-04-04",
+                            type: "心电图检查",
+                            result: "较前次明显改善,ST段压低减轻,T波倒置改善"
+                        },
+                        {
+                            date: "2014-04-20",
+                            type: "12井穴测量",
+                            result: "左手平均9.8秒,右手平均10.1秒,心包经井穴10.2秒,基本正常"
+                        }
+                    ]
+                }]
+            },
+            {
+                id: 2003,
+                name: "童某某",
+                gender: "male",
+                age: 74,
+                phone: "136****3003",
+                status: "active",
+                consultationMode: "online",
+                courses: [{
+                    courseId: 6,
+                    disease: "肝硬化并黄疸",
+                    status: "medication",
+                    startDate: "2012-08-25",
+                    endDate: null,
+                    initialSymptoms: "肝硬化病史10余年,近期出现黄疸,面色暗黄,眼珠发黄,腹胀明显,食欲不振,乏力明显。患者年事已高,体质虚弱。曾长期服用保肝药物,效果不佳。",
+                    consultations: [
+                        {
+                            date: "2012-08-25",
+                            type: "initial",
+                            diagnosis: "肝硬化并黄疸,证属脾肾阳虚,湿热内蕴",
+                            method: "广藿香法,芳香化浊,健脾祛湿",
+                            prescription: "广藿香15g,苍术15g,法半夏20g,南山楂20g,陈皮15g,白蔻仁15g,砂仁15g,茯苓15g,生姜20g",
+                            doses: "7剂,日一剂,水煎服。未用炙甘草防止壅滞"
+                        },
+                        {
+                            date: "2012-09-01",
+                            type: "follow_up",
+                            diagnosis: "改用桂枝法,加强扶正",
+                            method: "桂枝法合党参,温阳扶正",
+                            prescription: "桂枝尖15g,苍术15g,法半夏20g,南山楂20g,陈皮15g,砂仁15g,茯苓15g,潞党参30g,木蝴蝶20g,生姜20g",
+                            doses: "7剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2012-09-08",
+                            type: "follow_up",
+                            diagnosis: "继续前法",
+                            method: "桂枝二陈法合党参",
+                            prescription: "桂枝尖15g,苍术15g,法半夏20g,南山楂20g,陈皮15g,砂仁15g,茯苓15g,潞党参30g,木蝴蝶20g,生姜20g",
+                            doses: "7剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2012-09-15",
+                            type: "follow_up",
+                            diagnosis: "加强消导,调理中宫",
+                            method: "桂枝二陈法,加炒麦芽和白蔻仁",
+                            prescription: "桂枝尖15g,苍术15g,炒麦芽20g,白蔻仁15g,南山楂20g,陈皮15g,砂仁15g,茯苓15g,潞党参30g,木蝴蝶20g,生姜20g",
+                            doses: "7剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2012-10-01",
+                            type: "follow_up",
+                            diagnosis: "黄疸渐退,继续调理",
+                            method: "继续前法,巩固疗效",
+                            prescription: "桂枝尖15g,苍术15g,炒麦芽20g,白蔻仁15g,南山楂20g,陈皮15g,砂仁15g,茯苓15g,潞党参30g,木蝴蝶20g,生姜20g",
+                            doses: "14剂,日一剂,水煎服"
+                        },
+                        {
+                            date: "2012-10-20",
+                            type: "follow_up",
+                            diagnosis: "病情稳定,长期调理",
+                            method: "继续温阳健脾,调理善后",
+                            prescription: "桂枝尖15g,苍术15g,炒麦芽20g,白蔻仁15g,南山楂20g,陈皮15g,砂仁15g,茯苓15g,潞党参30g,木蝴蝶20g,生姜20g",
+                            doses: "21剂,日一剂,水煎服,长期服用"
+                        }
+                    ],
+                    communications: [
+                        {
+                            date: "2012-08-28",
+                            time: "16:30",
+                            sender: "patient",
+                            message: "张医生,吃了您的药,感觉胃口好了一点,但还是没什么力气。"
+                        },
+                        {
+                            date: "2012-08-29",
+                            time: "10:15",
+                            sender: "doctor",
+                            message: "胃口改善是好现象,说明脾胃功能在恢复。您的病程很长,体质虚弱,乏力是正常的,需要慢慢调理。饮食要清淡易消化,少量多餐,不要吃太油腻的食物。"
+                        },
+                        {
+                            date: "2012-09-10",
+                            time: "14:20",
+                            sender: "patient",
+                            message: "医生,我发现眼睛没那么黄了,家人也说我脸色好了一些。但腹胀还是有。"
+                        },
+                        {
+                            date: "2012-09-10",
+                            time: "18:40",
+                            sender: "doctor",
+                            message: "黄疸减轻说明肝功能在改善,这是很好的进展。腹胀是因为脾胃虚弱,运化无力,需要继续调理。您可以在饭后散散步,有助于消化。避免久坐久卧。"
+                        },
+                        {
+                            date: "2012-09-22",
+                            time: "11:30",
+                            sender: "patient",
+                            message: "张医生,我现在吃饭好多了,一顿能吃一小碗了。以前只能吃几口就饱了。精神也好了些。"
+                        },
+                        {
+                            date: "2012-09-22",
+                            time: "15:20",
+                            sender: "doctor",
+                            message: "非常好!食欲改善说明您的脾胃功能在恢复,这对肝病的治疗非常重要。继续保持,饮食要规律,不要暴饮暴食。多吃新鲜蔬菜水果,补充维生素。"
+                        },
+                        {
+                            date: "2012-10-05",
+                            time: "09:45",
+                            sender: "patient",
+                            message: "医生,我去医院查了肝功能,转氨酶和胆红素都下降了,医生说好多了。我自己也感觉力气大了。"
+                        },
+                        {
+                            date: "2012-10-05",
+                            time: "13:50",
+                            sender: "doctor",
+                            message: "这是非常好的消息!肝功能改善说明治疗有效。但肝硬化是慢性病,需要长期管理,不能掉以轻心。继续服药调理,定期复查,保持良好的生活习惯。绝对禁酒,注意休息。"
+                        },
+                        {
+                            date: "2012-10-25",
+                            time: "20:10",
+                            sender: "patient",
+                            message: "张医生,我现在感觉好多了,这个药还要吃多久?能不能减量?"
+                        },
+                        {
+                            date: "2012-10-26",
+                            time: "09:30",
+                            sender: "doctor",
+                            message: "病情稳定是好事,但肝硬化需要长期调理。目前不建议减量,要巩固疗效。至少要坚持服药半年以上,根据复查结果再决定是否调整。您要有耐心,慢慢调理,才能达到最好的效果。"
+                        }
+                    ],
+                    reports: [
+                        {
+                            date: "2012-08-25",
+                            type: "12井穴测量",
+                            result: "左手平均14.8秒,右手平均15.2秒,肝经井穴尤其偏长(17.5秒),提示肝经阳气不足"
+                        },
+                        {
+                            date: "2012-09-08",
+                            type: "12井穴测量",
+                            result: "左手平均13.2秒,右手平均13.5秒,肝经井穴缩短至15.8秒"
+                        },
+                        {
+                            date: "2012-10-04",
+                            type: "肝功能检查",
+                            result: "ALT 85 U/L(前值132),AST 92 U/L(前值145),总胆红素35 μmol/L(前值68),直接胆红素18 μmol/L(前值42),明显改善"
+                        },
+                        {
+                            date: "2012-10-20",
+                            type: "12井穴测量",
+                            result: "左手平均11.5秒,右手平均11.8秒,肝经井穴12.5秒,继续改善"
+                        }
+                    ]
+                }]
+            }
+        ];
+
+        let currentPatient = null;
+        let currentCourse = null;
+        let timelineEvents = [];
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // 加载患者数据
+        function loadPatient() {
+            const patientId = parseInt(localStorage.getItem('currentPatientId'));
+            if (!patientId) {
+                alert('未找到患者信息');
+                goBack();
+                return;
+            }
+
+            currentPatient = PATIENTS_DATA.find(p => p.id === patientId);
+            if (!currentPatient) {
+                alert('患者不存在');
+                goBack();
+                return;
+            }
+
+            // 默认选择第一个病程
+            currentCourse = currentPatient.courses[0];
+
+            renderPatientHeader();
+            renderPatientSummary();
+            buildTimeline();
+            renderTimeline();
+        }
+
+        // 渲染页头
+        function renderPatientHeader() {
+            const genderIcon = currentPatient.gender === 'male' ? 'fa-mars' : 'fa-venus';
+            const genderColor = currentPatient.gender === 'male' ? 'text-blue-500' : 'text-pink-500';
+
+            document.getElementById('patientHeader').innerHTML = `
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center text-white font-bold">
+                    ${currentPatient.name.charAt(0)}
+                </div>
+                <div>
+                    <p class="font-bold text-gray-800">${currentPatient.name}</p>
+                    <p class="text-sm text-gray-600">
+                        <i class="fa ${genderIcon} ${genderColor} mr-1"></i>
+                        ${currentPatient.gender === 'male' ? '男' : '女'} / ${currentPatient.age}岁
+                    </p>
+                </div>
+            `;
+        }
+
+        // 渲染患者摘要
+        function renderPatientSummary() {
+            const modeIcon = currentPatient.consultationMode === 'online' ? 'fa-wifi' : 'fa-hospital-o';
+            const modeText = currentPatient.consultationMode === 'online' ? '线上诊疗' : '线下诊疗';
+            const modeColor = currentPatient.consultationMode === 'online' ? 'text-purple-600' : 'text-orange-600';
+
+            const statusConfig = {
+                'healed': { text: '已痊愈', color: 'bg-green-100 text-green-800', icon: 'fa-check-circle' },
+                'medication': { text: '服药中', color: 'bg-blue-100 text-blue-800', icon: 'fa-medkit' }
+            };
+            const config = statusConfig[currentCourse.status] || statusConfig['medication'];
+
+            const duration = calculateDuration(currentCourse.startDate, currentCourse.endDate || new Date().toISOString().split('T')[0]);
+
+            document.getElementById('patientSummary').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                            ${currentPatient.name}
+                            <span class="text-lg font-normal text-gray-600">· ID: ${currentPatient.id}</span>
+                        </h2>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 ${modeColor} bg-gray-50 rounded-full text-sm border border-gray-200">
+                                    <i class="fa ${modeIcon} mr-1"></i>${modeText}
+                                </span>
+                                <span class="px-3 py-1 ${config.color} rounded-full text-sm">
+                                    <i class="fa ${config.icon} mr-1"></i>${config.text}
+                                </span>
+                            </div>
+                            <p class="text-gray-700">
+                                <i class="fa fa-stethoscope text-fuyang-gold mr-2"></i>
+                                <span class="font-semibold">主诉疾病：</span>${currentCourse.disease}
+                            </p>
+                            <p class="text-gray-700">
+                                <i class="fa fa-calendar text-fuyang-gold mr-2"></i>
+                                <span class="font-semibold">病程：</span>${currentCourse.startDate} ~ ${currentCourse.endDate || '至今'} (${duration})
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-fuyang-gold/30">
+                        <h3 class="font-semibold text-gray-800 mb-2">
+                            <i class="fa fa-file-text-o text-fuyang-red mr-2"></i>初诊主诉
+                        </h3>
+                        <p class="text-sm text-gray-700 leading-relaxed">${currentCourse.initialSymptoms}</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-200">
+                    <div class="text-center">
+                        <p class="text-3xl font-black text-fuyang-red">${currentCourse.consultations.length}</p>
+                        <p class="text-sm text-gray-600 mt-1">诊疗次数</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-3xl font-black text-blue-600">${currentCourse.communications.length}</p>
+                        <p class="text-sm text-gray-600 mt-1">沟通次数</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-3xl font-black text-purple-600">${currentCourse.reports ? currentCourse.reports.length : 0}</p>
+                        <p class="text-sm text-gray-600 mt-1">检查报告</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-3xl font-black text-green-600" id="eventsCount">0</p>
+                        <p class="text-sm text-gray-600 mt-1">时间节点</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 计算病程时长
+        function calculateDuration(startDate, endDate) {
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+            const days = Math.floor((end - start) / (1000 * 60 * 60 * 24));
+
+            if (days < 30) {
+                return `${days}天`;
+            } else if (days < 365) {
+                const months = Math.floor(days / 30);
+                return `${months}个月`;
+            } else {
+                const years = Math.floor(days / 365);
+                const months = Math.floor((days % 365) / 30);
+                return `${years}年${months}个月`;
+            }
+        }
+
+        // 构建时间轴事件
+        function buildTimeline() {
+            timelineEvents = [];
+
+            // 添加诊疗事件
+            currentCourse.consultations.forEach((consultation, index) => {
+                const isOnline = currentPatient.consultationMode === 'online';
+
+                timelineEvents.push({
+                    type: 'consultation',
+                    date: consultation.date,
+                    time: '09:00',
+                    timestamp: new Date(consultation.date + ' 09:00'),
+                    data: {
+                        ...consultation,
+                        index: index + 1,
+                        isOnline: isOnline,
+                        // 线下：问诊、舌诊、脉诊
+                        // 线上：问诊、舌诊、12井穴
+                        examinations: isOnline ?
+                            ['问诊', '舌诊', '12井穴测量'] :
+                            ['问诊', '舌诊', '脉诊']
+                    }
+                });
+            });
+
+            // 添加沟通事件
+            currentCourse.communications.forEach(comm => {
+                timelineEvents.push({
+                    type: 'communication',
+                    date: comm.date,
+                    time: comm.time,
+                    timestamp: new Date(comm.date + ' ' + comm.time),
+                    data: comm
+                });
+            });
+
+            // 添加报告事件
+            if (currentCourse.reports) {
+                currentCourse.reports.forEach(report => {
+                    timelineEvents.push({
+                        type: 'report',
+                        date: report.date,
+                        time: '14:00',
+                        timestamp: new Date(report.date + ' 14:00'),
+                        data: report
+                    });
+                });
+            }
+
+            // 按时间排序
+            timelineEvents.sort((a, b) => a.timestamp - b.timestamp);
+
+            // 更新事件计数
+            setTimeout(() => {
+                const countEl = document.getElementById('eventsCount');
+                if (countEl) countEl.textContent = timelineEvents.length;
+            }, 100);
+        }
+
+        // 渲染时间轴
+        function renderTimeline() {
+            const html = timelineEvents.map((event, index) => {
+                switch(event.type) {
+                    case 'consultation':
+                        return renderConsultationEvent(event, index);
+                    case 'communication':
+                        return renderCommunicationEvent(event, index);
+                    case 'report':
+                        return renderReportEvent(event, index);
+                    default:
+                        return '';
+                }
+            }).join('');
+
+            document.getElementById('timelineContainer').innerHTML = html;
+        }
+
+        // 渲染诊疗事件
+        function renderConsultationEvent(event, index) {
+            const { data } = event;
+            const typeText = data.type === 'initial' ? '初诊' : `第${data.index - 1}次复诊`;
+            const typeColor = data.type === 'initial' ? 'bg-fuyang-red' : 'bg-blue-600';
+
+            const examsList = data.examinations.map(exam =>
+                `<span class="inline-block px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs mr-2 mb-1">${exam}</span>`
+            ).join('');
+
+            return `
+                <div class="timeline-item relative pl-16">
+                    <div class="timeline-dot ${typeColor}"></div>
+                    <div class="event-card glass-effect rounded-xl p-6 shadow-lg">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 ${typeColor} rounded-xl flex items-center justify-center text-white">
+                                    <i class="fa fa-stethoscope text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-800">${typeText}</h3>
+                                    <p class="text-sm text-gray-500">
+                                        <i class="fa fa-calendar mr-1"></i>${event.date} ${event.time}
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 ${typeColor} text-white rounded-full text-xs font-semibold">
+                                诊疗记录
+                            </span>
+                        </div>
+
+                        <!-- 诊疗流程 -->
+                        <div class="mb-4 pb-4 border-b border-gray-200">
+                            <p class="text-sm text-gray-600 mb-2">
+                                <i class="fa fa-check-circle text-green-600 mr-2"></i>诊疗流程
+                            </p>
+                            <div class="flex flex-wrap">
+                                ${examsList}
+                            </div>
+                        </div>
+
+                        <!-- 诊断结果 -->
+                        <div class="space-y-3 bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg p-4 border border-fuyang-gold/20">
+                            <div>
+                                <p class="text-sm font-semibold text-fuyang-red mb-1">
+                                    <i class="fa fa-search mr-2"></i>诊断
+                                </p>
+                                <p class="text-sm text-gray-700">${data.diagnosis}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-fuyang-red mb-1">
+                                    <i class="fa fa-lightbulb-o mr-2"></i>治法
+                                </p>
+                                <p class="text-sm text-gray-700">${data.method}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-fuyang-red mb-1">
+                                    <i class="fa fa-flask mr-2"></i>处方
+                                </p>
+                                <p class="text-sm text-gray-700 leading-relaxed">${data.prescription}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-fuyang-red mb-1">
+                                    <i class="fa fa-medkit mr-2"></i>用法用量
+                                </p>
+                                <p class="text-sm text-gray-700">${data.doses}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 渲染沟通事件
+        function renderCommunicationEvent(event, index) {
+            const { data } = event;
+            const isPatient = data.sender === 'patient';
+            const senderName = isPatient ? currentPatient.name : '张医生';
+            const iconBg = isPatient ? 'bg-purple-500' : 'bg-fuyang-gold';
+            const icon = isPatient ? 'fa-user' : 'fa-user-md';
+
+            return `
+                <div class="timeline-item relative pl-16">
+                    <div class="timeline-dot ${iconBg}"></div>
+                    <div class="event-card glass-effect rounded-xl p-6 shadow-lg">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 ${iconBg} rounded-full flex items-center justify-center text-white">
+                                    <i class="fa ${icon}"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">${senderName}</h3>
+                                    <p class="text-xs text-gray-500">
+                                        <i class="fa fa-clock-o mr-1"></i>${event.date} ${event.time}
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-semibold">
+                                医患沟通
+                            </span>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                            <p class="text-sm text-gray-700 leading-relaxed">${data.message}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 渲染报告事件
+        function renderReportEvent(event, index) {
+            const { data } = event;
+
+            return `
+                <div class="timeline-item relative pl-16">
+                    <div class="timeline-dot bg-green-600"></div>
+                    <div class="event-card glass-effect rounded-xl p-6 shadow-lg">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white">
+                                    <i class="fa fa-file-text-o"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">${data.type}</h3>
+                                    <p class="text-xs text-gray-500">
+                                        <i class="fa fa-clock-o mr-1"></i>${event.date} ${event.time}
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold">
+                                检查报告
+                            </span>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                            <p class="text-sm text-gray-700 leading-relaxed">${data.result}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 页面加载
+        window.onload = function() {
+            loadPatient();
+        };
+    </script>
+</body>
+</html>

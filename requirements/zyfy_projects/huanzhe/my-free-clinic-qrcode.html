@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的义诊二维码 - 中原扶阳平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            #qrCodeSection, #qrCodeSection * {
+                visibility: visible;
+            }
+            #qrCodeSection {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 min-h-screen">
+    <!-- 顶部导航 -->
+    <div class="bg-gradient-to-r from-fuyang-red to-red-700 text-white py-4 px-4 shadow-lg no-print">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <button onclick="goBack()" class="flex items-center space-x-2 hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded-lg transition">
+                <i class="fas fa-arrow-left"></i>
+                <span>返回</span>
+            </button>
+            <h1 class="text-xl font-bold">我的义诊二维码</h1>
+            <div class="w-20"></div>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto p-4 mt-6">
+        <!-- 无预约状态 -->
+        <div id="noAppointment" class="bg-white rounded-2xl shadow-xl p-8 text-center hidden animate-fadeIn">
+            <div class="w-32 h-32 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-qrcode text-6xl text-gray-400"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-3">暂无义诊预约</h2>
+            <p class="text-gray-600 mb-6">您还没有预约义诊活动，请先预约义诊</p>
+            <button onclick="location.href='free-clinic-events.html'" class="px-8 py-3 bg-gradient-to-r from-fuyang-red to-red-700 text-white font-bold rounded-lg hover:from-red-700 hover:to-red-800 transition-all shadow-md">
+                <i class="fas fa-calendar-plus mr-2"></i>预约义诊
+            </button>
+        </div>
+
+        <!-- 多个预约选择 -->
+        <div id="appointmentList" class="hidden animate-fadeIn">
+            <div class="bg-white rounded-2xl shadow-xl p-6 mb-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-list-ul text-fuyang-red mr-2"></i>我的义诊预约
+                </h2>
+                <div id="appointmentCards" class="space-y-4">
+                    <!-- 动态生成预约卡片 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 二维码显示区 -->
+        <div id="qrCodeSection" class="bg-white rounded-2xl shadow-xl p-8 hidden animate-fadeIn">
+            <!-- 预约信息 -->
+            <div class="text-center mb-6">
+                <div class="inline-block bg-gradient-to-r from-fuyang-red to-red-700 text-white px-8 py-3 rounded-full shadow-lg mb-4">
+                    <div class="text-sm opacity-90">义诊预约号</div>
+                    <div class="text-3xl font-bold" id="displayQueueNo">-</div>
+                </div>
+            </div>
+
+            <!-- 二维码 -->
+            <div class="flex justify-center mb-6">
+                <div class="bg-white p-6 rounded-2xl shadow-inner border-4 border-fuyang-gold">
+                    <canvas id="qrCanvas" class="w-72 h-72"></canvas>
+                </div>
+            </div>
+
+            <!-- 患者信息 -->
+            <div class="bg-gradient-to-r from-orange-50 to-amber-50 rounded-xl p-6 mb-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <div class="text-sm text-gray-600 mb-1">
+                            <i class="fas fa-user mr-1"></i>姓名
+                        </div>
+                        <div class="font-bold text-gray-800" id="displayName">-</div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-gray-600 mb-1">
+                            <i class="fas fa-phone mr-1"></i>电话
+                        </div>
+                        <div class="font-bold text-gray-800" id="displayPhone">-</div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-gray-600 mb-1">
+                            <i class="fas fa-venus-mars mr-1"></i>性别
+                        </div>
+                        <div class="font-bold text-gray-800" id="displayGender">-</div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-gray-600 mb-1">
+                            <i class="fas fa-birthday-cake mr-1"></i>年龄
+                        </div>
+                        <div class="font-bold text-gray-800" id="displayAge">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 预约详情 -->
+            <div class="bg-blue-50 rounded-xl p-6 mb-6">
+                <h3 class="font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-calendar-check text-blue-600 mr-2"></i>预约详情
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex items-start">
+                        <div class="text-sm text-gray-600 w-20">日期：</div>
+                        <div class="flex-1 font-semibold text-gray-800" id="displayAppointmentDate">-</div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="text-sm text-gray-600 w-20">时段：</div>
+                        <div class="flex-1 font-semibold text-gray-800" id="displayAppointmentTime">-</div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="text-sm text-gray-600 w-20">地点：</div>
+                        <div class="flex-1 font-semibold text-gray-800" id="displayAppointmentLocation">-</div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="text-sm text-gray-600 w-20">医生：</div>
+                        <div class="flex-1 font-semibold text-gray-800" id="displayAppointmentDoctors">-</div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="text-sm text-gray-600 w-20">主诉：</div>
+                        <div class="flex-1 font-semibold text-gray-800" id="displaySymptoms">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 使用说明 -->
+            <div class="bg-yellow-50 border-l-4 border-yellow-500 rounded-lg p-4 mb-6">
+                <h4 class="font-bold text-gray-800 mb-2 flex items-center">
+                    <i class="fas fa-lightbulb text-yellow-600 mr-2"></i>使用说明
+                </h4>
+                <ul class="text-sm text-gray-700 space-y-1">
+                    <li><i class="fas fa-check text-green-600 mr-2"></i>到达义诊现场后，请出示此二维码给分诊台工作人员扫描</li>
+                    <li><i class="fas fa-check text-green-600 mr-2"></i>扫码后即可完成签到并查看您的就诊进度</li>
+                    <li><i class="fas fa-check text-green-600 mr-2"></i>建议提前截图保存或打印此二维码</li>
+                    <li><i class="fas fa-check text-green-600 mr-2"></i>请妥善保管，以便随时查看</li>
+                </ul>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="grid grid-cols-2 gap-4 no-print">
+                <button onclick="downloadQRCode()" class="px-6 py-4 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-all shadow-md flex items-center justify-center space-x-2">
+                    <i class="fas fa-download"></i>
+                    <span>下载二维码</span>
+                </button>
+                <button onclick="printQRCode()" class="px-6 py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all shadow-md flex items-center justify-center space-x-2">
+                    <i class="fas fa-print"></i>
+                    <span>打印二维码</span>
+                </button>
+            </div>
+
+            <!-- 返回按钮 -->
+            <button onclick="showAppointmentList()" class="w-full mt-4 px-6 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all no-print">
+                <i class="fas fa-arrow-left mr-2"></i>返回预约列表
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentPatientData = null;
+        let allAppointments = [];
+
+        // 获取当前患者信息
+        function getCurrentPatient() {
+            const currentPatient = JSON.parse(localStorage.getItem('currentPatient'));
+            if (!currentPatient) {
+                alert('请先登录');
+                window.location.href = 'login.html';
+                return null;
+            }
+            return currentPatient;
+        }
+
+        // 页面加载时执行
+        window.addEventListener('DOMContentLoaded', function() {
+            const patient = getCurrentPatient();
+            if (!patient) return;
+
+            // 获取所有义诊预约（从clinicPatients中筛选当前患者的预约）
+            const clinicPatients = JSON.parse(localStorage.getItem('clinicPatients') || '[]');
+            allAppointments = clinicPatients.filter(p => p.phone === patient.phone);
+
+            if (allAppointments.length === 0) {
+                // 无预约
+                document.getElementById('noAppointment').classList.remove('hidden');
+            } else if (allAppointments.length === 1) {
+                // 只有一个预约，直接显示二维码
+                currentPatientData = allAppointments[0];
+                displayQRCode();
+            } else {
+                // 多个预约，显示列表让用户选择
+                showAppointmentList();
+            }
+        });
+
+        // 显示预约列表
+        function showAppointmentList() {
+            document.getElementById('qrCodeSection').classList.add('hidden');
+            document.getElementById('noAppointment').classList.add('hidden');
+            document.getElementById('appointmentList').classList.remove('hidden');
+
+            const appointmentCards = document.getElementById('appointmentCards');
+            appointmentCards.innerHTML = '';
+
+            allAppointments.forEach((appointment, index) => {
+                const dateObj = new Date(appointment.appointmentDate);
+                const dateStr = `${dateObj.getFullYear()}年${dateObj.getMonth() + 1}月${dateObj.getDate()}日`;
+
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-r from-orange-50 to-amber-50 rounded-xl p-5 border-2 border-transparent hover:border-fuyang-gold transition-all cursor-pointer shadow-sm hover:shadow-md';
+                card.onclick = () => selectAppointment(index);
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-fuyang-red text-white px-4 py-1 rounded-full text-sm font-bold">
+                                    预约号: ${appointment.queueNo}
+                                </div>
+                                ${getStatusBadge(appointment)}
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-calendar text-fuyang-red w-5 mr-2"></i>
+                                    <span class="font-semibold">${dateStr} ${appointment.appointmentTimeName || ''}</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-map-marker-alt text-fuyang-red w-5 mr-2"></i>
+                                    <span>${appointment.appointmentLocation}</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-user-md text-fuyang-red w-5 mr-2"></i>
+                                    <span>${appointment.appointmentDoctors ? appointment.appointmentDoctors.join('、') : '-'}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <i class="fas fa-chevron-right text-2xl text-fuyang-gold"></i>
+                        </div>
+                    </div>
+                `;
+
+                appointmentCards.appendChild(card);
+            });
+        }
+
+        // 获取状态徽章
+        function getStatusBadge(appointment) {
+            const now = new Date();
+            const appointmentDate = new Date(appointment.appointmentDate);
+
+            if (appointment.status === 'completed') {
+                return '<span class="ml-2 px-3 py-1 bg-gray-200 text-gray-700 text-xs rounded-full">已完成</span>';
+            } else if (appointmentDate < now) {
+                return '<span class="ml-2 px-3 py-1 bg-yellow-200 text-yellow-800 text-xs rounded-full">已过期</span>';
+            } else {
+                return '<span class="ml-2 px-3 py-1 bg-green-200 text-green-800 text-xs rounded-full">待就诊</span>';
+            }
+        }
+
+        // 选择预约
+        function selectAppointment(index) {
+            currentPatientData = allAppointments[index];
+            displayQRCode();
+        }
+
+        // 显示二维码
+        function displayQRCode() {
+            document.getElementById('appointmentList').classList.add('hidden');
+            document.getElementById('noAppointment').classList.add('hidden');
+            document.getElementById('qrCodeSection').classList.remove('hidden');
+
+            // 填充患者信息
+            document.getElementById('displayQueueNo').textContent = currentPatientData.queueNo;
+            document.getElementById('displayName').textContent = currentPatientData.name;
+            document.getElementById('displayGender').textContent = currentPatientData.gender;
+            document.getElementById('displayAge').textContent = currentPatientData.age;
+            document.getElementById('displayPhone').textContent = currentPatientData.phone;
+            document.getElementById('displaySymptoms').textContent = currentPatientData.symptoms;
+
+            // 填充预约日期和地点信息
+            const dateObj = new Date(currentPatientData.appointmentDate);
+            const dateStr = `${dateObj.getFullYear()}年${dateObj.getMonth() + 1}月${dateObj.getDate()}日`;
+            document.getElementById('displayAppointmentDate').textContent = dateStr;
+            document.getElementById('displayAppointmentTime').textContent = currentPatientData.appointmentTimeName + ' ' + currentPatientData.appointmentTime;
+            document.getElementById('displayAppointmentLocation').textContent = currentPatientData.appointmentLocation;
+            document.getElementById('displayAppointmentDoctors').textContent = currentPatientData.appointmentDoctors.join('、');
+
+            // 生成二维码
+            const qrData = JSON.stringify({
+                type: 'free-clinic-patient',
+                queueNo: currentPatientData.queueNo,
+                name: currentPatientData.name,
+                phone: currentPatientData.phone,
+                appointmentDate: currentPatientData.appointmentDate,
+                appointmentTime: currentPatientData.appointmentTime
+            });
+
+            QRCode.toCanvas(
+                document.getElementById('qrCanvas'),
+                qrData,
+                {
+                    width: 300,
+                    margin: 2,
+                    color: {
+                        dark: '#8B1A1A',
+                        light: '#FFFFFF'
+                    }
+                },
+                function(error) {
+                    if (error) console.error(error);
+                }
+            );
+
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+        }
+
+        // 下载二维码
+        function downloadQRCode() {
+            const canvas = document.getElementById('qrCanvas');
+            const url = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = `义诊预约_${currentPatientData.name}_${currentPatientData.queueNo}.png`;
+            link.href = url;
+            link.click();
+        }
+
+        // 打印二维码
+        function printQRCode() {
+            window.print();
+        }
+
+        // 返回
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>

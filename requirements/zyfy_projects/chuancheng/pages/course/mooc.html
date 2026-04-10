@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>慕课培训 - 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+
+        /* 顶部导航 */
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; position: relative; }
+        .header-search input { width: 100%; padding: 8px 40px 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid #ddd; color: #666; }
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+
+        /* 主内容 */
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+
+        /* 区域标题 */
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .section-title { font-size: 18px; color: #333; display: flex; align-items: center; gap: 8px; }
+        .section-title::before { content: ''; width: 4px; height: 18px; background: #FF6633; border-radius: 2px; }
+        .section-desc { color: #999; font-size: 13px; margin-left: 16px; }
+        .filter-tabs { display: flex; gap: 20px; }
+        .filter-tab { font-size: 14px; color: #666; cursor: pointer; }
+        .filter-tab:hover, .filter-tab.active { color: #FF6633; }
+
+        /* 课程网格 */
+        .course-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
+
+        /* 慕课卡片 */
+        .mooc-card { display: block; background: #fff; border-radius: 8px; overflow: hidden; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .mooc-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+        .mooc-cover { width: 100%; height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; position: relative; }
+        .mooc-cover.orange { background: linear-gradient(135deg, #FF6633 0%, #FF8855 100%); }
+        .mooc-cover.green { background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%); }
+        .mooc-cover.purple { background: linear-gradient(135deg, #722ED1 0%, #9254DE 100%); }
+        .mooc-cover.blue { background: linear-gradient(135deg, #1890FF 0%, #40A9FF 100%); }
+        .mooc-title-main { font-size: 20px; font-weight: bold; margin-bottom: 8px; }
+        .mooc-title-sub { font-size: 14px; opacity: 0.9; }
+        .mooc-level { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.3); padding: 4px 16px; border-radius: 12px; font-size: 12px; }
+        .mooc-type-icon { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.5); color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 11px; display: flex; align-items: center; gap: 4px; }
+        .mooc-cover { position: relative; }
+        .mooc-info { padding: 16px; }
+        .mooc-name { font-size: 15px; color: #333; font-weight: 500; margin-bottom: 8px; }
+        .mooc-cert { display: inline-block; padding: 2px 8px; border: 1px solid #FF6633; color: #FF6633; font-size: 12px; border-radius: 4px; margin-bottom: 12px; }
+        .mooc-footer { display: flex; justify-content: space-between; align-items: center; }
+        .mooc-price { color: #FF6633; font-size: 14px; font-weight: 500; }
+        .mooc-students { color: #999; font-size: 12px; }
+
+        /* AI助手浮窗 */
+        .ai-float { position: fixed; right: 20px; bottom: 100px; z-index: 100; }
+        .ai-float-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 28px; }
+
+        /* 页脚 */
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; }
+        .footer-links { display: flex; gap: 60px; }
+        .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+        .footer-col a { display: block; color: #999; font-size: 13px; margin-bottom: 10px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo">
+                <span class="header-logo-text">中原火神扶阳传承平台</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="premium.html">理论课程</a>
+                <a href="resource.html">资源库</a>
+                <a href="mooc.html" class="active">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+                <span class="header-search-icon">🔍</span>
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 中国大学MOOC精选 - 中医学课程 (放在最上方) -->
+        <div class="section-header">
+            <div style="display:flex;align-items:center;">
+                <h2 class="section-title">中国大学MOOC精选</h2>
+                <span class="section-desc">来自中国大学MOOC(icourse163.org)的优质中医学课程</span>
+            </div>
+            <div class="filter-tabs">
+                <span class="filter-tab active">全部</span>
+                <span class="filter-tab">基础理论</span>
+                <span class="filter-tab">临床诊断</span>
+                <span class="filter-tab">方药学</span>
+            </div>
+        </div>
+
+        <div class="course-grid">
+            <!-- 北京中医药大学 - 中医基础理论 -->
+            <a href="mooc-jichulilun-bucm.html" class="mooc-card">
+                <div class="mooc-cover orange">
+                    <span class="mooc-type-icon">🎓 国家精品</span>
+                    <div class="mooc-title-main">中医基础理论</div>
+                    <div class="mooc-title-sub">北京中医药大学</div>
+                    <span class="mooc-level">国家级</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中医基础理论-打开中医宝藏的钥匙</h3>
+                    <span class="mooc-cert">北京中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">28.6万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 暨南大学 - 中医基础理论 -->
+            <a href="mooc-jichulilun-jnu.html" class="mooc-card">
+                <div class="mooc-cover green">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">中医基础理论</div>
+                    <div class="mooc-title-sub">暨南大学</div>
+                    <span class="mooc-level">精品</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中医基础理论-阴阳五行与藏象</h3>
+                    <span class="mooc-cert">暨南大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">15.2万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 河南中医药大学 - 中医基础理论 -->
+            <a href="mooc-jichulilun-hactcm.html" class="mooc-card">
+                <div class="mooc-cover orange">
+                    <span class="mooc-type-icon">🎓 国家精品</span>
+                    <div class="mooc-title-main">中医基础理论</div>
+                    <div class="mooc-title-sub">河南中医药大学</div>
+                    <span class="mooc-level">国家级</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中医基础理论-国家精品在线开放课程</h3>
+                    <span class="mooc-cert">河南中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">22.3万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 山东中医药大学 - 中医基础理论 -->
+            <a href="mooc-jichulilun-sdutcm.html" class="mooc-card">
+                <div class="mooc-cover blue">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">中医基础理论</div>
+                    <div class="mooc-title-sub">山东中医药大学</div>
+                    <span class="mooc-level">重点</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中医基础理论-国家重点学科</h3>
+                    <span class="mooc-cert">山东中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">12.8万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 广州中医药大学 - 精讲精学中医基础理论 -->
+            <a href="mooc-jichulilun-gzzy.html" class="mooc-card">
+                <div class="mooc-cover purple">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">精讲精学中医基础理论</div>
+                    <div class="mooc-title-sub">广州中医药大学</div>
+                    <span class="mooc-level">精讲</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">精讲精学中医基础理论-重点难点透彻讲解</h3>
+                    <span class="mooc-cert">广州中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">8.5万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 北京中医药大学 - 中医入门 -->
+            <a href="mooc-rumen-bucm.html" class="mooc-card">
+                <div class="mooc-cover green">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">中医入门</div>
+                    <div class="mooc-title-sub">北京中医药大学</div>
+                    <span class="mooc-level">入门</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中医入门-讲故事学中医</h3>
+                    <span class="mooc-cert">北京中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">18.5万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 北京中医药大学 - 中医诊断学 -->
+            <a href="mooc-zhenduan-bucm.html" class="mooc-card">
+                <div class="mooc-cover orange">
+                    <span class="mooc-type-icon">🎓 国家精品</span>
+                    <div class="mooc-title-main">中医诊断学</div>
+                    <div class="mooc-title-sub">北京中医药大学</div>
+                    <span class="mooc-level">国家级</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中医诊断学-望闻问切与八纲辨证</h3>
+                    <span class="mooc-cert">北京中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">16.3万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 南京中医药大学 - 中医诊断学 -->
+            <a href="mooc-zhenduan-njutcm.html" class="mooc-card">
+                <div class="mooc-cover blue">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">中医诊断学</div>
+                    <div class="mooc-title-sub">南京中医药大学</div>
+                    <span class="mooc-level">诊断</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中医诊断学-诊法与辨证基础</h3>
+                    <span class="mooc-cert">南京中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">9.6万人参加</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 中国大学MOOC精选第二排 -->
+        <div class="course-grid" style="margin-top:20px;">
+            <!-- 南京中医药大学 - 中医内科学 -->
+            <a href="mooc-neike-njutcm.html" class="mooc-card">
+                <div class="mooc-cover green">
+                    <span class="mooc-type-icon">🎓 国家精品</span>
+                    <div class="mooc-title-main">中医内科学</div>
+                    <div class="mooc-title-sub">南京中医药大学</div>
+                    <span class="mooc-level">国家级</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中医内科学-辨证论治与临床实践</h3>
+                    <span class="mooc-cert">南京中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">9.8万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 长春中医药大学 - 中医内科学 -->
+            <a href="mooc-neike-ccucm.html" class="mooc-card">
+                <div class="mooc-cover purple">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">中医内科学</div>
+                    <div class="mooc-title-sub">长春中医药大学</div>
+                    <span class="mooc-level">临床</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中医内科学-多学科融合临床实践</h3>
+                    <span class="mooc-cert">长春中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">6.2万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 南京中医药大学 - 中药学 -->
+            <a href="mooc-zhongyao-njutcm.html" class="mooc-card">
+                <div class="mooc-cover orange">
+                    <span class="mooc-type-icon">🎓 国家一流</span>
+                    <div class="mooc-title-main">中药学</div>
+                    <div class="mooc-title-sub">南京中医药大学</div>
+                    <span class="mooc-level">一流</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中药学-国家一流课程</h3>
+                    <span class="mooc-cert">南京中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">14.6万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 成都中医药大学 - 中药学 -->
+            <a href="mooc-zhongyao-cdutcm.html" class="mooc-card">
+                <div class="mooc-cover blue">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">中药学</div>
+                    <div class="mooc-title-sub">成都中医药大学</div>
+                    <span class="mooc-level">基础</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中药学-安全有效合理应用中药</h3>
+                    <span class="mooc-cert">成都中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">11.2万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 河南中医药大学 - 中药学 -->
+            <a href="mooc-zhongyao-hactcm.html" class="mooc-card">
+                <div class="mooc-cover green">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">中药学</div>
+                    <div class="mooc-title-sub">河南中医药大学</div>
+                    <span class="mooc-level">核心</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中药学-567味常用中药详解</h3>
+                    <span class="mooc-cert">河南中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">8.9万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 成都中医药大学 - 方剂学 -->
+            <a href="mooc-fangji-cdutcm.html" class="mooc-card">
+                <div class="mooc-cover purple">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">方剂学</div>
+                    <div class="mooc-title-sub">成都中医药大学</div>
+                    <span class="mooc-level">核心</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">方剂学-君臣佐使配伍理论</h3>
+                    <span class="mooc-cert">成都中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">10.5万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 暨南大学 - 中医与诊断 -->
+            <a href="mooc-zhenduan-jnu.html" class="mooc-card">
+                <div class="mooc-cover orange">
+                    <span class="mooc-type-icon">🎓 国家精品</span>
+                    <div class="mooc-title-main">中医与诊断</div>
+                    <div class="mooc-title-sub">暨南大学</div>
+                    <span class="mooc-level">国家级</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中医与诊断-学做自己的医生</h3>
+                    <span class="mooc-cert">暨南大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">12.3万人参加</span>
+                    </div>
+                </div>
+            </a>
+            <!-- 河南中医药大学 - 内经选读 -->
+            <a href="mooc-neijing-hactcm.html" class="mooc-card">
+                <div class="mooc-cover blue">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">内经选读</div>
+                    <div class="mooc-title-sub">河南中医药大学</div>
+                    <span class="mooc-level">经典</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">内经选读-黄帝内经精华研读</h3>
+                    <span class="mooc-cert">河南中医药大学认证</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">7.8万人参加</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 中原火神扶阳认证慕课 (放在中国大学MOOC精选下方) -->
+        <div class="section-header" style="margin-top:40px;">
+            <div style="display:flex;align-items:center;">
+                <h2 class="section-title">中原火神扶阳认证慕课</h2>
+                <span class="section-desc">完成相应的学习内容和考核后，获得中原火神扶阳传承认证证书</span>
+            </div>
+            <div class="filter-tabs">
+                <span class="filter-tab active">最新</span>
+                <span class="filter-tab">最热</span>
+                <span class="filter-tab">更多 ></span>
+            </div>
+        </div>
+
+        <!-- 慕课网格 -->
+        <div class="course-grid">
+            <a href="detail-yangzhuyin.html" class="mooc-card">
+                <div class="mooc-cover orange">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">中原火神扶阳理论</div>
+                    <div class="mooc-title-sub">中原火神扶阳认证</div>
+                    <span class="mooc-level">核心</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">阳主阴从论-中原火神扶阳核心理论</h3>
+                    <span class="mooc-cert">中原火神扶阳理论证书（核心）</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">1856人参加</span>
+                    </div>
+                </div>
+            </a>
+            <a href="detail-shezhen.html" class="mooc-card">
+                <div class="mooc-cover orange">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">诊断技术</div>
+                    <div class="mooc-title-sub">中原火神扶阳认证</div>
+                    <span class="mooc-level">进阶</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中原火神扶阳全息舌诊-望舌辨阴阳</h3>
+                    <span class="mooc-cert">舌诊技能证书（进阶）</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">1247人参加</span>
+                    </div>
+                </div>
+            </a>
+            <a href="detail-guizhi.html" class="mooc-card">
+                <div class="mooc-cover green">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">治法方药</div>
+                    <div class="mooc-title-sub">中原火神扶阳认证</div>
+                    <span class="mooc-level">高级</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">桂枝法与附子法-中原火神扶阳三法</h3>
+                    <span class="mooc-cert">中原火神扶阳治法证书（高级）</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">923人参加</span>
+                    </div>
+                </div>
+            </a>
+            <a href="detail-linzheng.html" class="mooc-card">
+                <div class="mooc-cover purple">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">临床实践</div>
+                    <div class="mooc-title-sub">中原火神扶阳认证</div>
+                    <span class="mooc-level">实战</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">临证实践-医案分析</h3>
+                    <span class="mooc-cert">临床实践证书（实战）</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">685人参加</span>
+                    </div>
+                </div>
+            </a>
+            <a href="mooc-detail.html" class="mooc-card">
+                <div class="mooc-cover blue">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">脉诊技术</div>
+                    <div class="mooc-title-sub">中原火神扶阳认证</div>
+                    <span class="mooc-level">初级</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">脉诊入门-浮沉迟数辨虚实</h3>
+                    <span class="mooc-cert">脉诊技能证书（初级）</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">1375人参加</span>
+                    </div>
+                </div>
+            </a>
+            <a href="mooc-detail.html" class="mooc-card">
+                <div class="mooc-cover blue">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">中药学</div>
+                    <div class="mooc-title-sub">中原火神扶阳认证</div>
+                    <span class="mooc-level">基础</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中原火神扶阳中药-姜桂附应用</h3>
+                    <span class="mooc-cert">中药学证书（基础）</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">876人参加</span>
+                    </div>
+                </div>
+            </a>
+            <a href="mooc-detail.html" class="mooc-card">
+                <div class="mooc-cover green">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">方剂学</div>
+                    <div class="mooc-title-sub">中原火神扶阳认证</div>
+                    <span class="mooc-level">中级</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">中原火神扶阳方剂-四逆汤类方</h3>
+                    <span class="mooc-cert">方剂学证书（中级）</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">543人参加</span>
+                    </div>
+                </div>
+            </a>
+            <a href="mooc-detail.html" class="mooc-card">
+                <div class="mooc-cover purple">
+                    <span class="mooc-type-icon">🎓 MOOC</span>
+                    <div class="mooc-title-main">经典研读</div>
+                    <div class="mooc-title-sub">中原火神扶阳认证</div>
+                    <span class="mooc-level">专业</span>
+                </div>
+                <div class="mooc-info">
+                    <h3 class="mooc-name">医理真传研读-著作</h3>
+                    <span class="mooc-cert">经典研读证书（专业）</span>
+                    <div class="mooc-footer">
+                        <span class="mooc-price">免费</span>
+                        <span class="mooc-students">412人参加</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- 学习路径推荐 -->
+        <div class="section-header">
+            <div style="display:flex;align-items:center;">
+                <h2 class="section-title">中原火神扶阳学习路径</h2>
+                <span class="section-desc">系统化学习中原火神扶阳传承，从入门到精通</span>
+            </div>
+        </div>
+
+        <div style="background:#fff;border-radius:12px;padding:30px;margin-bottom:40px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+            <div style="display:flex;gap:20px;justify-content:space-between;">
+                <div style="flex:1;text-align:center;padding:20px;background:linear-gradient(135deg,#fff7e6 0%,#fff 100%);border-radius:8px;border:1px solid #ffd591;">
+                    <div style="font-size:32px;margin-bottom:12px;">📚</div>
+                    <h4 style="color:#fa8c16;margin-bottom:8px;">第一阶段：理论基础</h4>
+                    <p style="font-size:13px;color:#666;">阳主阴从论、中原火神扶阳传承导论</p>
+                    <div style="margin-top:12px;font-size:12px;color:#999;">建议学时：20学时</div>
+                </div>
+                <div style="flex:1;text-align:center;padding:20px;background:linear-gradient(135deg,#e6f7ff 0%,#fff 100%);border-radius:8px;border:1px solid #91d5ff;">
+                    <div style="font-size:32px;margin-bottom:12px;">🔍</div>
+                    <h4 style="color:#1890ff;margin-bottom:8px;">第二阶段：诊断技术</h4>
+                    <p style="font-size:13px;color:#666;">舌诊、脉诊、阴阳辨识</p>
+                    <div style="margin-top:12px;font-size:12px;color:#999;">建议学时：30学时</div>
+                </div>
+                <div style="flex:1;text-align:center;padding:20px;background:linear-gradient(135deg,#f6ffed 0%,#fff 100%);border-radius:8px;border:1px solid #b7eb8f;">
+                    <div style="font-size:32px;margin-bottom:12px;">💊</div>
+                    <h4 style="color:#52c41a;margin-bottom:8px;">第三阶段：治法方药</h4>
+                    <p style="font-size:13px;color:#666;">桂枝法、附子法、中原火神扶阳三法</p>
+                    <div style="margin-top:12px;font-size:12px;color:#999;">建议学时：40学时</div>
+                </div>
+                <div style="flex:1;text-align:center;padding:20px;background:linear-gradient(135deg,#f9f0ff 0%,#fff 100%);border-radius:8px;border:1px solid #d3adf7;">
+                    <div style="font-size:32px;margin-bottom:12px;">🏥</div>
+                    <h4 style="color:#722ed1;margin-bottom:8px;">第四阶段：临床实践</h4>
+                    <p style="font-size:13px;color:#666;">医案分析、临证实践</p>
+                    <div style="margin-top:12px;font-size:12px;color:#999;">建议学时：50学时</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <div class="footer-col"><h4>关于我们</h4><a href="#">中原火神扶阳传承</a><a href="#">联系我们</a></div>
+                <div class="footer-col"><h4>课程</h4><a href="#">理论课程</a><a href="#">资源库</a></div>
+                <div class="footer-col"><h4>传承</h4><a href="#"></a><a href="#"></a></div>
+                <div class="footer-col"><h4>服务</h4><a href="#">技能认证</a></div>
+                <div class="footer-col"><h4>联系方式</h4><a href="#">客服热线</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+
+    <!-- AI助手 -->
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn" title="AI知识问答">🤖</a>
+    </div>
+</body>
+</html>

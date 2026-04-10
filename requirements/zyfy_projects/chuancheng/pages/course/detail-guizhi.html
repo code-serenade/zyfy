@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桂枝法与附子法 - 课程详情 | 中原火神扶阳传承平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f5f5; }
+        a { text-decoration: none; color: inherit; }
+        .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; }
+        .header-logo-text { font-size: 18px; font-weight: bold; color: #FF6633; margin-right: 40px; }
+        .header-nav { display: flex; gap: 32px; }
+        .header-nav a { color: #333; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .header-nav a:hover, .header-nav a.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .header-search { flex: 1; max-width: 300px; margin: 0 30px; }
+        .header-search input { width: 100%; padding: 8px 16px; border: 1px solid #eee; border-radius: 20px; font-size: 14px; background: #f5f5f5; }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .btn { padding: 8px 20px; border-radius: 20px; font-size: 14px; cursor: pointer; border: none; display: inline-block; }
+        .btn-primary { background: #FF6633; color: #fff; }
+        .btn-lg { padding: 14px 48px; font-size: 16px; border-radius: 4px; }
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .breadcrumb { padding: 16px 0; font-size: 14px; color: #999; }
+        .breadcrumb a { color: #666; }
+        .breadcrumb span { margin: 0 8px; }
+        .course-header { display: flex; gap: 30px; margin-bottom: 30px; }
+        .course-cover { width: 420px; height: 280px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+        .course-info { flex: 1; }
+        .course-title { font-size: 26px; font-weight: bold; color: #333; margin-bottom: 20px; }
+        .course-meta { display: flex; gap: 24px; color: #666; font-size: 14px; margin-bottom: 24px; }
+        .course-price { font-size: 24px; color: #FF6633; font-weight: 500; margin-bottom: 30px; }
+        .course-detail { display: flex; gap: 30px; }
+        .course-main { flex: 1; background: #fff; border-radius: 8px; overflow: hidden; }
+        .course-sidebar { width: 300px; flex-shrink: 0; }
+        .tabs { display: flex; border-bottom: 1px solid #eee; background: #fff; }
+        .tab { padding: 16px 24px; font-size: 15px; color: #666; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+        .tab.active { color: #FF6633; border-bottom-color: #FF6633; }
+        .tab-content { padding: 24px; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+        .sidebar-card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .sidebar-title { font-size: 16px; font-weight: 500; color: #333; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .sidebar-title::before { content: ''; width: 3px; height: 16px; background: #FF6633; border-radius: 2px; }
+        .related-course { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f5f5f5; cursor: pointer; }
+        .related-cover { width: 80px; height: 50px; border-radius: 4px; }
+        .related-info { flex: 1; }
+        .related-title { font-size: 13px; color: #333; margin-bottom: 8px; }
+        .related-students { font-size: 12px; color: #999; }
+        .ai-float { position: fixed; right: 20px; bottom: 100px; z-index: 100; }
+        .ai-float-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 28px; }
+        .footer { background: #2a2a2a; color: #999; padding: 40px 0 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .footer-bottom { max-width: 1200px; margin: 30px auto 0; padding: 20px; border-top: 1px solid #444; text-align: center; font-size: 12px; }
+        .chapter-item { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; }
+        .method-card { background: linear-gradient(135deg, #fff5f0 0%, #fff 100%); padding: 20px; border-radius: 12px; margin: 16px 0; border: 1px solid #ffe4d4; }
+        .method-card h4 { color: #FF6633; margin-bottom: 12px; font-size: 16px; }
+        .method-card p { color: #666; font-size: 14px; line-height: 1.8; margin-bottom: 12px; }
+        .herb-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .herb-tag { background: #FF6633; color: #fff; padding: 4px 12px; border-radius: 15px; font-size: 13px; }
+    
+        .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -2px; right: 0; background: #f00; color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #40A9FF; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="../../index.html" class="header-logo-text">中原火神扶阳传承</a>
+            <nav class="header-nav">
+                <a href="../../index.html">首页</a>
+                <a href="premium.html" class="active">理论课程</a>
+                <a href="resource.html">资源库</a>
+                <a href="mooc.html">慕课培训</a>
+                <a href="../activity/skills.html">技能认证</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="搜索课程、医案、知识...">
+            </div>
+            <div class="header-actions">
+                <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="btn btn-primary">知识问答</a>
+                <a href="../user/todo.html" class="icon-btn">📅</a>
+                <a href="../message/list.html" class="icon-btn">🔔</a>
+                <a href="../user/center.html" class="user-avatar"></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <nav class="breadcrumb">
+            <a href="../../index.html">首页</a><span>></span>
+            <a href="premium.html">理论课程</a><span>></span>
+            <span style="color:#333;">桂枝法与附子法</span>
+        </nav>
+
+        <div class="course-header">
+            <div class="course-cover">
+                <img src="../../images/course-guizhi.jpg" alt="桂枝法与附子法" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22280%22%3E%3Crect fill=%22%239B59B6%22 width=%22420%22 height=%22280%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2224%22 fill=%22%23FFF%22%3E桂枝法与附子法%3C/text%3E%3C/svg%3E'">
+            </div>
+            <div class="course-info">
+                <h1 class="course-title">桂枝法与附子法</h1>
+                <div class="course-meta">
+                    <span>共15节</span><span>·</span>
+                    <span>学习人数：1567</span><span>·</span>
+                    <span>综合评分：4.97</span>
+                </div>
+                <div class="course-price">免费</div>
+                <a href="video-guizhi.html" class="btn btn-primary btn-lg">📹 开始学习</a>
+            </div>
+        </div>
+
+        <div class="course-detail">
+            <div class="course-main">
+                <div class="tabs">
+                    <div class="tab active" data-tab="intro">课程介绍</div>
+                    <div class="tab" data-tab="outline">学习大纲</div>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="intro">
+                        <h3 style="font-size:16px;margin-bottom:16px;color:#333;">课程简介</h3>
+                        <p style="color:#666;line-height:1.8;font-size:14px;margin-bottom:20px;">
+                            中原火神扶阳传承讲究"脉法药三位一体"的治病模式。本课程详细讲解桂枝法、附子法、附子桂枝法和非附桂法四种核心治法，让您掌握中原火神扶阳派独特的遣方用药思路。
+                        </p>
+
+                        <div class="method-card">
+                            <h4>桂枝法 - 治表症阳虚</h4>
+                            <p>切脉有表症阳虚应用桂枝法。桂枝法立土极于后天，调和营卫，温通阳气。</p>
+                            <div class="herb-list">
+                                <span class="herb-tag">桂枝尖</span>
+                                <span class="herb-tag">白术/苍术</span>
+                                <span class="herb-tag">小茴香</span>
+                                <span class="herb-tag">生姜</span>
+                                <span class="herb-tag">炙甘草</span>
+                                <span class="herb-tag">淫羊藿</span>
+                            </div>
+                        </div>
+
+                        <div class="method-card">
+                            <h4>附子法 - 治里症阳虚</h4>
+                            <p>切脉有里症阳虚应用附子法。附子法立水极于先天，温肾中原火神扶阳，回阳救逆。</p>
+                            <div class="herb-list">
+                                <span class="herb-tag">制附片</span>
+                                <span class="herb-tag">白术</span>
+                                <span class="herb-tag">炙甘草</span>
+                                <span class="herb-tag">生姜/干姜</span>
+                                <span class="herb-tag">淫羊藿</span>
+                            </div>
+                        </div>
+
+                        <div class="method-card">
+                            <h4>附子桂枝法 - 治表里皆虚</h4>
+                            <p>切脉表里症皆阳虚应用附子桂枝法。水土合德、先后天互助互用。</p>
+                            <div class="herb-list">
+                                <span class="herb-tag">制附片</span>
+                                <span class="herb-tag">桂枝尖</span>
+                                <span class="herb-tag">术</span>
+                                <span class="herb-tag">小茴香</span>
+                                <span class="herb-tag">炙甘草</span>
+                                <span class="herb-tag">姜</span>
+                            </div>
+                        </div>
+
+                        <h3 style="font-size:16px;margin:24px 0 16px;color:#333;">临床应用原则</h3>
+                        <p style="color:#666;line-height:1.8;font-size:14px;">
+                            中原火神扶阳传承以"三法治万病"著称。《道德经》云"道生一，一生二，二生三，三生万物"。桂枝法、附子法、非附桂法三种治法，恰恰满足了应对万病的条件，验证了所说的"万病一气论"。
+                        </p>
+                    </div>
+                    <div class="tab-pane" id="outline">
+                        <div style="padding:20px 0;">
+                            <div style="margin-bottom:24px;">
+                                <h3 style="font-size:16px;font-weight:bold;color:#333;margin-bottom:16px;">第1章 桂枝法详解</h3>
+                                <div class="chapter-item"><span>1-1 桂枝法的理论基础</span><span style="color:#999;font-size:12px;">35:30</span></div>
+                                <div class="chapter-item"><span>1-2 桂枝法的药物组成</span><span style="color:#999;font-size:12px;">42:15</span></div>
+                                <div class="chapter-item"><span>1-3 桂枝法的加减变化</span><span style="color:#999;font-size:12px;">38:40</span></div>
+                                <div class="chapter-item"><span>1-4 桂枝法临床案例</span><span style="color:#999;font-size:12px;">50:00</span></div>
+                            </div>
+                            <div style="margin-bottom:24px;">
+                                <h3 style="font-size:16px;font-weight:bold;color:#333;margin-bottom:16px;">第2章 附子法详解</h3>
+                                <div class="chapter-item"><span>2-1 附子法的理论基础</span><span style="color:#999;font-size:12px;">40:20</span></div>
+                                <div class="chapter-item"><span>2-2 制附片的炮制与用量</span><span style="color:#999;font-size:12px;">32:45</span></div>
+                                <div class="chapter-item"><span>2-3 附子法的配伍规律</span><span style="color:#999;font-size:12px;">45:10</span></div>
+                                <div class="chapter-item"><span>2-4 附子法临床案例</span><span style="color:#999;font-size:12px;">55:30</span></div>
+                            </div>
+                            <div style="margin-bottom:24px;">
+                                <h3 style="font-size:16px;font-weight:bold;color:#333;margin-bottom:16px;">第3章 附子桂枝法</h3>
+                                <div class="chapter-item"><span>3-1 水土合德的临床意义</span><span style="color:#999;font-size:12px;">38:25</span></div>
+                                <div class="chapter-item"><span>3-2 先后天互用互助</span><span style="color:#999;font-size:12px;">35:50</span></div>
+                                <div class="chapter-item"><span>3-3 附子桂枝法临床案例</span><span style="color:#999;font-size:12px;">48:30</span></div>
+                            </div>
+                            <div>
+                                <h3 style="font-size:16px;font-weight:bold;color:#333;margin-bottom:16px;">第4章 非附桂法</h3>
+                                <div class="chapter-item"><span>4-1 非附桂法的适应证</span><span style="color:#999;font-size:12px;">30:15</span></div>
+                                <div class="chapter-item"><span>4-2 广藿香法等变法</span><span style="color:#999;font-size:12px;">35:40</span></div>
+                                <div class="chapter-item"><span>4-3 三法治万病的临床思路</span><span style="color:#999;font-size:12px;">42:00</span></div>
+                                <div class="chapter-item"><span>4-4 综合医案分析</span><span style="color:#999;font-size:12px;">60:00</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="course-sidebar">
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">相关课程</h3>
+                    <a href="detail-shezhen.html" class="related-course">
+                        <div class="related-cover" style="background:#E91E63;"></div>
+                        <div class="related-info">
+                            <div class="related-title">中原火神扶阳全息舌诊</div>
+                            <div class="related-students">👥 823人学习</div>
+                        </div>
+                    </a>
+                    <a href="detail-yangzhuyin.html" class="related-course">
+                        <div class="related-cover" style="background:#4CAF50;"></div>
+                        <div class="related-info">
+                            <div class="related-title">阳主阴从论</div>
+                            <div class="related-students">👥 956人学习</div>
+                        </div>
+                    </a>
+                    <a href="detail-linzheng.html" class="related-course">
+                        <div class="related-cover" style="background:#2196F3;"></div>
+                        <div class="related-info">
+                            <div class="related-title">临证实践</div>
+                            <div class="related-students">👥 1124人学习</div>
+                        </div>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div class="ai-float">
+        <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" class="ai-float-btn">🤖</a>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content" style="text-align:center;">
+            <p>中原火神扶阳传承平台 | -医学 | <a href="http://119.29.232.53:16802/chat/share?shareId=rqu5AFwSTUNCZQU0AzSSFOSW" target="_blank" style="color:#FF6633;">AI知识问答</a></p>
+        </div>
+        <div class="footer-bottom">Copyright © 2024 中原火神扶阳传承平台 All Rights Reserved</div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

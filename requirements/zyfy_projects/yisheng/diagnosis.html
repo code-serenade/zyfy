@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诊断分析 - 扶阳诊疗系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <!-- 引入脉法数据库 -->
+    <script src="js/pulse-diagnosis-database.js"></script>
+
+    <style>
+        .method-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .method-card.selected {
+            border: 3px solid #D97706;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+        }
+        .process-step {
+            position: relative;
+        }
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: #f59e0b;
+            font-weight: bold;
+        }
+        .process-step:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-orange-50 min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="bg-white shadow-lg mb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <button onclick="goHome()" class="text-gray-600 hover:text-amber-600" title="回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <button onclick="goBack()" class="text-gray-600 hover:text-amber-600" title="返回上一步">
+                        <i class="fa fa-arrow-left text-xl"></i>
+                    </button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <h1 class="text-xl font-bold text-gray-800">综合诊断分析</h1>
+                    <span id="patientName" class="ml-4 text-gray-600"></span>
+                </div>
+                <div class="text-gray-600">
+                    <i class="fa fa-user-md text-amber-600 mr-2"></i>张医生
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <!-- 流程指示器 (5步) -->
+        <div class="bg-white rounded-xl p-4 mb-6 shadow-lg">
+            <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span class="ml-2 text-green-600 font-medium">患者信息</span>
+                </div>
+                <div class="w-8 h-1 bg-green-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span id="step2Label" class="ml-2 text-green-600 font-medium">视频问诊</span>
+                </div>
+                <div class="w-8 h-1 bg-green-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span class="ml-2 text-green-600 font-medium">舌诊</span>
+                </div>
+                <div class="w-8 h-1 bg-green-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <i class="fa fa-check"></i>
+                    </div>
+                    <span id="step4Label" class="ml-2 text-green-600 font-medium">12井穴</span>
+                </div>
+                <div class="w-8 h-1 bg-amber-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">5</div>
+                    <span class="ml-2 text-amber-600 font-medium">诊断处方</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 扶阳派五个进程 -->
+        <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-6 mb-6 text-white shadow-xl">
+            <h2 class="text-2xl font-bold mb-4 flex items-center">
+                <i class="fa fa-road mr-3"></i>
+                扶阳派看病五个进程
+            </h2>
+            <div class="grid grid-cols-5 gap-4">
+                <div class="process-step text-center">
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="text-indigo-600 font-bold text-xl">1</span>
+                        </div>
+                        <p class="font-bold text-lg">切脉</p>
+                        <p class="text-xs text-indigo-100 mt-1">脉诊辨虚实</p>
+                    </div>
+                </div>
+                <div class="process-step text-center">
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="text-indigo-600 font-bold text-xl">2</span>
+                        </div>
+                        <p class="font-bold text-lg">辨证</p>
+                        <p class="text-xs text-indigo-100 mt-1">四诊合参</p>
+                    </div>
+                </div>
+                <div class="process-step text-center">
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="text-indigo-600 font-bold text-xl">3</span>
+                        </div>
+                        <p class="font-bold text-lg">立法</p>
+                        <p class="text-xs text-indigo-100 mt-1">选择治法</p>
+                    </div>
+                </div>
+                <div class="process-step text-center">
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="text-indigo-600 font-bold text-xl">4</span>
+                        </div>
+                        <p class="font-bold text-lg">遣药</p>
+                        <p class="text-xs text-indigo-100 mt-1">选择方药</p>
+                    </div>
+                </div>
+                <div class="process-step text-center">
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="text-indigo-600 font-bold text-xl">5</span>
+                        </div>
+                        <p class="font-bold text-lg">处方</p>
+                        <p class="text-xs text-indigo-100 mt-1">开具方剂</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 患者信息总览 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-user-circle text-amber-600 mr-2"></i>
+                患者信息总览
+            </h2>
+            <div id="patientSummary" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- 诊断数据汇总 -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            <!-- 问诊信息 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                    <i class="fa fa-comments text-blue-600 mr-2"></i>
+                    问诊信息
+                </h3>
+                <div id="consultationSummary" class="text-sm text-gray-600"></div>
+            </div>
+
+            <!-- 舌诊信息 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                    <i class="fa fa-eye text-red-600 mr-2"></i>
+                    舌诊信息
+                </h3>
+                <div id="tongueSummary" class="text-sm text-gray-600"></div>
+            </div>
+
+            <!-- 井穴/脉诊信息 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                    <i class="fa fa-hand-paper-o text-green-600 mr-2" id="step4Icon"></i>
+                    <span id="step4Title">12井穴检测</span>
+                </h3>
+                <div id="wellPointsSummary" class="text-sm text-gray-600"></div>
+            </div>
+        </div>
+
+        <!-- 脉诊录入模块（仅线下模式显示） -->
+        <div id="pulseDiagnosisSection" class="bg-white rounded-xl shadow-lg p-6 mb-6" style="display: none;">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center justify-between">
+                <span>
+                    <i class="fa fa-heartbeat text-red-600 mr-2"></i>
+                    脉法诊断
+                </span>
+                <button onclick="showPulseGuide()" class="text-sm px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white rounded">
+                    <i class="fa fa-book mr-1"></i>脉象指南
+                </button>
+            </h2>
+
+            <!-- 脉象选择区域 -->
+            <div class="space-y-4">
+                <!-- 按类别显示脉象 -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-3">
+                        <i class="fa fa-check-square-o mr-2 text-red-600"></i>选择脉象（可多选，常见脉象组合）
+                    </label>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- 浮沉类 -->
+                        <div class="border-2 border-gray-200 rounded-lg p-4">
+                            <h4 class="font-bold text-gray-800 mb-2 pb-2 border-b border-gray-200">
+                                <i class="fa fa-arrows-v mr-1 text-blue-600"></i>浮沉类（脉位）
+                            </h4>
+                            <div class="space-y-2">
+                                <label class="flex items-start cursor-pointer hover:bg-blue-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="浮脉" data-category="浮沉类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">浮脉</span>
+                                        <p class="text-xs text-gray-600">主表证、虚证</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-start cursor-pointer hover:bg-blue-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="沉脉" data-category="浮沉类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">沉脉</span>
+                                        <p class="text-xs text-gray-600">主里证、阳虚</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 迟数类 -->
+                        <div class="border-2 border-gray-200 rounded-lg p-4">
+                            <h4 class="font-bold text-gray-800 mb-2 pb-2 border-b border-gray-200">
+                                <i class="fa fa-clock-o mr-1 text-green-600"></i>迟数类（脉率）
+                            </h4>
+                            <div class="space-y-2">
+                                <label class="flex items-start cursor-pointer hover:bg-green-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="迟脉" data-category="迟数类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">迟脉</span>
+                                        <p class="text-xs text-gray-600">主寒证、阳虚</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-start cursor-pointer hover:bg-green-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="数脉" data-category="迟数类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">数脉</span>
+                                        <p class="text-xs text-gray-600">主热证、阴虚阳浮</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 虚实类 -->
+                        <div class="border-2 border-gray-200 rounded-lg p-4">
+                            <h4 class="font-bold text-gray-800 mb-2 pb-2 border-b border-gray-200">
+                                <i class="fa fa-adjust mr-1 text-purple-600"></i>虚实类（脉力）
+                            </h4>
+                            <div class="space-y-2">
+                                <label class="flex items-start cursor-pointer hover:bg-purple-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="虚脉" data-category="虚实类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">虚脉</span>
+                                        <p class="text-xs text-gray-600">气血两虚、阳虚</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-start cursor-pointer hover:bg-purple-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="实脉" data-category="虚实类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">实脉</span>
+                                        <p class="text-xs text-gray-600">实证、邪盛</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-start cursor-pointer hover:bg-purple-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="细脉" data-category="虚实类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">细脉</span>
+                                        <p class="text-xs text-gray-600">气血不足、阳虚</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-start cursor-pointer hover:bg-purple-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="微脉" data-category="虚实类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800 text-red-600">微脉 ⚠️</span>
+                                        <p class="text-xs text-red-600">阳气衰微（危重）</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 弦紧类 -->
+                        <div class="border-2 border-gray-200 rounded-lg p-4">
+                            <h4 class="font-bold text-gray-800 mb-2 pb-2 border-b border-gray-200">
+                                <i class="fa fa-exchange mr-1 text-orange-600"></i>弦紧类
+                            </h4>
+                            <div class="space-y-2">
+                                <label class="flex items-start cursor-pointer hover:bg-orange-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="弦脉" data-category="弦紧类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">弦脉</span>
+                                        <p class="text-xs text-gray-600">肝胆病、痛证</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-start cursor-pointer hover:bg-orange-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="紧脉" data-category="弦紧类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">紧脉</span>
+                                        <p class="text-xs text-gray-600">寒证、痛证</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 滑涩类 -->
+                        <div class="border-2 border-gray-200 rounded-lg p-4">
+                            <h4 class="font-bold text-gray-800 mb-2 pb-2 border-b border-gray-200">
+                                <i class="fa fa-tint mr-1 text-teal-600"></i>滑涩类
+                            </h4>
+                            <div class="space-y-2">
+                                <label class="flex items-start cursor-pointer hover:bg-teal-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="滑脉" data-category="滑涩类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">滑脉</span>
+                                        <p class="text-xs text-gray-600">痰湿、食积</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-start cursor-pointer hover:bg-teal-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="涩脉" data-category="滑涩类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">涩脉</span>
+                                        <p class="text-xs text-gray-600">血虚、血瘀</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 濡弱类 -->
+                        <div class="border-2 border-gray-200 rounded-lg p-4">
+                            <h4 class="font-bold text-gray-800 mb-2 pb-2 border-b border-gray-200">
+                                <i class="fa fa-battery-quarter mr-1 text-gray-600"></i>濡弱类
+                            </h4>
+                            <div class="space-y-2">
+                                <label class="flex items-start cursor-pointer hover:bg-gray-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="濡脉" data-category="濡弱类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">濡脉</span>
+                                        <p class="text-xs text-gray-600">虚证、湿困</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-start cursor-pointer hover:bg-gray-50 p-2 rounded">
+                                    <input type="checkbox" class="mr-2 mt-1 pulse-checkbox" value="弱脉" data-category="濡弱类" onchange="updatePulseSelection()">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">弱脉</span>
+                                        <p class="text-xs text-gray-600">气血不足、阳虚</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 更多脉象按钮 -->
+                    <div class="mt-4 text-center">
+                        <button onclick="showAllPulses()" class="text-sm px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg">
+                            <i class="fa fa-ellipsis-h mr-1"></i>显示全部28种脉象
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 已选脉象显示 -->
+                <div id="selectedPulsesDisplay" class="hidden mt-4 p-4 bg-gradient-to-r from-red-50 to-pink-50 border-2 border-red-200 rounded-lg">
+                    <h4 class="font-bold text-red-800 mb-2">
+                        <i class="fa fa-check-circle mr-2"></i>已选脉象
+                    </h4>
+                    <div id="selectedPulsesList" class="flex flex-wrap gap-2"></div>
+
+                    <!-- 脉象组合提示 -->
+                    <div id="pulseComboHint" class="hidden mt-3 p-3 bg-blue-50 border-l-4 border-blue-500 rounded">
+                        <p class="text-sm font-bold text-blue-800 mb-1">
+                            <i class="fa fa-lightbulb-o mr-1"></i>脉象组合提示
+                        </p>
+                        <p id="pulseComboMeaning" class="text-sm text-blue-700"></p>
+                    </div>
+
+                    <!-- 危重脉象警告 -->
+                    <div id="criticalPulseWarning" class="hidden mt-3 p-3 bg-red-100 border-l-4 border-red-600 rounded">
+                        <p class="text-sm font-bold text-red-800 mb-1">
+                            <i class="fa fa-exclamation-triangle mr-1"></i>危重脉象警告
+                        </p>
+                        <p id="criticalPulseMessage" class="text-sm text-red-700"></p>
+                    </div>
+
+                    <!-- 推荐证型 -->
+                    <div id="recommendedSyndromes" class="hidden mt-3 p-3 bg-green-50 border-l-4 border-green-500 rounded">
+                        <p class="text-sm font-bold text-green-800 mb-1">
+                            <i class="fa fa-star mr-1"></i>根据脉象推荐证型
+                        </p>
+                        <div id="recommendedSyndromesList" class="text-sm text-green-700"></div>
+                    </div>
+                </div>
+
+                <!-- 脉诊备注 -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        <i class="fa fa-edit mr-2 text-red-600"></i>脉诊综合描述
+                    </label>
+                    <textarea id="pulseNotes" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-red-500 outline-none" placeholder="描述脉象特点，如：左寸浮、左关弦、左尺沉至骨等..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- 扶阳三大治法选择 -->
+        <div id="treatmentMethodSection" class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2 flex items-center">
+                <i class="fa fa-flask text-amber-600 mr-3"></i>
+                扶阳派三大治法
+            </h2>
+            <p class="text-sm text-gray-600 mb-6">根据患者证型和阴阳虚实情况，选择合适的扶阳治法（原"四大治法"已简化为三大治法）</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 桂枝法 -->
+                <div class="method-card bg-white border-2 border-gray-200 rounded-xl p-6" onclick="selectMethod('guizhi')">
+                    <div class="flex items-start mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fa fa-leaf text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-1">桂枝法</h3>
+                            <p class="text-sm text-amber-600 font-medium">温通阳气，调和营卫</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <p class="text-sm text-gray-600"><strong>适应证：</strong>外有表寒、内有阳虚（表里俱虚寒）</p>
+                        <p class="text-sm text-gray-600"><strong>主症：</strong>恶风寒，自汗，脉浮缓弱</p>
+                        <p class="text-sm text-gray-600"><strong>核心思想：</strong>以桂枝为主药，温通阳气，调和营卫</p>
+                    </div>
+                    <div class="p-3 bg-amber-50 rounded-lg mb-3">
+                        <p class="text-sm font-bold text-amber-800 mb-1">口诀（六味药）：</p>
+                        <p class="text-lg font-bold text-amber-900">桂术楂草羊藿姜</p>
+                        <p class="text-xs text-amber-700 mt-1">桂枝、白术、山楂、甘草、淫羊藿、干姜</p>
+                    </div>
+                    <div class="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
+                        <p><strong>代表方剂：</strong>桂枝汤、桂枝加附子汤、桂枝加龙骨牡蛎汤等</p>
+                    </div>
+                </div>
+
+                <!-- 附子法 -->
+                <div class="method-card bg-white border-2 border-gray-200 rounded-xl p-6" onclick="selectMethod('fuzi')">
+                    <div class="flex items-start mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-600 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fa fa-fire text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-1">附子法</h3>
+                            <p class="text-sm text-red-600 font-medium">回阳救逆，补火助阳</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <p class="text-sm text-gray-600"><strong>适应证：</strong>里有虚寒、无外邪表证</p>
+                        <p class="text-sm text-gray-600"><strong>主症：</strong>畏寒肢冷，精神萎靡，脉沉微弱</p>
+                        <p class="text-sm text-gray-600"><strong>核心思想：</strong>以附子为主药，大补元阳，回阳救逆</p>
+                    </div>
+                    <div class="p-3 bg-red-50 rounded-lg mb-3">
+                        <p class="text-sm font-bold text-red-800 mb-1">口诀（五味药）：</p>
+                        <p class="text-lg font-bold text-red-900">附术草羊藿姜</p>
+                        <p class="text-xs text-red-700 mt-1">附子、白术、甘草、淫羊藿、干姜</p>
+                        <p class="text-xs text-red-800 mt-2 font-bold">⚠️ 用量：附子60-90g，重症90-150g</p>
+                    </div>
+                    <div class="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
+                        <p><strong>代表方剂：</strong>四逆汤、附子理中汤、真武汤、附子汤等</p>
+                    </div>
+                </div>
+
+                <!-- 非附桂法 -->
+                <div class="method-card bg-white border-2 border-gray-200 rounded-xl p-6" onclick="selectMethod('feifugui')">
+                    <div class="flex items-start mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fa fa-pagelines text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-1">非附桂法</h3>
+                            <p class="text-sm text-green-600 font-medium">其他治疗方法</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <p class="text-sm text-gray-600"><strong>适应证：</strong>不宜直接用桂附，或需配合其他方法</p>
+                        <p class="text-sm text-gray-600"><strong>主症：</strong>阴虚阳浮、虚阳上越、或热邪夹杂</p>
+                        <p class="text-sm text-gray-600"><strong>核心思想：</strong>引火归元，或清热扶阳并用</p>
+                    </div>
+                    <div class="p-3 bg-green-50 rounded-lg mb-3">
+                        <p class="text-sm font-bold text-green-800 mb-1">常用方法：</p>
+                        <p class="text-sm text-green-700">• 引火归元法（肾气丸类）</p>
+                        <p class="text-sm text-green-700">• 补中益气法</p>
+                        <p class="text-sm text-green-700">• 妇科调经法</p>
+                        <p class="text-sm text-green-700">• 清热扶阳并用</p>
+                    </div>
+                    <div class="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
+                        <p><strong>代表方剂：</strong>金匮肾气丸、补中益气汤、当归四逆汤等</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="selectedMethod" class="mt-6 p-4 bg-amber-100 border-2 border-amber-300 rounded-lg hidden">
+                <p class="text-amber-800 font-bold">✓ 已选择治法：<span id="methodName"></span></p>
+            </div>
+        </div>
+
+        <!-- 治疗次第 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-sort-amount-asc text-amber-600 mr-2"></i>
+                治疗次第（三个阶段）
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg">
+                    <h4 class="font-bold text-red-800 mb-2">第一步：祛邪</h4>
+                    <p class="text-sm text-red-700">先去除外邪、痰饮、湿浊等病理产物，为扶阳创造条件</p>
+                    <p class="text-xs text-red-600 mt-2">例：化痰、利湿、通便等</p>
+                </div>
+                <div class="p-4 bg-blue-50 border-l-4 border-blue-500 rounded-lg">
+                    <h4 class="font-bold text-blue-800 mb-2">第二步：建中</h4>
+                    <p class="text-sm text-blue-700">恢复脾胃功能，建立中焦运化之力，为填精打基础</p>
+                    <p class="text-xs text-blue-600 mt-2">例：健脾和胃、温中散寒</p>
+                </div>
+                <div class="p-4 bg-green-50 border-l-4 border-green-500 rounded-lg">
+                    <h4 class="font-bold text-green-800 mb-2">第三步：填精</h4>
+                    <p class="text-sm text-green-700">补益精血，填补肾精，巩固疗效，防止复发</p>
+                    <p class="text-xs text-green-600 mt-2">例：补肾填精、益气养血</p>
+                </div>
+            </div>
+            <div class="mt-4 p-3 bg-yellow-50 border-l-4 border-yellow-500 rounded">
+                <p class="text-sm text-yellow-800">
+                    <i class="fa fa-lightbulb-o mr-2"></i>
+                    <strong>重要原则</strong>：次第不可颠倒，邪未祛不可填补，中焦未建不可峻补
+                </p>
+            </div>
+        </div>
+
+        <!-- 用药禁忌 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-exclamation-triangle text-red-600 mr-2"></i>
+                用药禁忌与注意事项
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 bg-red-50 rounded-lg border border-red-200">
+                    <h4 class="font-bold text-red-800 mb-2">不宜使用桂枝法、附子法：</h4>
+                    <ul class="text-sm text-red-700 space-y-1">
+                        <li>• 真阴虚损、虚火上炎者</li>
+                        <li>• 热证、实证明显者</li>
+                        <li>• 孕妇慎用附子</li>
+                        <li>• 阴虚阳浮、格阳证（需引火归元）</li>
+                    </ul>
+                </div>
+                <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <h4 class="font-bold text-yellow-800 mb-2">使用附子注意事项：</h4>
+                    <ul class="text-sm text-yellow-700 space-y-1">
+                        <li>• 必须久煎（至少60分钟）</li>
+                        <li>• 用量根据病情调整（60-150g）</li>
+                        <li>• 观察患者反应，及时调整</li>
+                        <li>• 告知患者可能出现的反应</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 辨证分析 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fa fa-graduation-cap text-amber-600 mr-2"></i>
+                辨证分析与诊断记录
+            </h2>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        <i class="fa fa-stethoscope mr-2 text-amber-600"></i>证型诊断（中原火神理论24种证型）
+                    </label>
+                    <select id="syndrome" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-amber-500 outline-none">
+                        <option value="">请选择证型</option>
+                        <option value="yang-deficiency">1. 阳虚证</option>
+                        <option value="yin-deficiency">2. 阴虚证</option>
+                        <option value="yin-yang-deficiency">3. 阴阳两虚证</option>
+                        <option value="qi-blood-deficiency">4. 气血两虚证</option>
+                        <option value="yin-excess-yang-decline">5. 阴盛阳衰</option>
+                        <option value="yin-cold-obstruction">6. 阴寒内盛，经络不畅</option>
+                        <option value="yang-deficiency-phlegm">7. 阳虚阴盛，痰湿淤堵</option>
+                        <option value="yang-deficiency-water">8. 阳虚水泛</option>
+                        <option value="yang-deficiency-blood-stasis">9. 阳虚阴盛，血脉瘀滞</option>
+                        <option value="yang-deficiency-qi-disorder">10. 阳虚阴盛，气化失调</option>
+                        <option value="upper-heat-lower-cold">11. 上热下寒</option>
+                        <option value="heart-kidney-disorder">12. 心肾不交</option>
+                        <option value="yin-deficiency-yang-float">13. 阴虚伴虚阳外越</option>
+                        <option value="middle-jiao-disorder">14. 中焦不运</option>
+                        <option value="yin-excess-yang-rejection">15. 阴盛格阳</option>
+                        <option value="liver-qi-stagnation">16. 肝气不畅</option>
+                        <option value="heart-fire-not-descend">17. 离火不降</option>
+                        <option value="yangming-not-descend">18. 阳明不降</option>
+                        <option value="heart-yang-deficiency">19. 心阳虚衰</option>
+                        <option value="lung-qi-not-descend">20. 肺气不降</option>
+                        <option value="kidney-yang-deficiency">21. 肾阳虚衰</option>
+                        <option value="yang-not-enter-yin">22. 阳不入阴</option>
+                        <option value="essence-yang-weak">23. 精亏阳弱</option>
+                        <option value="yin-yang-both-deficiency">24. 阴阳两虚</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        <i class="fa fa-medkit mr-2 text-amber-600"></i>治疗原则
+                    </label>
+                    <textarea id="treatment-principle" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-amber-500 outline-none" placeholder="如：温阳散寒、扶阳固本、调和营卫等"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        <i class="fa fa-file-text-o mr-2 text-amber-600"></i>综合分析与诊断依据
+                    </label>
+                    <textarea id="diagnosis-notes" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-amber-500 outline-none" placeholder="结合四诊信息（问诊、舌诊、井穴检测等）进行综合分析，说明选择该治法的依据..."></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        <i class="fa fa-check-circle mr-2 text-amber-600"></i>是否适合扶阳派治疗
+                    </label>
+                    <div class="flex space-x-4">
+                        <label class="flex items-center">
+                            <input type="radio" name="suitable" value="yes" class="mr-2 text-amber-500" onchange="toggleUnsuitableAdvice()">
+                            <span>适合</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="suitable" value="conditional" class="mr-2 text-amber-500" onchange="toggleUnsuitableAdvice()">
+                            <span>需要配合其他治疗</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="suitable" value="no" class="mr-2 text-amber-500" onchange="toggleUnsuitableAdvice()">
+                            <span>不适合（建议其他中医调理方法）</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 不适合建议摘要显示（填写后显示） -->
+                <div id="unsuitableAdviceSummary" class="hidden mt-4 p-4 bg-orange-50 border-2 border-orange-300 rounded-lg">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-bold text-orange-800">
+                            <i class="fa fa-lightbulb-o mr-2"></i>不适合扶阳派治疗的建议
+                        </h4>
+                        <button onclick="openUnsuitableAdviceDialog()" class="text-orange-600 hover:text-orange-800 text-sm">
+                            <i class="fa fa-edit mr-1"></i>修改
+                        </button>
+                    </div>
+                    <div id="adviceSummaryContent" class="text-sm text-gray-700 space-y-2">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部操作按钮 -->
+        <div class="flex justify-end space-x-4 mt-6">
+            <button onclick="goBack()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                <i class="fa fa-arrow-left mr-2"></i>上一步
+            </button>
+            <button onclick="nextStep()" class="px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg hover:from-amber-600 hover:to-orange-700 transition-all shadow-lg">
+                <i class="fa fa-arrow-right mr-2"></i>下一步：开具处方
+            </button>
+        </div>
+    </div>
+
+    <!-- 不适合扶阳派治疗的建议模态对话框 -->
+    <div id="unsuitableAdviceModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <!-- 对话框头部 -->
+            <div class="bg-gradient-to-r from-orange-500 to-red-500 text-white p-6 rounded-t-2xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold flex items-center">
+                            <i class="fa fa-exclamation-circle mr-3"></i>
+                            不适合扶阳派治疗
+                        </h3>
+                        <p class="text-orange-100 text-sm mt-2">请填写专业建议，为患者指明调理方向</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 对话框内容 -->
+            <div class="p-6 space-y-5">
+                <!-- 重要提示 -->
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                    <p class="text-sm text-yellow-800 flex items-start">
+                        <i class="fa fa-info-circle mr-2 mt-0.5"></i>
+                        <span><strong>重要：</strong>建议内容将直接发送给患者，请给予明确的中医调理方向，不要涉及西医内容。</span>
+                    </p>
+                </div>
+
+                <!-- 不适合原因 -->
+                <div>
+                    <label class="block text-gray-800 font-bold mb-2 flex items-center">
+                        <i class="fa fa-heartbeat text-orange-600 mr-2"></i>
+                        不适合原因 <span class="text-red-500 ml-1">*</span>
+                    </label>
+                    <select id="modalUnsuitableReason" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all">
+                        <option value="">请选择原因</option>
+                        <option value="heat-syndrome">热证/实证明显，不宜温补</option>
+                        <option value="yin-deficiency">真阴虚损，需滋阴为主</option>
+                        <option value="pregnancy">孕妇，附子类药物禁忌</option>
+                        <option value="qi-stagnation">气滞血瘀，需先疏通</option>
+                        <option value="dampness-heat">湿热内蕴，需先清化</option>
+                        <option value="phlegm-dampness">痰湿阻滞，需先化痰</option>
+                        <option value="liver-qi">肝气郁结，需先疏肝</option>
+                        <option value="other">其他原因</option>
+                    </select>
+                </div>
+
+                <!-- 具体建议 -->
+                <div>
+                    <label class="block text-gray-800 font-bold mb-2 flex items-center">
+                        <i class="fa fa-comments text-orange-600 mr-2"></i>
+                        具体建议（中医调理方向） <span class="text-red-500 ml-1">*</span>
+                    </label>
+                    <textarea id="modalUnsuitableAdvice" rows="5" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all resize-none" placeholder="请详细描述建议的中医调理方向，例如：&#10;• 建议先采用健脾化湿法，调理脾胃功能&#10;• 建议采用滋阴清热法，待阴液充足后再考虑扶阳&#10;• 建议采用针灸配合中药疏通经络，解除气滞血瘀&#10;• 建议先调理肝气，待肝郁解除后再温阳扶正"></textarea>
+                    <p class="text-xs text-gray-500 mt-1">
+                        <i class="fa fa-lightbulb-o mr-1"></i>
+                        建议至少填写50字，详细说明调理思路和方向
+                    </p>
+                </div>
+
+                <!-- 推荐调理方向 -->
+                <div>
+                    <label class="block text-gray-800 font-bold mb-2 flex items-center">
+                        <i class="fa fa-compass text-orange-600 mr-2"></i>
+                        推荐调理方向 <span class="text-red-500 ml-1">*</span>
+                    </label>
+                    <input type="text" id="modalReferralSuggestion" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all" placeholder="如：建议先用滋阴法调理、建议针灸配合中药治疗、建议寻找擅长清热化湿的中医师">
+                    <p class="text-xs text-gray-500 mt-1">
+                        <i class="fa fa-user-md mr-1"></i>
+                        给患者指明具体的治疗方式或寻找专长医师的方向
+                    </p>
+                </div>
+
+                <!-- 错误提示 -->
+                <div id="modalErrorMessage" class="hidden bg-red-50 border-l-4 border-red-500 p-4 rounded">
+                    <p class="text-sm text-red-800 flex items-center">
+                        <i class="fa fa-exclamation-triangle mr-2"></i>
+                        <span id="modalErrorText"></span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 对话框底部按钮 -->
+            <div class="bg-gray-50 px-6 py-4 rounded-b-2xl flex justify-end space-x-3">
+                <button onclick="cancelUnsuitableAdviceDialog()" class="px-6 py-2.5 border-2 border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors font-medium">
+                    <i class="fa fa-times mr-2"></i>取消
+                </button>
+                <button onclick="saveUnsuitableAdvice()" class="px-6 py-2.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-lg hover:from-orange-600 hover:to-red-600 transition-all shadow-lg font-bold">
+                    <i class="fa fa-check mr-2"></i>保存建议
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 回首页函数 - 根据模式跳转到对应的首页
+        function goHome() {
+            const mode = localStorage.getItem('consultationMode') || 'online';
+            if (mode === 'online') {
+                location.href = 'home.html';
+            } else {
+                location.href = 'home-offline.html';
+            }
+        }
+
+        // 加载数据管理器
+        const dataManager = {
+            getConsultationMode() {
+                const mode = localStorage.getItem('consultationMode');
+                return mode || 'online';
+            }
+        };
+
+        // 根据模式更新流程指示器标签
+        const consultationMode = dataManager.getConsultationMode();
+        const isOnline = consultationMode === 'online';
+
+        if (isOnline) {
+            document.getElementById('step2Label').textContent = '视频问诊';
+            document.getElementById('step4Label').textContent = '12井穴';
+            document.getElementById('step4Title').textContent = '12井穴检测';
+            document.getElementById('step4Icon').className = 'fa fa-hand-paper-o text-green-600 mr-2';
+        } else {
+            document.getElementById('step2Label').textContent = '现场问诊';
+            document.getElementById('step4Label').textContent = '脉诊';
+            document.getElementById('step4Title').textContent = '脉诊';
+            document.getElementById('step4Icon').className = 'fa fa-heartbeat text-green-600 mr-2';
+            // 显示脉诊录入模块
+            document.getElementById('pulseDiagnosisSection').style.display = 'block';
+        }
+
+        // 加载患者数据
+        const patientData = JSON.parse(localStorage.getItem('currentPatient') || '{}');
+        let selectedMethodType = '';
+
+
+        // 显示患者信息
+        if (patientData.name) {
+            document.getElementById('patientName').textContent = `患者：${patientData.name}`;
+
+            const summaryHTML = `
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="text-xs text-gray-500">姓名</p>
+                    <p class="font-bold">${patientData.name}</p>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="text-xs text-gray-500">性别/年龄</p>
+                    <p class="font-bold">${patientData.gender === 'male' ? '男' : '女'} / ${patientData.age}岁</p>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="text-xs text-gray-500">联系电话</p>
+                    <p class="font-bold">${patientData.phone}</p>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="text-xs text-gray-500">主要症状</p>
+                    <p class="font-bold text-sm">${patientData.symptoms ? patientData.symptoms.substring(0, 30) + '...' : '未填写'}</p>
+                </div>
+            `;
+            document.getElementById('patientSummary').innerHTML = summaryHTML;
+        }
+
+        // 显示问诊信息
+        if (patientData.consultationData) {
+            const consult = patientData.consultationData;
+            document.getElementById('consultationSummary').innerHTML = `
+                <div class="space-y-2">
+                    <p><strong>主要问题：</strong>${consult.mainProblem || '未填写'}</p>
+                    <p><strong>汗：</strong>${consult.sweat || '未选择'}</p>
+                    <p><strong>睡眠：</strong>${consult.sleep || '未选择'}</p>
+                    <p><strong>手脚：</strong>${consult.limbs || '未选择'}</p>
+                </div>
+            `;
+        }
+
+        // 显示舌诊信息
+        if (patientData.tongueData) {
+            const tongue = patientData.tongueData;
+            const colorMap = {
+                'pale': '淡白舌（阳虚）',
+                'light-red': '淡红舌（正常）',
+                'red': '红舌（热证）',
+                'crimson': '绛舌（热盛）',
+                'purple': '紫舌（血瘀）'
+            };
+            document.getElementById('tongueSummary').innerHTML = `
+                <div class="space-y-2">
+                    <p><strong>舌质：</strong><span class="text-red-600">${colorMap[tongue.color] || tongue.color}</span></p>
+                    <p><strong>舌苔：</strong>${tongue.coatingColor || '未填写'} / ${tongue.coatingThickness || '未填写'}</p>
+                    <p><strong>润燥：</strong>${tongue.coatingMoisture || '未填写'}</p>
+                    <p><strong>舌下络脉：</strong>${tongue.sublingualVeins || '未填写'}</p>
+                    <p><strong>照片：</strong>舌背${tongue.tongueBackCount || 0}张，舌腹${tongue.tongueBellyCount || 0}张</p>
+                </div>
+            `;
+        }
+
+        // 显示井穴信息（新版数值格式）
+        if (patientData.wellPointsData) {
+            const wellPoints = patientData.wellPointsData;
+            let highValues = 0;
+            let normalValues = 0;
+            let lowValues = 0;
+            let totalMeasured = 0;
+
+            Object.keys(wellPoints).forEach(pointName => {
+                const point = wellPoints[pointName];
+                if (point && typeof point === 'object') {
+                    // 新版格式：{left: value, right: value}
+                    if (point.left !== null && point.left !== undefined) {
+                        totalMeasured++;
+                        if (point.left > 8) highValues++;
+                        else if (point.left < 3) lowValues++;
+                        else normalValues++;
+                    }
+                    if (point.right !== null && point.right !== undefined) {
+                        totalMeasured++;
+                        if (point.right > 8) highValues++;
+                        else if (point.right < 3) lowValues++;
+                        else normalValues++;
+                    }
+                }
+            });
+
+            document.getElementById('wellPointsSummary').innerHTML = `
+                <div class="space-y-2">
+                    <p><strong>测量数量：</strong>${totalMeasured}个测量值</p>
+                    <div class="grid grid-cols-3 gap-2 text-xs">
+                        <div class="bg-blue-100 p-2 rounded text-center">
+                            <span class="font-bold">${highValues}</span> 高值(>8s)
+                        </div>
+                        <div class="bg-green-100 p-2 rounded text-center">
+                            <span class="font-bold">${normalValues}</span> 正常(3-8s)
+                        </div>
+                        <div class="bg-orange-100 p-2 rounded text-center">
+                            <span class="font-bold">${lowValues}</span> 低值(<3s)
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 显示脉诊信息（线下模式）
+        if (patientData.pulseData && !isOnline) {
+            const pulse = patientData.pulseData;
+            let summaryHTML = '<div class="space-y-2">';
+
+            // 总体脉象
+            if (pulse.overall) {
+                summaryHTML += `<p><strong>总体脉象：</strong>${pulse.overall.characteristic || '未填写'}</p>`;
+            }
+
+            // 左尺脉至骨（最重要）
+            if (pulse.left && pulse.left.chi) {
+                const chiChecked = pulse.left.chi.checked || [];
+                if (chiChecked.includes('至骨')) {
+                    summaryHTML += `<p class="text-red-600 font-bold"><strong>左尺脉：</strong>至骨（阳虚重要指征）</p>`;
+                } else {
+                    summaryHTML += `<p><strong>左尺脉：</strong>${chiChecked.join('、') || '正常'}</p>`;
+                }
+            }
+
+            // 综合分析
+            if (pulse.comprehensive) {
+                summaryHTML += `<p class="mt-2 text-gray-700"><strong>综合分析：</strong>${pulse.comprehensive.substring(0, 100)}${pulse.comprehensive.length > 100 ? '...' : ''}</p>`;
+            }
+
+            summaryHTML += '</div>';
+            document.getElementById('wellPointsSummary').innerHTML = summaryHTML;
+        }
+
+        // 页面加载完成后的初始化
+        window.addEventListener('DOMContentLoaded', function() {
+
+            // 如果之前选择了"不适合"并填写了建议，显示摘要
+            if (patientData.diagnosis && patientData.diagnosis.suitable === 'no') {
+                // 勾选"不适合"选项
+                const unsuitable = document.querySelector('input[name="suitable"][value="no"]');
+                if (unsuitable) {
+                    unsuitable.checked = true;
+                }
+                // 显示建议摘要
+                updateUnsuitableAdviceSummary();
+            }
+        });
+
+        function selectMethod(method) {
+            // 移除所有选中状态
+            document.querySelectorAll('.method-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            // 添加选中状态
+            event.currentTarget.classList.add('selected');
+            selectedMethodType = method;
+
+            // 显示选中提示
+            const methodNames = {
+                'guizhi': '桂枝法',
+                'fuzi': '附子法',
+                'feifugui': '非附桂法'
+            };
+
+            document.getElementById('methodName').textContent = methodNames[method];
+            document.getElementById('selectedMethod').classList.remove('hidden');
+        }
+
+        // 切换不适合建议框的显示 - 打开模态对话框
+        function toggleUnsuitableAdvice() {
+            const suitable = document.querySelector('input[name="suitable"]:checked');
+            if (suitable && suitable.value === 'no') {
+                openUnsuitableAdviceDialog();
+            } else {
+                // 如果选择了"适合"或"需要配合其他治疗"，隐藏摘要
+                document.getElementById('unsuitableAdviceSummary').classList.add('hidden');
+                // 清除保存的建议数据
+                if (patientData.diagnosis && patientData.diagnosis.unsuitableData) {
+                    delete patientData.diagnosis.unsuitableData;
+                }
+            }
+        }
+
+        // 打开不适合建议对话框
+        function openUnsuitableAdviceDialog() {
+            const modal = document.getElementById('unsuitableAdviceModal');
+            modal.classList.remove('hidden');
+
+            // 如果之前已经填写过，加载数据
+            if (patientData.diagnosis && patientData.diagnosis.unsuitableData) {
+                const data = patientData.diagnosis.unsuitableData;
+                document.getElementById('modalUnsuitableReason').value = data.reason || '';
+                document.getElementById('modalUnsuitableAdvice').value = data.advice || '';
+                document.getElementById('modalReferralSuggestion').value = data.referral || '';
+            }
+
+            // 清除错误提示
+            document.getElementById('modalErrorMessage').classList.add('hidden');
+
+            // 防止页面滚动
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 取消对话框（未保存就取消）
+        function cancelUnsuitableAdviceDialog() {
+            // 如果还没有保存过建议，将"不适合"选项取消
+            if (!patientData.diagnosis || !patientData.diagnosis.unsuitableData) {
+                const radios = document.querySelectorAll('input[name="suitable"]');
+                radios.forEach(radio => radio.checked = false);
+            }
+
+            closeUnsuitableAdviceModal();
+        }
+
+        // 关闭模态对话框
+        function closeUnsuitableAdviceModal() {
+            const modal = document.getElementById('unsuitableAdviceModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 保存不适合建议
+        function saveUnsuitableAdvice() {
+            const reason = document.getElementById('modalUnsuitableReason').value.trim();
+            const advice = document.getElementById('modalUnsuitableAdvice').value.trim();
+            const referral = document.getElementById('modalReferralSuggestion').value.trim();
+
+            const errorMessageDiv = document.getElementById('modalErrorMessage');
+            const errorText = document.getElementById('modalErrorText');
+
+            // 验证必填项
+            if (!reason) {
+                errorText.textContent = '请选择不适合的原因';
+                errorMessageDiv.classList.remove('hidden');
+                document.getElementById('modalUnsuitableReason').focus();
+                return;
+            }
+
+            if (!advice || advice.length < 20) {
+                errorText.textContent = '请填写具体建议，至少20字，详细说明调理方向';
+                errorMessageDiv.classList.remove('hidden');
+                document.getElementById('modalUnsuitableAdvice').focus();
+                return;
+            }
+
+            if (!referral) {
+                errorText.textContent = '请填写推荐调理方向';
+                errorMessageDiv.classList.remove('hidden');
+                document.getElementById('modalReferralSuggestion').focus();
+                return;
+            }
+
+            // 保存数据
+            if (!patientData.diagnosis) {
+                patientData.diagnosis = {};
+            }
+
+            patientData.diagnosis.unsuitableData = {
+                reason: reason,
+                advice: advice,
+                referral: referral,
+                timestamp: new Date().toISOString()
+            };
+
+            // 更新摘要显示
+            updateUnsuitableAdviceSummary();
+
+            // 关闭对话框
+            closeUnsuitableAdviceModal();
+
+            // 显示成功提示
+            showToast('建议已保存', 'success');
+        }
+
+        // 更新建议摘要显示
+        function updateUnsuitableAdviceSummary() {
+            if (!patientData.diagnosis || !patientData.diagnosis.unsuitableData) {
+                document.getElementById('unsuitableAdviceSummary').classList.add('hidden');
+                return;
+            }
+
+            const data = patientData.diagnosis.unsuitableData;
+            const summaryDiv = document.getElementById('unsuitableAdviceSummary');
+            const contentDiv = document.getElementById('adviceSummaryContent');
+
+            // 原因映射
+            const reasonMap = {
+                'heat-syndrome': '热证/实证明显，不宜温补',
+                'yin-deficiency': '真阴虚损，需滋阴为主',
+                'pregnancy': '孕妇，附子类药物禁忌',
+                'qi-stagnation': '气滞血瘀，需先疏通',
+                'dampness-heat': '湿热内蕴，需先清化',
+                'phlegm-dampness': '痰湿阻滞，需先化痰',
+                'liver-qi': '肝气郁结，需先疏肝',
+                'other': '其他原因'
+            };
+
+            contentDiv.innerHTML = `
+                <div class="pb-2 border-b border-orange-200">
+                    <p class="font-bold text-orange-800">
+                        <i class="fa fa-heartbeat mr-2"></i>不适合原因：
+                    </p>
+                    <p class="ml-6 mt-1">${reasonMap[data.reason] || data.reason}</p>
+                </div>
+                <div class="pb-2 border-b border-orange-200">
+                    <p class="font-bold text-orange-800">
+                        <i class="fa fa-comments mr-2"></i>具体建议：
+                    </p>
+                    <p class="ml-6 mt-1 whitespace-pre-wrap">${data.advice}</p>
+                </div>
+                <div>
+                    <p class="font-bold text-orange-800">
+                        <i class="fa fa-compass mr-2"></i>推荐调理方向：
+                    </p>
+                    <p class="ml-6 mt-1">${data.referral}</p>
+                </div>
+            `;
+
+            summaryDiv.classList.remove('hidden');
+        }
+
+        // 显示提示消息
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            const bgColors = {
+                'success': 'bg-green-500',
+                'error': 'bg-red-500',
+                'info': 'bg-blue-500',
+                'warning': 'bg-yellow-500'
+            };
+            const icons = {
+                'success': 'fa-check-circle',
+                'error': 'fa-exclamation-circle',
+                'info': 'fa-info-circle',
+                'warning': 'fa-exclamation-triangle'
+            };
+
+            toast.className = `fixed top-4 right-4 ${bgColors[type]} text-white px-6 py-3 rounded-lg shadow-xl z-50 flex items-center`;
+            toast.innerHTML = `<i class="fa ${icons[type]} mr-2"></i>${message}`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.transition = 'opacity 0.3s';
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        function goBack() {
+            if (confirm('返回上一步将丢失当前诊断分析，确定返回吗？')) {
+                // 根据模式跳转到不同页面
+                if (isOnline) {
+                    window.location.href = 'well-points.html';
+                } else {
+                    window.location.href = 'pulse-diagnosis.html';
+                }
+            }
+        }
+
+        function nextStep() {
+            const suitable = document.querySelector('input[name="suitable"]:checked');
+
+            // 如果选择了"不适合"，必须填写建议
+            if (suitable && suitable.value === 'no') {
+                if (!patientData.diagnosis || !patientData.diagnosis.unsuitableData) {
+                    showToast('请填写不适合扶阳派治疗的建议', 'warning');
+                    openUnsuitableAdviceDialog();
+                    return;
+                }
+            }
+
+            // 保存诊断数据
+            if (!patientData.diagnosis) {
+                patientData.diagnosis = {};
+            }
+
+            // 更新诊断基本信息
+            patientData.diagnosis.method = selectedMethodType || '';
+            patientData.diagnosis.syndrome = document.getElementById('syndrome').value;
+            patientData.diagnosis.treatmentPrinciple = document.getElementById('treatment-principle').value;
+            patientData.diagnosis.notes = document.getElementById('diagnosis-notes').value;
+            patientData.diagnosis.suitable = suitable ? suitable.value : '';
+
+            // 如果选择了"适合"或"需要配合其他治疗"，清除unsuitableData
+            if (!suitable || suitable.value !== 'no') {
+                if (patientData.diagnosis.unsuitableData) {
+                    delete patientData.diagnosis.unsuitableData;
+                }
+            }
+
+            localStorage.setItem('currentPatient', JSON.stringify(patientData));
+
+            // 如果不适合扶阳派治疗，直接跳转到患者视图页面（不开处方）
+            if (suitable && suitable.value === 'no') {
+                if (confirm('该患者不适合扶阳派治疗，将不开具处方。是否确认完成本次诊断？')) {
+                    // 保存到历史记录
+                    saveToHistory();
+                    // 跳转到患者列表页面
+                    showToast('诊断记录已保存，建议已发送给患者', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'patient-list.html';
+                    }, 1500);
+                }
+                return;
+            }
+
+            // 跳转到处方页面，传递治法参数以实现自动预填
+            const methodParam = selectedMethodType ? '?method=' + selectedMethodType : '';
+            window.location.href = 'prescription.html' + methodParam;
+        }
+
+        // 保存到历史记录
+        function saveToHistory() {
+            // 获取历史记录
+            let history = JSON.parse(localStorage.getItem('patientHistory') || '[]');
+
+            // 添加完成时间
+            patientData.completedAt = new Date().toISOString();
+            patientData.status = 'unsuitable'; // 标记为不适合
+
+            // 添加到历史记录
+            history.unshift(patientData);
+
+            // 限制历史记录数量（最多保存100条）
+            if (history.length > 100) {
+                history = history.slice(0, 100);
+            }
+
+            // 保存
+            localStorage.setItem('patientHistory', JSON.stringify(history));
+        }
+
+        // ========== 脉诊相关功能 ==========
+
+        // 更新脉象选择
+        function updatePulseSelection() {
+            const selectedCheckboxes = document.querySelectorAll('.pulse-checkbox:checked');
+            const selectedPulses = Array.from(selectedCheckboxes).map(cb => cb.value);
+
+            if (selectedPulses.length === 0) {
+                document.getElementById('selectedPulsesDisplay').classList.add('hidden');
+                return;
+            }
+
+            // 显示已选脉象
+            document.getElementById('selectedPulsesDisplay').classList.remove('hidden');
+
+            // 更新已选脉象列表
+            const pulsesList = document.getElementById('selectedPulsesList');
+            pulsesList.innerHTML = selectedPulses.map(pulse => {
+                const pulseInfo = getPulseByName(pulse);
+                return `
+                    <span class="inline-flex items-center px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">
+                        <i class="fa fa-heartbeat mr-1"></i>${pulse}
+                        <button onclick="removePulse('${pulse}')" class="ml-2 text-red-600 hover:text-red-800">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </span>
+                `;
+            }).join('');
+
+            // 检查脉象组合
+            if (selectedPulses.length === 2) {
+                const comboInfo = getPulseComboInfo(selectedPulses[0], selectedPulses[1]);
+                if (comboInfo) {
+                    document.getElementById('pulseComboHint').classList.remove('hidden');
+                    document.getElementById('pulseComboMeaning').innerHTML = `
+                        <strong>${comboInfo.name}：</strong>${comboInfo.meaning}<br>
+                        <span class="text-xs">建议治法：${comboInfo.treatment}</span>
+                    `;
+                } else {
+                    document.getElementById('pulseComboHint').classList.add('hidden');
+                }
+            } else {
+                document.getElementById('pulseComboHint').classList.add('hidden');
+            }
+
+            // 检查危重脉象
+            let hasCritical = false;
+            let criticalMessages = [];
+            selectedPulses.forEach(pulse => {
+                const check = checkCriticalPulse(pulse);
+                if (check.critical) {
+                    hasCritical = true;
+                    criticalMessages.push(check.warning);
+                }
+            });
+
+            if (hasCritical) {
+                document.getElementById('criticalPulseWarning').classList.remove('hidden');
+                document.getElementById('criticalPulseMessage').innerHTML = criticalMessages.join('<br>');
+            } else {
+                document.getElementById('criticalPulseWarning').classList.add('hidden');
+            }
+
+            // 推荐证型
+            const recommendedSyndromes = getSyndromesByPulses(selectedPulses);
+            if (recommendedSyndromes.length > 0) {
+                document.getElementById('recommendedSyndromes').classList.remove('hidden');
+                document.getElementById('recommendedSyndromesList').innerHTML =
+                    recommendedSyndromes.slice(0, 5).map(syndrome =>
+                        `<span class="inline-block px-2 py-1 bg-green-100 text-green-800 rounded text-xs mr-2 mb-1">${syndrome}</span>`
+                    ).join('');
+            } else {
+                document.getElementById('recommendedSyndromes').classList.add('hidden');
+            }
+
+            // 保存到patientData
+            if (!patientData.pulseData) {
+                patientData.pulseData = {};
+            }
+            patientData.pulseData.selectedPulses = selectedPulses;
+            patientData.pulseData.notes = document.getElementById('pulseNotes')?.value || '';
+            localStorage.setItem('currentPatient', JSON.stringify(patientData));
+        }
+
+        // 移除脉象
+        function removePulse(pulseName) {
+            const checkbox = Array.from(document.querySelectorAll('.pulse-checkbox')).find(cb => cb.value === pulseName);
+            if (checkbox) {
+                checkbox.checked = false;
+                updatePulseSelection();
+            }
+        }
+
+        // 显示脉象指南弹窗
+        function showPulseGuide() {
+            const categories = getPulseCategories();
+
+            let html = `
+                <div class="space-y-4 max-h-[70vh] overflow-y-auto">
+                    <div class="p-4 bg-red-50 border-2 border-red-300 rounded-lg">
+                        <h4 class="font-bold text-red-800 mb-2">
+                            <i class="fa fa-book mr-2"></i>脉法诊断指南
+                        </h4>
+                        <p class="text-sm text-red-700">
+                            脉诊是中医四诊之首，扶阳派尤重脉诊。脉象反映人体阴阳气血盛衰，
+                            是辨证论治的重要依据。
+                        </p>
+                    </div>
+            `;
+
+            categories.forEach(category => {
+                const pulses = getPulsesByCategory(category);
+                html += `
+                    <div class="border-2 border-gray-200 rounded-lg p-4">
+                        <h5 class="font-bold text-gray-800 mb-3 pb-2 border-b border-gray-300">
+                            ${category}
+                        </h5>
+                        <div class="space-y-2">
+                `;
+
+                pulses.forEach(pulse => {
+                    html += `
+                        <div class="p-2 bg-gray-50 rounded hover:bg-blue-50 transition-colors">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="font-bold text-gray-800">${pulse.name}</span>
+                                <span class="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded">${pulse.category}</span>
+                            </div>
+                            <p class="text-sm text-gray-700"><strong>特征：</strong>${pulse.description}</p>
+                            <p class="text-sm text-gray-600"><strong>主病：</strong>${pulse.clinicalMeaning}</p>
+                            ${pulse.treatment ? `<p class="text-xs text-green-700 mt-1"><i class="fa fa-flask mr-1"></i>建议治法：${pulse.treatment}</p>` : ''}
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            // 显示常见脉象组合
+            const combos = getAllPulseCombos();
+            html += `
+                <div class="border-2 border-blue-200 rounded-lg p-4 bg-blue-50">
+                    <h5 class="font-bold text-blue-800 mb-3">
+                        <i class="fa fa-compress mr-2"></i>常见脉象组合
+                    </h5>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            `;
+
+            combos.forEach(combo => {
+                html += `
+                    <div class="p-2 bg-white rounded border border-blue-200">
+                        <p class="font-bold text-gray-800">${combo.name}</p>
+                        <p class="text-sm text-gray-700">${combo.meaning}</p>
+                        <p class="text-xs text-blue-700 mt-1">
+                            <i class="fa fa-flask mr-1"></i>${combo.treatment}
+                        </p>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            // 显示危重脉象
+            const criticals = getCriticalPulses();
+            html += `
+                <div class="border-2 border-red-300 rounded-lg p-4 bg-red-50">
+                    <h5 class="font-bold text-red-800 mb-3">
+                        <i class="fa fa-exclamation-triangle mr-2"></i>危重脉象（真脏脉）
+                    </h5>
+                    <div class="space-y-2">
+            `;
+
+            criticals.forEach(critical => {
+                html += `
+                    <div class="p-2 bg-white rounded border-2 border-red-300">
+                        <p class="font-bold text-red-800">${critical.name}</p>
+                        <p class="text-sm text-gray-700">${critical.description}</p>
+                        <p class="text-sm text-red-700 mt-1">
+                            <i class="fa fa-warning mr-1"></i>${critical.meaning} - ${critical.treatment}
+                        </p>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            html += `</div>`;
+
+            // 创建并显示弹窗
+            showModal('脉法诊断指南', html);
+        }
+
+        // 显示全部脉象选择
+        function showAllPulses() {
+            const allPulses = getAllPulses();
+            const categories = getPulseCategories();
+
+            let html = `
+                <div class="space-y-4 max-h-[70vh] overflow-y-auto">
+                    <div class="p-4 bg-purple-50 border-2 border-purple-300 rounded-lg">
+                        <h4 class="font-bold text-purple-800 mb-2">
+                            <i class="fa fa-list mr-2"></i>全部28种脉象
+                        </h4>
+                        <p class="text-sm text-purple-700">
+                            点击下方脉象可直接添加到诊断中
+                        </p>
+                    </div>
+            `;
+
+            categories.forEach(category => {
+                const pulses = getPulsesByCategory(category);
+                html += `
+                    <div class="border-2 border-gray-200 rounded-lg p-4">
+                        <h5 class="font-bold text-gray-800 mb-3">${category}</h5>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                `;
+
+                pulses.forEach(pulse => {
+                    const isSelected = patientData.pulseData?.selectedPulses?.includes(pulse.name);
+                    html += `
+                        <button onclick="togglePulseFromModal('${pulse.name}')"
+                                class="text-left p-3 border-2 rounded-lg hover:bg-purple-50 transition-colors ${isSelected ? 'border-purple-500 bg-purple-100' : 'border-gray-200'}">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold ${isSelected ? 'text-purple-800' : 'text-gray-800'}">
+                                    ${isSelected ? '✓ ' : ''}${pulse.name}
+                                </span>
+                            </div>
+                            <p class="text-xs text-gray-600">${pulse.description}</p>
+                            <p class="text-xs text-gray-500 mt-1">${pulse.clinicalMeaning}</p>
+                        </button>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            showModal('全部脉象选择', html);
+        }
+
+        // 从模态框切换脉象选择
+        function togglePulseFromModal(pulseName) {
+            const checkbox = Array.from(document.querySelectorAll('.pulse-checkbox')).find(cb => cb.value === pulseName);
+
+            if (checkbox) {
+                // 已存在的checkbox，切换状态
+                checkbox.checked = !checkbox.checked;
+            } else {
+                // 不在常见脉象中，需要动态添加
+                if (!patientData.pulseData) {
+                    patientData.pulseData = {};
+                }
+                if (!patientData.pulseData.selectedPulses) {
+                    patientData.pulseData.selectedPulses = [];
+                }
+
+                const index = patientData.pulseData.selectedPulses.indexOf(pulseName);
+                if (index > -1) {
+                    patientData.pulseData.selectedPulses.splice(index, 1);
+                } else {
+                    patientData.pulseData.selectedPulses.push(pulseName);
+                }
+            }
+
+            updatePulseSelection();
+            // 重新渲染模态框以更新选中状态
+            showAllPulses();
+        }
+
+        // 通用模态框显示函数
+        function showModal(title, content) {
+            // 移除已存在的模态框
+            const existingModal = document.getElementById('pulseModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+
+            const modalHTML = `
+                <div id="pulseModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                    <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+                        <div class="flex justify-between items-center p-6 border-b border-gray-200">
+                            <h3 class="text-xl font-bold text-gray-800">${title}</h3>
+                            <button onclick="closePulseModal()" class="text-gray-500 hover:text-gray-700">
+                                <i class="fa fa-times text-2xl"></i>
+                            </button>
+                        </div>
+                        <div class="p-6 overflow-y-auto" style="max-height: calc(90vh - 120px);">
+                            ${content}
+                        </div>
+                        <div class="p-4 border-t border-gray-200 flex justify-end">
+                            <button onclick="closePulseModal()" class="px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg">
+                                关闭
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭脉诊模态框
+        function closePulseModal() {
+            const modal = document.getElementById('pulseModal');
+            if (modal) {
+                modal.remove();
+            }
+            document.body.style.overflow = 'auto';
+        }
+
+        // 在nextStep函数中保存脉诊数据
+        // （已在原有代码中处理，patientData.pulseData会自动保存）
+    </script>
+    <!-- 建议收集浮动按钮 -->
+    <script src="js/feedback-float-button.js"></script>
+</body>
+</html>

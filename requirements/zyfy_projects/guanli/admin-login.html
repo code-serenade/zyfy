@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台登录 - 中原火神诊疗工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fuyang-red': '#8B1A1A',
+                        'fuyang-gold': '#D4AF37',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 50%, #F5F1E8 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .login-container {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="login-container w-full max-w-md">
+        <!-- Logo区域 -->
+        <div class="text-center mb-8 floating">
+            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-fuyang-gold to-amber-600 flex items-center justify-center mb-4 shadow-2xl">
+                <i class="fa fa-shield text-white text-3xl"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-fuyang-red mb-2">管理后台</h1>
+            <p class="text-gray-600">中原火神诊疗工具管理系统</p>
+        </div>
+
+        <!-- 登录表单 -->
+        <div class="glass-effect rounded-2xl shadow-2xl p-8">
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">
+                        <i class="fa fa-user text-fuyang-gold mr-2"></i>管理员账号
+                    </label>
+                    <input
+                        type="text"
+                        id="username"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-fuyang-gold transition-colors"
+                        placeholder="请输入管理员账号(留空可登录)"
+                    >
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">
+                        <i class="fa fa-lock text-fuyang-gold mr-2"></i>密码
+                    </label>
+                    <input
+                        type="password"
+                        id="password"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-fuyang-gold transition-colors"
+                        placeholder="请输入密码(留空可登录)"
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full py-3 bg-gradient-to-r from-fuyang-red to-red-800 text-white rounded-lg font-bold text-lg hover:shadow-xl transition-all transform hover:scale-105"
+                >
+                    <i class="fa fa-sign-in mr-2"></i>登录管理后台
+                </button>
+            </form>
+
+            <div class="mt-6 pt-6 border-t border-gray-200">
+                <div class="text-center text-sm text-gray-600">
+                    <p class="mb-2">
+                        <i class="fa fa-info-circle text-fuyang-gold mr-1"></i>
+                        原型阶段: 账号密码可留空直接登录
+                    </p>
+                    <div class="flex items-center justify-center space-x-4 mt-4">
+                        <a href="login.html" class="text-fuyang-gold hover:text-fuyang-red transition-colors">
+                            <i class="fa fa-user-md mr-1"></i>医生端
+                        </a>
+                        <span class="text-gray-300">|</span>
+                        <a href="index.html" class="text-fuyang-gold hover:text-fuyang-red transition-colors">
+                            <i class="fa fa-user mr-1"></i>患者端
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 版权信息 -->
+        <div class="text-center mt-6 text-gray-500 text-sm">
+            <p>&copy; 2025 中原火神诊疗工具 管理系统</p>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // 原型阶段: 空账号密码也可登录
+            console.log('管理员登录:', { username, password });
+
+            // 存储登录状态
+            localStorage.setItem('adminLoggedIn', 'true');
+            localStorage.setItem('adminUsername', username || '系统管理员');
+
+            // 跳转到管理后台首页
+            window.location.href = 'admin-home.html';
+        }
+    </script>
+</body>
+</html>

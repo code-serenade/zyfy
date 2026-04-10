@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义诊管理 - 扶阳诊疗系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <!-- 引入义诊数据库 -->
+    <script src="js/free-clinic-database.js"></script>
+
+    <!-- 引入QR码生成库 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-50 min-h-screen">
+    <!-- 顶部导航 -->
+    <nav class="bg-white shadow-lg mb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <button onclick="goHome()" class="text-gray-600 hover:text-blue-600" title="回首页">
+                        <i class="fa fa-home text-xl"></i>
+                    </button>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <h1 class="text-xl font-bold text-gray-800">
+                        <i class="fa fa-heartbeat text-blue-600 mr-2"></i>
+                        扶阳义诊管理系统
+                    </h1>
+                </div>
+                <div class="text-gray-600">
+                    <i class="fa fa-user-md text-blue-600 mr-2"></i>张医生
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <!-- 功能卡片区 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+            <!-- 创建义诊 -->
+            <div onclick="showCreateClinicModal()" class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-2xl transition-all transform hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fa fa-plus-circle text-4xl"></i>
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                        <i class="fa fa-arrow-right text-xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">创建义诊</h3>
+                <p class="text-sm text-blue-100">新建义诊活动</p>
+            </div>
+
+            <!-- 患者排队 -->
+            <div onclick="showQueueManagement()" class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-2xl transition-all transform hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fa fa-users text-4xl"></i>
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                        <span id="waitingCount" class="text-xl font-bold">0</span>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">患者排队</h3>
+                <p class="text-sm text-green-100">管理排队患者</p>
+            </div>
+
+            <!-- 分诊叫号 -->
+            <div onclick="showTriageSystem()" class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-2xl transition-all transform hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fa fa-bullhorn text-4xl"></i>
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                        <span id="diagnosingCount" class="text-xl font-bold">0</span>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">分诊叫号</h3>
+                <p class="text-sm text-purple-100">叫号和分诊</p>
+            </div>
+
+            <!-- 统计报告 -->
+            <div onclick="showStatistics()" class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-2xl transition-all transform hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fa fa-bar-chart text-4xl"></i>
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                        <span id="completedCount" class="text-xl font-bold">0</span>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">统计报告</h3>
+                <p class="text-sm text-orange-100">数据分析</p>
+            </div>
+        </div>
+
+        <!-- 义诊活动列表 -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-gray-800">
+                    <i class="fa fa-list mr-2 text-blue-600"></i>
+                    义诊活动列表
+                </h2>
+                <div class="space-x-2">
+                    <button onclick="showCreateClinicModal()" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg">
+                        <i class="fa fa-plus mr-1"></i>新建义诊
+                    </button>
+                </div>
+            </div>
+
+            <div id="clinicList" class="space-y-4">
+                <!-- 义诊活动将动态加载 -->
+            </div>
+
+            <div id="emptyState" class="hidden text-center py-12">
+                <i class="fa fa-inbox text-6xl text-gray-300 mb-4"></i>
+                <p class="text-gray-500 mb-4">还没有义诊活动</p>
+                <button onclick="showCreateClinicModal()" class="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg">
+                    <i class="fa fa-plus mr-2"></i>创建第一个义诊活动
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 创建义诊模态框 -->
+    <div id="createClinicModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold text-gray-800">
+                        <i class="fa fa-plus-circle text-blue-600 mr-2"></i>
+                        创建义诊活动
+                    </h3>
+                    <button onclick="closeCreateClinicModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fa fa-times text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        活动名称 <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="clinicName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500 outline-none" placeholder="如：社区扶阳义诊活动">
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        活动地点 <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="clinicLocation" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500 outline-none" placeholder="如：XX社区活动中心">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">
+                            活动日期 <span class="text-red-500">*</span>
+                        </label>
+                        <input type="date" id="clinicDate" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">
+                            开始时间
+                        </label>
+                        <input type="time" id="clinicStartTime" value="08:00" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">
+                            结束时间
+                        </label>
+                        <input type="time" id="clinicEndTime" value="17:00" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        最大接诊人数
+                    </label>
+                    <input type="number" id="clinicMaxPatients" value="100" min="1" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">
+                        活动说明
+                    </label>
+                    <textarea id="clinicDescription" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500 outline-none" placeholder="填写义诊活动的说明和注意事项"></textarea>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-gray-200 flex justify-end space-x-3">
+                <button onclick="closeCreateClinicModal()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                    取消
+                </button>
+                <button onclick="createClinic()" class="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg">
+                    <i class="fa fa-check mr-2"></i>创建义诊
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentClinicId = null;
+
+        // 回首页
+        function goHome() {
+            window.location.href = 'home.html';
+        }
+
+        // 加载义诊活动列表
+        function loadClinicList() {
+            const clinics = getFreeClinicList();
+            const listContainer = document.getElementById('clinicList');
+            const emptyState = document.getElementById('emptyState');
+
+            if (clinics.length === 0) {
+                listContainer.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // 按日期降序排列
+            clinics.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            listContainer.innerHTML = clinics.map(clinic => {
+                const statusColors = {
+                    'active': 'bg-green-100 text-green-800',
+                    'paused': 'bg-yellow-100 text-yellow-800',
+                    'completed': 'bg-gray-100 text-gray-800'
+                };
+
+                const statusTexts = {
+                    'active': '进行中',
+                    'paused': '已暂停',
+                    'completed': '已完成'
+                };
+
+                return `
+                    <div class="border-2 border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3 class="text-lg font-bold text-gray-800">${clinic.name}</h3>
+                                    <span class="px-3 py-1 ${statusColors[clinic.status]} rounded-full text-xs font-bold">
+                                        ${statusTexts[clinic.status]}
+                                    </span>
+                                </div>
+                                <div class="space-y-1 text-sm text-gray-600">
+                                    <p><i class="fa fa-map-marker mr-2 text-blue-600"></i>${clinic.location}</p>
+                                    <p><i class="fa fa-calendar mr-2 text-blue-600"></i>${clinic.date} ${clinic.startTime}-${clinic.endTime}</p>
+                                    <p><i class="fa fa-users mr-2 text-blue-600"></i>已接诊 ${clinic.statistics.completedPatients}/${clinic.statistics.totalPatients} 人</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button onclick="viewClinic('${clinic.id}')" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded text-sm">
+                                    <i class="fa fa-eye mr-1"></i>查看详情
+                                </button>
+                                <button onclick="showQRCode('${clinic.id}')" class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded text-sm">
+                                    <i class="fa fa-qrcode mr-1"></i>二维码
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-4 mt-4 pt-4 border-t border-gray-200">
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-blue-600">${clinic.statistics.totalPatients}</p>
+                                <p class="text-xs text-gray-500">总人数</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-green-600">${clinic.statistics.completedPatients}</p>
+                                <p class="text-xs text-gray-500">已完成</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-yellow-600">${clinic.statistics.waitingPatients}</p>
+                                <p class="text-xs text-gray-500">等待中</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-purple-600">${clinic.patients.filter(p => p.status === 'diagnosing').length}</p>
+                                <p class="text-xs text-gray-500">诊断中</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 更新顶部统计
+            updateTopStatistics(clinics);
+        }
+
+        // 更新顶部统计
+        function updateTopStatistics(clinics) {
+            const activeClinics = clinics.filter(c => c.status === 'active');
+
+            let totalWaiting = 0;
+            let totalDiagnosing = 0;
+            let totalCompleted = 0;
+
+            activeClinics.forEach(clinic => {
+                totalWaiting += clinic.statistics.waitingPatients;
+                totalDiagnosing += clinic.patients.filter(p => p.status === 'diagnosing').length;
+                totalCompleted += clinic.statistics.completedPatients;
+            });
+
+            document.getElementById('waitingCount').textContent = totalWaiting;
+            document.getElementById('diagnosingCount').textContent = totalDiagnosing;
+            document.getElementById('completedCount').textContent = totalCompleted;
+        }
+
+        // 显示创建义诊模态框
+        function showCreateClinicModal() {
+            document.getElementById('createClinicModal').classList.remove('hidden');
+            // 设置默认日期为今天
+            document.getElementById('clinicDate').value = new Date().toISOString().split('T')[0];
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭创建义诊模态框
+        function closeCreateClinicModal() {
+            document.getElementById('createClinicModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 创建义诊
+        function createClinic() {
+            const clinicData = {
+                name: document.getElementById('clinicName').value.trim(),
+                location: document.getElementById('clinicLocation').value.trim(),
+                date: document.getElementById('clinicDate').value,
+                startTime: document.getElementById('clinicStartTime').value,
+                endTime: document.getElementById('clinicEndTime').value,
+                maxPatients: parseInt(document.getElementById('clinicMaxPatients').value),
+                description: document.getElementById('clinicDescription').value.trim()
+            };
+
+            // 验证
+            if (!clinicData.name) {
+                alert('请输入活动名称');
+                return;
+            }
+
+            if (!clinicData.location) {
+                alert('请输入活动地点');
+                return;
+            }
+
+            if (!clinicData.date) {
+                alert('请选择活动日期');
+                return;
+            }
+
+            // 创建义诊
+            const newClinic = createFreeClinic(clinicData);
+
+            // 关闭模态框
+            closeCreateClinicModal();
+
+            // 刷新列表
+            loadClinicList();
+
+            // 显示成功提示
+            showToast(`义诊活动「${newClinic.name}」创建成功！`, 'success');
+
+            // 自动显示二维码
+            setTimeout(() => {
+                showQRCode(newClinic.id);
+            }, 500);
+        }
+
+        // 查看义诊详情
+        function viewClinic(clinicId) {
+            window.location.href = `free-clinic-detail.html?id=${clinicId}`;
+        }
+
+        // 显示二维码
+        function showQRCode(clinicId) {
+            const qrData = generateFreeClinicQRData(clinicId);
+
+            if (!qrData) {
+                alert('生成二维码失败');
+                return;
+            }
+
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="bg-white rounded-xl max-w-md w-full p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">
+                            <i class="fa fa-qrcode text-green-600 mr-2"></i>
+                            义诊二维码
+                        </h3>
+                        <button onclick="this.closest('.fixed').remove(); document.body.style.overflow='auto'" class="text-gray-500 hover:text-gray-700">
+                            <i class="fa fa-times text-2xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="text-center mb-4">
+                        <p class="text-gray-600 mb-2">${qrData.clinicName}</p>
+                        <p class="text-sm text-gray-500">${qrData.date} | ${qrData.location}</p>
+                    </div>
+
+                    <div id="qrcode" class="flex justify-center mb-4 p-4 bg-gray-50 rounded-lg"></div>
+
+                    <div class="text-center text-xs text-gray-500 mb-4">
+                        <p>患者扫描此二维码即可在线排队</p>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="printQRCode('${clinicId}')" class="flex-1 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg">
+                            <i class="fa fa-print mr-1"></i>打印
+                        </button>
+                        <button onclick="this.closest('.fixed').remove(); document.body.style.overflow='auto'" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                            关闭
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+
+            // 生成二维码
+            new QRCode(document.getElementById("qrcode"), {
+                text: qrData.url,
+                width: 256,
+                height: 256,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        // 打印二维码
+        function printQRCode(clinicId) {
+            const qrData = generateFreeClinicQRData(clinicId);
+            const printWindow = window.open('', '', 'width=600,height=800');
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>义诊二维码</title>
+                    <style>
+                        body {
+                            font-family: Arial, sans-serif;
+                            text-align: center;
+                            padding: 20px;
+                        }
+                        h1 { color: #333; }
+                        .info { margin: 20px 0; color: #666; }
+                        #qr { margin: 20px 0; }
+                    </style>
+                    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+                </head>
+                <body>
+                    <h1>${qrData.clinicName}</h1>
+                    <div class="info">
+                        <p><strong>日期：</strong>${qrData.date}</p>
+                        <p><strong>地点：</strong>${qrData.location}</p>
+                    </div>
+                    <div id="qr"></div>
+                    <p style="color: #999; font-size: 14px;">扫描二维码在线排队</p>
+                    <script>
+                        new QRCode(document.getElementById("qr"), {
+                            text: "${qrData.url}",
+                            width: 300,
+                            height: 300
+                        });
+                        setTimeout(() => window.print(), 1000);
+                    </script>
+                </body>
+                </html>
+            `);
+        }
+
+        // 显示排队管理（跳转到专门页面）
+        function showQueueManagement() {
+            const clinics = getFreeClinicList().filter(c => c.status === 'active');
+
+            if (clinics.length === 0) {
+                alert('当前没有进行中的义诊活动');
+                return;
+            }
+
+            if (clinics.length === 1) {
+                window.location.href = `free-clinic-queue.html?id=${clinics[0].id}`;
+            } else {
+                // 显示选择义诊活动的对话框
+                // 简化处理，跳转到第一个
+                window.location.href = `free-clinic-queue.html?id=${clinics[0].id}`;
+            }
+        }
+
+        // 显示分诊系统（跳转到专门页面）
+        function showTriageSystem() {
+            const clinics = getFreeClinicList().filter(c => c.status === 'active');
+
+            if (clinics.length === 0) {
+                alert('当前没有进行中的义诊活动');
+                return;
+            }
+
+            window.location.href = `free-clinic-triage.html?id=${clinics[0].id}`;
+        }
+
+        // 显示统计报告（跳转到专门页面）
+        function showStatistics() {
+            const clinics = getFreeClinicList();
+
+            if (clinics.length === 0) {
+                alert('还没有义诊活动');
+                return;
+            }
+
+            window.location.href = `free-clinic-stats.html`;
+        }
+
+        // 显示提示消息
+        function showToast(message, type = 'info') {
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 ${colors[type]} text-white px-6 py-3 rounded-lg shadow-xl z-50`;
+            toast.innerHTML = `<i class="fa fa-check-circle mr-2"></i>${message}`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.transition = 'opacity 0.3s';
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // 页面加载时
+        window.onload = function() {
+            loadClinicList();
+        };
+    </script>
+</body>
+</html>

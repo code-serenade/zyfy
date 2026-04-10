@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医生订阅管理 - 博导中原火神门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #F5F1E8 0%, #FFF8E7 100%);
+            font-family: 'SimSun', serif;
+            margin: 0;
+        }
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .progress-ring {
+            transition: stroke-dashoffset 0.5s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 加载侧边栏 -->
+    <div id="sidebarContainer"></div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content">
+        <!-- 页面标题 -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                <i class="fas fa-crown text-amber-500 mr-2"></i>
+                医生订阅管理
+            </h1>
+            <p class="text-gray-600">中原火神门平台订阅服务</p>
+        </div>
+
+        <!-- 订阅政策说明 -->
+        <div class="bg-gradient-to-r from-amber-400 to-orange-500 text-white rounded-xl p-6 mb-8 shadow-lg">
+            <div class="flex items-start">
+                <i class="fas fa-info-circle text-4xl mr-4"></i>
+                <div class="flex-1">
+                    <h2 class="text-2xl font-bold mb-3">平台订阅政策</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white/20 rounded-lg p-4">
+                            <p class="text-lg font-bold mb-1">订阅费用</p>
+                            <p class="text-3xl font-bold">¥199/年</p>
+                        </div>
+                        <div class="bg-white/20 rounded-lg p-4">
+                            <p class="text-lg font-bold mb-1">免费试用期</p>
+                            <p class="text-3xl font-bold">90天</p>
+                        </div>
+                        <div class="bg-white/20 rounded-lg p-4">
+                            <p class="text-lg font-bold mb-1">自动退款额</p>
+                            <p class="text-3xl font-bold">¥20,000</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-sm opacity-90">
+                        <i class="fas fa-check-circle mr-1"></i>
+                        当医生累计处方金额达到20,000元时，系统将自动退还199元订阅费
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 医生列表和订阅状态 -->
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-red-700 pb-2">
+                <i class="fas fa-users text-red-700 mr-2"></i>
+                医生订阅状态
+            </h2>
+
+            <div id="doctorsList" class="space-y-6">
+                <!-- 医生卡片将由JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <!-- 订阅统计 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">总医生数</p>
+                        <p class="text-3xl font-bold text-gray-800" id="totalDoctors">0</p>
+                    </div>
+                    <i class="fas fa-user-md text-4xl text-blue-500"></i>
+                </div>
+            </div>
+
+            <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">已订阅</p>
+                        <p class="text-3xl font-bold text-green-600" id="subscribedCount">0</p>
+                    </div>
+                    <i class="fas fa-check-circle text-4xl text-green-500"></i>
+                </div>
+            </div>
+
+            <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">试用期</p>
+                        <p class="text-3xl font-bold text-amber-600" id="trialCount">0</p>
+                    </div>
+                    <i class="fas fa-clock text-4xl text-amber-500"></i>
+                </div>
+            </div>
+
+            <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">已退款</p>
+                        <p class="text-3xl font-bold text-purple-600" id="refundedCount">0</p>
+                    </div>
+                    <i class="fas fa-undo text-4xl text-purple-500"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 收入统计 -->
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b-2 border-red-700 pb-2">
+                <i class="fas fa-chart-line text-red-700 mr-2"></i>
+                平台收入统计
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border-2 border-green-200">
+                    <p class="text-green-700 font-bold mb-2">订阅总收入</p>
+                    <p class="text-4xl font-bold text-green-800">¥<span id="totalSubscriptionIncome">0</span></p>
+                    <p class="text-xs text-green-600 mt-2">累计订阅收入</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-6 border-2 border-red-200">
+                    <p class="text-red-700 font-bold mb-2">已退款金额</p>
+                    <p class="text-4xl font-bold text-red-800">¥<span id="totalRefunded">0</span></p>
+                    <p class="text-xs text-red-600 mt-2">达标自动退款</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border-2 border-blue-200">
+                    <p class="text-blue-700 font-bold mb-2">净收入</p>
+                    <p class="text-4xl font-bold text-blue-800">¥<span id="netIncome">0</span></p>
+                    <p class="text-xs text-blue-600 mt-2">收入 - 退款</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 订阅详情弹窗 -->
+    <div id="subscriptionModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-2xl mx-4 w-full max-h-screen overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">
+                    <i class="fas fa-file-invoice text-red-700 mr-2"></i>
+                    订阅详情
+                </h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <div id="modalContent">
+                <!-- 内容将由JavaScript动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟医生数据（实际应从后端获取）
+        let doctors = [
+            {
+                id: 'doc001',
+                name: '李明德',
+                title: '主任医师',
+                registrationDate: '2025-10-01',
+                subscriptionStatus: 'active', // trial, active, refunded
+                subscriptionStartDate: '2026-01-01',
+                subscriptionEndDate: '2027-01-01',
+                trialEndDate: '2025-12-30',
+                totalPrescriptionAmount: 18500,
+                prescriptionCount: 92,
+                subscriptionFee: 199,
+                refunded: false
+            },
+            {
+                id: 'doc002',
+                name: '王建国',
+                title: '副主任医师',
+                registrationDate: '2025-11-15',
+                subscriptionStatus: 'trial',
+                subscriptionStartDate: null,
+                subscriptionEndDate: null,
+                trialEndDate: '2026-02-13',
+                totalPrescriptionAmount: 8200,
+                prescriptionCount: 41,
+                subscriptionFee: 0,
+                refunded: false
+            },
+            {
+                id: 'doc003',
+                name: '张华',
+                title: '主治医师',
+                registrationDate: '2025-09-01',
+                subscriptionStatus: 'refunded',
+                subscriptionStartDate: '2025-12-01',
+                subscriptionEndDate: '2026-12-01',
+                trialEndDate: '2025-11-30',
+                totalPrescriptionAmount: 25800,
+                prescriptionCount: 129,
+                subscriptionFee: 199,
+                refunded: true,
+                refundDate: '2026-01-10'
+            }
+        ];
+
+        // 页面加载时初始化
+        window.onload = function() {
+            renderDoctorsList();
+            updateStatistics();
+        };
+
+        // 渲染医生列表
+        function renderDoctorsList() {
+            const container = document.getElementById('doctorsList');
+            container.innerHTML = '';
+
+            doctors.forEach(doctor => {
+                const card = createDoctorCard(doctor);
+                container.appendChild(card);
+            });
+        }
+
+        // 创建医生卡片
+        function createDoctorCard(doctor) {
+            const card = document.createElement('div');
+            card.className = 'border-2 border-gray-200 rounded-xl p-6 hover:border-red-300 transition-all';
+
+            // 计算进度百分比
+            const progressPercent = Math.min((doctor.totalPrescriptionAmount / 20000) * 100, 100);
+            const remainingAmount = Math.max(20000 - doctor.totalPrescriptionAmount, 0);
+
+            // 状态标签
+            let statusBadge = '';
+            if (doctor.subscriptionStatus === 'trial') {
+                const daysLeft = Math.ceil((new Date(doctor.trialEndDate) - new Date()) / (1000 * 60 * 60 * 24));
+                statusBadge = `<span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-bold">
+                    <i class="fas fa-clock mr-1"></i>试用期（剩余${daysLeft}天）
+                </span>`;
+            } else if (doctor.subscriptionStatus === 'active') {
+                statusBadge = `<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-bold">
+                    <i class="fas fa-check-circle mr-1"></i>已订阅
+                </span>`;
+            } else if (doctor.subscriptionStatus === 'refunded') {
+                statusBadge = `<span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-bold">
+                    <i class="fas fa-undo mr-1"></i>已退款
+                </span>`;
+            }
+
+            card.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 bg-red-700 rounded-full flex items-center justify-center text-white text-2xl mr-4">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">${doctor.name}</h3>
+                            <p class="text-gray-600">${doctor.title}</p>
+                            <p class="text-xs text-gray-500 mt-1">注册日期：${doctor.registrationDate}</p>
+                        </div>
+                    </div>
+                    ${statusBadge}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div class="bg-blue-50 rounded-lg p-3">
+                        <p class="text-xs text-blue-600 mb-1">累计处方金额</p>
+                        <p class="text-2xl font-bold text-blue-800">¥${doctor.totalPrescriptionAmount.toLocaleString()}</p>
+                    </div>
+                    <div class="bg-green-50 rounded-lg p-3">
+                        <p class="text-xs text-green-600 mb-1">处方数量</p>
+                        <p class="text-2xl font-bold text-green-800">${doctor.prescriptionCount}张</p>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-3">
+                        <p class="text-xs text-purple-600 mb-1">距离退款还需</p>
+                        <p class="text-2xl font-bold text-purple-800">¥${remainingAmount.toLocaleString()}</p>
+                    </div>
+                </div>
+
+                <!-- 进度条 -->
+                <div class="mb-4">
+                    <div class="flex justify-between text-sm text-gray-600 mb-2">
+                        <span>退款进度</span>
+                        <span class="font-bold">${progressPercent.toFixed(1)}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-green-400 to-green-600 transition-all duration-500" style="width: ${progressPercent}%"></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">
+                        ${doctor.refunded ?
+                            `<i class="fas fa-check-circle text-green-600 mr-1"></i>已于 ${doctor.refundDate} 自动退款` :
+                            `<i class="fas fa-info-circle mr-1"></i>累计处方金额达到 ¥20,000 时自动退款`
+                        }
+                    </p>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="flex space-x-3">
+                    <button onclick="viewDetails('${doctor.id}')" class="flex-1 px-4 py-2 bg-red-700 text-white rounded-lg hover:bg-red-800">
+                        <i class="fas fa-info-circle mr-2"></i>查看详情
+                    </button>
+                    ${doctor.subscriptionStatus === 'trial' ? `
+                        <button onclick="activateSubscription('${doctor.id}')" class="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                            <i class="fas fa-crown mr-2"></i>激活订阅
+                        </button>
+                    ` : ''}
+                    ${!doctor.refunded && doctor.totalPrescriptionAmount >= 20000 ? `
+                        <button onclick="processRefund('${doctor.id}')" class="flex-1 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">
+                            <i class="fas fa-undo mr-2"></i>触发退款
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+
+            return card;
+        }
+
+        // 更新统计数据
+        function updateStatistics() {
+            const totalDoctors = doctors.length;
+            const subscribedCount = doctors.filter(d => d.subscriptionStatus === 'active').length;
+            const trialCount = doctors.filter(d => d.subscriptionStatus === 'trial').length;
+            const refundedCount = doctors.filter(d => d.subscriptionStatus === 'refunded').length;
+
+            const totalSubscriptionIncome = doctors.filter(d => d.subscriptionStatus !== 'trial').reduce((sum, d) => sum + d.subscriptionFee, 0);
+            const totalRefunded = doctors.filter(d => d.refunded).reduce((sum, d) => sum + d.subscriptionFee, 0);
+            const netIncome = totalSubscriptionIncome - totalRefunded;
+
+            document.getElementById('totalDoctors').textContent = totalDoctors;
+            document.getElementById('subscribedCount').textContent = subscribedCount;
+            document.getElementById('trialCount').textContent = trialCount;
+            document.getElementById('refundedCount').textContent = refundedCount;
+
+            document.getElementById('totalSubscriptionIncome').textContent = totalSubscriptionIncome;
+            document.getElementById('totalRefunded').textContent = totalRefunded;
+            document.getElementById('netIncome').textContent = netIncome;
+        }
+
+        // 查看详情
+        function viewDetails(doctorId) {
+            const doctor = doctors.find(d => d.id === doctorId);
+            if (!doctor) return;
+
+            const content = `
+                <div class="space-y-4">
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-bold text-gray-800 mb-3">基本信息</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>姓名：</strong>${doctor.name}</p>
+                            <p><strong>职称：</strong>${doctor.title}</p>
+                            <p><strong>注册日期：</strong>${doctor.registrationDate}</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-bold text-gray-800 mb-3">订阅信息</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>订阅状态：</strong>
+                                ${doctor.subscriptionStatus === 'trial' ? '试用期' :
+                                  doctor.subscriptionStatus === 'active' ? '已订阅' : '已退款'}
+                            </p>
+                            ${doctor.subscriptionStatus === 'trial' ?
+                                `<p><strong>试用期至：</strong>${doctor.trialEndDate}</p>` :
+                                `<p><strong>订阅开始：</strong>${doctor.subscriptionStartDate}</p>
+                                 <p><strong>订阅结束：</strong>${doctor.subscriptionEndDate}</p>`
+                            }
+                            <p><strong>订阅费用：</strong>¥${doctor.subscriptionFee}</p>
+                            ${doctor.refunded ? `<p class="text-green-600"><strong>退款日期：</strong>${doctor.refundDate}</p>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-bold text-gray-800 mb-3">业务数据</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>累计处方金额：</strong>¥${doctor.totalPrescriptionAmount.toLocaleString()}</p>
+                            <p><strong>处方数量：</strong>${doctor.prescriptionCount}张</p>
+                            <p><strong>距离退款额：</strong>¥${Math.max(20000 - doctor.totalPrescriptionAmount, 0).toLocaleString()}</p>
+                            <p><strong>进度：</strong>${Math.min((doctor.totalPrescriptionAmount / 20000) * 100, 100).toFixed(1)}%</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="closeModal()" class="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+                            关闭
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('subscriptionModal').classList.remove('hidden');
+        }
+
+        // 激活订阅
+        function activateSubscription(doctorId) {
+            if (!confirm('确认为该医生激活年度订阅（¥199/年）？')) return;
+
+            const doctor = doctors.find(d => d.id === doctorId);
+            if (doctor) {
+                doctor.subscriptionStatus = 'active';
+                doctor.subscriptionStartDate = new Date().toISOString().split('T')[0];
+                const nextYear = new Date();
+                nextYear.setFullYear(nextYear.getFullYear() + 1);
+                doctor.subscriptionEndDate = nextYear.toISOString().split('T')[0];
+                doctor.subscriptionFee = 199;
+
+                alert(`订阅激活成功！\n医生：${doctor.name}\n订阅期限：1年\n费用：¥199`);
+
+                renderDoctorsList();
+                updateStatistics();
+            }
+        }
+
+        // 处理退款
+        function processRefund(doctorId) {
+            if (!confirm('该医生累计处方金额已达到 ¥20,000，确认触发自动退款？')) return;
+
+            const doctor = doctors.find(d => d.id === doctorId);
+            if (doctor && !doctor.refunded) {
+                doctor.subscriptionStatus = 'refunded';
+                doctor.refunded = true;
+                doctor.refundDate = new Date().toISOString().split('T')[0];
+
+                alert(`自动退款成功！\n医生：${doctor.name}\n退款金额：¥${doctor.subscriptionFee}\n退款原因：累计处方金额达到 ¥20,000`);
+
+                renderDoctorsList();
+                updateStatistics();
+            }
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            document.getElementById('subscriptionModal').classList.add('hidden');
+        }
+
+        // 加载侧边栏
+        fetch('components/sidebar.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('sidebarContainer').innerHTML = html;
+            });
+    </script>
+    </div> <!-- 关闭 main-content -->
+</body>
+</html>
