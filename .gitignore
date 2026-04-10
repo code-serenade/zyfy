@@ -37,3 +37,6 @@ tmp/
 
 # Local machine profile
 local.machine.toml
+
+# temp artifacts
+requirements/**/tmpclaude-*-cwd
